@@ -156,7 +156,7 @@ Also found and fixed a regression while working in this area:
 `tools/xml-formatter/index.html`'s canonical tag had reverted to the old
 `https://devfixtools.com/tools/xml-formatter/` domain — this file was not
 part of the original canonical-fix batch, so something touched it between
-runs. Fixed back to `https://www.skservices.co.nz/tools/xml-formatter/`.
+runs. Fixed back to `https://www.kaden.co.nz/tools/xml-formatter/`.
 Given this is the second file (after an earlier `CONTENT_LOG.md` reset)
 found reverted outside of an active editing session, it's worth spot-checking
 previously-"done" files periodically rather than assuming a fix stays fixed.
@@ -264,7 +264,7 @@ Files touched: new `errors/mysql/access-denied-for-user/index.html`,
 `errors/redis/connection-refused/index.html`; edited `errors/index.html`,
 `errors/git/fatal-not-a-git-repository/index.html`,
 `errors/docker/container-name-in-use/index.html`, `sitemap.xml`,
-`assets/js/site-search.js`, `about/index.html` (named S&K Services Ltd as
+`assets/js/site-search.js`, `about/index.html` (named Kaden Ltd as
 operator, matching Privacy/Terms/Contact).
 
 ## 2026-09-09 — Regex Tester (tool)
