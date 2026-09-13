@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Developer Tools — JSON, Base64, JWT, Regex &amp; More | DevFixTools</title>
 <meta name="description" content="Free, client-side developer tools: JSON formatter, Base64 encoder/decoder, JWT decoder, UUID generator, URL encoder/decoder, timestamp converter and more. Nothing leaves your browser.">
-<link rel="canonical" href="https://devfixtools.com/tools/">
+<link rel="canonical" href="https://www.skservices.co.nz/tools/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B0E14'/%3E%3Ctext x='50' y='66' font-size='46' font-family='monospace' font-weight='700' fill='%23F2A65A' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,7 +23,14 @@
     <h1 class="section-head">Developer tools</h1>
     <p class="section-sub">Every tool runs entirely in your browser — no upload, no server round-trip, no tracking of what you paste in.</p>
 
-    <div class="grid">
+    <div class="grepbar" style="max-width:420px; margin:0 0 8px;">
+      <span class="prompt">grep -i</span>
+      <input type="text" id="toolsFilter" placeholder="filter tools… (json, encode, jwt)" autocomplete="off">
+      <span class="cursor"></span>
+    </div>
+    <span class="result-count" id="toolsResultCount"></span>
+
+    <div class="grid" id="toolsGrid">
       <a class="grid-card" href="/tools/json-formatter/">
         <span class="g-badge live">live</span>
         <div class="g-title">JSON Formatter</div>
@@ -64,36 +71,40 @@
         <div class="g-title">Timestamp Converter</div>
         <div class="g-desc">Unix timestamp ⇄ human-readable date, both directions.</div>
       </a>
-      <a class="grid-card disabled" href="/tools/regex-tester/">
-        <span class="g-badge soon">soon</span>
+      <a class="grid-card" href="/tools/regex-tester/">
+        <span class="g-badge live">live</span>
         <div class="g-title">Regex Tester</div>
         <div class="g-desc">Test a regular expression against sample text with live match highlighting.</div>
       </a>
-      <a class="grid-card disabled" href="/tools/regex-escape/">
-        <span class="g-badge soon">soon</span>
+      <a class="grid-card" href="/tools/regex-escape/">
+        <span class="g-badge live">live</span>
         <div class="g-title">Regex Escape</div>
         <div class="g-desc">Escape special characters so a literal string is safe inside a regex.</div>
       </a>
-      <a class="grid-card disabled" href="/tools/html-encoder/">
-        <span class="g-badge soon">soon</span>
+      <a class="grid-card" href="/tools/html-encoder/">
+        <span class="g-badge live">live</span>
         <div class="g-title">HTML Encoder</div>
         <div class="g-desc">Encode/decode HTML entities.</div>
       </a>
-      <a class="grid-card disabled" href="/tools/sql-formatter/">
-        <span class="g-badge soon">soon</span>
+      <a class="grid-card" href="/tools/sql-formatter/">
+        <span class="g-badge live">live</span>
         <div class="g-title">SQL Formatter</div>
         <div class="g-desc">Pretty-print a SQL query for readability.</div>
       </a>
-      <a class="grid-card disabled" href="/tools/xml-formatter/">
-        <span class="g-badge soon">soon</span>
+      <a class="grid-card" href="/tools/xml-formatter/">
+        <span class="g-badge live">live</span>
         <div class="g-title">XML Formatter</div>
         <div class="g-desc">Format and validate XML documents.</div>
       </a>
-      <a class="grid-card disabled" href="/tools/unix-timestamp/">
-        <span class="g-badge soon">soon</span>
+      <a class="grid-card" href="/tools/unix-timestamp/">
+        <span class="g-badge live">live</span>
         <div class="g-title">Unix Timestamp</div>
         <div class="g-desc">Quick "current timestamp" lookup — see the full converter for both directions.</div>
       </a>
+    </div>
+
+    <div class="empty-state hidden" id="toolsEmptyState">
+      <span class="prompt">$</span> grep: no tools matched your query
     </div>
   </main>
 
@@ -112,5 +123,6 @@
 
 <script src="/assets/js/site-search.js"></script>
 <script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/tools-filter.js"></script>
 </body>
 </html>

@@ -6,8 +6,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Error Solutions — Docker, Git, MySQL &amp; More | DevFixTools</title>
-<meta name="description" content="Copy-pasteable fixes for real error messages developers hit — Docker, Git, MySQL, .NET, Redis and more.">
-<link rel="canonical" href="https://devfixtools.com/errors/">
+<meta name="description" content="Copy-pasteable fixes for real error messages developers hit — Docker, Git, MySQL, .NET, Redis, Node.js, Python, Nginx, npm, PostgreSQL, PowerShell, Java, TypeScript, Kubernetes, AWS, MongoDB, Go, React, Webpack and more.">
+<link rel="canonical" href="https://www.skservices.co.nz/errors/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B0E14'/%3E%3Ctext x='50' y='66' font-size='46' font-family='monospace' font-weight='700' fill='%23F2A65A' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -24,30 +24,100 @@
     <p class="section-sub">Copy-pasteable fixes for real error messages developers hit — what it means, why it happens, and how to fix it.</p>
 
     <div class="grid">
-      <a class="grid-card" href="/errors/docker/container-name-in-use/">
+      <a class="grid-card" href="/errors/docker/">
         <span class="g-badge live">live</span>
         <div class="g-title">Docker</div>
-        <div class="g-desc">Container name already in use — remove, rename, or reuse it.</div>
+        <div class="g-desc">Container name conflicts and daemon connection failures.</div>
       </a>
-      <a class="grid-card" href="/errors/git/fatal-not-a-git-repository/">
+      <a class="grid-card" href="/errors/git/">
         <span class="g-badge live">live</span>
         <div class="g-title">Git</div>
-        <div class="g-desc">fatal: not a git repository (or any of the parent directories).</div>
+        <div class="g-desc">Not a git repository, merge conflicts, and detached HEAD.</div>
       </a>
-      <a class="grid-card disabled" href="/errors/">
-        <span class="g-badge soon">soon</span>
+      <a class="grid-card" href="/errors/mysql/access-denied-for-user/">
+        <span class="g-badge live">live</span>
         <div class="g-title">MySQL</div>
-        <div class="g-desc">Connection, access-denied and syntax error fixes.</div>
+        <div class="g-desc">Access denied for user — including the localhost vs 127.0.0.1 trap.</div>
       </a>
-      <a class="grid-card disabled" href="/errors/">
-        <span class="g-badge soon">soon</span>
+      <a class="grid-card" href="/errors/dotnet/could-not-load-file-or-assembly/">
+        <span class="g-badge live">live</span>
         <div class="g-title">.NET</div>
-        <div class="g-desc">Common runtime and build error solutions.</div>
+        <div class="g-desc">Could not load file or assembly — finding the real cause, not just the missing DLL.</div>
       </a>
-      <a class="grid-card disabled" href="/errors/">
-        <span class="g-badge soon">soon</span>
+      <a class="grid-card" href="/errors/redis/connection-refused/">
+        <span class="g-badge live">live</span>
         <div class="g-title">Redis</div>
-        <div class="g-desc">Connection and configuration error fixes.</div>
+        <div class="g-desc">Connection refused — including the Docker networking trap.</div>
+      </a>
+      <a class="grid-card" href="/errors/node/eaddrinuse-port-already-in-use/">
+        <span class="g-badge live">live</span>
+        <div class="g-title">Node.js</div>
+        <div class="g-desc">EADDRINUSE — find and free the port instead of guessing.</div>
+      </a>
+      <a class="grid-card" href="/errors/python/modulenotfounderror/">
+        <span class="g-badge live">live</span>
+        <div class="g-title">Python</div>
+        <div class="g-desc">ModuleNotFoundError — usually the wrong Python, not a missing package.</div>
+      </a>
+      <a class="grid-card" href="/errors/nginx/502-bad-gateway/">
+        <span class="g-badge live">live</span>
+        <div class="g-title">Nginx</div>
+        <div class="g-desc">502 Bad Gateway — what it means, and where to actually look.</div>
+      </a>
+      <a class="grid-card" href="/errors/npm/eresolve-dependency-conflict/">
+        <span class="g-badge live">live</span>
+        <div class="g-title">npm</div>
+        <div class="g-desc">ERESOLVE dependency conflicts — the real fix, not just --force.</div>
+      </a>
+      <a class="grid-card" href="/errors/postgresql/password-authentication-failed/">
+        <span class="g-badge live">live</span>
+        <div class="g-title">PostgreSQL</div>
+        <div class="g-desc">Password authentication failed — the pg_hba.conf auth-method trap.</div>
+      </a>
+      <a class="grid-card" href="/errors/powershell/running-scripts-disabled/">
+        <span class="g-badge live">live</span>
+        <div class="g-title">PowerShell</div>
+        <div class="g-desc">Running scripts is disabled — execution policy explained.</div>
+      </a>
+      <a class="grid-card" href="/errors/java/could-not-find-or-load-main-class/">
+        <span class="g-badge live">live</span>
+        <div class="g-title">Java</div>
+        <div class="g-desc">Could not find or load main class — classpath vs package-path mismatches.</div>
+      </a>
+      <a class="grid-card" href="/errors/typescript/cannot-find-module-type-declarations/">
+        <span class="g-badge live">live</span>
+        <div class="g-title">TypeScript</div>
+        <div class="g-desc">Cannot find module or its type declarations — missing @types and bad aliases.</div>
+      </a>
+      <a class="grid-card" href="/errors/kubernetes/crashloopbackoff/">
+        <span class="g-badge live">live</span>
+        <div class="g-title">Kubernetes</div>
+        <div class="g-desc">CrashLoopBackOff — a status, not a cause. Where to actually look.</div>
+      </a>
+      <a class="grid-card" href="/errors/aws/s3-access-denied/">
+        <span class="g-badge live">live</span>
+        <div class="g-title">AWS</div>
+        <div class="g-desc">S3 Access Denied — which of four overlapping permission layers is blocking you.</div>
+      </a>
+      <a class="grid-card" href="/errors/mongodb/econnrefused/">
+        <span class="g-badge live">live</span>
+        <div class="g-title">MongoDB</div>
+        <div class="g-desc">connect ECONNREFUSED — including the Docker networking trap.</div>
+      </a>
+      <a class="grid-card" href="/errors/go/imported-and-not-used/">
+        <span class="g-badge live">live</span>
+        <div class="g-title">Go</div>
+        <div class="g-desc">"imported and not used" — why Go treats this as a hard error.</div>
+      </a>
+      <a class="grid-card" href="/errors/react/too-many-re-renders/">
+        <span class="g-badge live">live</span>
+        <div class="g-title">React</div>
+        <div class="g-desc">Too many re-renders — the state-setter-in-render mistake.</div>
+      </a>
+      <a class="grid-card" href="/errors/webpack/module-not-found/">
+        <span class="g-badge live">live</span>
+        <div class="g-title">Webpack/Vite</div>
+        <div class="g-desc">Module not found — path typos, case sensitivity, and alias mismatches.</div>
       </a>
     </div>
   </main>

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>URL Encoder — Percent-Encode Strings Online | DevFixTools</title>
 <meta name="description" content="Percent-encode a string or query parameter online. Choose component-safe or full-URI encoding. Runs entirely in your browser.">
-<link rel="canonical" href="https://devfixtools.com/tools/url-encoder/">
+<link rel="canonical" href="https://www.skservices.co.nz/tools/url-encoder/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B0E14'/%3E%3Ctext x='50' y='66' font-size='46' font-family='monospace' font-weight='700' fill='%23F2A65A' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -48,8 +48,12 @@
 
     <div class="prose">
       <h2>Component vs. full-URI encoding</h2>
-      <p><b>Encode component</b> (<code>encodeURIComponent</code>) escapes everything that isn't safe in a single query parameter or path segment — including <code>/</code>, <code>?</code>, <code>&amp;</code> and <code>=</code>. Use it when encoding one value that will be inserted into a URL.</p>
-      <p><b>Encode full URI</b> (<code>encodeURI</code>) assumes the input is already a complete URL and leaves reserved characters like <code>:</code>, <code>/</code>, <code>?</code> and <code>&amp;</code> alone, only escaping spaces and other unsafe characters.</p>
+      <p><b>Encode component</b> (<code>encodeURIComponent</code>) escapes everything that isn't safe in a single query parameter or path segment — including <code>/</code>, <code>?</code>, <code>&amp;</code> and <code>=</code>. Use it when encoding one value that will be inserted into a URL, since those reserved characters need escaping precisely because they'd otherwise be mistaken for URL structure rather than part of your data.</p>
+      <p><b>Encode full URI</b> (<code>encodeURI</code>) assumes the input is already a complete URL and leaves reserved characters like <code>:</code>, <code>/</code>, <code>?</code> and <code>&amp;</code> alone, only escaping spaces and other genuinely unsafe characters. Running a whole URL through <code>encodeURIComponent</code> instead is a very common mistake — it also escapes the <code>:</code> and <code>/</code> that make the string a URL in the first place, turning <code>https://example.com/a b</code> into an unusable mess like <code>https%3A%2F%2Fexample.com%2Fa%20b</code>, rather than the correct <code>https://example.com/a%20b</code>.</p>
+      <h3>Worked example: query string values</h3>
+      <p>Say you're building <code>?q=&lt;value&gt;</code> and the value is <code>C++ &amp; Java</code>. Use <b>Encode component</b> on just that value — the result, <code>C%2B%2B%20%26%20Java</code>, is safe to append after <code>q=</code>. If you instead ran the entire URL (<code>https://example.com/search?q=C++ &amp; Java</code>) through <b>Encode full URI</b>, the <code>&amp;</code> and <code>=</code> that make up the query string's own structure would be left untouched (correct), but so would the literal <code>&amp;</code> inside your value — which a server would then misread as the start of a second query parameter. That's the core rule: encode the whole URL with <code>encodeURI</code>, but encode each individual value with <code>encodeURIComponent</code> before slotting it in.</p>
+      <h3>The double-encoding trap</h3>
+      <p>Running an already-encoded string through the encoder again turns every <code>%</code> into <code>%25</code>, producing something like <code>%2520</code> instead of <code>%20</code> — decoding it once gets you back to <code>%20</code>, not a space. If your output looks like it has an extra <code>%25</code> where a percent sign should be, the input was likely encoded twice; decode it twice (or check further upstream for where the double-encoding is happening) rather than encoding it a third time.</p>
       <p>Need to go the other way? Use the <a href="/tools/url-decoder/">URL Decoder</a>, or hit <b>Swap</b> above.</p>
     </div>
   </main>
