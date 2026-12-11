@@ -49,7 +49,9 @@ There is no automatic generator. To add practice-only questions (runner only, ne
 2. Put the file in `practice/` at the repo root. That folder is git-ignored, because the repo is public.
 3. Run `npm run practice:import:remote` (or `practice:import:local` to try it locally first).
 
-`scripts/practice-to-sql.mjs` checks every file (topic, level, required fields) and stops on any error. Each question gets the next id from 100000 up, status `practice`. A question whose text is already in D1 is skipped, so importing the same file twice is safe.
+Files may also use the D1 column names (`topic_slug`, `key_points`, ...). Each row may set `status`: `practice` (the default, runner only), `published` (also on the site) or `draft`.
+
+`scripts/practice-to-sql.mjs` checks every file (topic, level, required fields) and stops on any error. Each question gets the next id from 100000 up (any `id` in the file is ignored). A question whose text is already in D1 is skipped, so importing the same file twice is safe.
 
 ## API
 
