@@ -7,80 +7,22 @@
  *   GET /api/v1/questions/practice?topic=a,b&level=Beginner,Advanced&count=10
  *   GET /api/v1/questions/:idOrSlug
  *
- * Shared by the Worker entry (worker/index.ts) and the Pages Functions entry
- * (functions/api/[[path]].ts), so the site can run on either.
  */
+import {
+  LEVELS, QUESTION_COLUMNS, QUESTION_FROM, TOPIC_SELECT, allTopics, toQuestion, toTopic,
+  type Env, type QuestionRow, type Topic, type TopicRow,
+} from './data';
 
-export interface Env {
-  DB: D1Database;
-}
+export type { Env };
 
-const LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
 const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 50;
 const CACHE_SECONDS = 3600;
 
-interface QuestionRow {
-  id: number;
-  slug: string;
-  topic_slug: string;
-  topic_name: string;
-  level: string;
-  is_important: number;
-  is_scenario: number;
-  question: string;
-  answer: string;
-  answer_steps: string;
-  answer_steps_ordered: number;
-  code: string | null;
-  code_language: string | null;
-  key_points: string;
-}
-
-interface TopicRow {
-  slug: string;
-  name: string;
-  title: string;
-  summary: string;
-  intro: string;
-  essentials: string;
-  question_count: number;
-}
-
-const QUESTION_COLUMNS = `q.id, q.slug, q.topic_slug, t.name AS topic_name, q.level, q.is_important,
-  q.is_scenario, q.question, q.answer, q.answer_steps, q.answer_steps_ordered, q.code,
-  q.code_language, q.key_points`;
-
-/** Same field names as assets/data/interview-questions.json, so interview.js can switch with no mapping. */
-function toQuestion(r: QuestionRow) {
-  return {
-    id: r.id,
-    slug: r.slug,
-    level: r.level,
-    isImportantTopic: r.is_important === 1,
-    topic: r.topic_name,
-    topicSlug: r.topic_slug,
-    question: r.question,
-    answer: r.answer,
-    answerSteps: JSON.parse(r.answer_steps) as string[],
-    answerStepsOrdered: r.answer_steps_ordered === 1,
-    code: r.code,
-    codeLanguage: r.code_language,
-    keyPoints: JSON.parse(r.key_points) as string[],
-    isScenario: r.is_scenario === 1,
-  };
-}
-
-function toTopic(r: TopicRow) {
-  return {
-    slug: r.slug,
-    topic: r.name,
-    title: r.title,
-    summary: r.summary,
-    intro: r.intro,
-    essentials: JSON.parse(r.essentials) as string[],
-    questionCount: r.question_count,
-  };
+/** API topics leave out the page-only fields. */
+function apiTopic(t: Topic) {
+  const { pointCount: _p, hasImportant: _h, ...rest } = t;
+  return rest;
 }
 
 function json(body: unknown, status = 200): Response {
@@ -129,7 +71,7 @@ function filters(url: URL): { where: string; binds: unknown[] } {
   }
   const levels = listParam(url, 'level');
   for (const l of levels) {
-    if (!LEVELS.includes(l)) throw new BadRequest(`level must be one of ${LEVELS.join(', ')}`);
+    if (!(LEVELS as readonly string[]).includes(l)) throw new BadRequest(`level must be one of ${LEVELS.join(', ')}`);
   }
   if (levels.length) {
     clauses.push(`q.level IN (${levels.map(() => '?').join(',')})`);
@@ -150,7 +92,7 @@ async function listQuestions(db: D1Database, url: URL): Promise<Response> {
   // Keyset pagination: D1 bills by rows read, and "id > cursor" reads only the rows returned.
   const page = db
     .prepare(
-      `SELECT ${QUESTION_COLUMNS} FROM questions q JOIN topics t ON t.slug = q.topic_slug
+      `SELECT ${QUESTION_COLUMNS} ${QUESTION_FROM}
        WHERE ${where} AND q.id > ? ORDER BY q.id LIMIT ?`,
     )
     .bind(...binds, cursor, limit + 1);
@@ -171,7 +113,7 @@ async function practiceSet(db: D1Database, url: URL): Promise<Response> {
   const { where, binds } = filters(url);
   const { results } = await db
     .prepare(
-      `SELECT ${QUESTION_COLUMNS} FROM questions q JOIN topics t ON t.slug = q.topic_slug
+      `SELECT ${QUESTION_COLUMNS} ${QUESTION_FROM}
        WHERE ${where} ORDER BY RANDOM() LIMIT ?`,
     )
     .bind(...binds, count)
@@ -186,7 +128,7 @@ async function getQuestion(db: D1Database, key: string): Promise<Response> {
   const byId = /^\d+$/.test(key);
   const row = await db
     .prepare(
-      `SELECT ${QUESTION_COLUMNS} FROM questions q JOIN topics t ON t.slug = q.topic_slug
+      `SELECT ${QUESTION_COLUMNS} ${QUESTION_FROM}
        WHERE q.status = 'published' AND ${byId ? 'q.id = ?' : 'q.slug = ?'}`,
     )
     .bind(byId ? Number(key) : key)
@@ -194,18 +136,13 @@ async function getQuestion(db: D1Database, key: string): Promise<Response> {
   return row ? json(toQuestion(row)) : error(404, 'not_found', `No question ${key}`);
 }
 
-const TOPIC_SELECT = `SELECT t.slug, t.name, t.title, t.summary, t.intro, t.essentials,
-  (SELECT COUNT(*) FROM questions q WHERE q.topic_slug = t.slug AND q.status = 'published') AS question_count
-  FROM topics t`;
-
 async function listTopics(db: D1Database): Promise<Response> {
-  const { results } = await db.prepare(`${TOPIC_SELECT} ORDER BY t.sort_order`).all<TopicRow>();
-  return json({ items: results.map(toTopic) });
+  return json({ items: (await allTopics(db)).map(apiTopic) });
 }
 
 async function getTopic(db: D1Database, slug: string): Promise<Response> {
-  const row = await db.prepare(`${TOPIC_SELECT} WHERE t.slug = ?`).bind(slug).first<TopicRow>();
-  return row ? json(toTopic(row)) : error(404, 'not_found', `No topic ${slug}`);
+  const row = await db.prepare(`${TOPIC_SELECT} WHERE t.slug = ? GROUP BY t.slug`).bind(slug).first<TopicRow>();
+  return row ? json(apiTopic(toTopic(row))) : error(404, 'not_found', `No topic ${slug}`);
 }
 
 export async function handleApi(request: Request, env: Env): Promise<Response> {

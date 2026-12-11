@@ -49,7 +49,7 @@ def render(q: dict) -> str:
     search = " ".join([q["topic"], level, plain(q["question"]), plain(q["answer"]),
                        *map(plain, q["answerSteps"]), *map(plain, q["keyPoints"])]).lower()
     lines = [
-        f'      <details class="it-q" id="q{q["id"]}" data-topic="{html.escape(q["topic"])}" data-level="{level}" data-search="{html.escape(search)}">',
+        f'      <details class="it-q" id="q{q["id"]}" data-topic="{html.escape(q["topic"])}" data-topic-slug="{q["topicSlug"]}" data-level="{level}" data-search="{html.escape(search)}">',
         "        <summary>",
         f'          <span class="it-badge level-{level.lower()}">{level}</span>',
         f'          <span class="it-q-title"><span class="it-q-num">Q{q["id"]}.</span> {rich(q["question"])}</span>',

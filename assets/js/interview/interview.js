@@ -10,7 +10,8 @@
 (function(){
   'use strict';
 
-  var DATA_URL = '/assets/data/interview-questions.json';
+  var API_URL = '/api/v1/questions?limit=50';
+  var DATA_URL = '/assets/data/interview-questions.json';   // fallback if the API is unavailable
   var STORAGE_KEY = 'devfixtools.interview.session.v1';
   var LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
   var SUGGESTED_SECONDS = {Beginner:120, Intermediate:240, Advanced:360};
@@ -453,43 +454,81 @@
     var count = document.getElementById('itBankCount');
     var empty = document.getElementById('itBankEmpty');
 
-    var seen = {};
-    items.forEach(function(el){
-      var t = el.getAttribute('data-topic');
-      if (!seen[t]){ seen[t] = true; var o = document.createElement('option'); o.textContent = t; topicSel.appendChild(o); }
-    });
+    // Server-rendered pages (data-paged) arrive with the topic options filled in and only one
+    // page of questions; there the topic and level menus reload the page with the filter.
+    var paged = list.getAttribute('data-paged') === '1';
+    var allCount = count.textContent;
+    if (topicSel.options.length <= 1){
+      var seen = {};
+      items.forEach(function(el){
+        var slug = el.getAttribute('data-topic-slug');
+        if (!seen[slug]){
+          seen[slug] = true;
+          var o = document.createElement('option');
+          o.value = slug; o.textContent = el.getAttribute('data-topic');
+          topicSel.appendChild(o);
+        }
+      });
+    }
 
     function apply(){
       var term = search.value.trim().toLowerCase(), t = topicSel.value, l = levelSel.value, shown = 0;
       items.forEach(function(el){
-        var ok = (!t || el.getAttribute('data-topic') === t) && (!l || el.getAttribute('data-level') === l) &&
+        var ok = (!t || el.getAttribute('data-topic-slug') === t) && (!l || el.getAttribute('data-level') === l) &&
                  (!term || el.getAttribute('data-search').indexOf(term) !== -1);
         el.hidden = !ok;
         if (ok) shown++;
       });
-      count.textContent = shown === items.length ? '(' + items.length + ' questions)' : '(' + shown + ' of ' + items.length + ')';
+      count.textContent = shown === items.length ? allCount : '(' + shown + ' of ' + items.length + ' on this page)';
       empty.hidden = shown !== 0;
     }
+    var form = document.getElementById('itBankFilters');
+    // Leave empty fields out of the URL: /interview/?topic=react, not ?q=&topic=react&level=
+    function stripEmpty(){
+      Array.prototype.forEach.call(form.elements, function(el){ if (el.name && !el.value) el.disabled = true; });
+    }
+    function submitFilters(){ stripEmpty(); form.submit(); }
+    if (form) form.addEventListener('submit', stripEmpty);
     search.addEventListener('input', apply);
-    topicSel.addEventListener('change', apply);
-    levelSel.addEventListener('change', apply);
+    topicSel.addEventListener('change', paged ? submitFilters : apply);
+    levelSel.addEventListener('change', paged ? submitFilters : apply);
+    if (paged) apply();
 
     // Open a question linked directly, e.g. /interview/#q27
     function openFromHash(){
       var target = location.hash && document.getElementById(location.hash.slice(1));
-      if (target && target.classList.contains('it-q')){ target.hidden = false; target.open = true; target.scrollIntoView(); }
+      if (target && target.classList.contains('it-q')){ target.hidden = false; target.open = true; target.scrollIntoView(); return; }
+      // Old links like /interview/#q27 point at a question that may now be on another page.
+      var m = /^#q(\d+)$/.exec(location.hash);
+      if (m && paged) location.replace('/interview/q/' + m[1] + '/');
     }
     window.addEventListener('hashchange', openFromHash);
     openFromHash();
   }
 
+  // ---------- data ----------
+  function getJson(url){
+    return fetch(url).then(function(res){
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    });
+  }
+  /** Every question, read page by page from the D1 API; falls back to the static JSON file. */
+  function loadBank(){
+    var all = [];
+    function next(cursor){
+      return getJson(API_URL + (cursor ? '&cursor=' + cursor : '')).then(function(page){
+        all = all.concat(page.items);
+        return page.nextCursor ? next(page.nextCursor) : all;
+      });
+    }
+    return next(null).catch(function(){ return getJson(DATA_URL); });
+  }
+
   // ---------- boot ----------
   wireBank();
 
-  fetch(DATA_URL).then(function(res){
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    return res.json();
-  }).then(function(data){
+  loadBank().then(function(data){
     questions = data;
     var map = {};
     data.forEach(function(q){
