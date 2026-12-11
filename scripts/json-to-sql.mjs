@@ -9,8 +9,9 @@
  *     npm run db:seed:local
  *     npm run db:seed:remote
  *
- * Rows are upserted by primary key, and questions/topics no longer in the JSON are
- * deleted, so running it twice gives the same database.
+ * Rows are upserted by primary key, and published questions/topics no longer in the JSON
+ * are deleted, so running it twice gives the same database. Draft questions that exist
+ * only in D1 are left alone.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -83,7 +84,8 @@ for (const q of QUESTIONS) {
     key_points: q.keyPoints ?? [], status: q.status ?? 'published',
   }, 'id'));
 }
-out.push(`DELETE FROM questions WHERE id NOT IN (${QUESTIONS.map((q) => q.id).join(',')});`);
+// Only published rows are managed by the JSON; drafts added straight to D1 are kept.
+out.push(`DELETE FROM questions WHERE status = 'published' AND id NOT IN (${QUESTIONS.map((q) => q.id).join(',')});`);
 out.push(`DELETE FROM topics WHERE slug NOT IN (${[...topicSlugs].sort().map(sql).join(',')});`);
 
 mkdirSync(dirname(OUT), { recursive: true });
