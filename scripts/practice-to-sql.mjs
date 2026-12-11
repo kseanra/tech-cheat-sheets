@@ -122,12 +122,12 @@ for (const q of questions) {
   const code = q.code || null;
   out.push(
     `INSERT INTO questions (id, slug, topic_slug, level, is_important, is_scenario, question, answer, answer_steps, ` +
-    `answer_steps_ordered, code, code_language, key_points, status, source) ` +
+    `answer_steps_ordered, code, code_language, key_points, status) ` +
     `SELECT n.id, ${sql(slugify(q.question))} || '-' || n.id, ${sql(q.topicSlug)}, ${sql(q.level)}, ` +
     `(SELECT COALESCE(MAX(is_important), 0) FROM questions WHERE topic_slug = ${sql(q.topicSlug)}), ` +
     `${sql(Boolean(q.isScenario))}, ${sql(q.question.trim())}, ${sql(q.answer.trim())}, ${sql(q.answerSteps ?? [])}, ` +
     `${sql(Boolean(q.answerStepsOrdered))}, ${sql(code)}, ${sql(code ? q.codeLanguage ?? null : null)}, ${sql(q.keyPoints)}, ` +
-    `${sql(q.status)}, 'generated' ` +
+    `${sql(q.status)} ` +
     `FROM (SELECT MAX(COALESCE(MAX(id), 0), 99999) + 1 AS id FROM questions) AS n ` +
     `WHERE NOT EXISTS (SELECT 1 FROM questions WHERE lower(question) = lower(${sql(q.question.trim())}));`,
   );
