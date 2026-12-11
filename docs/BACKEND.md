@@ -53,6 +53,18 @@ npx wrangler secret put ANTHROPIC_API_KEY
 
 Without the secret the cron logs a warning and does nothing. Each run's token usage is logged (Workers Logs). Test locally with `npx wrangler dev --test-scheduled` and `curl "http://localhost:8787/__scheduled?cron=0+18+*+*+*"`, with the key in `.dev.vars` (git-ignored).
 
+### Generate now
+
+To add questions without waiting for the cron, set an admin token once (any long random string you keep to yourself) and run the script:
+
+```sh
+npx wrangler secret put ADMIN_TOKEN
+npm run generate:now                     # 20 for every topic
+npm run generate:now -- 10 react redis   # 10 for just those topics
+```
+
+The script asks for the token, then calls `POST /api/admin/generate?topic=<slug>&count=<1-20>` (header `Authorization: Bearer <token>`) for each topic, 5 topics at a time, and prints progress. One topic per request keeps each request inside Worker limits. Without the `ADMIN_TOKEN` secret the endpoint answers 404. Generated ids are picked inside each insert, so a manual run and the cron can overlap safely.
+
 ## API
 
 | Route | Returns |
@@ -74,6 +86,7 @@ npm install
 npm run db:migrate:remote
 npm run db:seed:remote
 npx wrangler secret put ANTHROPIC_API_KEY   # for the question generator
+npx wrangler secret put ADMIN_TOKEN         # optional: for npm run generate:now
 ```
 
 ## Local development

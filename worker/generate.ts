@@ -8,6 +8,8 @@
  *
  * Needs the Worker secret ANTHROPIC_API_KEY (`npx wrangler secret put ANTHROPIC_API_KEY`);
  * without it the run logs a warning and does nothing.
+ *
+ * adminGenerate runs the same thing for one topic on demand (POST /api/admin/generate).
  */
 import Anthropic from '@anthropic-ai/sdk';
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
@@ -19,6 +21,8 @@ export interface GenerateEnv extends Env {
   /** Only for local testing against a mock server. */
   ANTHROPIC_BASE_URL?: string;
   GENERATE_PLAN?: string;
+  /** Secret for POST /api/admin/generate (`npx wrangler secret put ADMIN_TOKEN`). Unset: endpoint is off. */
+  ADMIN_TOKEN?: string;
 }
 
 const MODEL = 'claude-opus-5-5';
@@ -64,12 +68,12 @@ function normalise(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
-/** State shared by every topic in one run, so parallel topics never reuse an id or a question. */
+/** State shared by every topic in one run, so parallel topics never repeat a question. */
 interface Run {
   client: Anthropic;
   db: D1Database;
   seen: Set<string>;
-  nextId: number;
+  log: (line: string) => void;
 }
 
 /** Questions per API call. Larger counts are split into several calls, each told about the last. */
@@ -101,12 +105,12 @@ Write ${count} new questions for this topic. Favour the levels with the fewest q
     messages: [{ role: 'user', content: prompt }],
   });
   if (response.stop_reason === 'refusal') {
-    console.warn(`generate: ${topic.slug} refused`, response.stop_details);
+    run.log(`generate: ${topic.slug} refused ${JSON.stringify(response.stop_details)}`);
     return 0;
   }
   const batch = response.parsed_output;
   if (!batch) {
-    console.warn(`generate: ${topic.slug} returned no parseable output (stop_reason ${response.stop_reason})`);
+    run.log(`generate: ${topic.slug} returned no parseable output (stop_reason ${response.stop_reason})`);
     return 0;
   }
 
@@ -120,22 +124,24 @@ Write ${count} new questions for this topic. Favour the levels with the fewest q
   }
   if (!fresh.length) return 0;
 
-  // Ids are taken synchronously from the shared counter, so parallel topics can't collide.
-  const inserts = fresh.map((q) => {
-    const id = run.nextId++;
-    return run.db
+  // Each id is picked inside its own INSERT (MAX(id) + 1, never below 100000). D1 runs writes one at a time,
+  // so parallel runs and parallel topics can't collide.
+  const inserts = fresh.map((q) =>
+    run.db
       .prepare(
         `INSERT OR IGNORE INTO questions (id, slug, topic_slug, level, is_important, is_scenario, question, answer,
            answer_steps, answer_steps_ordered, code, code_language, key_points, status, source)
-         VALUES (?, ?, ?, ?, (SELECT COALESCE(MAX(is_important), 0) FROM questions WHERE topic_slug = ?), ?, ?, ?, ?, ?, ?, ?, ?, 'practice', 'generated')`,
+         SELECT n.id, ? || '-' || n.id, ?, ?, (SELECT COALESCE(MAX(is_important), 0) FROM questions WHERE topic_slug = ?),
+           ?, ?, ?, ?, ?, ?, ?, ?, 'practice', 'generated'
+         FROM (SELECT MAX(COALESCE(MAX(id), 0), ${FIRST_GENERATED_ID - 1}) + 1 AS id FROM questions) AS n`,
       )
-      .bind(id, `${slugify(q.question)}-${id}`, topic.slug, q.level, topic.slug, q.isScenario ? 1 : 0, q.question, q.answer,
+      .bind(slugify(q.question), topic.slug, q.level, topic.slug, q.isScenario ? 1 : 0, q.question, q.answer,
         JSON.stringify(q.answerSteps), q.answerStepsOrdered ? 1 : 0, q.code, q.code ? q.codeLanguage : null,
-        JSON.stringify(q.keyPoints));
-  });
+        JSON.stringify(q.keyPoints)),
+  );
   const results = await run.db.batch(inserts);
   const added = results.reduce((n, r) => n + (r.meta.changes ?? 0), 0);
-  console.log(`generate: ${topic.slug} +${added} practice questions (usage ${JSON.stringify(response.usage)})`);
+  run.log(`generate: ${topic.slug} +${added} practice questions (usage ${JSON.stringify(response.usage)})`);
   return added;
 }
 
@@ -146,7 +152,7 @@ async function generateForTopic(run: Run, topic: TopicInfo, count: number): Prom
       const n = await generateBatch(run, topic, Math.min(BATCH_SIZE, left));
       added += n;
     } catch (e) {
-      console.error(`generate: ${topic.slug} failed`, e);
+      run.log(`generate: ${topic.slug} failed: ${e instanceof Error ? e.message : String(e)}`);
       break;
     }
   }
@@ -175,29 +181,35 @@ export function parsePlan(plan: string, topics: TopicInfo[]): Array<{ topic: Top
     else counts.set(slug, count);
   }
   for (const slug of counts.keys()) {
-    if (!topics.some((t) => t.slug === slug)) console.warn(`generate: unknown topic ${slug} in GENERATE_PLAN, skipped`);
+    if (!topics.some((t) => t.slug === slug)) console.log(`generate: unknown topic ${slug} in GENERATE_PLAN, skipped`);
   }
   return topics
     .map((topic) => ({ topic, count: counts.get(topic.slug) ?? rest }))
     .filter((p) => p.count > 0);
 }
 
+async function startRun(env: GenerateEnv, log: (line: string) => void): Promise<Run> {
+  const { results: all } = await env.DB.prepare('SELECT question FROM questions').all<{ question: string }>();
+  return {
+    client: new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL || undefined }),
+    db: env.DB,
+    seen: new Set(all.map((q) => normalise(q.question))),
+    log,
+  };
+}
+
+function loadTopics(db: D1Database): Promise<TopicInfo[]> {
+  return db.prepare('SELECT slug, name, title, summary FROM topics ORDER BY sort_order').all<TopicInfo>().then((r) => r.results);
+}
+
+/** Cron run: every topic in GENERATE_PLAN. */
 export async function generateQuestions(env: GenerateEnv): Promise<void> {
   if (!env.ANTHROPIC_API_KEY) {
     console.warn('generate: ANTHROPIC_API_KEY is not set; run `npx wrangler secret put ANTHROPIC_API_KEY`');
     return;
   }
-  const db = env.DB;
-  const { results: topics } = await db.prepare('SELECT slug, name, title, summary FROM topics ORDER BY sort_order').all<TopicInfo>();
-  const plan = parsePlan(env.GENERATE_PLAN ?? 'csharp-dotnet:5,aspnet-core:5', topics);
-  const { results: all } = await db.prepare('SELECT question FROM questions').all<{ question: string }>();
-  const max = await db.prepare('SELECT MAX(id) AS id FROM questions').first<{ id: number | null }>();
-  const run: Run = {
-    client: new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL || undefined }),
-    db,
-    seen: new Set(all.map((q) => normalise(q.question))),
-    nextId: Math.max(max?.id ?? 0, FIRST_GENERATED_ID - 1) + 1,
-  };
+  const plan = parsePlan(env.GENERATE_PLAN ?? 'csharp-dotnet:5,aspnet-core:5', await loadTopics(env.DB));
+  const run = await startRun(env, (line) => console.log(line));
 
   // A small worker pool: CONCURRENCY topics at a time, each topic's batches in order.
   const queue = [...plan];
@@ -209,4 +221,54 @@ export async function generateQuestions(env: GenerateEnv): Promise<void> {
     }
   }));
   console.log(`generate: run finished, +${total} practice questions across ${plan.length} topics`);
+}
+
+function sameSecret(a: string, b: string): boolean {
+  const x = new TextEncoder().encode(a);
+  const y = new TextEncoder().encode(b);
+  if (x.length !== y.length) return false;
+  let diff = 0;
+  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
+  return diff === 0;
+}
+
+/**
+ * POST /api/admin/generate?topic=<slug>&count=<1-20>, header `Authorization: Bearer <ADMIN_TOKEN>`.
+ * Generates for one topic now. One topic per request keeps each request well inside Worker limits;
+ * scripts/generate-now.mjs calls it for every topic. The response streams progress lines as they
+ * happen, ending with `done +N`.
+ */
+export async function adminGenerate(request: Request, env: GenerateEnv, ctx: ExecutionContext): Promise<Response> {
+  if (!env.ADMIN_TOKEN) return new Response('Not found\n', { status: 404 });
+  const auth = request.headers.get('authorization') ?? '';
+  if (!sameSecret(auth, `Bearer ${env.ADMIN_TOKEN}`)) return new Response('Unauthorized\n', { status: 401 });
+  if (request.method !== 'POST') return new Response('Use POST\n', { status: 405, headers: { allow: 'POST' } });
+  if (!env.ANTHROPIC_API_KEY) return new Response('ANTHROPIC_API_KEY is not set on the Worker\n', { status: 500 });
+
+  const url = new URL(request.url);
+  const slug = url.searchParams.get('topic') ?? '';
+  const count = Math.min(Math.max(Math.floor(Number(url.searchParams.get('count') ?? 5)) || 0, 1), 20);
+  const topic = (await loadTopics(env.DB)).find((t) => t.slug === slug);
+  if (!topic) return new Response(`Unknown topic: ${slug}\n`, { status: 404 });
+
+  const { readable, writable } = new TransformStream<Uint8Array, Uint8Array>();
+  const writer = writable.getWriter();
+  const encoder = new TextEncoder();
+  const write = (line: string) => writer.write(encoder.encode(line + '\n')).catch(() => {});
+  // A line every 20s, so nothing between the caller and the Worker drops an idle connection.
+  const heartbeat = setInterval(() => write('…'), 20000);
+  ctx.waitUntil((async () => {
+    try {
+      write(`start ${slug} ${count}`);
+      const run = await startRun(env, (line) => { console.log(line); write(line); });
+      const added = await generateForTopic(run, topic, count);
+      write(`done +${added}`);
+    } catch (e) {
+      write(`error ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      clearInterval(heartbeat);
+      await writer.close().catch(() => {});
+    }
+  })());
+  return new Response(readable, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
 }

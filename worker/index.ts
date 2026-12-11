@@ -6,13 +6,14 @@
  *   /knowledge/*      server-rendered from D1 (worker/knowledge.ts)
  *   /sitemap.xml      static sitemap + question pages from D1
  *   cron              generates practice-only questions (worker/generate.ts)
+ *   /api/admin/generate   the same, on demand for one topic (needs ADMIN_TOKEN)
  *   everything else   static files, unchanged
  *
  * Rendered pages are cached at the edge. If D1 fails, /interview/ and /knowledge/ fall back
  * to the generated static HTML, so those sections never go down with the database.
  */
 import { handleApi } from './api';
-import { generateQuestions, type GenerateEnv } from './generate';
+import { adminGenerate, generateQuestions, type GenerateEnv } from './generate';
 import { NotFound, htmlResponse, page } from './html';
 import { bankPage, questionPage } from './interview';
 import { knowledgeIndex, topicPage } from './knowledge';
@@ -58,6 +59,7 @@ function notFound(): Response {
 export default {
   async fetch(request: Request, env: WorkerEnv, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === '/api/admin/generate') return adminGenerate(request, env, ctx);
     if (url.pathname.startsWith('/api/')) return handleApi(request, env);
     if (request.method !== 'GET' && request.method !== 'HEAD') return env.ASSETS.fetch(request);
 
