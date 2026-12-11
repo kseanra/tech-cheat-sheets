@@ -29,7 +29,7 @@ Question objects use the same field names as `interview-questions.json`, plus `s
 
 ```sh
 npm install
-npx wrangler d1 create devfix-content     # paste the database_id into wrangler.jsonc
+# The first deploy (Workers Builds on merge) creates the devfix-content database automatically.
 npm run db:migrate:remote
 npm run db:seed:remote
 ```

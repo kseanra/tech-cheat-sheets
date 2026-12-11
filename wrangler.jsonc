@@ -1,8 +1,10 @@
 // Cloudflare config for www.kaden.co.nz: the static site plus the D1-backed API.
-// After `npx wrangler d1 create devfix-content`, paste its database_id below.
+// "name" must match the Worker that Workers Builds deploys (tech-doc).
+// database_id is left out on purpose: Wrangler (4.45+) creates the D1 database on the
+// first deploy and keeps it linked. To use an existing database, add its "database_id".
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "devfixtools",
+  "name": "tech-doc",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
@@ -14,7 +16,6 @@
     {
       "binding": "DB",
       "database_name": "devfix-content",
-      "database_id": "REPLACE_WITH_DATABASE_ID",
       "migrations_dir": "migrations"
     }
   ],
