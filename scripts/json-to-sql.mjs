@@ -10,7 +10,7 @@
  *     npm run db:seed:remote
  *
  * Rows are upserted by primary key, so running it twice gives the same database. It never
- * deletes anything: questions dropped from the JSON, and generated questions that live only
+ * deletes anything: questions dropped from the JSON, and practice questions that live only
  * in D1, are kept.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -53,7 +53,7 @@ const seenIds = new Set();
 const seenSlugs = new Set();
 for (const q of QUESTIONS) {
   if (seenIds.has(q.id)) errors.push(`duplicate question id ${q.id}`);
-  if (!Number.isInteger(q.id) || q.id < 1 || q.id >= 100000) errors.push(`question ${q.id}: JSON ids must be 1 to 99999 (100000+ is for generated questions)`);
+  if (!Number.isInteger(q.id) || q.id < 1 || q.id >= 100000) errors.push(`question ${q.id}: JSON ids must be 1 to 99999 (100000+ is for imported practice questions)`);
   seenIds.add(q.id);
   if (!topicSlugs.has(q.topicSlug)) errors.push(`question ${q.id}: unknown topicSlug '${q.topicSlug}'`);
   if (!LEVELS.has(q.level)) errors.push(`question ${q.id}: unknown level '${q.level}'`);
@@ -85,7 +85,7 @@ for (const q of QUESTIONS) {
     key_points: q.keyPoints ?? [], status: q.status ?? 'published',
   }, 'id'));
 }
-// Nothing is ever deleted: questions removed from the JSON stay in D1, and generated
+// Nothing is ever deleted: questions removed from the JSON stay in D1, and practice
 // questions (ids from 100000 up, see docs/BACKEND.md) are never touched by this script.
 
 mkdirSync(dirname(OUT), { recursive: true });

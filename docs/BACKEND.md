@@ -39,19 +39,17 @@ Interview questions and knowledge topics are stored in a Cloudflare D1 database.
 | `practice` | hidden | yes |
 | `draft` | hidden | no |
 
-Questions are never deleted. The JSON files own ids 1 to 99999; generated questions start at 100000. Publish one with `npx wrangler d1 execute devfix-content --remote --command "UPDATE questions SET status = 'published' WHERE id = 100123"`.
+Questions are never deleted. The JSON files own ids 1 to 99999; imported practice questions start at 100000. Publish one with `npx wrangler d1 execute devfix-content --remote --command "UPDATE questions SET status = 'published' WHERE id = 100123"`.
 
-## Question generator
+## Adding practice questions
 
-A cron trigger (daily, 18:00 UTC) runs `worker/generate.ts`: it asks Claude (`claude-opus-5-5`) for new questions per topic, in batches of 5 and up to 5 topics at a time, drops duplicates of any existing question, and saves the rest as `practice`. `GENERATE_PLAN` in `wrangler.jsonc` sets the counts: `"csharp-dotnet:10,aspnet-core:10,react:10,*:5"` means 10 for those three topics and 5 for every other topic (at most 20 per topic).
+There is no automatic generator. To add practice-only questions (runner only, never on a page):
 
-It needs an Anthropic API key, stored as a Worker secret (never in git):
+1. Ask Claude in the project to write questions for the topics you want. It saves them as a `.json` file: an array in the same shape as `assets/data/interview-questions.json`, without `id`.
+2. Put the file in `practice/` at the repo root. That folder is git-ignored, because the repo is public.
+3. Run `npm run practice:import:remote` (or `practice:import:local` to try it locally first).
 
-```sh
-npx wrangler secret put ANTHROPIC_API_KEY
-```
-
-Without the secret the cron logs a warning and does nothing. Each run's token usage is logged (Workers Logs). Test locally with `npx wrangler dev --test-scheduled` and `curl "http://localhost:8787/__scheduled?cron=0+18+*+*+*"`, with the key in `.dev.vars` (git-ignored).
+`scripts/practice-to-sql.mjs` checks every file (topic, level, required fields) and stops on any error. Each question gets the next id from 100000 up, status `practice`. A question whose text is already in D1 is skipped, so importing the same file twice is safe.
 
 ## API
 
@@ -73,7 +71,6 @@ npm install
 # The first deploy (Workers Builds on merge) creates the devfix-content database automatically.
 npm run db:migrate:remote
 npm run db:seed:remote
-npx wrangler secret put ANTHROPIC_API_KEY   # for the question generator
 ```
 
 ## Local development
