@@ -7,7 +7,7 @@ Interview questions and knowledge topics are also stored in a Cloudflare D1 data
 | Path | What it is |
 | --- | --- |
 | `migrations/` | D1 schema (`topics`, `questions`) |
-| `scripts/json_to_sql.py` | Turns `assets/data/*.json` into upsert SQL. The JSON files stay the place you edit content. |
+| `scripts/json-to-sql.mjs` | Turns `assets/data/*.json` into upsert SQL. The JSON files stay the place you edit content. |
 | `worker/api.ts` | The API handler |
 | `worker/index.ts` | Worker entry: `/api/*` runs the handler, everything else is served from the static files |
 | `functions/api/[[path]].ts` | Same handler as a Pages Function, for a Pages deployment |

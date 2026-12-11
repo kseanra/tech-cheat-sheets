@@ -8,8 +8,8 @@
     "typecheck": "tsc",
     "db:migrate:local": "wrangler d1 migrations apply devfix-content --local",
     "db:migrate:remote": "wrangler d1 migrations apply devfix-content --remote",
-    "db:seed:local": "mkdir -p .wrangler && python3 scripts/json_to_sql.py > .wrangler/seed.sql && wrangler d1 execute devfix-content --local --file .wrangler/seed.sql",
-    "db:seed:remote": "mkdir -p .wrangler && python3 scripts/json_to_sql.py > .wrangler/seed.sql && wrangler d1 execute devfix-content --remote --file .wrangler/seed.sql"
+    "db:seed:local": "node scripts/json-to-sql.mjs && wrangler d1 execute devfix-content --local --file .wrangler/seed.sql",
+    "db:seed:remote": "node scripts/json-to-sql.mjs && wrangler d1 execute devfix-content --remote --file .wrangler/seed.sql"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261209.1",
