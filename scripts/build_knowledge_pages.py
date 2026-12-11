@@ -115,11 +115,14 @@ def checklist_item(key: str, text: str, extra_search: str = "") -> str:
 
 
 def sidebar(active_slug: str | None) -> str:
-    links = [f'    <a class="tab-btn{" active" if active_slug is None else ""}" href="/knowledge/">all topics</a>']
+    def count(n: int) -> str:
+        return f'<span class="count" title="{n} interview question{"" if n == 1 else "s"}">{n}</span>'
+    total = sum(len(questions_for(t["topic"])) for t in TOPICS)
+    links = [f'    <a class="tab-btn{" active" if active_slug is None else ""}" href="/knowledge/">all topics{count(total)}</a>']
     for t in TOPICS:
         cls = " active" if t["slug"] == active_slug else ""
         links.append(f'    <a class="tab-btn{cls}" href="/knowledge/{t["slug"]}/">{esc(t["title"].lower())}'
-                     f'<span class="count">{point_count(t)}</span></a>')
+                     f'{count(len(questions_for(t["topic"])))}</a>')
     return '  <nav class="sidebar" id="tabs">\n    <div class="eyebrow">// knowledge</div>\n' + "\n".join(links) + "\n  </nav>"
 
 
