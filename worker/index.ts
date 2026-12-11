@@ -5,20 +5,18 @@
  *   /interview/*      server-rendered from D1 (worker/interview.ts)
  *   /knowledge/*      server-rendered from D1 (worker/knowledge.ts)
  *   /sitemap.xml      static sitemap + question pages from D1
- *   cron              generates practice-only questions (worker/generate.ts)
  *   everything else   static files, unchanged
  *
  * Rendered pages are cached at the edge. If D1 fails, /interview/ and /knowledge/ fall back
  * to the generated static HTML, so those sections never go down with the database.
  */
-import { handleApi } from './api';
-import { generateQuestions, type GenerateEnv } from './generate';
+import { handleApi, type Env } from './api';
 import { NotFound, htmlResponse, page } from './html';
 import { bankPage, questionPage } from './interview';
 import { knowledgeIndex, topicPage } from './knowledge';
 import { sitemap } from './sitemap';
 
-type WorkerEnv = GenerateEnv & { ASSETS: Fetcher };
+type WorkerEnv = Env & { ASSETS: Fetcher };
 
 /** Returns a renderer for paths the Worker owns, or null to serve the static file. */
 function route(env: WorkerEnv, url: URL): (() => Promise<Response>) | null {
@@ -77,10 +75,5 @@ export default {
       if (url.pathname.startsWith('/interview/page/')) return Response.redirect(`${url.origin}/interview/`, 302);
       return env.ASSETS.fetch(request);
     }
-  },
-
-  /** Cron trigger: grow the practice-only question pool (worker/generate.ts). */
-  async scheduled(_event: ScheduledController, env: WorkerEnv, ctx: ExecutionContext): Promise<void> {
-    ctx.waitUntil(generateQuestions(env));
   },
 } satisfies ExportedHandler<WorkerEnv>;
