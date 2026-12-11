@@ -4,7 +4,8 @@
  *   GET /api/v1/topics
  *   GET /api/v1/topics/:slug
  *   GET /api/v1/questions?topic=&level=&scenario=1&limit=20&cursor=
- *   GET /api/v1/questions/practice?topic=a,b&level=Beginner,Advanced&count=10
+ *   GET /api/v1/questions/practice?topic=a,b&level=Beginner,Advanced&scenario=1&count=10[&order=id]
+ *   GET /api/v1/practice/stats
  *   GET /api/v1/questions/:idOrSlug
  *
  */
@@ -60,9 +61,14 @@ function intParam(url: URL, name: string, fallback: number, min: number, max: nu
   return n;
 }
 
+/** Listed questions: what the pages show. */
+const LISTED = "q.status = 'published'";
+/** Questions the practice runner may draw: listed ones plus practice-only ones. */
+const PRACTICE = "q.status IN ('published','practice')";
+
 /** WHERE clause shared by list, count and practice queries. */
-function filters(url: URL): { where: string; binds: unknown[] } {
-  const clauses = ["q.status = 'published'"];
+function filters(url: URL, base = LISTED): { where: string; binds: unknown[] } {
+  const clauses = [base];
   const binds: unknown[] = [];
   const topics = listParam(url, 'topic');
   if (topics.length) {
@@ -110,11 +116,13 @@ async function listQuestions(db: D1Database, url: URL): Promise<Response> {
 
 async function practiceSet(db: D1Database, url: URL): Promise<Response> {
   const count = intParam(url, 'count', 10, 1, MAX_LIMIT);
-  const { where, binds } = filters(url);
+  const { where, binds } = filters(url, PRACTICE);
+  // order=id gives the first N in bank order (the runner's "Random selection" turned off).
+  const order = url.searchParams.get('order') === 'id' ? 'q.id' : 'RANDOM()';
   const { results } = await db
     .prepare(
       `SELECT ${QUESTION_COLUMNS} ${QUESTION_FROM}
-       WHERE ${where} ORDER BY RANDOM() LIMIT ?`,
+       WHERE ${where} ORDER BY ${order} LIMIT ?`,
     )
     .bind(...binds, count)
     .all<QuestionRow>();
@@ -122,6 +130,25 @@ async function practiceSet(db: D1Database, url: URL): Promise<Response> {
   const res = json({ items: results.map(toQuestion) });
   res.headers.set('cache-control', 'no-store');
   return res;
+}
+
+/** Counts per topic and level for the runner's setup screen, practice-only questions included. */
+async function practiceStats(db: D1Database): Promise<Response> {
+  const { results } = await db
+    .prepare(
+      `SELECT t.slug, t.name, t.sort_order, q.level, COUNT(*) AS n, SUM(q.is_scenario) AS scenarios,
+         MAX(q.is_important) AS important
+       ${QUESTION_FROM} WHERE ${PRACTICE} GROUP BY t.slug, q.level ORDER BY t.sort_order`,
+    )
+    .all<{ slug: string; name: string; level: string; n: number; scenarios: number; important: number }>();
+  const topics = new Map<string, { slug: string; topic: string; important: boolean; levels: Record<string, { count: number; scenarios: number }> }>();
+  for (const r of results) {
+    const t = topics.get(r.slug) ?? { slug: r.slug, topic: r.name, important: false, levels: {} };
+    t.important ||= r.important === 1;
+    t.levels[r.level] = { count: r.n, scenarios: r.scenarios };
+    topics.set(r.slug, t);
+  }
+  return json({ topics: [...topics.values()] });
 }
 
 async function getQuestion(db: D1Database, key: string): Promise<Response> {
@@ -156,6 +183,7 @@ export async function handleApi(request: Request, env: Env): Promise<Response> {
     if (parts[0] === 'topics' && parts.length === 2) return await getTopic(env.DB, parts[1]);
     if (parts[0] === 'questions' && parts.length === 1) return await listQuestions(env.DB, url);
     if (parts[0] === 'questions' && parts[1] === 'practice' && parts.length === 2) return await practiceSet(env.DB, url);
+    if (parts[0] === 'practice' && parts[1] === 'stats' && parts.length === 2) return await practiceStats(env.DB);
     if (parts[0] === 'questions' && parts.length === 2) return await getQuestion(env.DB, parts[1]);
     return error(404, 'not_found', 'Unknown API route');
   } catch (e) {

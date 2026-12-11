@@ -1,6 +1,8 @@
 /* Technical Interview Practice — /interview/
  *
- * Runs a mock technical interview from /assets/data/interview-questions.json:
+ * Runs a mock technical interview. Questions come from the D1 API: /api/v1/practice/stats for the
+ * setup screen and /api/v1/questions/practice for a random set, which also draws practice-only
+ * questions that are never listed on the site. Falls back to /assets/data/interview-questions.json.
  *   setup  -> pick topics, levels and number of questions
  *   session-> one question at a time, timer, reveal model answer, tick key points, score, notes
  *   summary-> overall score, breakdown by topic and level, review, retry, copy report
@@ -10,8 +12,10 @@
 (function(){
   'use strict';
 
-  var API_URL = '/api/v1/questions?limit=50';
+  var STATS_URL = '/api/v1/practice/stats';
+  var PRACTICE_URL = '/api/v1/questions/practice';
   var DATA_URL = '/assets/data/interview-questions.json';   // fallback if the API is unavailable
+  var useApi = true;           // false once we fall back to the static JSON
   var STORAGE_KEY = 'devfixtools.interview.session.v1';
   var LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
   var SUGGESTED_SECONDS = {Beginner:120, Intermediate:240, Advanced:360};
@@ -20,8 +24,8 @@
   var app = document.getElementById('itApp');
   if (!app) return;
 
-  var questions = [];          // full bank
-  var topics = [];             // [{topic, important, count, byLevel:{...}}]
+  var questions = [];          // questions loaded so far (the whole bank only in fallback mode)
+  var topics = [];             // [{topic, slug, important, count, levels:{Beginner:{count, scenarios}, ...}}]
   var view = 'setup';          // setup | session | summary
   var state = null;            // active session (see newSession)
   var timerId = null;
@@ -51,6 +55,7 @@
     for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
+  function remember(q){ if (!byId(q.id)) questions.push(q); }
   function byId(id){ for (var i = 0; i < questions.length; i++) if (questions[i].id === id) return questions[i]; return null; }
 
   function save(){
@@ -64,7 +69,8 @@
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return null;
       var s = JSON.parse(raw);
-      // Drop saved sessions that refer to questions no longer in the bank.
+      // A session keeps its own copy of its questions, so it survives without the whole bank.
+      if (s && s.questions) s.questions.forEach(remember);
       if (!s || !s.ids || !s.ids.every(byId)) return null;
       return s;
     } catch (e) { return null; }
@@ -99,9 +105,13 @@
 
   // ---------- setup ----------
   function available(){
-    var sel = setupPrefs.topics, n = 0;
-    questions.forEach(function(q){
-      if (sel.indexOf(q.topic) !== -1 && setupPrefs.levels.indexOf(q.level) !== -1 && (!setupPrefs.scenariosOnly || q.isScenario)) n++;
+    var n = 0;
+    topics.forEach(function(t){
+      if (setupPrefs.topics.indexOf(t.topic) === -1) return;
+      setupPrefs.levels.forEach(function(l){
+        var c = t.levels[l];
+        if (c) n += setupPrefs.scenariosOnly ? c.scenarios : c.count;
+      });
     });
     return n;
   }
@@ -111,7 +121,8 @@
     view = 'setup';
     var saved = loadSaved();
     var avail = available();
-    var count = Math.max(1, Math.min(setupPrefs.count, avail || 1));
+    var maxCount = Math.min(avail, 50);            // one session asks at most 50
+    var count = Math.max(1, Math.min(setupPrefs.count, maxCount || 1));
 
     var h = '<div class="tool-panel"><div class="panel-label">Set up a technical test';
     if (saved){
@@ -142,7 +153,7 @@
     h += '</div></fieldset>';
 
     h += '<div class="it-field"><label class="it-label" for="itCount">Number of questions: <b class="it-amber">' + count + '</b> <span class="muted-inline">(' + avail + ' available)</span></label>' +
-         '<input type="range" id="itCount" class="it-range" min="1" max="' + Math.max(avail, 1) + '" value="' + count + '"' + (avail ? '' : ' disabled') + '></div>';
+         '<input type="range" id="itCount" class="it-range" min="1" max="' + Math.max(maxCount, 1) + '" value="' + count + '"' + (avail ? '' : ' disabled') + '></div>';
 
     h += '<div class="it-field it-row">' +
          '<label class="it-check"><input type="checkbox" id="itShuffle"' + (setupPrefs.shuffle ? ' checked' : '') + '><span>Random selection</span></label>' +
@@ -193,27 +204,52 @@
     });
   }
 
-  function startSession(){
-    var pool = questions.filter(function(q){
-      return setupPrefs.topics.indexOf(q.topic) !== -1 && setupPrefs.levels.indexOf(q.level) !== -1 && (!setupPrefs.scenariosOnly || q.isScenario);
-    });
-    if (!pool.length){
-      var err = document.getElementById('itSetupError');
-      err.textContent = 'No questions match the selected topics and levels.';
-      err.classList.add('visible');
-      return;
+  function setupError(msg){
+    var err = document.getElementById('itSetupError');
+    err.textContent = msg;
+    err.classList.add('visible');
+  }
+
+  /** Picks the session's questions: from the API (random, server-side) or the local bank. */
+  function pickQuestions(){
+    if (!useApi){
+      var pool = questions.filter(function(q){
+        return setupPrefs.topics.indexOf(q.topic) !== -1 && setupPrefs.levels.indexOf(q.level) !== -1 && (!setupPrefs.scenariosOnly || q.isScenario);
+      });
+      if (setupPrefs.shuffle) pool = shuffle(pool);
+      return Promise.resolve(pool.slice(0, Math.min(setupPrefs.count, pool.length)));
     }
-    if (setupPrefs.shuffle) pool = shuffle(pool);
-    var picked = pool.slice(0, Math.min(setupPrefs.count, pool.length));
+    var slugs = topics.filter(function(t){ return setupPrefs.topics.indexOf(t.topic) !== -1; }).map(function(t){ return t.slug; });
+    var qs = '?topic=' + encodeURIComponent(slugs.join(',')) + '&level=' + encodeURIComponent(setupPrefs.levels.join(',')) +
+             '&count=' + Math.min(setupPrefs.count, 50) + (setupPrefs.scenariosOnly ? '&scenario=1' : '') + (setupPrefs.shuffle ? '' : '&order=id');
+    return getJson(PRACTICE_URL + qs).then(function(page){ return page.items; });
+  }
+
+  function startSession(){
+    if (!available()){ setupError('No questions match the selected topics and levels.'); return; }
+    var btn = document.getElementById('itStart');
+    if (btn) btn.disabled = true;
+    pickQuestions().then(function(picked){
+      if (!picked.length){ setupError('No questions match the selected topics and levels.'); if (btn) btn.disabled = false; return; }
+      picked.forEach(remember);
+      runPicked(picked);
+    }, function(err){
+      setupError('Could not load questions (' + err.message + '). Please try again.');
+      if (btn) btn.disabled = false;
+    });
+  }
+
+  function runPicked(picked){
     // Always run from easier to harder; keep bank order inside a level unless shuffling.
     picked.sort(function(a, b){
       return LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level) || (setupPrefs.shuffle ? 0 : a.id - b.id);
     });
-    newSession(picked.map(function(q){ return q.id; }), setupPrefs.candidate.trim());
+    newSession(picked, setupPrefs.candidate.trim());
   }
 
-  function newSession(ids, candidate){
-    state = {ids:ids, candidate:candidate, index:0, results:{}, startedAt:new Date().toISOString(), finishedAt:null};
+  function newSession(picked, candidate){
+    var ids = picked.map(function(q){ return q.id; });
+    state = {ids:ids, questions:picked, candidate:candidate, index:0, results:{}, startedAt:new Date().toISOString(), finishedAt:null};
     save();
     renderSession();
     app.scrollIntoView({behavior:'smooth', block:'start'});
@@ -419,7 +455,7 @@
     app.innerHTML = h;
 
     if (retry.length) document.getElementById('itRetry').addEventListener('click', function(){
-      newSession(retry.map(function(q){ return q.id; }), state.candidate);
+      newSession(retry, state.candidate);
     });
     document.getElementById('itPrint').addEventListener('click', function(){ window.print(); });
     document.getElementById('itNew').addEventListener('click', function(){ state = null; save(); renderSetup(); });
@@ -513,38 +549,46 @@
       return res.json();
     });
   }
-  /** Every question, read page by page from the D1 API; falls back to the static JSON file. */
-  function loadBank(){
-    var all = [];
-    function next(cursor){
-      return getJson(API_URL + (cursor ? '&cursor=' + cursor : '')).then(function(page){
-        all = all.concat(page.items);
-        return page.nextCursor ? next(page.nextCursor) : all;
+  /** Topic and level counts from the D1 API; falls back to building them from the static JSON file. */
+  function loadTopics(){
+    return getJson(STATS_URL).then(function(data){
+      return data.topics.map(function(t){
+        var count = 0;
+        Object.keys(t.levels).forEach(function(l){ count += t.levels[l].count; });
+        return {topic:t.topic, slug:t.slug, important:t.important, count:count, levels:t.levels};
       });
-    }
-    return next(null).catch(function(){ return getJson(DATA_URL); });
+    }).catch(function(){
+      useApi = false;
+      return getJson(DATA_URL).then(function(data){
+        questions = data;
+        var map = {};
+        data.forEach(function(q){
+          var t = map[q.topic] = map[q.topic] || {topic:q.topic, slug:q.topicSlug, important:false, count:0, levels:{}};
+          t.important = t.important || q.isImportantTopic;
+          t.count++;
+          var c = t.levels[q.level] = t.levels[q.level] || {count:0, scenarios:0};
+          c.count++;
+          if (q.isScenario) c.scenarios++;
+        });
+        return Object.keys(map).map(function(k){ return map[k]; });
+      });
+    });
   }
 
   // ---------- boot ----------
   wireBank();
 
-  loadBank().then(function(data){
-    questions = data;
-    var map = {};
-    data.forEach(function(q){
-      map[q.topic] = map[q.topic] || {topic:q.topic, important:q.isImportantTopic, count:0};
-      map[q.topic].count++;
-    });
-    topics = Object.keys(map).map(function(k){ return map[k]; }).sort(function(a, b){
+  loadTopics().then(function(list){
+    topics = list.sort(function(a, b){
       return (b.important - a.important) || (b.count - a.count) || a.topic.localeCompare(b.topic);
     });
     setupPrefs.topics = topics.filter(function(t){ return t.important; }).map(function(t){ return t.topic; });
     // /interview/?topic=react preselects one topic (linked from the /knowledge/ pages).
     var wanted = new URLSearchParams(location.search).get('topic');
-    var match = wanted && data.filter(function(q){ return q.topicSlug === wanted; })[0];
+    var match = wanted && topics.filter(function(t){ return t.slug === wanted; })[0];
     if (match){
       setupPrefs.topics = [match.topic];
-      setupPrefs.count = data.filter(function(q){ return q.topic === match.topic; }).length;
+      setupPrefs.count = Math.min(match.count, 50);
     }
     renderSetup();
   }).catch(function(err){

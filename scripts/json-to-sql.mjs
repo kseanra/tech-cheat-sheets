@@ -9,9 +9,9 @@
  *     npm run db:seed:local
  *     npm run db:seed:remote
  *
- * Rows are upserted by primary key, and published questions/topics no longer in the JSON
- * are deleted, so running it twice gives the same database. Draft questions that exist
- * only in D1 are left alone.
+ * Rows are upserted by primary key, so running it twice gives the same database. It never
+ * deletes anything: questions dropped from the JSON, and generated questions that live only
+ * in D1, are kept.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -53,6 +53,7 @@ const seenIds = new Set();
 const seenSlugs = new Set();
 for (const q of QUESTIONS) {
   if (seenIds.has(q.id)) errors.push(`duplicate question id ${q.id}`);
+  if (!Number.isInteger(q.id) || q.id < 1 || q.id >= 100000) errors.push(`question ${q.id}: JSON ids must be 1 to 99999 (100000+ is for generated questions)`);
   seenIds.add(q.id);
   if (!topicSlugs.has(q.topicSlug)) errors.push(`question ${q.id}: unknown topicSlug '${q.topicSlug}'`);
   if (!LEVELS.has(q.level)) errors.push(`question ${q.id}: unknown level '${q.level}'`);
@@ -84,9 +85,8 @@ for (const q of QUESTIONS) {
     key_points: q.keyPoints ?? [], status: q.status ?? 'published',
   }, 'id'));
 }
-// Only published rows are managed by the JSON; drafts added straight to D1 are kept.
-out.push(`DELETE FROM questions WHERE status = 'published' AND id NOT IN (${QUESTIONS.map((q) => q.id).join(',')});`);
-out.push(`DELETE FROM topics WHERE slug NOT IN (${[...topicSlugs].sort().map(sql).join(',')});`);
+// Nothing is ever deleted: questions removed from the JSON stay in D1, and generated
+// questions (ids from 100000 up, see docs/BACKEND.md) are never touched by this script.
 
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, out.join('\n') + '\n', 'utf8');

@@ -19,5 +19,11 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Daily at 18:00 UTC (7am NZ): add practice-only questions with Claude (worker/generate.ts).
+  "triggers": { "crons": ["0 18 * * *"] },
+  "vars": {
+    "GENERATE_TOPICS": "csharp-dotnet,aspnet-core",
+    "GENERATE_PER_RUN": "5"
+  },
   "observability": { "enabled": true }
 }

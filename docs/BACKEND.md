@@ -31,6 +31,28 @@ Interview questions and knowledge topics are stored in a Cloudflare D1 database.
 | `worker/data.ts`, `worker/html.ts` | Shared D1 queries and HTML helpers |
 | `wrangler.jsonc`, `.assetsignore` | Cloudflare config; `.assetsignore` keeps source files from being served |
 
+## Question statuses
+
+| Status | Pages, sitemap, list API | Practice runner |
+| --- | --- | --- |
+| `published` | shown | yes |
+| `practice` | hidden | yes |
+| `draft` | hidden | no |
+
+Questions are never deleted. The JSON files own ids 1 to 99999; generated questions start at 100000. Publish one with `npx wrangler d1 execute devfix-content --remote --command "UPDATE questions SET status = 'published' WHERE id = 100123"`.
+
+## Question generator
+
+A cron trigger (daily, 18:00 UTC) runs `worker/generate.ts`: for each topic in `GENERATE_TOPICS` it asks Claude (`claude-opus-5-5`) for `GENERATE_PER_RUN` new questions, drops duplicates of any existing question, and saves the rest as `practice`. Both settings are `vars` in `wrangler.jsonc`.
+
+It needs an Anthropic API key, stored as a Worker secret (never in git):
+
+```sh
+npx wrangler secret put ANTHROPIC_API_KEY
+```
+
+Without the secret the cron logs a warning and does nothing. Each run's token usage is logged (Workers Logs). Test locally with `npx wrangler dev --test-scheduled` and `curl "http://localhost:8787/__scheduled?cron=0+18+*+*+*"`, with the key in `.dev.vars` (git-ignored).
+
 ## API
 
 | Route | Returns |
@@ -38,7 +60,8 @@ Interview questions and knowledge topics are stored in a Cloudflare D1 database.
 | `GET /api/v1/topics` | All topics with `questionCount` |
 | `GET /api/v1/topics/:slug` | One topic with its essentials |
 | `GET /api/v1/questions?topic=react,redis&level=Advanced&scenario=1&limit=20&cursor=40` | `{ items, nextCursor, total }`, keyset pagination by id (limit 1 to 50) |
-| `GET /api/v1/questions/practice?topic=&level=&count=10` | A random set, not cached |
+| `GET /api/v1/questions/practice?topic=&level=&scenario=1&count=10` | A random set from published and practice questions, not cached (`order=id` for bank order) |
+| `GET /api/v1/practice/stats` | Practice question counts per topic and level |
 | `GET /api/v1/questions/:id` or `/:slug` | One question |
 
 Question objects use the same field names as `interview-questions.json`, plus `slug`. Errors look like `{ "error": { "code", "message" } }`.
@@ -50,6 +73,7 @@ npm install
 # The first deploy (Workers Builds on merge) creates the devfix-content database automatically.
 npm run db:migrate:remote
 npm run db:seed:remote
+npx wrangler secret put ANTHROPIC_API_KEY   # for the question generator
 ```
 
 ## Local development
@@ -62,4 +86,4 @@ npm run dev                               # http://localhost:8787/api/v1/topics
 
 ## After editing content
 
-Edit the JSON, run the two existing build scripts as before (they keep the static fallback current), then `npm run db:seed:remote`. The seed is idempotent: it upserts every row and deletes rows no longer in the JSON.
+Edit the JSON, run the two existing build scripts as before (they keep the static fallback current), then `npm run db:seed:remote`. The seed is idempotent: it upserts every row from the JSON and never deletes anything.

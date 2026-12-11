@@ -16,3 +16,4 @@ tsconfig.json
 wrangler.jsonc
 .assetsignore
 .gitignore
+.dev.vars
