@@ -21,9 +21,9 @@
   ],
   // Daily at 18:00 UTC (7am NZ): add practice-only questions with Claude (worker/generate.ts).
   "triggers": { "crons": ["0 18 * * *"] },
+  // Questions per topic per run: "slug:count", and "*:count" for every other topic.
   "vars": {
-    "GENERATE_TOPICS": "csharp-dotnet,aspnet-core",
-    "GENERATE_PER_RUN": "5"
+    "GENERATE_PLAN": "csharp-dotnet:10,aspnet-core:10,react:10,*:5"
   },
   "observability": { "enabled": true }
 }

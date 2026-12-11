@@ -43,7 +43,7 @@ Questions are never deleted. The JSON files own ids 1 to 99999; generated questi
 
 ## Question generator
 
-A cron trigger (daily, 18:00 UTC) runs `worker/generate.ts`: for each topic in `GENERATE_TOPICS` it asks Claude (`claude-opus-5-5`) for `GENERATE_PER_RUN` new questions, drops duplicates of any existing question, and saves the rest as `practice`. Both settings are `vars` in `wrangler.jsonc`.
+A cron trigger (daily, 18:00 UTC) runs `worker/generate.ts`: it asks Claude (`claude-opus-5-5`) for new questions per topic, in batches of 5 and up to 5 topics at a time, drops duplicates of any existing question, and saves the rest as `practice`. `GENERATE_PLAN` in `wrangler.jsonc` sets the counts: `"csharp-dotnet:10,aspnet-core:10,react:10,*:5"` means 10 for those three topics and 5 for every other topic (at most 20 per topic).
 
 It needs an Anthropic API key, stored as a Worker secret (never in git):
 
