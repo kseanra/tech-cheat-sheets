@@ -1,0 +1,86 @@
+/**
+ * Worker entry for www.kaden.co.nz (Worker "tech-doc" with static assets).
+ *
+ *   /api/*            JSON API over D1 (worker/api.ts)
+ *   /interview/*      server-rendered from D1 (worker/interview.ts)
+ *   /knowledge/*      server-rendered from D1 (worker/knowledge.ts)
+ *   /sitemap.xml      static sitemap + question pages from D1
+ *   cron              generates practice-only questions (worker/generate.ts)
+ *   everything else   static files, unchanged
+ *
+ * Rendered pages are cached at the edge. If D1 fails, /interview/ and /knowledge/ fall back
+ * to the generated static HTML, so those sections never go down with the database.
+ */
+import { handleApi } from './api';
+import { generateQuestions, type GenerateEnv } from './generate';
+import { NotFound, htmlResponse, page } from './html';
+import { bankPage, questionPage } from './interview';
+import { knowledgeIndex, topicPage } from './knowledge';
+import { sitemap } from './sitemap';
+
+type WorkerEnv = GenerateEnv & { ASSETS: Fetcher };
+
+/** Returns a renderer for paths the Worker owns, or null to serve the static file. */
+function route(env: WorkerEnv, url: URL): (() => Promise<Response>) | null {
+  const p = url.pathname;
+  if (p === '/interview/') return () => bankPage(env.DB, env.ASSETS, url, 1);
+  const bank = p.match(/^\/interview\/page\/(\d+)\/$/);
+  if (bank) {
+    const n = Number(bank[1]);
+    if (n < 2) return async () => Response.redirect(`${url.origin}/interview/${url.search}`, 301);
+    return () => bankPage(env.DB, env.ASSETS, url, n);
+  }
+  const question = p.match(/^\/interview\/q\/([a-z0-9-]+)\/?$/);
+  if (question) return () => questionPage(env.DB, url, question[1]);
+  if (p === '/knowledge/') return () => knowledgeIndex(env.DB);
+  const topic = p.match(/^\/knowledge\/([a-z0-9-]+)\/$/);
+  if (topic) return () => topicPage(env.DB, topic[1]);
+  if (p === '/sitemap.xml') return () => sitemap(env.DB, env.ASSETS, url);
+  return null;
+}
+
+function notFound(): Response {
+  return htmlResponse(page({
+    title: 'Page not found | DevFixTools',
+    description: 'This page does not exist.',
+    canonical: '/',
+    shellClass: 'shell no-sidebar',
+    head: '<meta name="robots" content="noindex">\n',
+    body: `  <main class="wide">
+    <div class="eyebrow-crumb"><a href="/">home</a> / 404</div>
+    <h1 class="section-head">Page not found</h1>
+    <p class="section-sub">That question or topic doesn't exist, or it has moved. Try the <a href="/interview/#question-bank">interview question bank</a> or the <a href="/knowledge/">knowledge points</a>.</p>
+  </main>`,
+    scripts: [],
+  }), 404);
+}
+
+export default {
+  async fetch(request: Request, env: WorkerEnv, ctx: ExecutionContext): Promise<Response> {
+    const url = new URL(request.url);
+    if (url.pathname.startsWith('/api/')) return handleApi(request, env);
+    if (request.method !== 'GET' && request.method !== 'HEAD') return env.ASSETS.fetch(request);
+
+    const render = route(env, url);
+    if (!render) return env.ASSETS.fetch(request);
+
+    const cache = caches.default;
+    const hit = await cache.match(request);
+    if (hit) return hit;
+    try {
+      const res = await render();
+      if (res.status === 200 && request.method === 'GET') ctx.waitUntil(cache.put(request, res.clone()));
+      return res;
+    } catch (e) {
+      if (e instanceof NotFound) return notFound();
+      console.error('render failed, serving static fallback', url.pathname, e);
+      if (url.pathname.startsWith('/interview/page/')) return Response.redirect(`${url.origin}/interview/`, 302);
+      return env.ASSETS.fetch(request);
+    }
+  },
+
+  /** Cron trigger: grow the practice-only question pool (worker/generate.ts). */
+  async scheduled(_event: ScheduledController, env: WorkerEnv, ctx: ExecutionContext): Promise<void> {
+    ctx.waitUntil(generateQuestions(env));
+  },
+} satisfies ExportedHandler<WorkerEnv>;
