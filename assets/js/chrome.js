@@ -15,6 +15,7 @@
     {label:'tools',  href:'/tools/'},
     {label:'guides', href:'/guides/'},
     {label:'errors', href:'/errors/'},
+    {label:'interview', href:'/interview/'},
     {label:'blog',   href:'/blog/'},
     {label:'about',  href:'/about/'}
   ];

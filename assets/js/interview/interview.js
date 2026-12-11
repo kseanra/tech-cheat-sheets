@@ -1,0 +1,507 @@
+/* Technical Interview Practice — /interview/
+ *
+ * Runs a mock technical interview from /assets/data/interview-questions.json:
+ *   setup  -> pick topics, levels and number of questions
+ *   session-> one question at a time, timer, reveal model answer, tick key points, score, notes
+ *   summary-> overall score, breakdown by topic and level, review, retry, copy report
+ * Also wires the filters for the static question bank further down the page.
+ * Everything stays in the browser; an unfinished session is kept in localStorage.
+ */
+(function(){
+  'use strict';
+
+  var DATA_URL = '/assets/data/interview-questions.json';
+  var STORAGE_KEY = 'devfixtools.interview.session.v1';
+  var LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
+  var SUGGESTED_SECONDS = {Beginner:120, Intermediate:240, Advanced:360};
+  var SCORE_LABELS = {2:'Strong', 1:'Partial', 0:'Missed'};
+
+  var app = document.getElementById('itApp');
+  if (!app) return;
+
+  var questions = [];          // full bank
+  var topics = [];             // [{topic, important, count, byLevel:{...}}]
+  var view = 'setup';          // setup | session | summary
+  var state = null;            // active session (see newSession)
+  var timerId = null;
+  var revealed = false;
+  var setupPrefs = {topics:null, levels:LEVELS.slice(), count:10, shuffle:true, scenariosOnly:false, candidate:''};
+
+  // ---------- helpers ----------
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  /** Escape, then render `inline code` and **bold** (same rules as scripts/build_interview_bank.py). */
+  function rich(text){
+    return String(text).split(/(`[^`]+`|\*\*[^*]+\*\*)/g).map(function(part){
+      if (!part) return '';
+      if (part.length > 1 && part[0] === '`' && part[part.length-1] === '`') return '<code>' + esc(part.slice(1,-1)) + '</code>';
+      if (part.length > 3 && part.indexOf('**') === 0 && part.lastIndexOf('**') === part.length-2) return '<b>' + esc(part.slice(2,-2)) + '</b>';
+      return esc(part);
+    }).join('');
+  }
+  function plain(text){ return String(text).replace(/`/g, '').replace(/\*\*/g, ''); }
+  function fmt(sec){ var m = Math.floor(sec/60), s = sec%60; return m + ':' + (s < 10 ? '0' : '') + s; }
+  function pct(points, max){ return max ? Math.round(points / max * 100) : 0; }
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function byId(id){ for (var i = 0; i < questions.length; i++) if (questions[i].id === id) return questions[i]; return null; }
+
+  function save(){
+    try {
+      if (state) localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      else localStorage.removeItem(STORAGE_KEY);
+    } catch (e) { /* storage unavailable: the session still works in memory */ }
+  }
+  function loadSaved(){
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      // Drop saved sessions that refer to questions no longer in the bank.
+      if (!s || !s.ids || !s.ids.every(byId)) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+
+  function result(id){
+    if (!state.results[id]) state.results[id] = {score:null, covered:[], notes:'', seconds:0};
+    return state.results[id];
+  }
+
+  // ---------- model answer markup ----------
+  function answerHtml(q, checklist, covered){
+    var h = '<div class="it-answer">';
+    h += '<h4 class="it-answer-head">Model answer</h4><p>' + rich(q.answer) + '</p>';
+    if (q.answerSteps.length){
+      var tag = q.answerStepsOrdered ? 'ol' : 'ul';
+      h += '<' + tag + ' class="it-steps">' + q.answerSteps.map(function(s){ return '<li>' + rich(s) + '</li>'; }).join('') + '</' + tag + '>';
+    }
+    if (q.code) h += '<pre class="it-code" data-lang="' + esc(q.codeLanguage || 'code') + '"><code>' + esc(q.code) + '</code></pre>';
+    h += '<h4 class="it-answer-head">Key points' + (checklist ? ' <span class="muted-inline">— tick what was covered</span>' : '') + '</h4>';
+    h += '<ul class="it-keypoints' + (checklist ? ' is-checklist' : '') + '">';
+    q.keyPoints.forEach(function(p, i){
+      if (checklist){
+        var on = covered.indexOf(i) !== -1;
+        h += '<li><label class="it-check"><input type="checkbox" data-kp="' + i + '"' + (on ? ' checked' : '') + '><span>' + rich(p) + '</span></label></li>';
+      } else {
+        h += '<li>' + rich(p) + '</li>';
+      }
+    });
+    return h + '</ul></div>';
+  }
+
+  // ---------- setup ----------
+  function available(){
+    var sel = setupPrefs.topics, n = 0;
+    questions.forEach(function(q){
+      if (sel.indexOf(q.topic) !== -1 && setupPrefs.levels.indexOf(q.level) !== -1 && (!setupPrefs.scenariosOnly || q.isScenario)) n++;
+    });
+    return n;
+  }
+
+  function renderSetup(){
+    stopTimer();
+    view = 'setup';
+    var saved = loadSaved();
+    var avail = available();
+    var count = Math.max(1, Math.min(setupPrefs.count, avail || 1));
+
+    var h = '<div class="tool-panel"><div class="panel-label">Set up a technical test';
+    if (saved){
+      var label = saved.finishedAt ? 'View last results' : 'Resume session (' + (saved.index + 1) + '/' + saved.ids.length + ')';
+      h += '<button class="btn it-btn-sm" id="itResume">' + label + '</button>';
+    }
+    h += '</div><div class="it-pad">';
+
+    h += '<div class="it-field"><label class="it-label" for="itCandidate">Candidate name <span class="muted-inline">(optional)</span></label>' +
+         '<input class="it-input" id="itCandidate" maxlength="80" placeholder="e.g. Practice run" value="' + esc(setupPrefs.candidate) + '"></div>';
+
+    h += '<fieldset class="it-field"><legend class="it-label">Topics</legend>' +
+         '<div class="it-quick"><button type="button" class="it-link" data-quick="core">core topics</button>' +
+         '<button type="button" class="it-link" data-quick="all">all</button>' +
+         '<button type="button" class="it-link" data-quick="none">none</button></div><div class="it-chips">';
+    topics.forEach(function(t){
+      var on = setupPrefs.topics.indexOf(t.topic) !== -1;
+      h += '<label class="it-chip' + (on ? ' is-on' : '') + '"><input type="checkbox" class="sr-only" data-topic="' + esc(t.topic) + '"' + (on ? ' checked' : '') + '>' +
+           esc(t.topic) + ' <span class="it-chip-count">' + t.count + '</span>' + (t.important ? '<span class="it-star" title="Core topic">★</span>' : '') + '</label>';
+    });
+    h += '</div></fieldset>';
+
+    h += '<fieldset class="it-field"><legend class="it-label">Levels</legend><div class="it-chips">';
+    LEVELS.forEach(function(l){
+      var on = setupPrefs.levels.indexOf(l) !== -1;
+      h += '<label class="it-chip level-' + l.toLowerCase() + (on ? ' is-on' : '') + '"><input type="checkbox" class="sr-only" data-level="' + l + '"' + (on ? ' checked' : '') + '>' + l + '</label>';
+    });
+    h += '</div></fieldset>';
+
+    h += '<div class="it-field"><label class="it-label" for="itCount">Number of questions: <b class="it-amber">' + count + '</b> <span class="muted-inline">(' + avail + ' available)</span></label>' +
+         '<input type="range" id="itCount" class="it-range" min="1" max="' + Math.max(avail, 1) + '" value="' + count + '"' + (avail ? '' : ' disabled') + '></div>';
+
+    h += '<div class="it-field it-row">' +
+         '<label class="it-check"><input type="checkbox" id="itShuffle"' + (setupPrefs.shuffle ? ' checked' : '') + '><span>Random selection</span></label>' +
+         '<label class="it-check"><input type="checkbox" id="itScenarios"' + (setupPrefs.scenariosOnly ? ' checked' : '') + '><span>Scenario questions only</span></label></div>';
+
+    h += '<div class="tool-error" id="itSetupError" role="alert"></div>';
+    h += '<div class="tool-actions it-no-margin"><button class="btn primary" id="itStart"' + (avail ? '' : ' disabled') + '>Start interview</button>' +
+         '<a class="btn" href="#question-bank">Browse question bank</a></div>';
+    h += '</div></div>';
+    app.innerHTML = h;
+
+    function rerender(){ setupPrefs.candidate = document.getElementById('itCandidate').value; renderSetup(); }
+
+    app.querySelectorAll('[data-topic]').forEach(function(cb){
+      cb.addEventListener('change', function(){
+        var t = cb.getAttribute('data-topic');
+        setupPrefs.topics = cb.checked ? setupPrefs.topics.concat(t) : setupPrefs.topics.filter(function(x){ return x !== t; });
+        rerender();
+      });
+    });
+    app.querySelectorAll('[data-level]').forEach(function(cb){
+      cb.addEventListener('change', function(){
+        var l = cb.getAttribute('data-level');
+        setupPrefs.levels = cb.checked ? setupPrefs.levels.concat(l) : setupPrefs.levels.filter(function(x){ return x !== l; });
+        rerender();
+      });
+    });
+    app.querySelectorAll('[data-quick]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var k = b.getAttribute('data-quick');
+        setupPrefs.topics = k === 'all' ? topics.map(function(t){ return t.topic; })
+          : k === 'none' ? [] : topics.filter(function(t){ return t.important; }).map(function(t){ return t.topic; });
+        rerender();
+      });
+    });
+    document.getElementById('itCount').addEventListener('input', function(e){
+      setupPrefs.count = Number(e.target.value);
+      app.querySelector('label[for="itCount"] b').textContent = e.target.value;
+    });
+    document.getElementById('itShuffle').addEventListener('change', function(e){ setupPrefs.shuffle = e.target.checked; });
+    document.getElementById('itScenarios').addEventListener('change', function(e){ setupPrefs.scenariosOnly = e.target.checked; rerender(); });
+    document.getElementById('itCandidate').addEventListener('input', function(e){ setupPrefs.candidate = e.target.value; });
+    document.getElementById('itStart').addEventListener('click', startSession);
+    var resume = document.getElementById('itResume');
+    if (resume) resume.addEventListener('click', function(){
+      state = saved;
+      if (state.finishedAt) renderSummary(); else renderSession();
+    });
+  }
+
+  function startSession(){
+    var pool = questions.filter(function(q){
+      return setupPrefs.topics.indexOf(q.topic) !== -1 && setupPrefs.levels.indexOf(q.level) !== -1 && (!setupPrefs.scenariosOnly || q.isScenario);
+    });
+    if (!pool.length){
+      var err = document.getElementById('itSetupError');
+      err.textContent = 'No questions match the selected topics and levels.';
+      err.classList.add('visible');
+      return;
+    }
+    if (setupPrefs.shuffle) pool = shuffle(pool);
+    var picked = pool.slice(0, Math.min(setupPrefs.count, pool.length));
+    // Always run from easier to harder; keep bank order inside a level unless shuffling.
+    picked.sort(function(a, b){
+      return LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level) || (setupPrefs.shuffle ? 0 : a.id - b.id);
+    });
+    newSession(picked.map(function(q){ return q.id; }), setupPrefs.candidate.trim());
+  }
+
+  function newSession(ids, candidate){
+    state = {ids:ids, candidate:candidate, index:0, results:{}, startedAt:new Date().toISOString(), finishedAt:null};
+    save();
+    renderSession();
+    app.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  // ---------- session ----------
+  function stopTimer(){ if (timerId){ clearInterval(timerId); timerId = null; } }
+
+  function suggestScore(covered, total){
+    if (!total) return null;
+    if (!covered) return 0;
+    var r = covered / total;
+    return r >= 0.75 ? 2 : r >= 0.35 ? 1 : 0;
+  }
+
+  function renderSession(keepReveal){
+    stopTimer();
+    view = 'session';
+    var q = byId(state.ids[state.index]);
+    var r = result(q.id);
+    if (!keepReveal) revealed = r.score !== null;
+    var total = state.ids.length;
+    var scored = state.ids.filter(function(id){ return state.results[id] && state.results[id].score !== null; }).length;
+    var target = SUGGESTED_SECONDS[q.level];
+    var isLast = state.index === total - 1;
+
+    var h = '<div class="tool-panel"><div class="panel-label"><span>' + (state.candidate ? esc(state.candidate) + ' · ' : '') +
+            'Question ' + (state.index + 1) + ' of ' + total + '</span>' +
+            '<span class="it-timer" id="itTimer"><span id="itElapsed">' + fmt(r.seconds) + '</span> <span class="muted-inline">/ ' + fmt(target) + '</span>' +
+            '<button type="button" class="it-link" id="itPause">pause</button></span></div>';
+    h += '<div class="it-progress" role="progressbar" aria-label="Questions scored" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + scored + '"><div style="width:' + (scored / total * 100) + '%"></div></div>';
+    h += '<div class="it-pad">';
+
+    h += '<nav class="it-dots" aria-label="Jump to question">';
+    state.ids.forEach(function(id, i){
+      var s = state.results[id] ? state.results[id].score : null;
+      h += '<button type="button" class="it-dot' + (i === state.index ? ' is-current' : '') + (s === null ? '' : ' score-' + s) + '" data-go="' + i + '"' +
+           (i === state.index ? ' aria-current="step"' : '') + ' aria-label="Question ' + (i + 1) + (s === null ? '' : ', ' + SCORE_LABELS[s]) + '">' + (i + 1) + '</button>';
+    });
+    h += '</nav>';
+
+    h += '<div class="it-tags"><span class="tag">' + esc(q.topic) + '</span><span class="it-badge level-' + q.level.toLowerCase() + '">' + q.level + '</span>' +
+         (q.isScenario ? '<span class="it-badge it-scenario">Scenario</span>' : '') + '<span class="muted-inline it-qid">Q' + q.id + '</span></div>';
+    h += '<h2 class="it-question">' + rich(q.question) + '</h2>';
+
+    h += revealed ? answerHtml(q, true, r.covered)
+                  : '<button type="button" class="btn it-reveal" id="itReveal">Reveal model answer <kbd>R</kbd></button>';
+
+    h += '<div class="it-field it-scoring"><span class="it-label">Score this answer</span><div class="it-score-row" role="radiogroup" aria-label="Score">';
+    [2, 1, 0].forEach(function(s){
+      h += '<button type="button" role="radio" aria-checked="' + (r.score === s) + '" class="btn it-score score-' + s + (r.score === s ? ' is-on' : '') + '" data-score="' + s + '">' +
+           SCORE_LABELS[s] + ' <kbd>' + (s + 1) + '</kbd></button>';
+    });
+    h += '</div>';
+    var sug = suggestScore(r.covered.length, q.keyPoints.length);
+    if (revealed && r.score === null && sug !== null){
+      h += '<p class="muted-inline it-suggest">Suggested from key points (' + r.covered.length + '/' + q.keyPoints.length + '): ' +
+           '<button type="button" class="it-link" data-score="' + sug + '">' + SCORE_LABELS[sug] + '</button></p>';
+    }
+    h += '</div>';
+
+    h += '<div class="it-field"><label class="it-label" for="itNotes">Interviewer notes</label>' +
+         '<textarea class="it-input it-notes" id="itNotes" rows="3" placeholder="What did they say well? What was missing?">' + esc(r.notes) + '</textarea></div>';
+
+    h += '<div class="it-nav"><button class="btn" id="itQuit">Quit</button><span class="it-nav-right">' +
+         '<button class="btn" id="itPrev"' + (state.index === 0 ? ' disabled' : '') + '>← Previous</button>' +
+         (isLast ? '<button class="btn primary" id="itFinish">Finish &amp; see results</button>'
+                 : '<button class="btn primary" id="itNext">Next →</button>') + '</span></div>';
+    if (!isLast && scored > 0) h += '<p class="muted-inline it-center"><button type="button" class="it-link" id="itFinishEarly">finish early</button> — unscored questions are left out of the score.</p>';
+    h += '</div></div>';
+    app.innerHTML = h;
+
+    // timer
+    var paused = false;
+    timerId = setInterval(function(){
+      if (paused) return;
+      r.seconds += 1;
+      var el = document.getElementById('itElapsed');
+      if (el){
+        el.textContent = fmt(r.seconds);
+        document.getElementById('itTimer').classList.toggle('is-over', r.seconds > target);
+      }
+      if (r.seconds % 5 === 0) save();
+    }, 1000);
+    document.getElementById('itTimer').classList.toggle('is-over', r.seconds > target);
+    document.getElementById('itPause').addEventListener('click', function(e){
+      paused = !paused; e.target.textContent = paused ? 'resume' : 'pause';
+    });
+
+    var reveal = document.getElementById('itReveal');
+    if (reveal) reveal.addEventListener('click', doReveal);
+    app.querySelectorAll('[data-kp]').forEach(function(cb){
+      cb.addEventListener('change', function(){
+        var i = Number(cb.getAttribute('data-kp'));
+        r.covered = cb.checked ? r.covered.concat(i) : r.covered.filter(function(x){ return x !== i; });
+        save();
+        renderSession(true);
+      });
+    });
+    app.querySelectorAll('[data-score]').forEach(function(b){
+      b.addEventListener('click', function(){ setScore(Number(b.getAttribute('data-score'))); });
+    });
+    app.querySelectorAll('[data-go]').forEach(function(b){
+      b.addEventListener('click', function(){ go(Number(b.getAttribute('data-go'))); });
+    });
+    document.getElementById('itNotes').addEventListener('input', function(e){ r.notes = e.target.value; save(); });
+    document.getElementById('itQuit').addEventListener('click', function(){ save(); renderSetup(); });
+    document.getElementById('itPrev').addEventListener('click', function(){ go(state.index - 1); });
+    var next = document.getElementById('itNext');
+    if (next) next.addEventListener('click', function(){ go(state.index + 1); });
+    var fin = document.getElementById('itFinish');
+    if (fin) fin.addEventListener('click', finish);
+    var early = document.getElementById('itFinishEarly');
+    if (early) early.addEventListener('click', finish);
+  }
+
+  function doReveal(){ if (!revealed){ revealed = true; renderSession(true); } }
+  function setScore(s){ result(state.ids[state.index]).score = s; revealed = true; save(); renderSession(true); }
+  function go(i){
+    if (i < 0 || i >= state.ids.length) return;
+    state.index = i; save(); renderSession();
+  }
+  function finish(){ state.finishedAt = new Date().toISOString(); save(); renderSummary(); }
+
+  // Shortcuts: R reveal, 1/2/3 score, arrows navigate (ignored while typing).
+  document.addEventListener('keydown', function(e){
+    if (view !== 'session' || e.ctrlKey || e.metaKey || e.altKey) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.key === 'r' || e.key === 'R') doReveal();
+    else if (e.key === '1') setScore(0);
+    else if (e.key === '2') setScore(1);
+    else if (e.key === '3') setScore(2);
+    else if (e.key === 'ArrowRight') go(state.index + 1);
+    else if (e.key === 'ArrowLeft') go(state.index - 1);
+  });
+
+  // ---------- summary ----------
+  function verdict(p){
+    return p >= 80 ? 'Strong — ready for this level'
+         : p >= 60 ? 'Good — a few gaps to tighten'
+         : p >= 40 ? 'Developing — review the missed key points'
+         : 'Needs practice — revisit the fundamentals';
+  }
+
+  function breakdown(scored, key, order){
+    var map = {};
+    scored.forEach(function(q){
+      var k = q[key];
+      map[k] = map[k] || {name:k, asked:0, points:0, max:0};
+      map[k].asked++; map[k].points += state.results[q.id].score; map[k].max += 2;
+    });
+    var rows = Object.keys(map).map(function(k){ return map[k]; });
+    return order ? rows.sort(function(a, b){ return order.indexOf(a.name) - order.indexOf(b.name); })
+                 : rows.sort(function(a, b){ return pct(a.points, a.max) - pct(b.points, b.max); });
+  }
+
+  function renderSummary(){
+    stopTimer();
+    view = 'summary';
+    var qs = state.ids.map(byId);
+    var scored = qs.filter(function(q){ return state.results[q.id] && state.results[q.id].score !== null; });
+    var points = scored.reduce(function(s, q){ return s + state.results[q.id].score; }, 0);
+    var max = scored.length * 2, p = pct(points, max);
+    var seconds = qs.reduce(function(s, q){ return s + (state.results[q.id] ? state.results[q.id].seconds : 0); }, 0);
+    var byTopic = breakdown(scored, 'topic'), byLevel = breakdown(scored, 'level', LEVELS);
+    var retry = scored.filter(function(q){ return state.results[q.id].score < 2; });
+
+    var h = '<div class="tool-panel"><div class="panel-label">Results</div><div class="it-pad">';
+    h += '<div class="it-hero"><div class="it-ring" style="--pct:' + p + '"><span>' + p + '%</span></div><div>' +
+         '<h2 class="it-question">' + verdict(p) + '</h2><p class="muted-inline">' + (state.candidate ? esc(state.candidate) + ' · ' : '') +
+         scored.length + ' of ' + qs.length + ' questions scored · ' + points + '/' + max + ' points · ' + fmt(seconds) + ' total</p></div></div>';
+
+    h += '<div class="it-breakdowns">';
+    [['By topic (weakest first)', byTopic], ['By level', byLevel]].forEach(function(t){
+      h += '<table class="it-table"><caption>' + t[0] + '</caption><thead><tr><th scope="col">Area</th><th scope="col">Asked</th><th scope="col">Score</th></tr></thead><tbody>';
+      t[1].forEach(function(row){
+        var rp = pct(row.points, row.max);
+        h += '<tr><th scope="row">' + esc(row.name) + '</th><td>' + row.asked + '</td><td><div class="it-bar-cell"><div class="it-bar"><div style="width:' + rp + '%"></div></div><span>' + rp + '%</span></div></td></tr>';
+      });
+      if (!t[1].length) h += '<tr><td colspan="3" class="muted-inline">Nothing scored yet.</td></tr>';
+      h += '</tbody></table>';
+    });
+    h += '</div>';
+
+    h += '<h3 class="it-answer-head">Question review</h3><div class="it-bank-list">';
+    qs.forEach(function(q){
+      var r = state.results[q.id] || {score:null, covered:[], notes:'', seconds:0};
+      var s = r.score;
+      h += '<details class="it-q"><summary><span class="it-badge ' + (s === null ? 'is-none' : 'score-' + s) + '">' + (s === null ? 'Not scored' : SCORE_LABELS[s]) + '</span>' +
+           '<span class="it-q-title">' + rich(q.question) + '</span><span class="it-q-meta">' + esc(q.topic) + ' · ' + q.level + ' · ' +
+           r.covered.length + '/' + q.keyPoints.length + ' key points · ' + fmt(r.seconds) + '</span></summary>' +
+           (r.notes ? '<p class="it-notes-view"><b>Notes:</b> ' + esc(r.notes) + '</p>' : '') + answerHtml(q, false) + '</details>';
+    });
+    h += '</div>';
+
+    h += '<div class="tool-actions it-no-margin">' +
+         (retry.length ? '<button class="btn primary" id="itRetry">Retry ' + retry.length + ' missed / partial</button>' : '') +
+         '<button class="btn" id="itCopy">Copy report</button><button class="btn" id="itPrint">Print</button>' +
+         '<button class="btn" id="itNew">New session</button></div>';
+    h += '</div></div>';
+    app.innerHTML = h;
+
+    if (retry.length) document.getElementById('itRetry').addEventListener('click', function(){
+      newSession(retry.map(function(q){ return q.id; }), state.candidate);
+    });
+    document.getElementById('itPrint').addEventListener('click', function(){ window.print(); });
+    document.getElementById('itNew').addEventListener('click', function(){ state = null; save(); renderSetup(); });
+    document.getElementById('itCopy').addEventListener('click', function(e){
+      var btn = e.target;
+      var lines = [
+        'Technical interview results' + (state.candidate ? ' — ' + state.candidate : ''),
+        'Date: ' + new Date(state.finishedAt || state.startedAt).toLocaleString(),
+        'Overall: ' + p + '% (' + points + '/' + max + ' points, ' + scored.length + ' of ' + qs.length + ' questions scored, ' + fmt(seconds) + ')',
+        'Verdict: ' + verdict(p), '', 'By topic:'
+      ].concat(byTopic.map(function(r){ return '- ' + r.name + ': ' + pct(r.points, r.max) + '% (' + r.asked + ' asked)'; }), ['', 'Questions:'],
+        qs.map(function(q, i){
+          var r = state.results[q.id];
+          var s = r && r.score !== null ? SCORE_LABELS[r.score] : 'Not scored';
+          return (i + 1) + '. [' + q.topic + ' · ' + q.level + '] ' + plain(q.question) + ' — ' + s +
+                 (r ? ' (' + r.covered.length + '/' + q.keyPoints.length + ' key points)' : '') + (r && r.notes ? '\n   Notes: ' + r.notes : '');
+        }));
+      navigator.clipboard.writeText(lines.join('\n')).then(function(){
+        btn.textContent = 'Copied ✓'; setTimeout(function(){ btn.textContent = 'Copy report'; }, 2000);
+      }, function(){ btn.textContent = 'Copy failed'; });
+    });
+  }
+
+  // ---------- static question bank filters ----------
+  function wireBank(){
+    var list = document.getElementById('itBankList');
+    if (!list) return;
+    var items = Array.prototype.slice.call(list.querySelectorAll('.it-q'));
+    var search = document.getElementById('itBankSearch');
+    var topicSel = document.getElementById('itBankTopic');
+    var levelSel = document.getElementById('itBankLevel');
+    var count = document.getElementById('itBankCount');
+    var empty = document.getElementById('itBankEmpty');
+
+    var seen = {};
+    items.forEach(function(el){
+      var t = el.getAttribute('data-topic');
+      if (!seen[t]){ seen[t] = true; var o = document.createElement('option'); o.textContent = t; topicSel.appendChild(o); }
+    });
+
+    function apply(){
+      var term = search.value.trim().toLowerCase(), t = topicSel.value, l = levelSel.value, shown = 0;
+      items.forEach(function(el){
+        var ok = (!t || el.getAttribute('data-topic') === t) && (!l || el.getAttribute('data-level') === l) &&
+                 (!term || el.getAttribute('data-search').indexOf(term) !== -1);
+        el.hidden = !ok;
+        if (ok) shown++;
+      });
+      count.textContent = shown === items.length ? '(' + items.length + ' questions)' : '(' + shown + ' of ' + items.length + ')';
+      empty.hidden = shown !== 0;
+    }
+    search.addEventListener('input', apply);
+    topicSel.addEventListener('change', apply);
+    levelSel.addEventListener('change', apply);
+
+    // Open a question linked directly, e.g. /interview/#q27
+    function openFromHash(){
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target && target.classList.contains('it-q')){ target.hidden = false; target.open = true; target.scrollIntoView(); }
+    }
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+  }
+
+  // ---------- boot ----------
+  wireBank();
+
+  fetch(DATA_URL).then(function(res){
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }).then(function(data){
+    questions = data;
+    var map = {};
+    data.forEach(function(q){
+      map[q.topic] = map[q.topic] || {topic:q.topic, important:q.isImportantTopic, count:0};
+      map[q.topic].count++;
+    });
+    topics = Object.keys(map).map(function(k){ return map[k]; }).sort(function(a, b){
+      return (b.important - a.important) || (b.count - a.count) || a.topic.localeCompare(b.topic);
+    });
+    setupPrefs.topics = topics.filter(function(t){ return t.important; }).map(function(t){ return t.topic; });
+    renderSetup();
+  }).catch(function(err){
+    app.innerHTML = '<div class="tool-error visible" role="alert">Could not load the question bank (' + esc(err.message) +
+                    '). The full list of questions is still below.</div>';
+  });
+})();

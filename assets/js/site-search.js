@@ -22,6 +22,8 @@ window.SITE_INDEX = [
   {title:'Markdown Guide',        url:'/guides/markdown/', category:'guide', keywords:'markdown syntax headers links tables'},
   {title:'Docker Guide',          url:'/guides/docker/', category:'guide', keywords:'docker cli container image run build'},
 
+  {title:'Technical Interview Practice', url:'/interview/', category:'interview', popular:true, keywords:'interview technical test practice questions model answers senior developer c# .net asp.net core react typescript ef core sql server redis signalr aws mock interview'},
+
   {title:'Docker errors',                          url:'/errors/docker/', category:'error', keywords:'docker error solutions index'},
   {title:'Docker: container name already in use', url:'/errors/docker/container-name-in-use/', category:'error', keywords:'docker error container name already in use conflict'},
   {title:'Docker: cannot connect to the daemon',   url:'/errors/docker/cannot-connect-to-daemon/', category:'error', keywords:'docker error cannot connect to the docker daemon is the docker daemon running socket permission denied'},

@@ -5,6 +5,37 @@ Tool or Guide" task. Newest entries first. Never re-implement anything listed
 as `SHIPPED`; when starting a run, prefer the highest-priority `PLANNED` item
 over searching for a brand-new idea.
 
+## 2026-12-11 — New /interview/ section: Technical Interview Practice
+**Status:** SHIPPED
+
+A new top-level section (added to the header nav as `interview`) with one
+page, `/interview/`, for practising or running a senior developer technical
+interview. 50 questions across C# / .NET 8, ASP.NET Core, React and
+TypeScript (the core topics, weighted most), plus EF Core, SQL Server,
+Redis, SignalR, Kendo UI, Webpack, AWS, data structures and algorithms, and
+one system-design scenario. Each question has a model answer, optional code
+sample, and the key points an interviewer listens for. Levels run
+Beginner (Q1–15) → Intermediate (Q16–35) → Advanced (Q36–50).
+
+- **Interactive runner** (`assets/js/interview/interview.js`): pick topics,
+  levels and question count; questions run easier → harder with a per-level
+  suggested time; reveal the model answer, tick key points covered, score
+  Strong / Partial / Missed (with a suggestion from key points), notes;
+  results with breakdown by topic and level, review, retry missed/partial,
+  copy report, print. Shortcuts R, 1–3, ←/→. Unfinished sessions are kept
+  in localStorage only.
+- **Static question bank**: every question and answer is also rendered as
+  plain HTML on the page (crawlable, works without JS), with search and
+  topic/level filters. Generated from the JSON by
+  `scripts/build_interview_bank.py` — re-run it after editing
+  `assets/data/interview-questions.json`.
+
+Files touched: new `interview/index.html`,
+`assets/js/interview/interview.js`, `assets/data/interview-questions.json`,
+`scripts/build_interview_bank.py`; edited `assets/css/main.css` (interview
+styles appended), `assets/js/chrome.js` (nav), `assets/js/site-search.js`,
+`sitemap.xml`, `index.html` (Interview prep block on the home page).
+
 ## 2026-09-12 — Deepened all remaining thin tool pages; 6 more error categories (24 total in /errors/)
 **Status:** SHIPPED
 

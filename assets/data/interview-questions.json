@@ -1,0 +1,963 @@
+[
+  {
+    "id": 1,
+    "level": "Beginner",
+    "isImportantTopic": true,
+    "topic": "C# / .NET",
+    "question": "What is the difference between a value type and a reference type in C#?",
+    "answer": "A value type (`int`, `bool`, `DateTime`, any `struct`) holds its data directly. Assigning it to another variable copies the data. A reference type (`class`, `string`, arrays) holds a reference to an object on the heap. Assigning it means both variables point to the same object, so a change through one is seen through the other.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Value types copy the data; reference types copy the reference.",
+      "Value types can't be null unless nullable (`int?`).",
+      "Boxing turns a value type into an `object` and costs an allocation.",
+      "`string` is a reference type but immutable, so it behaves like a value."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 2,
+    "level": "Beginner",
+    "isImportantTopic": true,
+    "topic": "C# / .NET",
+    "question": "When would you use an interface, and when would you use an abstract class?",
+    "answer": "Use an interface to define a contract (\"what it can do\") that unrelated classes can share, such as `IPaymentProvider`. A class can implement many interfaces. Use an abstract class when related classes share state or common code (\"what it is\"). A class can inherit from only one class.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Many interfaces, but only one base class.",
+      "Abstract classes can have fields, constructors and shared logic.",
+      "Interfaces can have default method implementations (C# 8+) but hold no instance state.",
+      "Interfaces are what dependency injection and mocking are built on."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 3,
+    "level": "Beginner",
+    "isImportantTopic": true,
+    "topic": "TypeScript",
+    "question": "What is the difference between `type` and `interface` in TypeScript?",
+    "answer": "Both describe the shape of an object. An `interface` can be extended and reopened: two declarations with the same name merge into one. A `type` alias can describe anything, including unions (`'open' | 'closed'`), tuples and mapped types, but it can't be reopened.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Use `interface` for object shapes and public contracts such as API models and props.",
+      "Use `type` for unions, intersections and utility-type compositions.",
+      "Only interfaces merge declarations, which helps when extending library types.",
+      "Be consistent across the codebase."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 4,
+    "level": "Beginner",
+    "isImportantTopic": true,
+    "topic": "React",
+    "question": "What is the difference between props and state?",
+    "answer": "Props are inputs that a parent passes to a child; they are read-only inside the child. State is data that a component owns and can change over time with `useState` or `useReducer`. When props or state change, React re-renders the component.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Props flow down; events flow up through callbacks.",
+      "Never mutate props or state directly; always use the setter.",
+      "Lift state up to the closest common parent when siblings need to share it."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 5,
+    "level": "Beginner",
+    "isImportantTopic": true,
+    "topic": "ASP.NET Core",
+    "question": "What is middleware in ASP.NET Core?",
+    "answer": "Middleware are components that form a pipeline. Every HTTP request passes through them in order. Each one can handle the request, change it, or call `next()` to pass it on, and the response travels back through the pipeline in reverse. Examples are exception handling, HTTPS redirection, authentication, authorization, CORS and routing.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Order matters: `UseAuthentication()` before `UseAuthorization()`, exception handling first.",
+      "Middleware can short-circuit the pipeline, for example returning 401 without calling `next()`.",
+      "You can write custom middleware for logging or correlation IDs."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 6,
+    "level": "Beginner",
+    "isImportantTopic": true,
+    "topic": "ASP.NET Core",
+    "question": "Explain the three dependency injection lifetimes: Singleton, Scoped and Transient.",
+    "answer": "Each lifetime controls how long a registered service instance lives:",
+    "answerSteps": [
+      "**Transient:** a new instance every time it is requested. Use for lightweight, stateless services.",
+      "**Scoped:** one instance per HTTP request. `DbContext` is scoped by default.",
+      "**Singleton:** one instance for the whole application lifetime. Use for caches, configuration and `HttpClient` factories."
+    ],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Singletons must be thread-safe.",
+      "Never inject a scoped service into a singleton (a \"captive dependency\").",
+      "`DbContext` is not thread-safe, which is why it is scoped."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 7,
+    "level": "Beginner",
+    "isImportantTopic": true,
+    "topic": "TypeScript",
+    "question": "What is the difference between `any` and `unknown`?",
+    "answer": "`any` turns off type checking, so you can do anything with the value and mistakes slip through. `unknown` also accepts any value, but you must narrow it before using it, for example with `typeof`, `instanceof` or a type guard. `unknown` is the safe choice for data whose type you don't know yet, such as parsed JSON or a caught error.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Prefer `unknown` over `any`.",
+      "Narrow with `typeof x === 'string'` or a custom type guard.",
+      "In a `catch (e)` block, `e` is `unknown` in strict mode."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 8,
+    "level": "Beginner",
+    "isImportantTopic": true,
+    "topic": "React",
+    "question": "What does `useEffect` do, and how does its dependency array work?",
+    "answer": "`useEffect` runs side effects after render, such as fetching data, subscriptions and timers. The dependency array controls when it runs again: no array means after every render, `[]` means once after the first render, and `[id]` means whenever `id` changes. If the effect returns a function, React calls it to clean up before the next run and on unmount.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": "useEffect(() => {\n  const id = setInterval(tick, 1000);\n  return () => clearInterval(id); // cleanup\n}, []);",
+    "codeLanguage": "tsx",
+    "keyPoints": [
+      "Missing dependencies cause stale values; follow the `exhaustive-deps` lint rule.",
+      "Always clean up subscriptions and timers.",
+      "In development, Strict Mode runs effects twice to expose missing cleanup.",
+      "Don't use an effect to compute derived data; calculate it during render."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 9,
+    "level": "Beginner",
+    "isImportantTopic": false,
+    "topic": "SQL Server",
+    "question": "What is the difference between a clustered and a non-clustered index?",
+    "answer": "A clustered index sets the physical order of the rows in the table, so a table can have only one; by default it is the primary key. A non-clustered index is a separate structure holding the key columns plus a pointer back to the row, and a table can have many.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "One clustered index per table, many non-clustered.",
+      "`INCLUDE` columns make a covering index that avoids key lookups.",
+      "Indexes speed up reads but slow down inserts and updates.",
+      "Pick a narrow, ever-increasing clustered key (e.g. `INT IDENTITY`) to avoid page splits."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 10,
+    "level": "Beginner",
+    "isImportantTopic": false,
+    "topic": "Entity Framework Core",
+    "question": "What is a `DbContext`, and what are migrations?",
+    "answer": "`DbContext` represents a session with the database. It exposes `DbSet<T>` collections, tracks changes to entities, and writes them in one transaction on `SaveChanges()`. Migrations are versioned C# files describing schema changes: `dotnet ef migrations add` creates one and `dotnet ef database update` applies it, keeping the schema in step with the model.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "`DbContext` is a unit of work: short-lived, scoped, not thread-safe.",
+      "Commit migrations to source control.",
+      "In production, use SQL scripts or bundles instead of calling `Migrate()` at startup."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 11,
+    "level": "Beginner",
+    "isImportantTopic": false,
+    "topic": "Data Structures & Algorithms",
+    "question": "What is Big-O notation? Compare an array and a linked list.",
+    "answer": "Big-O describes how the time or memory an algorithm needs grows with the input. An array stores items next to each other, giving O(1) access by index, but inserting or deleting in the middle is O(n) because items shift. A linked list stores nodes pointing to the next node: inserting or deleting at a known node is O(1), but finding an item by position is O(n).",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Fastest first: O(1) < O(log n) < O(n) < O(n log n) < O(n²).",
+      "Arrays are cache-friendly; `List<T>` is a resizable array.",
+      "`LinkedList<T>` is rarely the right choice in practice."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 12,
+    "level": "Beginner",
+    "isImportantTopic": false,
+    "topic": "Data Structures & Algorithms",
+    "question": "What is the difference between a stack and a queue? Give a real use for each.",
+    "answer": "A stack is Last-In-First-Out (LIFO): push and pop at the same end. Undo/redo, the call stack and bracket matching use stacks. A queue is First-In-First-Out (FIFO): add at the back, remove from the front. Job processing, breadth-first search and message queues such as AWS SQS use queues.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Push, pop, enqueue and dequeue are all O(1).",
+      "In C#: `Stack<T>`, `Queue<T>`, and `PriorityQueue<TElement, TPriority>` (.NET 6+)."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 13,
+    "level": "Beginner",
+    "isImportantTopic": true,
+    "topic": "C# / .NET",
+    "question": "How do `async` and `await` work, and why use them in a web API?",
+    "answer": "`async`/`await` lets a method wait for I/O (a database call, an HTTP request) without blocking a thread. At an `await` the thread returns to the thread pool to serve other requests, and the method continues when the I/O finishes. The API can then handle far more concurrent requests with the same threads.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Use it for I/O-bound work; CPU-bound work doesn't benefit.",
+      "Async all the way down; avoid `.Result` and `.Wait()`.",
+      "Return `Task`/`Task<T>`; avoid `async void` except event handlers.",
+      "Pass a `CancellationToken` through to I/O calls."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 14,
+    "level": "Beginner",
+    "isImportantTopic": true,
+    "topic": "React",
+    "question": "Why does React need a `key` when it renders a list?",
+    "answer": "Keys let React match each item between renders so it can update, reorder or remove only what changed. Use a stable, unique ID from the data. Array indexes as keys cause bugs when the list is reordered or filtered, such as input values sticking to the wrong row.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Unique among siblings and stable over time.",
+      "Avoid `Math.random()` and indexes for dynamic lists.",
+      "Changing a component's key remounts it, a handy way to reset its state."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 15,
+    "level": "Beginner",
+    "isImportantTopic": false,
+    "topic": "Webpack",
+    "question": "What does Webpack do? What is the difference between a loader and a plugin?",
+    "answer": "Webpack is a module bundler: it starts at an entry file, follows every `import`, and outputs optimised bundles for the browser. A loader transforms individual files as they're imported (`ts-loader`, `babel-loader`, `css-loader`). A plugin works on the whole build (`HtmlWebpackPlugin`, `MiniCssExtractPlugin`, `DefinePlugin`).",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Loaders work per file; plugins work on the whole build.",
+      "Code splitting with dynamic `import()` and content-hashed file names for caching.",
+      "`mode: 'production'` turns on minification and tree shaking.",
+      "Know why teams move to Vite, and when Webpack still makes sense (complex config, Module Federation)."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 16,
+    "level": "Intermediate",
+    "isImportantTopic": true,
+    "topic": "C# / .NET",
+    "question": "What is the difference between `IEnumerable<T>` and `IQueryable<T>`? What is deferred execution?",
+    "answer": "A LINQ query doesn't run when you write it; it runs when you iterate it (`ToList()`, `First()`, `Count()`, `foreach`). That is deferred execution. `IQueryable<T>` builds an expression tree that a provider such as EF Core turns into SQL. `IEnumerable<T>` runs in memory, so calling `.ToList()` or `.AsEnumerable()` too early loads the whole table and filters it in C#.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": "// Good: WHERE runs in SQL\nvar active = await db.Users.Where(u => u.IsActive).ToListAsync();\n\n// Bad: loads every user, then filters in memory\nvar active2 = db.Users.ToList().Where(u => u.IsActive);",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "Iterating a query twice runs it twice; materialise once if reused.",
+      "Keep filtering, paging and projection on `IQueryable` so they run on the server.",
+      "This mistake is a common cause of slow APIs."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 17,
+    "level": "Intermediate",
+    "isImportantTopic": true,
+    "topic": "C# / .NET",
+    "question": "Which modern C# features do you use, such as records and primary constructors (C# 12 / .NET 8)?",
+    "answer": "`record` types are immutable data classes with value equality and `with` expressions, ideal for DTOs and events. C# 12 primary constructors declare constructor parameters in the class header, removing DI boilerplate. Other useful features: collection expressions (`[1, 2, 3]`), `required` members, pattern matching, file-scoped namespaces and nullable reference types.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": "public record TaskDto(Guid Id, string Title, bool IsDone);\n\npublic class TaskService(ITaskRepository repo, ILogger<TaskService> log)\n{\n    public Task<TaskDto?> GetAsync(Guid id) => repo.GetAsync(id);\n}",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "Records compare by value; classes by reference.",
+      "Primary constructor parameters are captured, not readonly fields.",
+      "Enable `<Nullable>enable</Nullable>` to catch null bugs at compile time."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 18,
+    "level": "Intermediate",
+    "isImportantTopic": true,
+    "topic": "ASP.NET Core",
+    "question": "Should you use Minimal APIs or controllers?",
+    "answer": "Minimal APIs map endpoints straight to lambdas with `app.MapGet(...)`: less ceremony, slightly better performance, a good fit for microservices. Controllers group actions into classes with filters, model binding conventions and a familiar MVC structure, which suits large APIs. In .NET 8, Minimal APIs support route groups, endpoint filters, `TypedResults` and native AOT.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Both use the same routing, DI and middleware.",
+      "Use `MapGroup(\"/api/tasks\")` to organise Minimal API endpoints.",
+      "Pick one style per service and stay consistent."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 19,
+    "level": "Intermediate",
+    "isImportantTopic": true,
+    "topic": "ASP.NET Core",
+    "question": "What is the difference between authentication and authorization? How does JWT bearer authentication work?",
+    "answer": "Authentication answers \"who are you?\"; authorization answers \"what are you allowed to do?\". With JWT, the user signs in through an identity provider (Cognito, Entra ID, IdentityServer) and receives a signed token holding claims. The client sends `Authorization: Bearer <token>`. The API validates signature, issuer, audience and expiry, builds a `ClaimsPrincipal`, then checks roles or policies such as `[Authorize(Policy = \"CanApprove\")]`.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "401 = not authenticated; 403 = authenticated but not allowed.",
+      "Prefer policy-based authorization over hard-coded role strings.",
+      "Keep access tokens short-lived; use refresh tokens.",
+      "Never put secrets in a JWT: the payload is encoded, not encrypted."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 20,
+    "level": "Intermediate",
+    "isImportantTopic": true,
+    "topic": "ASP.NET Core",
+    "question": "How do you handle exceptions globally and return consistent error responses?",
+    "answer": "Use the exception handling middleware with an `IExceptionHandler` implementation (.NET 8) and return RFC 7807 `ProblemDetails`. Map known exceptions to status codes (`NotFoundException` → 404, `ValidationException` → 400), log the error, and return a safe message without the stack trace.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": "builder.Services.AddExceptionHandler<GlobalExceptionHandler>();\nbuilder.Services.AddProblemDetails();\napp.UseExceptionHandler();",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "Don't wrap every action in try/catch.",
+      "Include a `traceId` so responses can be matched to logs.",
+      "Never leak stack traces or SQL errors in production."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 21,
+    "level": "Intermediate",
+    "isImportantTopic": true,
+    "topic": "ASP.NET Core",
+    "question": "How does configuration work, and what is the Options pattern?",
+    "answer": "Configuration is layered from sources: `appsettings.json`, `appsettings.{Environment}.json`, user secrets, environment variables and command-line arguments, with later sources winning. The Options pattern binds a section to a strongly typed class that you inject.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": "builder.Services.AddOptions<SmtpOptions>()\n    .Bind(builder.Configuration.GetSection(\"Smtp\"))\n    .ValidateDataAnnotations()\n    .ValidateOnStart();",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "`IOptions<T>` is read once; `IOptionsSnapshot<T>` per request; `IOptionsMonitor<T>` sees live changes.",
+      "Validate on start so bad configuration fails fast.",
+      "Keep secrets in Secrets Manager, Parameter Store or user secrets, never in `appsettings.json`."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 22,
+    "level": "Intermediate",
+    "isImportantTopic": true,
+    "topic": "React",
+    "question": "When do you use `useMemo`, `useCallback` and `React.memo`?",
+    "answer": "`React.memo` skips re-rendering a component when its props haven't changed. `useCallback` keeps a function reference stable between renders, and `useMemo` caches an expensive calculation. They work together: a memoised child only helps if the callbacks and objects passed to it are also stable.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Don't memoise everything; measure with the React Profiler first.",
+      "Use for expensive calculations, large lists, or props to memoised children.",
+      "The React Compiler can memoise automatically in projects that use it."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 23,
+    "level": "Intermediate",
+    "isImportantTopic": true,
+    "topic": "React",
+    "question": "What is the difference between controlled and uncontrolled form inputs? How do you handle form validation?",
+    "answer": "A controlled input keeps its value in React state (`value` + `onChange`), so React is the single source of truth. An uncontrolled input keeps its value in the DOM and you read it with a ref. For real forms, use React Hook Form with a Zod schema: fast uncontrolled inputs plus schema validation that also types the form data.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Use controlled inputs when the UI must react to every keystroke.",
+      "Show errors on blur or submit, not on every key press.",
+      "Always validate on the server too; client validation is for UX."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 24,
+    "level": "Intermediate",
+    "isImportantTopic": true,
+    "topic": "React",
+    "question": "Several components fetch data with the same loading, error and retry logic. How do you remove the duplication?",
+    "answer": "Extract a custom hook such as `useTasks()` that returns `{ data, isLoading, error, refetch }`. Better still, use TanStack Query (React Query), which gives caching, deduplication, retries, background refresh and invalidation for free.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": "function useTasks(projectId: string) {\n  return useQuery({\n    queryKey: ['tasks', projectId],\n    queryFn: () => api.getTasks(projectId),\n  });\n}",
+    "codeLanguage": "tsx",
+    "keyPoints": [
+      "Hooks start with `use` and follow the Rules of Hooks.",
+      "Custom hooks share logic, not state.",
+      "Keep server state (React Query) separate from UI state (`useState`, Zustand)."
+    ],
+    "isScenario": true
+  },
+  {
+    "id": 25,
+    "level": "Intermediate",
+    "isImportantTopic": true,
+    "topic": "TypeScript",
+    "question": "What are generics? Write a typed API helper.",
+    "answer": "Generics let you write code that works with many types while keeping type safety; the caller decides the type.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": "async function get<T>(url: string): Promise<T> {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return res.json() as Promise<T>;\n}\n\nconst tasks = await get<TaskDto[]>('/api/tasks');",
+    "codeLanguage": "ts",
+    "keyPoints": [
+      "Constrain with `<T extends { id: string }>`.",
+      "The cast doesn't check at runtime; validate external data.",
+      "Generic components are common, e.g. `DataTable<T>`."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 26,
+    "level": "Intermediate",
+    "isImportantTopic": true,
+    "topic": "TypeScript",
+    "question": "Explain `Partial`, `Pick`, `Omit` and `Record` with a real use for each.",
+    "answer": "Utility types derive new types from an existing model:",
+    "answerSteps": [
+      "`Partial<Task>`: every property optional — a PATCH/update payload.",
+      "`Pick<Task, 'id' | 'title'>`: only the listed properties — a lightweight list item.",
+      "`Omit<Task, 'id' | 'createdAt'>`: removes properties — a create form where the server sets them.",
+      "`Record<Status, string>`: maps every key to a value — a status-to-colour lookup the compiler forces you to complete."
+    ],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Utility types keep derived types in sync with one source model.",
+      "Also know `Required`, `Readonly`, `ReturnType` and `Awaited`."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 27,
+    "level": "Intermediate",
+    "isImportantTopic": true,
+    "topic": "TypeScript",
+    "question": "What is a discriminated union, and why is it useful?",
+    "answer": "It is a union of types sharing a literal tag field. TypeScript narrows the type when you check the tag, so impossible states can't be represented.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": "type State =\n  | { status: 'loading' }\n  | { status: 'error'; message: string }\n  | { status: 'success'; data: TaskDto[] };\n\nfunction render(s: State) {\n  switch (s.status) {\n    case 'success': return s.data.length; // data is typed here\n    case 'error': return s.message;\n    case 'loading': return 0;\n    default: const _never: never = s; // compile error if a case is missing\n  }\n}",
+    "codeLanguage": "ts",
+    "keyPoints": [
+      "Replaces fragile combinations like `isLoading` + `error` + `data`.",
+      "Use the `never` check to ensure every case is handled.",
+      "Good fit for reducer actions and API results."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 28,
+    "level": "Intermediate",
+    "isImportantTopic": false,
+    "topic": "Entity Framework Core",
+    "question": "What is the N+1 query problem, and how do you fix it? When do you use `AsNoTracking()`?",
+    "answer": "N+1 happens when you load a list (1 query) then trigger a query per item for related data (N queries), often via lazy loading. Fix it with eager loading (`Include`) or, better, project to a DTO with `Select` so EF writes one efficient query. `AsNoTracking()` skips change tracking; use it for read-only queries because it is faster and uses less memory.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": "var list = await db.Projects\n    .AsNoTracking()\n    .Select(p => new ProjectDto(p.Id, p.Name, p.Tasks.Count))\n    .ToListAsync();",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "Watch generated SQL in logs or with `ToQueryString()`.",
+      "Use `AsSplitQuery()` for several collection includes to avoid a cartesian explosion.",
+      "Avoid lazy loading in web APIs."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 29,
+    "level": "Intermediate",
+    "isImportantTopic": false,
+    "topic": "SQL Server",
+    "question": "A report query that took 1 second now takes 30 seconds. How do you investigate?",
+    "answer": "Work from evidence to fix:",
+    "answerSteps": [
+      "Reproduce it and capture the actual execution plan.",
+      "Look for scans on large tables, key lookups, and big estimated-vs-actual row gaps.",
+      "Check missing/unused indexes and out-of-date statistics; update statistics.",
+      "Check for parameter sniffing (a plan cached for one value is bad for another).",
+      "Check blocking (`sys.dm_exec_requests`) and Query Store regressions.",
+      "Fix the cause: covering index, rewrite non-SARGable predicates, or force a known good plan."
+    ],
+    "answerStepsOrdered": true,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Measure before changing anything.",
+      "Query Store is the best tool for spotting plan regressions.",
+      "`WHERE YEAR(CreatedAt) = 2026` can't use an index; use a date range."
+    ],
+    "isScenario": true
+  },
+  {
+    "id": 30,
+    "level": "Intermediate",
+    "isImportantTopic": false,
+    "topic": "Redis",
+    "question": "How would you use Redis for caching in a .NET API? What is the cache-aside pattern?",
+    "answer": "In cache-aside, the app checks Redis first. On a miss it reads from the database, writes the result to Redis with a TTL, and returns it. When data changes, the app removes or updates the key. In .NET use `IDistributedCache`, the .NET 9+ `HybridCache`, or `StackExchange.Redis` directly.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Always set a TTL, with random jitter so keys don't expire together.",
+      "Know how to prevent a cache stampede.",
+      "Use a clear key scheme such as `tasks:project:{id}`.",
+      "Avoid `KEYS *` in production; use `SCAN`.",
+      "Redis also serves sessions, rate limiting, distributed locks and pub/sub."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 31,
+    "level": "Intermediate",
+    "isImportantTopic": false,
+    "topic": "SignalR",
+    "question": "What is SignalR, and how does it work?",
+    "answer": "SignalR is a library for real-time, two-way communication. You write a `Hub`; clients call hub methods and the server pushes messages to all clients, groups or specific users. It picks the best transport automatically: WebSockets, then Server-Sent Events, then long polling.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": "public class TaskHub : Hub\n{\n    public Task JoinProject(string projectId) =>\n        Groups.AddToGroupAsync(Context.ConnectionId, projectId);\n}\n\n// From an API controller or service:\nawait hubContext.Clients.Group(projectId).SendAsync(\"TaskUpdated\", dto);",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "Use groups to target subsets, e.g. everyone viewing one project.",
+      "Use `IHubContext<T>` to send from outside the hub.",
+      "Authenticate the connection; for WebSockets the JWT goes in the query string.",
+      "More than one server needs a backplane."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 32,
+    "level": "Intermediate",
+    "isImportantTopic": false,
+    "topic": "Kendo UI",
+    "question": "A Kendo UI Grid must show 500,000 orders with filtering, sorting and paging. How do you build it?",
+    "answer": "Use server-side operations. Configure the grid for server paging, sorting and filtering (in KendoReact, handle `onDataStateChange`). Send the grid state (`skip`, `take`, `sort`, `filter`) to the API, apply it to an `IQueryable` in EF Core, and return one page plus the total count. `ToDataSourceResult()` can do the mapping. Use virtual scrolling if users prefer scrolling.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Never send all rows to the browser.",
+      "Add indexes matching the common filters and sorts.",
+      "Debounce filter input.",
+      "Know Kendo theming, custom cell templates, and Excel/PDF export."
+    ],
+    "isScenario": true
+  },
+  {
+    "id": 33,
+    "level": "Intermediate",
+    "isImportantTopic": false,
+    "topic": "Data Structures & Algorithms",
+    "question": "How does a hash table work? What happens on a collision?",
+    "answer": "A hash table runs each key through a hash function to choose a bucket, giving average O(1) lookup, insert and delete. A collision is two keys landing in the same bucket, handled by chaining (a small list per bucket) or open addressing (try the next free slot). When too full, the table resizes and rehashes. `Dictionary<TKey, TValue>` and `HashSet<T>` are hash tables.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Worst case is O(n) if many keys collide.",
+      "Override `GetHashCode` whenever you override `Equals` (records do it for you).",
+      "Don't mutate an object while it is a key.",
+      "Use a dictionary to turn O(n²) into O(n), as in Two Sum."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 34,
+    "level": "Intermediate",
+    "isImportantTopic": false,
+    "topic": "AWS",
+    "question": "What are the options for hosting a .NET 8 API on AWS, and how do you choose?",
+    "answer": "Choose by traffic pattern, team skills, cost and operational effort. Supporting services are usually RDS for SQL Server, ElastiCache for Redis, an ALB or API Gateway, and CloudWatch.",
+    "answerSteps": [
+      "**ECS on Fargate:** containers without managing servers — a good default for microservices.",
+      "**Lambda:** pay per request, auto-scaling; watch cold starts (Native AOT, SnapStart).",
+      "**Elastic Beanstalk / App Runner:** simplest path for a single web app.",
+      "**EKS:** Kubernetes, when the team already runs it."
+    ],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Use IAM roles for services, not access keys.",
+      "Put the database in private subnets behind security groups.",
+      "Know the trade-offs of each option, not just the names."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 35,
+    "level": "Intermediate",
+    "isImportantTopic": true,
+    "topic": "C# / .NET",
+    "question": "How does garbage collection work, and what are `IDisposable` and `using` for?",
+    "answer": "The GC frees managed memory automatically, using generations (0, 1, 2) because most objects die young; objects over 85 KB go on the Large Object Heap. It doesn't release unmanaged resources (file handles, DB connections, sockets). Classes holding them implement `IDisposable`, and `using` guarantees `Dispose()` is called even when an exception is thrown.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Use `await using` with `IAsyncDisposable`.",
+      "Don't create/dispose `HttpClient` per request; use `IHttpClientFactory`.",
+      "Leaks usually come from static references, unsubscribed events, or unbounded caches."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 36,
+    "level": "Advanced",
+    "isImportantTopic": true,
+    "topic": "C# / .NET",
+    "question": "Why can `.Result` or `.Wait()` cause deadlocks or thread-pool starvation? When would you use `ValueTask`?",
+    "answer": "`.Result` blocks the thread while waiting. With a synchronization context (WinForms, WPF, old ASP.NET) the continuation needs that same blocked thread, so it deadlocks. ASP.NET Core has no sync context, but blocking still holds thread-pool threads; under load the pool runs dry and requests queue (starvation). `ValueTask<T>` avoids allocating a `Task` when the result is often already available, such as a cache hit — hot paths only.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Never block on async code; async all the way down.",
+      "`ConfigureAwait(false)` matters in libraries, not in ASP.NET Core app code.",
+      "Await a `ValueTask` only once; don't store it.",
+      "Use `Task.WhenAll` for independent I/O in parallel."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 37,
+    "level": "Advanced",
+    "isImportantTopic": true,
+    "topic": "C# / .NET",
+    "question": "How do you reduce memory allocations on a hot path? What are `Span<T>` and `ArrayPool<T>`?",
+    "answer": "`Span<T>` and `ReadOnlySpan<T>` are views over existing memory (arrays, strings, stack) that let you slice and parse without copying. `ArrayPool<T>.Shared` rents and returns buffers instead of allocating. Also: `StringBuilder`, `stackalloc` for small buffers, `System.Text.Json` source generators, and `FrozenDictionary` (.NET 8) for read-heavy lookups.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "`Span<T>` is a ref struct: no class fields, not across `await` (use `Memory<T>`).",
+      "Measure with BenchmarkDotNet and `[MemoryDiagnoser]` first.",
+      "Fewer allocations mean fewer GCs and lower tail latency."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 38,
+    "level": "Advanced",
+    "isImportantTopic": true,
+    "topic": "ASP.NET Core",
+    "question": "How do you protect an API from abuse and reduce load with built-in .NET 8 features?",
+    "answer": "Use the rate limiting middleware (`AddRateLimiter`) with fixed window, sliding window, token bucket or concurrency limiters, partitioned by user or IP, returning 429 with `Retry-After`. Use output caching (`AddOutputCache`) for shared responses, backed by Redis across instances. Add response compression and request size limits.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": "builder.Services.AddRateLimiter(o => o.AddFixedWindowLimiter(\"api\", opt =>\n{\n    opt.PermitLimit = 100;\n    opt.Window = TimeSpan.FromMinutes(1);\n}));\napp.UseRateLimiter();\napp.MapGet(\"/api/tasks\", GetTasks).RequireRateLimiting(\"api\");",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "With many instances, rate limits need a shared store or the gateway (API Gateway/WAF).",
+      "Output caching is server-controlled; response caching follows HTTP headers.",
+      "Plan cache invalidation, e.g. with tags."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 39,
+    "level": "Advanced",
+    "isImportantTopic": true,
+    "topic": "ASP.NET Core",
+    "question": "Your API is fast in testing but p95 latency jumps to 4 seconds at peak traffic. Walk through your approach.",
+    "answer": "Lead with measurement, then fix and prevent:",
+    "answerSteps": [
+      "**Observe:** metrics and distributed tracing (OpenTelemetry → CloudWatch/X-Ray) to find where time goes.",
+      "**Check common causes:** blocking async, N+1 queries, missing indexes, small connection pool, `HttpClient` misuse, chatty calls, large payloads.",
+      "**Fix:** indexes, DTO projection, Redis caching, pagination, background queues (SQS + worker), timeouts and circuit breakers (Polly / Http.Resilience).",
+      "**Scale:** autoscaling on CPU or request count; confirm the database can keep up.",
+      "**Prevent:** load tests (k6/JMeter) in CI and alerts on p95/p99."
+    ],
+    "answerStepsOrdered": true,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Measure first, don't guess.",
+      "Look at p95 and p99, not the average.",
+      "Senior candidates mention rollback plans and how the fix is verified."
+    ],
+    "isScenario": true
+  },
+  {
+    "id": 40,
+    "level": "Advanced",
+    "isImportantTopic": true,
+    "topic": "ASP.NET Core",
+    "question": "What is a captive dependency? How do you use a scoped service, such as `DbContext`, inside a `BackgroundService`?",
+    "answer": "A captive dependency is a longer-lived service holding a shorter-lived one, e.g. a singleton holding a scoped `DbContext`: it then lives forever, is shared across threads, goes stale, and its change tracker leaks memory. A `BackgroundService` is a singleton, so create a scope per unit of work.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": "public class ReminderWorker(IServiceScopeFactory scopes) : BackgroundService\n{\n    protected override async Task ExecuteAsync(CancellationToken ct)\n    {\n        while (!ct.IsCancellationRequested)\n        {\n            using var scope = scopes.CreateScope();\n            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();\n            // ... do work ...\n            await Task.Delay(TimeSpan.FromMinutes(1), ct);\n        }\n    }\n}",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "`ValidateScopes` (on in Development) catches this at startup.",
+      "Use `IDbContextFactory<T>` when you need several contexts.",
+      "Handle exceptions inside the loop so one failure doesn't stop the worker."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 41,
+    "level": "Advanced",
+    "isImportantTopic": true,
+    "topic": "React",
+    "question": "How do you choose between Context, Redux Toolkit or Zustand, and React Query for state management?",
+    "answer": "First separate the kinds of state:",
+    "answerSteps": [
+      "**Server state:** React Query or RTK Query (caching, refetching, invalidation).",
+      "**Global client state:** Context for rarely-changing values; Zustand or Redux Toolkit for frequent or complex updates.",
+      "**Local state:** `useState`/`useReducer`, close to where it is used.",
+      "**URL state:** filters and page number in search params so links can be shared."
+    ],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Context passes values down; it is not a full state manager, and every consumer re-renders on change.",
+      "Redux Toolkit suits large teams needing strict patterns and devtools.",
+      "Don't copy server data into global state."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 42,
+    "level": "Advanced",
+    "isImportantTopic": true,
+    "topic": "React",
+    "question": "A page that renders 10,000 rows with inline editing is slow. How do you fix it?",
+    "answer": "Profile with the React DevTools Profiler to see what re-renders and why, then:",
+    "answerSteps": [
+      "Virtualise the list (TanStack Virtual, `react-window`, Kendo virtual scrolling).",
+      "Memoise the row component and pass stable callbacks.",
+      "Keep editing state inside the edited row, not at the page top.",
+      "Use `useTransition` / `useDeferredValue` so filtering doesn't block typing.",
+      "Page or filter on the server so fewer rows are sent."
+    ],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Fix the cause: usually too many re-renders or too many DOM nodes.",
+      "Stable keys and immutable updates make memoisation work."
+    ],
+    "isScenario": true
+  },
+  {
+    "id": 43,
+    "level": "Advanced",
+    "isImportantTopic": true,
+    "topic": "React",
+    "question": "A user types quickly in a search box and sometimes sees results for an older search. Why, and how do you fix it?",
+    "answer": "It's a race condition: several requests are in flight, and a slow older one finishes last and overwrites newer results. Cancel the previous request with an `AbortController` in the effect cleanup and debounce the input. React Query handles this when the query key includes the search term.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": "useEffect(() => {\n  const controller = new AbortController();\n  fetch(`/api/search?q=${encodeURIComponent(term)}`, { signal: controller.signal })\n    .then(r => r.json())\n    .then(setResults)\n    .catch(e => { if (e.name !== 'AbortError') setError(e); });\n  return () => controller.abort();\n}, [term]);",
+    "codeLanguage": "tsx",
+    "keyPoints": [
+      "Cancel in-flight work in the effect cleanup.",
+      "Debounce input (e.g. 300 ms).",
+      "Honour the `CancellationToken` on the server."
+    ],
+    "isScenario": true
+  },
+  {
+    "id": 44,
+    "level": "Advanced",
+    "isImportantTopic": true,
+    "topic": "TypeScript",
+    "question": "TypeScript types disappear at runtime. How do you keep API data type-safe end to end?",
+    "answer": "Validate at the boundary: parse responses with a schema library such as Zod and derive the TS type from the schema, so type and check always match. Generate client types from the backend's OpenAPI document (NSwag, Orval, `openapi-typescript`) so C# DTOs and TS types never drift. Turn on `strict` and `noUncheckedIndexedAccess`.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": "const Task = z.object({ id: z.string().uuid(), title: z.string(), isDone: z.boolean() });\ntype Task = z.infer<typeof Task>;\nconst tasks = z.array(Task).parse(await res.json());",
+    "codeLanguage": "ts",
+    "keyPoints": [
+      "A cast (`as Task`) is a promise to the compiler, not a check.",
+      "One source of truth: generated or schema-derived types.",
+      "User-defined type guards (`x is Task`) for custom narrowing."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 45,
+    "level": "Advanced",
+    "isImportantTopic": false,
+    "topic": "Entity Framework Core",
+    "question": "Two managers edit the same task at the same time and the last save silently overwrites the other. How do you prevent this?",
+    "answer": "Use optimistic concurrency. Add a `rowversion` column (`[Timestamp] public byte[] RowVersion { get; set; }`). EF adds it to each `UPDATE`'s `WHERE` clause; if someone else changed the row, nothing updates and EF throws `DbUpdateConcurrencyException`. Return 409 Conflict and let the client reload or merge. Over HTTP the version can travel as an `ETag` with `If-Match`.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Optimistic locking is the default for web apps; pessimistic locks scale badly.",
+      "Round-trip the row version with the DTO.",
+      "Agree the conflict policy with the business: client wins, server wins or merge."
+    ],
+    "isScenario": true
+  },
+  {
+    "id": 46,
+    "level": "Advanced",
+    "isImportantTopic": false,
+    "topic": "SQL Server",
+    "question": "Explain transaction isolation levels. What causes deadlocks, and how do you reduce them?",
+    "answer": "Isolation levels trade consistency for concurrency: Read Uncommitted (dirty reads), Read Committed (default), Repeatable Read, Serializable, and Snapshot (row versions, so readers don't block writers). A deadlock is two transactions each holding a lock the other needs; SQL Server kills one with error 1205.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Enable `READ_COMMITTED_SNAPSHOT` to cut reader/writer blocking.",
+      "Access tables in the same order; keep transactions short.",
+      "Index so updates lock fewer rows.",
+      "Retry on 1205 (EF Core `EnableRetryOnFailure`).",
+      "Avoid `NOLOCK`: it can return wrong or duplicate data."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 47,
+    "level": "Advanced",
+    "isImportantTopic": false,
+    "topic": "SignalR",
+    "question": "Your SignalR app works on one server, but after scaling to three ECS tasks some users stop getting updates. Why, and how do you fix it?",
+    "answer": "Each server knows only its own connections, so a message sent from server A never reaches clients on server B. Add a backplane: `AddSignalR().AddStackExchangeRedis(...)` uses Redis pub/sub to forward messages to every server (ElastiCache on AWS). Enable sticky sessions on the load balancer for non-WebSocket transports. Azure SignalR Service is a managed alternative.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "A backplane lets any server reach any client.",
+      "Sticky sessions are needed unless all clients use WebSockets with `SkipNegotiation`.",
+      "Use `withAutomaticReconnect` and catch up on missed state after reconnecting."
+    ],
+    "isScenario": true
+  },
+  {
+    "id": 48,
+    "level": "Advanced",
+    "isImportantTopic": false,
+    "topic": "AWS",
+    "question": "An order service must notify inventory, email and analytics without depending on them directly. How do you design this on AWS, and how do you handle secrets?",
+    "answer": "Publish an `OrderPlaced` event to SNS or EventBridge with one SQS queue per consumer (fan-out). Consumers work at their own pace, retries are automatic, and poison messages go to a dead-letter queue. Make consumers idempotent (at-least-once delivery) and use the transactional outbox so the DB save and the publish can't diverge. Keep secrets in Secrets Manager or Parameter Store, accessed via IAM task roles.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "SQS FIFO when ordering matters.",
+      "DLQ plus alarms for poison messages.",
+      "Least-privilege IAM.",
+      "CloudWatch and X-Ray to trace across services."
+    ],
+    "isScenario": true
+  },
+  {
+    "id": 49,
+    "level": "Advanced",
+    "isImportantTopic": false,
+    "topic": "Data Structures & Algorithms",
+    "question": "Tasks in a project can depend on other tasks. How do you find a valid order to run them in, and detect circular dependencies?",
+    "answer": "Model tasks as a directed graph (edge A → B means A must finish first) and run a topological sort. With Kahn's algorithm, queue every task with no remaining dependencies; repeatedly dequeue one, add it to the result, and decrement its dependants. If the result has fewer tasks than the graph, there is a cycle. Runs in O(V + E).",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": "List<int>? TopoSort(int n, List<(int from, int to)> edges)\n{\n    var adj = Enumerable.Range(0, n).Select(_ => new List<int>()).ToArray();\n    var inDeg = new int[n];\n    foreach (var (f, t) in edges) { adj[f].Add(t); inDeg[t]++; }\n\n    var q = new Queue<int>(Enumerable.Range(0, n).Where(i => inDeg[i] == 0));\n    var order = new List<int>();\n    while (q.Count > 0)\n    {\n        var u = q.Dequeue();\n        order.Add(u);\n        foreach (var v in adj[u]) if (--inDeg[v] == 0) q.Enqueue(v);\n    }\n    return order.Count == n ? order : null; // null = cycle\n}",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "BFS uses a queue (shortest paths, unweighted); DFS uses a stack/recursion (cycle detection, paths).",
+      "Trees are acyclic graphs; balanced BSTs give O(log n) lookups.",
+      "Use an adjacency list for sparse graphs."
+    ],
+    "isScenario": true
+  },
+  {
+    "id": 50,
+    "level": "Advanced",
+    "isImportantTopic": false,
+    "topic": "System Design",
+    "question": "Design a real-time construction project task board: multiple users, live updates, about 5,000 concurrent users.",
+    "answer": "A layered design that uses the whole stack:",
+    "answerSteps": [
+      "**Frontend:** React + TypeScript SPA with Kendo UI (Grid, Scheduler, Gantt), React Query, SignalR client; served from S3 + CloudFront.",
+      "**API:** ASP.NET Core (.NET 8) on ECS Fargate behind an ALB; JWT via Cognito/Entra ID; policy-based authorization by project role.",
+      "**Data:** SQL Server on RDS Multi-AZ; EF Core with optimistic concurrency; indexes on `ProjectId`, `Status`.",
+      "**Cache & real time:** ElastiCache Redis for cache-aside and the SignalR backplane; SignalR groups per project.",
+      "**Async work:** notifications, reports and files via SQS workers; files in S3 with pre-signed URLs.",
+      "**Operations:** CI/CD with tests and migrations, IaC (CDK/Terraform), OpenTelemetry, CloudWatch alarms, autoscaling."
+    ],
+    "answerStepsOrdered": true,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Clarify requirements first: users, read/write ratio, latency, offline needs.",
+      "Explain trade-offs (sticky sessions vs WebSockets-only, Redis backplane vs managed service).",
+      "Cover failure modes: Redis down, client reconnects.",
+      "Cover security: least-privilege IAM, input validation, audit logs.",
+      "Reasoning matters more than naming every service."
+    ],
+    "isScenario": true
+  }
+]
