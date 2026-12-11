@@ -44,7 +44,8 @@ def plain(text: str) -> str:
 
 def render(q: dict) -> str:
     level = q["level"]
-    meta = q["topic"] + (" · Scenario" if q["isScenario"] else "")
+    meta = (f'<a href="/knowledge/{q["topicSlug"]}/">{html.escape(q["topic"])}</a>'
+            + (" · Scenario" if q["isScenario"] else ""))
     search = " ".join([q["topic"], level, plain(q["question"]), plain(q["answer"]),
                        *map(plain, q["answerSteps"]), *map(plain, q["keyPoints"])]).lower()
     lines = [
@@ -52,7 +53,7 @@ def render(q: dict) -> str:
         "        <summary>",
         f'          <span class="it-badge level-{level.lower()}">{level}</span>',
         f'          <span class="it-q-title"><span class="it-q-num">Q{q["id"]}.</span> {rich(q["question"])}</span>',
-        f'          <span class="it-q-meta">{html.escape(meta)}</span>',
+        f'          <span class="it-q-meta">{meta}</span>',
         "        </summary>",
         '        <div class="it-answer">',
         '          <h4 class="it-answer-head">Model answer</h4>',

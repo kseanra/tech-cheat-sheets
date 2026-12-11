@@ -1,0 +1,249 @@
+[
+  {
+    "topic": "C# / .NET",
+    "slug": "csharp-dotnet",
+    "title": "C# and .NET 8",
+    "summary": "Types, async/await, LINQ, memory and the modern language features a senior .NET developer is expected to explain.",
+    "intro": "Interviewers use C# questions to check that you understand what the runtime is doing, not just the syntax: where data lives, when work actually runs, and what blocks a thread. These are the points to have ready for C# 12 and .NET 8.",
+    "essentials": [
+      "The CLR compiles IL to native code with the JIT at runtime; .NET 8 also supports Native AOT for faster start-up and smaller memory use, at the cost of reflection-heavy features.",
+      "`struct` for small, immutable values (16 bytes or less is the usual guide); `class` for anything with identity or a longer life. `readonly struct` and `in` parameters avoid defensive copies.",
+      "Nullable reference types (`string?`) are a compile-time check only: they produce warnings, not runtime guarantees, so still validate input at boundaries.",
+      "`IEnumerable<T>` is pull-based and lazy; `yield return` builds an iterator; `IAsyncEnumerable<T>` with `await foreach` streams async results.",
+      "Prefer `List<T>`, `Dictionary<TKey,TValue>` and `HashSet<T>` by default; use `ConcurrentDictionary` or `Channel<T>` for producer/consumer work across threads.",
+      "Exceptions are for exceptional cases: catch specific types, rethrow with `throw;` to keep the stack trace, and never swallow exceptions silently.",
+      "`CancellationToken` is cooperative: pass it to every async call and check it in long loops; ASP.NET Core supplies `HttpContext.RequestAborted`.",
+      "`lock` protects short critical sections on one machine only; use `SemaphoreSlim` to limit async concurrency, and a distributed lock (e.g. Redis) across servers.",
+      "Pattern matching (`is`, `switch` expressions, property and list patterns) replaces long `if`/`else` chains and type casts.",
+      "Generic constraints (`where T : class, new()`) and covariance/contravariance (`out T`, `in T`) explain why `IEnumerable<Derived>` can be used as `IEnumerable<Base>`."
+    ]
+  },
+  {
+    "topic": "ASP.NET Core",
+    "slug": "aspnet-core",
+    "title": "ASP.NET Core",
+    "summary": "The request pipeline, dependency injection, security, configuration and the performance features of building web APIs on .NET 8.",
+    "intro": "ASP.NET Core questions test whether you can design and run a production web API: how a request flows through the pipeline, how services are wired and scoped, how callers are authenticated, and how the app behaves under load.",
+    "essentials": [
+      "`Program.cs` has two phases: register services on `builder.Services`, then build the app and configure middleware in order. Anything registered after `Build()` is too late.",
+      "Model binding reads from route, query, headers and body; `[ApiController]` adds automatic 400 responses for invalid models and infers `[FromBody]` for complex types.",
+      "Validate input with data annotations or FluentValidation, and return `ValidationProblem` so clients get a consistent RFC 7807 error shape.",
+      "Use `IHttpClientFactory` (typed or named clients) for outgoing calls; add timeouts, retries and circuit breakers with `Microsoft.Extensions.Http.Resilience`.",
+      "Health checks (`/health`, `/alive`) feed load balancers and orchestrators; keep liveness cheap and put dependency checks in readiness.",
+      "Structured logging with `ILogger` message templates (`{OrderId}`), plus OpenTelemetry traces and metrics, makes production issues traceable across services.",
+      "CORS is enforced by browsers, not servers: configure named policies with explicit origins and never combine `AllowAnyOrigin` with credentials.",
+      "Version public APIs (URL segment or header) and document them with OpenAPI so clients can generate typed SDKs.",
+      "`IHostedService` / `BackgroundService` run work inside the web process; use a queue (SQS) and a separate worker for heavy or long-running jobs.",
+      "Kestrel is production-ready on its own; behind a load balancer, configure forwarded headers so redirects, HTTPS checks and client IPs are correct."
+    ]
+  },
+  {
+    "topic": "React",
+    "slug": "react",
+    "title": "React",
+    "summary": "Components, hooks, rendering, forms, data fetching and performance in modern React with TypeScript.",
+    "intro": "React interviews focus on how rendering works and how you structure state. Expect to explain when a component re-renders, where each piece of state should live, how you fetch data safely, and how you keep large screens fast.",
+    "essentials": [
+      "A render is a pure calculation from props and state to UI; React then commits only the DOM changes. Side effects belong in event handlers or effects, never in render.",
+      "State updates are batched and asynchronous; use the functional form (`setCount(c => c + 1)`) when the new value depends on the old one.",
+      "Treat state as immutable: copy objects and arrays (`{...obj}`, `[...arr]`, `map`, `filter`) so React can detect changes by reference.",
+      "Derive values during render instead of syncing them into extra state; duplicated state is the most common source of bugs.",
+      "`useRef` holds a mutable value that survives renders without triggering one — DOM nodes, timers, previous values.",
+      "`useReducer` suits state with several related fields or complex transitions; pair it with a discriminated-union action type in TypeScript.",
+      "Code-split routes and heavy components with `React.lazy` and `Suspense` to keep the first bundle small.",
+      "Error boundaries catch render errors in their subtree and show a fallback; they don't catch errors in event handlers or async code.",
+      "Accessibility is part of the job: semantic elements, labelled inputs, keyboard support and visible focus states.",
+      "Test behaviour, not implementation: React Testing Library queries by role and label, and Mock Service Worker fakes the API."
+    ]
+  },
+  {
+    "topic": "TypeScript",
+    "slug": "typescript",
+    "title": "TypeScript",
+    "summary": "The type system features that keep large front-end codebases safe: narrowing, generics, utility types and runtime validation.",
+    "intro": "TypeScript questions check whether you use the type system to prevent bugs rather than to silence the compiler. Be ready to model data precisely, narrow unknown values safely, and explain where static types stop and runtime checks must begin.",
+    "essentials": [
+      "TypeScript is structurally typed: two types are compatible if their shapes match, whatever their names.",
+      "Turn on `strict` mode; it enables `strictNullChecks`, `noImplicitAny` and the other checks that catch most real bugs.",
+      "Narrowing works with `typeof`, `instanceof`, `in`, equality checks, truthiness and user-defined type guards (`value is T`).",
+      "Literal types and `as const` keep exact values (`'GET' | 'POST'`) instead of widening them to `string`.",
+      "`keyof`, indexed access (`T['id']`), mapped types and conditional types let you derive new types from existing ones instead of copying them.",
+      "Prefer `readonly` arrays and properties for data you shouldn't mutate; they make intent clear and catch accidental changes.",
+      "`satisfies` checks a value against a type without widening it, so you keep precise inference and still get validation.",
+      "Avoid `enum` in new code where a union of string literals will do; unions erase completely and work better with modern tooling.",
+      "Types disappear at compile time: validate API responses, form input and `localStorage` data at runtime (e.g. with Zod).",
+      "Use `tsc --noEmit` in CI so type errors fail the build even when a bundler such as Vite or esbuild strips types without checking them."
+    ]
+  },
+  {
+    "topic": "Entity Framework Core",
+    "slug": "ef-core",
+    "title": "Entity Framework Core",
+    "summary": "DbContext, change tracking, query performance, migrations and concurrency in EF Core 8.",
+    "intro": "EF Core questions are really questions about the SQL it generates. Interviewers want to hear that you know when a query runs, how many round trips it makes, and how to keep writes consistent when several users edit the same data.",
+    "essentials": [
+      "Keep a `DbContext` short-lived — one per request or unit of work — and never share it across threads.",
+      "The change tracker records the original values of loaded entities; `SaveChanges` compares them and writes only what changed, in one transaction.",
+      "Project to DTOs with `Select` to fetch only the columns you need; it is usually faster than `Include` and avoids over-fetching.",
+      "`ExecuteUpdate` and `ExecuteDelete` (EF Core 7+) run set-based SQL without loading entities first.",
+      "Configure the model with the Fluent API in `IEntityTypeConfiguration<T>` classes: keys, indexes, lengths, relationships and delete behaviour.",
+      "Global query filters implement soft delete or multi-tenancy; remember they apply to every query unless you call `IgnoreQueryFilters()`.",
+      "Use explicit transactions (`BeginTransactionAsync`) only when several `SaveChanges` calls must succeed or fail together.",
+      "Compiled queries and `DbContext` pooling cut overhead on very hot paths.",
+      "Raw SQL is fine when needed: `FromSql` with interpolated parameters is safe from SQL injection; string concatenation is not.",
+      "Review migrations before applying them: a renamed property can become a drop-and-add that loses data."
+    ]
+  },
+  {
+    "topic": "SQL Server",
+    "slug": "sql-server",
+    "title": "SQL Server",
+    "summary": "Indexes, execution plans, transactions, locking and query tuning for application developers.",
+    "intro": "SQL Server questions check that you can keep a database fast and consistent as data grows. Expect to read an execution plan, choose an index, explain isolation levels and talk through a real slow-query investigation.",
+    "essentials": [
+      "Normalise to remove duplication, then denormalise deliberately (for reporting or read speed) and document why.",
+      "A covering index includes every column a query needs, so SQL Server never goes back to the table; use `INCLUDE` for non-key columns.",
+      "Column order in a composite index matters: put equality filters first, then range filters, then sort columns.",
+      "A predicate is SARGable when it can use an index seek: avoid functions or implicit conversions on indexed columns.",
+      "Statistics drive the optimiser's row estimates; stale statistics cause bad plans, so keep auto-update on and refresh after large loads.",
+      "Always parameterise queries: it prevents SQL injection and lets SQL Server reuse cached plans.",
+      "Use `SET NOCOUNT ON` in stored procedures and avoid `SELECT *` so schema changes don't break callers.",
+      "Window functions (`ROW_NUMBER`, `SUM() OVER`) replace many self-joins and cursors for ranking and running totals.",
+      "Keep transactions short and do no user interaction or network calls inside them.",
+      "Backups are only proven by restores: know the recovery model and test point-in-time restore."
+    ]
+  },
+  {
+    "topic": "Redis",
+    "slug": "redis",
+    "title": "Redis",
+    "summary": "Caching patterns, data structures, expiry and the other jobs Redis does in a .NET system.",
+    "intro": "Redis comes up as the answer to slow reads, shared state across servers and real-time fan-out. Interviewers want to know you can cache safely — with expiry, invalidation and a plan for when Redis is unavailable.",
+    "essentials": [
+      "Redis is an in-memory key-value store with rich types: strings, hashes, lists, sets, sorted sets, streams and pub/sub.",
+      "Cache-aside is the default pattern: read from the cache, fall back to the database on a miss, then populate the cache with a TTL.",
+      "Set a TTL on every cache entry, and add jitter so many keys don't expire at the same moment.",
+      "Prevent a cache stampede with a short lock or single-flight so only one request rebuilds a hot key.",
+      "Invalidate on write (delete the key) rather than updating cached values in place; it avoids race conditions between writers.",
+      "Sorted sets make leaderboards and time-ordered feeds cheap; `INCR` with `EXPIRE` makes simple rate limiters.",
+      "Commands run one at a time on a single thread, so slow commands like `KEYS *` block everyone; use `SCAN`.",
+      "Use one long-lived `ConnectionMultiplexer` per app in StackExchange.Redis; it is thread-safe and designed to be shared.",
+      "Persistence (RDB snapshots, AOF logs) and replication exist, but treat a cache as disposable: the app must work, more slowly, without it.",
+      "On AWS, ElastiCache gives managed Redis with replicas and automatic failover; put it in private subnets."
+    ]
+  },
+  {
+    "topic": "SignalR",
+    "slug": "signalr",
+    "title": "SignalR",
+    "summary": "Real-time messaging with hubs, groups, authentication and scale-out in ASP.NET Core.",
+    "intro": "SignalR questions cover real-time features such as live dashboards, notifications and collaborative editing. Be ready to explain transports, groups, authentication, and what changes when you run more than one server.",
+    "essentials": [
+      "A hub is the server-side endpoint; clients call hub methods and the server calls client methods by name.",
+      "Transports are negotiated automatically: WebSockets, then Server-Sent Events, then long polling.",
+      "Hubs are transient — a new instance per call — so keep no state in hub fields; use a store or groups instead.",
+      "Groups are the main tool for targeting: add a connection to a group per project, room or tenant.",
+      "Use `Clients.User(userId)` to reach every connection of one signed-in user, across tabs and devices.",
+      "Authenticate with the same JWT as the API; for WebSockets the token is passed as `access_token` in the query string.",
+      "Send small messages (IDs or deltas) and let clients fetch details; large payloads slow every connected client.",
+      "Clients should use automatic reconnect and re-sync state after reconnecting, because messages sent while offline are lost.",
+      "More than one server needs a backplane (Redis) or a managed service; a load balancer may also need sticky sessions.",
+      "Send from anywhere in the app with `IHubContext<THub>`, for example after a database save or from a background worker."
+    ]
+  },
+  {
+    "topic": "Kendo UI",
+    "slug": "kendo-ui",
+    "title": "Kendo UI",
+    "summary": "Building data-heavy enterprise screens with Kendo UI and KendoReact components.",
+    "intro": "Kendo UI questions usually centre on the Grid and on large data sets. Interviewers want to see that you let the server do the heavy lifting and that you can theme and extend components without fighting them.",
+    "essentials": [
+      "KendoReact components are native React components; Kendo UI for jQuery wraps widgets around DOM elements. Don't mix the two in one screen.",
+      "The Grid can page, sort, filter and group on the client for small data sets, or on the server for large ones.",
+      "With server operations, the grid sends its state (`skip`, `take`, `sort`, `filter`, `group`) and the API returns one page plus a total count.",
+      "Virtual scrolling renders only the visible rows, so long lists stay smooth without paging.",
+      "Custom cells and editors let you control formatting, validation and inline editing per column.",
+      "Keep grid state (page, sort, filters) in the URL or in a store so users can share links and return to the same view.",
+      "Built-in Excel and PDF export works on the loaded data; for large exports, generate the file on the server.",
+      "Theme with the Kendo SASS themes (Default, Bootstrap, Material, Fluent) and design tokens instead of overriding internal class names.",
+      "Most Kendo components support keyboard navigation and ARIA roles; keep them when you customise.",
+      "Commercial licensing applies: check the licence key setup in CI builds."
+    ]
+  },
+  {
+    "topic": "Webpack",
+    "slug": "webpack",
+    "title": "Webpack",
+    "summary": "Bundling, loaders, plugins, code splitting and caching for front-end builds.",
+    "intro": "Webpack questions test that you understand what happens between your source files and the browser: how modules are resolved and transformed, how bundles are split and cached, and how to diagnose a build that is slow or too big.",
+    "essentials": [
+      "Webpack builds a dependency graph from one or more entry points and emits bundles into the output folder.",
+      "Loaders transform files as they are imported (TypeScript, CSS, images); plugins hook into the whole build (HTML generation, CSS extraction, environment variables).",
+      "`mode: 'production'` enables minification, tree shaking and scope hoisting; `development` favours fast rebuilds and readable output.",
+      "Tree shaking relies on ES modules and `sideEffects: false` in package.json to drop unused exports.",
+      "Dynamic `import()` creates split points; `SplitChunksPlugin` moves shared vendor code into separate cacheable chunks.",
+      "Use `[contenthash]` in file names so browsers cache files until their content actually changes.",
+      "Source maps help debugging: `eval-source-map` in development; `source-map` or `hidden-source-map` in production.",
+      "Analyse bundle size with `webpack-bundle-analyzer` before optimising; one large dependency is often the whole problem.",
+      "`resolve.alias` and `resolve.extensions` must match your TypeScript `paths` settings, or imports work in the editor but fail in the build.",
+      "Vite and other esbuild/Rollup-based tools are now the common default for new projects; Webpack remains common in existing apps and for Module Federation."
+    ]
+  },
+  {
+    "topic": "AWS",
+    "slug": "aws",
+    "title": "AWS",
+    "summary": "Hosting, data, messaging, security and observability for .NET and React apps on AWS.",
+    "intro": "AWS questions are about choosing and wiring managed services sensibly. Interviewers look for secure defaults, a clear reason for each service, and an understanding of cost and failure modes.",
+    "essentials": [
+      "IAM is the foundation: use roles for services, least-privilege policies, and no long-lived access keys in code or config.",
+      "A VPC splits the network into public subnets (load balancers) and private subnets (apps, databases); security groups act as stateful firewalls.",
+      "Compute options: ECS on Fargate for containers, Lambda for event-driven functions, EC2 when you need full control, EKS for Kubernetes.",
+      "Data options: RDS for SQL Server and other relational databases, DynamoDB for key-value access at scale, S3 for files and static sites.",
+      "Messaging: SQS queues decouple producers from consumers; SNS and EventBridge fan events out to many subscribers.",
+      "Front ends: host a React build on S3 behind CloudFront, with HTTPS from ACM certificates and Route 53 for DNS.",
+      "Store secrets in Secrets Manager or Parameter Store and load them at runtime through the task or function role.",
+      "Observability: CloudWatch logs, metrics and alarms, plus X-Ray or OpenTelemetry for tracing across services.",
+      "Design for failure: Multi-AZ databases, health-checked load balancers, autoscaling and idempotent consumers.",
+      "Manage infrastructure as code with CDK, CloudFormation or Terraform, and tag resources to track cost."
+    ]
+  },
+  {
+    "topic": "Data Structures & Algorithms",
+    "slug": "data-structures-algorithms",
+    "title": "Data Structures and Algorithms",
+    "summary": "Big-O, arrays, lists, stacks, queues, hash tables, trees and graphs, with the .NET types that implement them.",
+    "intro": "Even senior interviews include data structures, usually framed as a real problem. Interviewers want you to pick the right structure, state the time and space cost, and explain the trade-off out loud.",
+    "essentials": [
+      "State both time and space complexity, and the best, average and worst cases where they differ.",
+      "Arrays give O(1) index access; dynamic arrays (`List<T>`) give amortised O(1) append because they double their capacity when full.",
+      "Linked lists give O(1) insert and remove at a known node but O(n) search, and are less cache-friendly than arrays.",
+      "Stacks (LIFO) model undo, recursion and parsing; queues (FIFO) model jobs, buffering and breadth-first search.",
+      "Hash tables give average O(1) lookup; they need a good hash function and resize as they fill.",
+      "Binary search trees give O(log n) operations only when balanced; `SortedDictionary` and `SortedSet` use red-black trees.",
+      "Heaps give O(1) peek and O(log n) insert and remove of the minimum; `PriorityQueue<TElement,TPriority>` is a heap.",
+      "Graphs are stored as adjacency lists (sparse) or matrices (dense); BFS finds shortest paths in unweighted graphs, Dijkstra in weighted ones.",
+      "Common techniques: two pointers, sliding window, binary search on sorted data, recursion with memoisation, and dynamic programming.",
+      "Sorting is O(n log n) for comparison sorts; .NET's `Array.Sort` uses introsort, a hybrid of quicksort, heapsort and insertion sort."
+    ]
+  },
+  {
+    "topic": "System Design",
+    "slug": "system-design",
+    "title": "System Design",
+    "summary": "How to structure a system design answer: requirements, components, data, scaling, reliability and trade-offs.",
+    "intro": "System design questions have no single right answer. Interviewers assess how you clarify requirements, structure the design, reason about scale and failure, and explain trade-offs. A clear process matters more than naming services.",
+    "essentials": [
+      "Start with requirements: functional (what it does) and non-functional (users, traffic, latency, availability, consistency, budget).",
+      "Estimate scale roughly — requests per second, data size, read/write ratio — and let the numbers drive the design.",
+      "Draw the high-level components first (client, API, data stores, cache, queues, workers), then go deep on one or two.",
+      "Choose storage by access pattern: relational for transactions and joins, key-value or document for simple high-volume access, blob storage for files.",
+      "Scale reads with caching and read replicas; scale writes with partitioning (sharding) and asynchronous processing.",
+      "Use queues to absorb spikes and decouple services; make consumers idempotent because messages can be delivered more than once.",
+      "Know the trade-off between consistency and availability, and where eventual consistency is acceptable to the business.",
+      "Design for failure: timeouts, retries with backoff, circuit breakers, health checks and graceful degradation.",
+      "Cover security (authentication, authorisation, encryption in transit and at rest) and observability (logs, metrics, traces, alerts).",
+      "Finish by naming the bottlenecks and what you would change at 10× the load."
+    ]
+  }
+]

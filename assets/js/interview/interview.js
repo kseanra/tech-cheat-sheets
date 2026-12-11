@@ -362,7 +362,7 @@
     var map = {};
     scored.forEach(function(q){
       var k = q[key];
-      map[k] = map[k] || {name:k, asked:0, points:0, max:0};
+      map[k] = map[k] || {name:k, slug:key === 'topic' ? q.topicSlug : null, asked:0, points:0, max:0};
       map[k].asked++; map[k].points += state.results[q.id].score; map[k].max += 2;
     });
     var rows = Object.keys(map).map(function(k){ return map[k]; });
@@ -391,7 +391,8 @@
       h += '<table class="it-table"><caption>' + t[0] + '</caption><thead><tr><th scope="col">Area</th><th scope="col">Asked</th><th scope="col">Score</th></tr></thead><tbody>';
       t[1].forEach(function(row){
         var rp = pct(row.points, row.max);
-        h += '<tr><th scope="row">' + esc(row.name) + '</th><td>' + row.asked + '</td><td><div class="it-bar-cell"><div class="it-bar"><div style="width:' + rp + '%"></div></div><span>' + rp + '%</span></div></td></tr>';
+        var name = row.slug ? '<a href="/knowledge/' + esc(row.slug) + '/" title="Study the knowledge points">' + esc(row.name) + '</a>' : esc(row.name);
+        h += '<tr><th scope="row">' + name + '</th><td>' + row.asked + '</td><td><div class="it-bar-cell"><div class="it-bar"><div style="width:' + rp + '%"></div></div><span>' + rp + '%</span></div></td></tr>';
       });
       if (!t[1].length) h += '<tr><td colspan="3" class="muted-inline">Nothing scored yet.</td></tr>';
       h += '</tbody></table>';
@@ -499,6 +500,13 @@
       return (b.important - a.important) || (b.count - a.count) || a.topic.localeCompare(b.topic);
     });
     setupPrefs.topics = topics.filter(function(t){ return t.important; }).map(function(t){ return t.topic; });
+    // /interview/?topic=react preselects one topic (linked from the /knowledge/ pages).
+    var wanted = new URLSearchParams(location.search).get('topic');
+    var match = wanted && data.filter(function(q){ return q.topicSlug === wanted; })[0];
+    if (match){
+      setupPrefs.topics = [match.topic];
+      setupPrefs.count = data.filter(function(q){ return q.topic === match.topic; }).length;
+    }
     renderSetup();
   }).catch(function(err){
     app.innerHTML = '<div class="tool-error visible" role="alert">Could not load the question bank (' + esc(err.message) +
