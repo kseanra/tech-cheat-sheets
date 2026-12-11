@@ -1,0 +1,19 @@
+{
+  "name": "devfixtools",
+  "private": true,
+  "description": "Tooling for the DevFixTools Worker and D1 content database. The static site itself has no build step.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc",
+    "db:migrate:local": "wrangler d1 migrations apply devfix-content --local",
+    "db:migrate:remote": "wrangler d1 migrations apply devfix-content --remote",
+    "db:seed:local": "mkdir -p .wrangler && python3 scripts/json_to_sql.py > .wrangler/seed.sql && wrangler d1 execute devfix-content --local --file .wrangler/seed.sql",
+    "db:seed:remote": "mkdir -p .wrangler && python3 scripts/json_to_sql.py > .wrangler/seed.sql && wrangler d1 execute devfix-content --remote --file .wrangler/seed.sql"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261209.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.173.1"
+  }
+}

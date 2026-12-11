@@ -1,0 +1,18 @@
+# Files Wrangler must not upload as public static assets.
+.git
+.github
+.vscode
+.DS_Store
+.wrangler
+node_modules
+worker
+functions
+migrations
+scripts
+docs
+package.json
+package-lock.json
+tsconfig.json
+wrangler.jsonc
+.assetsignore
+.gitignore

@@ -1,0 +1,22 @@
+// Cloudflare config for www.kaden.co.nz: the static site plus the D1-backed API.
+// After `npx wrangler d1 create devfix-content`, paste its database_id below.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "devfixtools",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "devfix-content",
+      "database_id": "REPLACE_WITH_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": { "enabled": true }
+}
