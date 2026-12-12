@@ -1,0 +1,45 @@
+{
+  "repo": "kseanra/user-manager",
+  "tasks": [
+    {
+      "code": "R-01",
+      "slug": "react-01-user-detail-page",
+      "title": "User detail page",
+      "category": "react",
+      "level": "Intermediate",
+      "minutes": 60,
+      "summary": "Finish the unfinished getUserById service call and build a /users/:id page with loading, not-found and error states.",
+      "status": "published"
+    },
+    {
+      "code": "R-02",
+      "slug": "react-02-search-and-pagination",
+      "title": "Search and pagination on the users table",
+      "category": "react",
+      "level": "Intermediate",
+      "minutes": 60,
+      "summary": "Wire up a debounced, case-insensitive name search and MUI table paging that resets and stays in range.",
+      "status": "published"
+    },
+    {
+      "code": "A-01",
+      "slug": "api-01-get-and-delete-by-id",
+      "title": "Finish GET and DELETE by id",
+      "category": "api",
+      "level": "Intermediate",
+      "minutes": 60,
+      "summary": "Make GET /api/users/{id} answer 404 ProblemDetails and move DELETE to /api/users/{id} with 204 or 404.",
+      "status": "published"
+    },
+    {
+      "code": "A-02",
+      "slug": "api-02-create-update-validation",
+      "title": "Create and update with request models and validation",
+      "category": "api",
+      "level": "Intermediate",
+      "minutes": 60,
+      "summary": "Use request models instead of the entity, validate names, and answer 201 Created and PUT /api/users/{id} correctly.",
+      "status": "published"
+    }
+  ]
+}

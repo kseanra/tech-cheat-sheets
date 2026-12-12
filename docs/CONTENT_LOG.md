@@ -5,6 +5,16 @@ Tool or Guide" task. Newest entries first. Never re-implement anything listed
 as `SHIPPED`; when starting a run, prefer the highest-priority `PLANNED` item
 over searching for a brand-new idea.
 
+## 2026-12-12 — New /interview/practical/ section: Practical Tests
+
+One-hour React and ASP.NET Core Web API coding tasks built on branches of
+github.com/kseanra/user-manager, each with TASK.md, failing tests, and a public
+model answer (ANSWER.md with rubric) on an answer/ branch. Pilot set: R-01 user
+detail page, R-02 search and pagination, A-01 GET/DELETE by id, A-02 create and
+update with validation. Rendered from D1 (table practical_tasks, migration 0003,
+`npm run practical:import:remote`); static fallback at interview/practical/index.html.
+Linked from /interview/, sitemap and site search. See docs/BACKEND.md.
+
 ## 2026-12-11 — New /knowledge/ section: interview knowledge points by topic
 **Status:** SHIPPED
 

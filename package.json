@@ -11,10 +11,13 @@
     "db:seed:local": "node scripts/json-to-sql.mjs && wrangler d1 execute devfix-content --local --file .wrangler/seed.sql",
     "db:seed:remote": "node scripts/json-to-sql.mjs && wrangler d1 execute devfix-content --remote --file .wrangler/seed.sql",
     "practice:import:local": "node scripts/practice-to-sql.mjs && wrangler d1 execute devfix-content --local --file .wrangler/practice.sql",
-    "practice:import:remote": "node scripts/practice-to-sql.mjs && wrangler d1 execute devfix-content --remote --file .wrangler/practice.sql"
+    "practice:import:remote": "node scripts/practice-to-sql.mjs && wrangler d1 execute devfix-content --remote --file .wrangler/practice.sql",
+    "practical:import:local": "node scripts/practical-to-sql.mjs && wrangler d1 execute devfix-content --local --file .wrangler/practical.sql",
+    "practical:import:remote": "node scripts/practical-to-sql.mjs && wrangler d1 execute devfix-content --remote --file .wrangler/practical.sql"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261209.1",
+    "marked": "^18.4.1",
     "typescript": "^7.0.2",
     "wrangler": "^4.173.1"
   }

@@ -934,3 +934,32 @@ kbd{font-family:var(--mono); font-size:10.5px; border:1px solid var(--hairline);
   .kp-card{break-inside:avoid;}
 }
 .kp-grid .g-title{padding-right:92px;}
+
+/* ---------- Practical tests (/interview/practical/) ---------- */
+.pt-grid{grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));}
+.pt-badges{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;}
+.pt-cat-react{color:#61DAFB; border-color:rgba(97,218,251,0.45);}
+.pt-cat-api{color:var(--mint); border-color:rgba(95,217,164,0.45);}
+.pt-how{margin-top:10px;}
+.pt-how ol{margin:0 0 14px; padding-left:20px;}
+.pt-start{margin-bottom:26px;}
+.pt-clone{display:flex; align-items:center; gap:10px; padding-right:14px; border-bottom:1px solid var(--hairline);}
+.pt-clone pre{flex:1; white-space:pre-wrap; word-break:break-all;}
+.pt-timer{display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:14px 18px;}
+.pt-time{font-family:var(--mono); font-size:22px; font-weight:600; min-width:110px; color:var(--amber);}
+.pt-timer.done .pt-time{color:#FF6B6B;}
+.pt-md ol{margin:0 0 14px; padding-left:22px;}
+.pt-md li > ul{margin:6px 0 0;}
+.pt-md a{word-break:break-word;}
+.pt-md table{width:100%; border-collapse:collapse; font-size:13.5px; margin:0 0 18px;}
+.pt-md th{text-align:left; font-family:var(--mono); font-size:11px; color:var(--fog); text-transform:uppercase; letter-spacing:0.08em; padding:9px 12px; border-bottom:1px solid var(--hairline);}
+.pt-md td{padding:9px 12px; border-bottom:1px solid var(--hairline); vertical-align:top;}
+.pt-md pre{background:var(--panel-2); border:1px solid var(--hairline); border-radius:var(--radius); margin:0 0 16px;}
+.pt-md pre code{background:none; padding:0; color:#D3D8E4;}
+.pt-answer{margin-top:30px; border:1px solid var(--hairline); border-radius:var(--radius); background:var(--panel); padding:0 18px;}
+.pt-answer > summary{cursor:pointer; font-family:var(--mono); font-size:14px; color:var(--amber); padding:14px 0;}
+.pt-answer[open] > summary{border-bottom:1px solid var(--hairline); margin-bottom:16px;}
+.pt-links{margin-bottom:14px;}
+.it-practical-callout{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding:14px 18px; margin:0 0 24px;}
+.it-practical-callout p{margin:0; color:var(--fog); font-size:13.5px;}
+.it-practical-callout b{color:var(--paper);}
