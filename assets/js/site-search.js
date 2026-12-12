@@ -23,6 +23,7 @@ window.SITE_INDEX = [
   {title:'Docker Guide',          url:'/guides/docker/', category:'guide', keywords:'docker cli container image run build'},
 
   {title:'Technical Interview Practice', url:'/interview/', category:'interview', popular:true, keywords:'interview technical test practice questions model answers senior developer c# .net asp.net core react typescript ef core sql server redis signalr aws mock interview'},
+  {title:'Practical Tests: React and ASP.NET Core Web API', url:'/interview/practical/', category:'interview', keywords:'practical test coding task take-home one hour react typescript asp.net core web api endpoint branch model answer intermediate senior'},
   {title:'Interview Knowledge Points', url:'/knowledge/', category:'knowledge', keywords:'interview knowledge points key concepts study checklist topics'},
   {title:'C# and .NET 8 knowledge points', url:'/knowledge/csharp-dotnet/', category:'knowledge', keywords:'c# / .net c# and .net 8 interview knowledge points key concepts'},
   {title:'ASP.NET Core knowledge points', url:'/knowledge/aspnet-core/', category:'knowledge', keywords:'asp.net core asp.net core interview knowledge points key concepts'},

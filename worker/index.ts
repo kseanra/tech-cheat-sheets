@@ -2,7 +2,7 @@
  * Worker entry for www.kaden.co.nz (Worker "tech-doc" with static assets).
  *
  *   /api/*            JSON API over D1 (worker/api.ts)
- *   /interview/*      server-rendered from D1 (worker/interview.ts)
+ *   /interview/*      server-rendered from D1 (worker/interview.ts, worker/practical.ts)
  *   /knowledge/*      server-rendered from D1 (worker/knowledge.ts)
  *   /sitemap.xml      static sitemap + question pages from D1
  *   everything else   static files, unchanged
@@ -14,6 +14,7 @@ import { handleApi, type Env } from './api';
 import { NotFound, htmlResponse, page } from './html';
 import { bankPage, questionPage } from './interview';
 import { knowledgeIndex, topicPage } from './knowledge';
+import { practicalIndex, practicalTaskPage } from './practical';
 import { sitemap } from './sitemap';
 
 type WorkerEnv = Env & { ASSETS: Fetcher };
@@ -30,6 +31,9 @@ function route(env: WorkerEnv, url: URL): (() => Promise<Response>) | null {
   }
   const question = p.match(/^\/interview\/q\/([a-z0-9-]+)\/?$/);
   if (question) return () => questionPage(env.DB, url, question[1]);
+  if (p === '/interview/practical/') return () => practicalIndex(env.DB, url);
+  const task = p.match(/^\/interview\/practical\/([a-z0-9-]+)\/?$/);
+  if (task) return () => practicalTaskPage(env.DB, task[1]);
   if (p === '/knowledge/') return () => knowledgeIndex(env.DB);
   const topic = p.match(/^\/knowledge\/([a-z0-9-]+)\/$/);
   if (topic) return () => topicPage(env.DB, topic[1]);

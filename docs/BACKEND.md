@@ -9,6 +9,7 @@ Interview questions and knowledge topics are stored in a Cloudflare D1 database.
 | `/interview/` | Runner + page 1 of the bank (20 a page). `?topic=<slug>&level=<Level>&q=<text>` filters; filtered views are `noindex`. |
 | `/interview/page/N/` | Later bank pages, canonical to themselves |
 | `/interview/q/<slug>/` | One question per page. `/interview/q/<id>/` redirects here, and old `/interview/#q12` links are redirected by `interview.js`. |
+| `/interview/practical/`, `/interview/practical/<slug>/` | Practical tests (below). Filters: `?category=` (react or api) and `?level=` (Intermediate or Senior), both `noindex` |
 | `/knowledge/`, `/knowledge/<slug>/` | Topic index and topic pages (not paginated; the largest topic has 9 questions) |
 | `/sitemap.xml` | The static `sitemap.xml` plus every question page and bank page |
 | `/api/v1/*` | JSON API, below |
@@ -86,3 +87,23 @@ npm run dev                               # http://localhost:8787/api/v1/topics
 ## After editing content
 
 Edit the JSON, run the two existing build scripts as before (they keep the static fallback current), then `npm run db:seed:remote`. The seed is idempotent: it upserts every row from the JSON and never deletes anything.
+
+## Practical tests
+
+One-hour coding tasks on branches of [kseanra/user-manager](https://github.com/kseanra/user-manager). Everything is public for now, model answers included.
+
+| Branch | Holds |
+| --- | --- |
+| `practical/base` | `main` plus an xUnit API test project, a Jest setup that works with React Router 7 and axios, and `PRACTICAL.md` |
+| `practical/<slug>` | One task: `TASK.md`, the starter changes and failing tests. Cut from `practical/base` |
+| `answer/<slug>` | The model answer on top of the task branch: the solution, `ANSWER.md` (decisions, common mistakes, rubric) and extra edge-case tests |
+
+To add or change a task:
+
+1. Push the `practical/<slug>` and `answer/<slug>` branches to user-manager.
+2. Add or edit the task in `assets/data/practical-tasks.json` (`"status": "draft"` hides one).
+3. Run `npm run practical:import:remote`. It reads `TASK.md` and `ANSWER.md` from GitHub, renders them to HTML, and upserts the `practical_tasks` table (migration `0003`). Nothing is deleted.
+4. Update the static fallback `interview/practical/index.html` if the task list changed. It is served only when D1 is down.
+
+The task page shows the requirement, a copy button for the `git clone -b` command, a 60-minute timer kept in the browser, and the model answer collapsed under "Show the model answer", with links to the answer branch and its diff.
+
