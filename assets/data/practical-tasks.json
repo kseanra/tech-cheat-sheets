@@ -40,6 +40,46 @@
       "minutes": 60,
       "summary": "Use request models instead of the entity, validate names, and answer 201 Created and PUT /api/users/{id} correctly.",
       "status": "published"
+    },
+    {
+      "code": "R-03",
+      "slug": "react-03-optimistic-delete-and-rename",
+      "title": "Optimistic delete and rename with rollback",
+      "category": "react",
+      "level": "Senior",
+      "minutes": 60,
+      "summary": "Make Delete and Edit on the Users page instant, and roll back only the change that failed, in its old place, with a clear error.",
+      "status": "published"
+    },
+    {
+      "code": "R-04",
+      "slug": "react-04-accessible-user-form-validation",
+      "title": "Accessible user form with validation and server errors",
+      "category": "react",
+      "level": "Senior",
+      "minutes": 60,
+      "summary": "Rebuild the Add/Edit dialog with trimmed, unique-name validation, accessible errors and focus, a guarded saving state and server 400 messages.",
+      "status": "published"
+    },
+    {
+      "code": "A-03",
+      "slug": "api-03-cursor-pagination-filter-sort",
+      "title": "Cursor pagination, filtering and sorting",
+      "category": "api",
+      "level": "Senior",
+      "minutes": 60,
+      "summary": "Add GET /api/users/page with keyset cursor paging, a name filter and sorting that never skips or repeats users when the list changes.",
+      "status": "published"
+    },
+    {
+      "code": "A-04",
+      "slug": "api-04-etag-optimistic-concurrency",
+      "title": "Optimistic concurrency with ETags and If-Match",
+      "category": "api",
+      "level": "Senior",
+      "minutes": 60,
+      "summary": "Send ETags from GET /api/users/{id} and add an If-Match PUT that answers 428, 412 or 200 with an atomic version check.",
+      "status": "published"
     }
   ]
 }
