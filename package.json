@@ -1,7 +1,7 @@
 {
   "name": "devfixtools",
   "private": true,
-  "description": "Tooling for the DevFixTools Worker and D1 content database. The static site itself has no build step.",
+  "description": "Tooling for the Kaden's DevPrep Hub Worker and D1 content database. The static site itself has no build step.",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",

@@ -139,7 +139,7 @@ export async function bankPage(db: D1Database, assets: Fetcher, url: URL, pageNo
   if (filtered) head += '\n<meta name="robots" content="noindex, follow">';
   html = html.replace(/<link rel="canonical"[^>]*>/, head);
   if (pageNo > 1) {
-    html = html.replace(/<title>([^<]*)<\/title>/, (_m, t: string) => `<title>${t.replace(/ \| DevFixTools$/, '')} — Page ${pageNo} | DevFixTools</title>`);
+    html = html.replace(/<title>([^<]*)<\/title>/, (_m, t: string) => `<title>${t.replace(/ \| Kaden's DevPrep Hub$/, '')} — Page ${pageNo} | Kaden's DevPrep Hub</title>`);
   }
   return htmlResponse(html);
 }
@@ -184,7 +184,7 @@ ${answerBlock(q, 'h2')}
   </main>`;
 
   return htmlResponse(page({
-    title: `${clip(plain(q.question), 90)} — ${q.topic} Interview Question | DevFixTools`,
+    title: `${clip(plain(q.question), 90)} — ${q.topic} Interview Question | Kaden's DevPrep Hub`,
     description: clip(`${q.level} ${q.topic} interview question with a model answer: ${plain(q.answer)}`),
     canonical: `/interview/q/${q.slug}/`,
     shellClass: 'shell no-sidebar',

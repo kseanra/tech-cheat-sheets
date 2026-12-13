@@ -5,10 +5,12 @@
      crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DevFixTools — Free Developer Tools, Error Solutions &amp; Guides</title>
-<meta name="description" content="Free, client-side developer tools (JSON formatter, Base64, JWT decoder, UUID generator...), error troubleshooting guides, and practical programming references. No login, no tracking.">
+<title>Kaden's DevPrep Hub — Developer Interview Practice &amp; Knowledge Points</title>
+<meta name="description" content="Prepare for senior developer interviews: practise C#/.NET, ASP.NET Core, React and TypeScript questions with model answers, study key knowledge points by topic, and try hands-on practical tests.">
 <link rel="canonical" href="https://www.kaden.co.nz/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B0E14'/%3E%3Ctext x='50' y='66' font-size='46' font-family='monospace' font-weight='700' fill='%23F2A65A' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/main.css">
@@ -18,143 +20,89 @@
 <div id="site-header"></div>
 
 <div class="shell no-sidebar">
-  <main class="wide">
-    <div class="hero">
-      <h1>Developer tools, error <span>solutions</span>, and practical guides.</h1>
-      <p>DevFixTools is a free collection of client-side utilities, copy-pasteable fixes for common error messages, and no-nonsense reference guides. Every tool runs entirely in your browser — there's no login, no server round-trip, and nothing you paste in is ever tracked or stored.</p>
-    </div>
-
-    <div class="section-block">
-      <div class="section-block-head">
-        <h2>Popular tools</h2>
-        <a href="/tools/">see all →</a>
-      </div>
-      <div class="grid">
-        <a class="grid-card" href="/tools/json-formatter/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">JSON Formatter</div>
-          <div class="g-desc">Format, minify and validate JSON with precise error locations.</div>
-        </a>
-        <a class="grid-card" href="/tools/base64-encoder/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">Base64 Encoder</div>
-          <div class="g-desc">UTF-8 safe text to Base64, and back again.</div>
-        </a>
-        <a class="grid-card" href="/tools/base64-decoder/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">Base64 Decoder</div>
-          <div class="g-desc">Decode Base64 strings back to readable text.</div>
-        </a>
-        <a class="grid-card" href="/tools/url-encoder/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">URL Encoder</div>
-          <div class="g-desc">Percent-encode strings and query parameters.</div>
-        </a>
-        <a class="grid-card" href="/tools/url-decoder/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">URL Decoder</div>
-          <div class="g-desc">Decode percent-encoded URLs and query strings.</div>
-        </a>
-        <a class="grid-card" href="/tools/jwt-decoder/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">JWT Decoder</div>
-          <div class="g-desc">Inspect a JWT's header and payload claims. No signature check, no network call.</div>
-        </a>
-        <a class="grid-card" href="/tools/uuid-generator/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">UUID Generator</div>
-          <div class="g-desc">Generate v4 UUIDs in bulk, with or without hyphens.</div>
-        </a>
-        <a class="grid-card" href="/tools/timestamp-converter/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">Timestamp Converter</div>
-          <div class="g-desc">Unix timestamp ⇄ human-readable date, both directions.</div>
-        </a>
-        <a class="grid-card" href="/tools/regex-tester/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">Regex Tester</div>
-          <div class="g-desc">Test a regex against sample text with live match highlighting and capture groups.</div>
-        </a>
+  <main class="wide home">
+    <div class="hero home-hero">
+      <div class="eyebrow">// Kaden's DevPrep Hub</div>
+      <h1>Prepare for your next <span>developer interview</span>.</h1>
+      <p>Practise real senior developer interview questions with model answers, learn the key points interviewers listen for, and prove it with hands-on practical tests. C#/.NET, ASP.NET Core, React, TypeScript, SQL and more. No login, and your progress stays in your browser.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="/interview/">Start interview practice →</a>
+        <a class="btn" href="/knowledge/">Browse knowledge points</a>
       </div>
     </div>
 
+    <div class="feature-grid">
+      <a class="feature-card" href="/interview/">
+        <div class="f-kicker">interview</div>
+        <h2>Technical interview practice</h2>
+        <p>Run a scored mock interview, or browse the question bank by topic and level. Each question has a model answer and the key points to cover.</p>
+        <ul class="f-list">
+          <li>Beginner to advanced questions</li>
+          <li>Mock interview mode with scoring</li>
+          <li>Searchable, filterable question bank</li>
+        </ul>
+        <span class="f-cta">Start practising →</span>
+      </a>
+      <a class="feature-card" href="/knowledge/">
+        <div class="f-kicker">knowledge</div>
+        <h2>Knowledge points by topic</h2>
+        <p>The concepts interviewers expect you to explain without notes, one page per topic, with a tick-off checklist to track what you know.</p>
+        <ul class="f-list">
+          <li>Essentials first, then deeper points</li>
+          <li>Progress saved in your browser</li>
+          <li>Linked to the matching questions</li>
+        </ul>
+        <span class="f-cta">Start studying →</span>
+      </a>
+    </div>
+
+    <a class="practical-strip" href="/interview/practical/">
+      <span class="f-kicker">practical tests</span>
+      <span class="p-text"><b>One-hour coding tasks</b> on a real React and ASP.NET Core Web API app, each with tests and a model answer.</span>
+      <span class="f-cta">Open practical tests →</span>
+    </a>
+
     <div class="section-block">
       <div class="section-block-head">
-        <h2>Guides</h2>
-        <a href="/guides/">see all →</a>
+        <h2>Study by topic</h2>
+        <a href="/knowledge/">all topics →</a>
       </div>
-      <div class="grid">
-        <a class="grid-card" href="/guides/css/">
-          <div class="g-title">CSS</div>
-          <div class="g-desc">Flexbox, grid, custom properties and other everyday CSS patterns. 5 cards</div>
-        </a>
-        <a class="grid-card" href="/guides/javascript/">
-          <div class="g-title">JavaScript</div>
-          <div class="g-desc">Array methods, optional chaining, async/await and fetch. 3 cards</div>
-        </a>
-        <a class="grid-card" href="/guides/python/">
-          <div class="g-title">Python</div>
-          <div class="g-desc">Comprehensions, f-strings, and context managers. 3 cards</div>
-        </a>
-        <a class="grid-card" href="/guides/cli/">
-          <div class="g-title">CLI &amp; Git</div>
-          <div class="g-desc">Git, bash, SSH and GPG commands you keep forgetting. 4 cards</div>
-        </a>
-        <a class="grid-card" href="/guides/api/">
-          <div class="g-title">API Reference</div>
-          <div class="g-desc">HTTP status codes and REST verbs at a glance. 2 cards</div>
-        </a>
-        <a class="grid-card" href="/guides/markdown/">
-          <div class="g-title">Markdown</div>
-          <div class="g-desc">Headers, links, tables and syntax reference. 4 cards</div>
-        </a>
-        <a class="grid-card" href="/guides/docker/">
-          <div class="g-title">Docker</div>
-          <div class="g-desc">Core Docker CLI commands for images and containers. 4 cards</div>
-        </a>
+      <div class="topic-chips">
+        <a class="topic-chip core" href="/knowledge/csharp-dotnet/">C# and .NET 8</a>
+        <a class="topic-chip core" href="/knowledge/aspnet-core/">ASP.NET Core</a>
+        <a class="topic-chip core" href="/knowledge/react/">React</a>
+        <a class="topic-chip core" href="/knowledge/typescript/">TypeScript</a>
+        <a class="topic-chip" href="/knowledge/ef-core/">Entity Framework Core</a>
+        <a class="topic-chip" href="/knowledge/sql-server/">SQL Server</a>
+        <a class="topic-chip" href="/knowledge/redis/">Redis</a>
+        <a class="topic-chip" href="/knowledge/signalr/">SignalR</a>
+        <a class="topic-chip" href="/knowledge/kendo-ui/">Kendo UI</a>
+        <a class="topic-chip" href="/knowledge/webpack/">Webpack</a>
+        <a class="topic-chip" href="/knowledge/aws/">AWS</a>
+        <a class="topic-chip" href="/knowledge/data-structures-algorithms/">Data Structures and Algorithms</a>
+        <a class="topic-chip" href="/knowledge/system-design/">System Design</a>
       </div>
     </div>
 
     <div class="section-block">
       <div class="section-block-head">
-        <h2>Interview prep</h2>
-        <a href="/interview/">start →</a>
+        <h2>How to prepare</h2>
       </div>
-      <div class="grid">
-        <a class="grid-card" href="/interview/">
-          <span class="g-badge live">new</span>
-          <div class="g-title">Technical Interview Practice</div>
-          <div class="g-desc">50 senior developer questions — C#/.NET, ASP.NET Core, React, TypeScript, SQL, AWS — with model answers, key points and a scored mock-interview mode.</div>
-        </a>
-        <a class="grid-card" href="/knowledge/">
-          <span class="g-badge live">new</span>
-          <div class="g-title">Knowledge Points by Topic</div>
-          <div class="g-desc">The key concepts interviewers listen for, one page per topic, with a tick-off checklist to track what you know.</div>
-        </a>
-      </div>
+      <ol class="prep-steps">
+        <li><b>Learn the concepts.</b> Work through the <a href="/knowledge/">knowledge points</a> for your stack, starting with the core topics, and tick off what you can explain.</li>
+        <li><b>Practise answering.</b> Run a <a href="/interview/">mock interview</a> on one topic at a time, say your answer out loud, then compare it with the model answer.</li>
+        <li><b>Prove it in code.</b> Finish with a <a href="/interview/practical/">practical test</a> under a one-hour time limit.</li>
+      </ol>
     </div>
 
-    <div class="section-block">
+    <div class="section-block secondary-block">
       <div class="section-block-head">
-        <h2>Fix an error</h2>
-        <a href="/errors/">see all →</a>
+        <h2>More developer resources</h2>
       </div>
-      <div class="grid">
-        <a class="grid-card" href="/errors/docker/container-name-in-use/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">Docker: container name already in use</div>
-          <div class="g-desc">The container name "/x" is already in use — how to remove, rename, or reuse it.</div>
-        </a>
-        <a class="grid-card" href="/errors/git/fatal-not-a-git-repository/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">Git: fatal: not a git repository</div>
-          <div class="g-desc">Why git can't find a repo here, and how to fix or recover it.</div>
-        </a>
-        <a class="grid-card" href="/errors/mysql/access-denied-for-user/">
-          <span class="g-badge live">live</span>
-          <div class="g-title">MySQL: Access denied for user</div>
-          <div class="g-desc">Why the same password can work and fail depending on host — and how to fix it.</div>
-        </a>
+      <div class="secondary-links">
+        <a href="/tools/"><b>Tools</b><span>JSON formatter, JWT and Base64 decoders, regex tester and more, all in your browser.</span></a>
+        <a href="/guides/"><b>Guides</b><span>Cheat sheets for CSS, JavaScript, Python, Git, Docker and HTTP APIs.</span></a>
+        <a href="/errors/"><b>Error fixes</b><span>Copy-pasteable fixes for common Docker, Git, Node, .NET and database errors.</span></a>
       </div>
     </div>
   </main>

@@ -158,7 +158,7 @@ ${questionPager}${pager}
   </main>`;
 
   return htmlResponse(page({
-    title: `${t.title} Interview Knowledge Points — ${t.pointCount} Key Concepts${pageNo > 1 ? ` — Page ${pageNo}` : ''} | DevFixTools`,
+    title: `${t.title} Interview Knowledge Points — ${t.pointCount} Key Concepts${pageNo > 1 ? ` — Page ${pageNo}` : ''} | Kaden's DevPrep Hub`,
     description: `${t.title} knowledge points for technical interviews${pageNo > 1 ? ` (page ${pageNo} of ${pages})` : ''}: ${t.pointCount} key concepts with model answers. ${t.summary}`,
     canonical: topicPath(t.slug, pageNo),
     shellClass: 'shell',
@@ -198,7 +198,7 @@ ${cards.join('\n')}
   </main>`;
 
   return htmlResponse(page({
-    title: 'Technical Interview Knowledge Points by Topic — C#, .NET, React, TypeScript | DevFixTools',
+    title: "Technical Interview Knowledge Points by Topic — C#, .NET, React, TypeScript | Kaden's DevPrep Hub",
     description: `${total} technical interview knowledge points across ${topics.length} topics: C# / .NET 8, ASP.NET Core, React, ` +
       'TypeScript, EF Core, SQL Server, Redis, SignalR, AWS, data structures and system design.',
     canonical: '/knowledge/',
