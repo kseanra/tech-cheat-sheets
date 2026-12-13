@@ -85,7 +85,7 @@ ${cards || '      <p class="it-muted">No tasks match.</p>'}
 
   const filtered = Boolean(f.category || f.level);
   return htmlResponse(page({
-    title: 'Practical Tests: React and ASP.NET Core Web API Coding Tasks | DevFixTools',
+    title: "Practical Tests: React and ASP.NET Core Web API Coding Tasks | Kaden's DevPrep Hub",
     description: 'One-hour practical coding tests for intermediate and senior developers: React TypeScript pages and ASP.NET Core Web API endpoints, each with a requirement, tests and a model answer.',
     canonical: '/interview/practical/',
     shellClass: 'shell no-sidebar',
@@ -147,7 +147,7 @@ ${answer}
   </main>`;
 
   return htmlResponse(page({
-    title: `${t.code} ${t.title} — ${CATEGORY_LABEL[t.category] ?? t.category} Practical Test | DevFixTools`,
+    title: `${t.code} ${t.title} — ${CATEGORY_LABEL[t.category] ?? t.category} Practical Test | Kaden's DevPrep Hub`,
     description: clip(`${t.level} ${CATEGORY_LABEL[t.category] ?? t.category} practical test (${t.minutes} minutes): ${t.summary}`),
     canonical: `/interview/practical/${t.slug}/`,
     shellClass: 'shell no-sidebar',

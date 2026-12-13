@@ -12,13 +12,11 @@
   document.head.appendChild(adsLoader);
 
   var SECTIONS = [
-    {label:'tools',  href:'/tools/'},
-    {label:'guides', href:'/guides/'},
-    {label:'errors', href:'/errors/'},
     {label:'interview', href:'/interview/'},
     {label:'knowledge', href:'/knowledge/'},
-    {label:'blog',   href:'/blog/'},
-    {label:'about',  href:'/about/'}
+    {label:'tools',     href:'/tools/'},
+    {label:'guides',    href:'/guides/'},
+    {label:'errors',    href:'/errors/'}
   ];
 
   function isActive(path, href){
@@ -36,11 +34,11 @@
     return (
       '<div class="titlebar">' +
         '<div class="dots"><span></span><span></span><span></span></div>' +
-        '<a class="filename" href="/"><b>DevFixTools</b></a>' +
+        '<a class="filename" href="/"><b>Kaden\'s DevPrep Hub</b></a>' +
         '<nav class="primary-nav">' + navHtml + '</nav>' +
         '<div class="grepbar">' +
           '<span class="prompt">grep -i</span>' +
-          '<input type="text" id="siteSearch" placeholder="json, jwt, base64, git rebase…" autocomplete="off">' +
+          '<input type="text" id="siteSearch" placeholder="useEffect, async/await, jwt…" autocomplete="off">' +
           '<span class="cursor"></span>' +
           '<div class="search-results hidden" id="siteSearchResults"></div>' +
         '</div>' +
@@ -51,9 +49,8 @@
   function buildFooter(){
     return (
       '<footer class="site-footer">' +
-        '<span>DevFixTools &mdash; free, client-side developer tools &amp; troubleshooting guides</span>' +
+        '<span>Kaden\'s DevPrep Hub &mdash; interview practice &amp; knowledge points for developers</span>' +
         '<span class="foot-links">' +
-          '<a href="/about/">about</a>' +
           '<a href="/contact/">contact</a>' +
           '<a href="/privacy/">privacy</a>' +
           '<a href="/terms/">terms</a>' +
@@ -79,7 +76,13 @@
     var currentMatches = [];
     // Suggestions shown when the search box is focused but still empty, so a
     // developer sees useful shortcuts immediately instead of a blank dropdown.
-    var POPULAR = window.SITE_INDEX.filter(function(item){ return item.popular; }).slice(0, 6);
+    // Interview prep comes first, then the most-used tools.
+    var FIRST = {interview:0, knowledge:1};
+    var POPULAR = window.SITE_INDEX.filter(function(item){ return item.popular; })
+      .map(function(item, i){ return {item:item, rank:(item.category in FIRST ? FIRST[item.category] : 2), i:i}; })
+      .sort(function(a, b){ return a.rank - b.rank || a.i - b.i; })
+      .map(function(x){ return x.item; })
+      .slice(0, 6);
 
     function renderMatches(matches, label, emptyMessage){
       currentMatches = matches;

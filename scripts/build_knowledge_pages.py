@@ -226,7 +226,7 @@ def topic_page(index: int, t: dict) -> str:
   </main>"""
 
     return page(
-        title=f"{t['title']} Interview Knowledge Points — {total} Key Concepts | DevFixTools",
+        title=f"{t['title']} Interview Knowledge Points — {total} Key Concepts | Kaden's DevPrep Hub",
         description=f"{t['title']} knowledge points for technical interviews: {total} key concepts with model answers. {t['summary']}",
         canonical=f"/knowledge/{t['slug']}/",
         shell_class="shell",
@@ -269,7 +269,7 @@ def index_page() -> str:
   </main>"""
 
     return page(
-        title="Technical Interview Knowledge Points by Topic — C#, .NET, React, TypeScript | DevFixTools",
+        title="Technical Interview Knowledge Points by Topic — C#, .NET, React, TypeScript | Kaden's DevPrep Hub",
         description=(f"{total} technical interview knowledge points across {len(TOPICS)} topics: C# / .NET 8, ASP.NET Core, React, "
                      "TypeScript, EF Core, SQL Server, Redis, SignalR, AWS, data structures and system design."),
         canonical="/knowledge/",

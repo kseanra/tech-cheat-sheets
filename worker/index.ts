@@ -49,7 +49,7 @@ function route(env: WorkerEnv, url: URL): (() => Promise<Response>) | null {
 
 function notFound(): Response {
   return htmlResponse(page({
-    title: 'Page not found | DevFixTools',
+    title: "Page not found | Kaden's DevPrep Hub",
     description: 'This page does not exist.',
     canonical: '/',
     shellClass: 'shell no-sidebar',
