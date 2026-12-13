@@ -33,7 +33,7 @@
 
     return (
       '<div class="titlebar">' +
-        '<a class="filename" href="/"><img class="logo-mark" src="/assets/img/logo-mark.svg" width="26" height="26" alt=""><b><span class="brand-k">Kaden\'s</span> DevPrep Hub</b></a>' +
+        '<a class="filename" href="/"><img class="logo-mark" src="/assets/img/logo-mark.svg" width="39" height="39" alt=""><b><span class="brand-k">Kaden\'s</span> DevPrep Hub</b></a>' +
         '<nav class="primary-nav">' + navHtml + '</nav>' +
         '<div class="grepbar">' +
           '<span class="prompt">grep -i</span>' +
