@@ -1,6 +1,7 @@
-/** /sitemap.xml: the static sitemap plus every question page and bank page from D1. */
+/** /sitemap.xml: the static sitemap plus every question page, bank page and later topic page from D1. */
 import { BANK_PAGE_SIZE } from './interview';
 import { SITE, esc } from './html';
+import { TOPIC_PAGE_SIZE, topicPath } from './knowledge';
 import { practicalSitemapUrls } from './practical';
 
 export async function sitemap(db: D1Database, assets: Fetcher, url: URL): Promise<Response> {
@@ -11,10 +12,17 @@ export async function sitemap(db: D1Database, assets: Fetcher, url: URL): Promis
     .prepare("SELECT slug, substr(updated_at, 1, 10) AS day FROM questions WHERE status = 'published' ORDER BY id")
     .all<{ slug: string; day: string }>();
   const pages = Math.ceil(results.length / BANK_PAGE_SIZE);
+  const topicCounts = await db
+    .prepare("SELECT topic_slug AS slug, COUNT(*) AS n FROM questions WHERE status = 'published' GROUP BY topic_slug ORDER BY topic_slug")
+    .all<{ slug: string; n: number }>();
+  const topicPages = topicCounts.results.flatMap((t) =>
+    Array.from({ length: Math.max(0, Math.ceil(t.n / TOPIC_PAGE_SIZE) - 1) }, (_, i) =>
+      `  <url><loc>${SITE}${esc(topicPath(t.slug, i + 2))}</loc></url>`));
   // Practical tests are optional here: before migration 0003 runs, the sitemap still works.
   const practical = await practicalSitemapUrls(db).catch(() => [] as string[]);
   const extra = [
     ...Array.from({ length: Math.max(0, pages - 1) }, (_, i) => `  <url><loc>${SITE}/interview/page/${i + 2}/</loc></url>`),
+    ...topicPages,
     ...results.map((r) => `  <url><loc>${SITE}/interview/q/${esc(r.slug)}/</loc><lastmod>${r.day}</lastmod></url>`),
     ...practical,
   ].join('\n');

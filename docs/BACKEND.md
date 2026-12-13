@@ -6,12 +6,12 @@ Interview questions and knowledge topics are stored in a Cloudflare D1 database.
 
 | Path | Served by |
 | --- | --- |
-| `/interview/` | Runner + page 1 of the bank (20 a page). `?topic=<slug>&level=<Level>&q=<text>` filters; filtered views are `noindex`. |
+| `/interview/` | Runner + page 1 of the bank (10 a page, numbered pager). `?topic=<slug>&level=<Level>&q=<text>` filters; filtered views are `noindex`. |
 | `/interview/page/N/` | Later bank pages, canonical to themselves |
 | `/interview/q/<slug>/` | One question per page. `/interview/q/<id>/` redirects here, and old `/interview/#q12` links are redirected by `interview.js`. |
 | `/interview/practical/`, `/interview/practical/<slug>/` | Practical tests (below). Filters: `?category=` (react or api) and `?level=` (Intermediate or Senior), both `noindex` |
-| `/knowledge/`, `/knowledge/<slug>/` | Topic index and topic pages (not paginated; the largest topic has 9 questions) |
-| `/sitemap.xml` | The static `sitemap.xml` plus every question page and bank page |
+| `/knowledge/`, `/knowledge/<slug>/`, `/knowledge/<slug>/page/N/` | Topic index and topic pages, 10 questions per page (beginner → advanced; essentials on page 1) |
+| `/sitemap.xml` | The static `sitemap.xml` plus every question page, bank page and later topic page |
 | `/api/v1/*` | JSON API, below |
 | everything else | Static files |
 

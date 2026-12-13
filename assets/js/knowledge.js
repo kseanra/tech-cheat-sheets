@@ -46,6 +46,22 @@
   var empty = document.getElementById('kpEmpty');
   var hideKnown = false;
 
+  // Paginated topic pages only hold some of the topic's checkboxes, so topic-wide progress
+  // counts stored ticks for every key in the topic (essentials + all its questions).
+  var qids = (main.getAttribute('data-qids') || '').split(',').filter(Boolean);
+  var topicTotal = Number(main.getAttribute('data-total')) || boxes.length;
+  function inTopic(key){
+    if (key.indexOf(slug + ':e') === 0) return true;
+    var m = /^q(\d+):/.exec(key);
+    return !!m && qids.indexOf(m[1]) !== -1;
+  }
+  function topicKnown(){
+    if (!qids.length) return null;
+    var n = 0;
+    for (var key in store.known) if (store.known[key] && inTopic(key)) n++;
+    return n;
+  }
+
   boxes.forEach(function(cb){
     cb.checked = !!store.known[cb.getAttribute('data-kp')];
     cb.closest('.kp-item').classList.toggle('is-known', cb.checked);
@@ -70,8 +86,10 @@
         badge.classList.toggle('is-done', k === items.length);
       }
     });
-    knownLabel.textContent = known ? known + ' of ' + boxes.length + ' known' : '';
-    store.topics[slug] = {known: known, total: boxes.length};
+    var all = topicKnown();
+    if (all === null) all = known; else topicTotal = Math.max(topicTotal, all);
+    knownLabel.textContent = all ? all + ' of ' + topicTotal + ' known' : '';
+    store.topics[slug] = {known: all, total: topicTotal};
     save(store);
     filter();
   }
@@ -121,6 +139,8 @@
     clearTimeout(resetTimer);
     resetArmed = false;
     resetBtn.textContent = 'Reset ticks';
+    // Clears the whole topic, including ticks on its other pages.
+    Object.keys(store.known).forEach(function(key){ if (inTopic(key)) delete store.known[key]; });
     boxes.forEach(function(cb){
       cb.checked = false;
       delete store.known[cb.getAttribute('data-kp')];

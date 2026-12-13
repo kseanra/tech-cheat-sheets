@@ -11,9 +11,9 @@
  * copy, ad slots and scripts are edited in one place.
  */
 import { LEVELS, QUESTION_COLUMNS, QUESTION_FROM, allTopics, toQuestion, type Question, type QuestionRow } from './data';
-import { NotFound, SITE, clip, esc, htmlResponse, page, plain, rich } from './html';
+import { NotFound, SITE, clip, esc, htmlResponse, page, pagerNav, plain, rich } from './html';
 
-export const BANK_PAGE_SIZE = 20;
+export const BANK_PAGE_SIZE = 10;
 
 const START = /<!-- QUESTION-BANK:START[^>]*-->/;
 const END = '<!-- QUESTION-BANK:END -->';
@@ -114,13 +114,7 @@ export async function bankPage(db: D1Database, assets: Fetcher, url: URL, pageNo
   const end = html.indexOf(END);
   if (!start || start.index === undefined || end < start.index) throw new Error('QUESTION-BANK markers missing');
 
-  const pager = pages > 1
-    ? '      <nav class="kp-pager it-pager" aria-label="Question bank pages">' +
-      (pageNo > 1 ? `<a rel="prev" href="${esc(filterQuery(f, pageNo - 1))}#question-bank">← page ${pageNo - 1}</a>` : '<span></span>') +
-      `<span class="muted-inline">page ${pageNo} of ${pages}</span>` +
-      (pageNo < pages ? `<a rel="next" href="${esc(filterQuery(f, pageNo + 1))}#question-bank">page ${pageNo + 1} →</a>` : '<span></span>') +
-      '</nav>\n'
-    : '';
+  const pager = pagerNav(pageNo, pages, (n) => `${filterQuery(f, n)}#question-bank`, 'Question bank pages');
   const bank =
     `\n      <div class="it-bank-list" id="itBankList" data-paged="1">\n${items.map(bankItem).join('\n')}\n      </div>\n` +
     `      <p class="it-muted it-bank-empty" id="itBankEmpty"${items.length ? ' hidden' : ''}>No questions match.</p>\n` + pager;

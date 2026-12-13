@@ -5,11 +5,22 @@
  *   /knowledge/            topic index
  *   /knowledge/<slug>/     one topic: essentials + the key points of its questions
  *
- * Topic pages are not paginated: knowledge.js counts progress over every checkbox on the
- * page, and the largest topic has 9 questions.
+ *   /knowledge/<slug>/page/N/  later pages of a topic's questions
+ *
+ * Topic pages show TOPIC_PAGE_SIZE questions per page, ordered beginner → advanced. The
+ * essentials card is on page 1 only. Every page carries the topic's full list of question
+ * ids and point total, so knowledge.js can count progress over the whole topic.
  */
 import { LEVELS, QUESTION_COLUMNS, QUESTION_FROM, allTopics, toQuestion, type Question, type QuestionRow, type Topic } from './data';
-import { NotFound, esc, htmlResponse, page, plain, rich } from './html';
+import { NotFound, esc, htmlResponse, page, pagerNav, plain, rich } from './html';
+
+export const TOPIC_PAGE_SIZE = 10;
+
+const LEVEL_ORDER = `CASE q.level ${LEVELS.map((l, i) => `WHEN '${l}' THEN ${i}`).join(' ')} ELSE ${LEVELS.length} END`;
+
+export function topicPath(slug: string, pageNo: number): string {
+  return pageNo > 1 ? `/knowledge/${slug}/page/${pageNo}/` : `/knowledge/${slug}/`;
+}
 
 function checklistItem(key: string, text: string, extraSearch = ''): string {
   const search = esc(`${plain(text)} ${extraSearch}`.toLowerCase());
@@ -61,19 +72,26 @@ ${items}
       </article>`;
 }
 
-export async function topicPage(db: D1Database, slug: string): Promise<Response> {
+export async function topicPage(db: D1Database, slug: string, pageNo = 1): Promise<Response> {
   const topics = await allTopics(db);
   const index = topics.findIndex((t) => t.slug === slug);
   if (index === -1) throw new NotFound();
   const t = topics[index];
-  const { results } = await db
-    .prepare(`SELECT ${QUESTION_COLUMNS} ${QUESTION_FROM} WHERE q.status = 'published' AND q.topic_slug = ? ORDER BY q.id LIMIT 200`)
-    .bind(slug)
-    .all<QuestionRow>();
-  const qs = results.map(toQuestion);
+  const offset = (pageNo - 1) * TOPIC_PAGE_SIZE;
+  const [rows, levelRows, idRows] = await db.batch([
+    db.prepare(`SELECT ${QUESTION_COLUMNS} ${QUESTION_FROM} WHERE q.status = 'published' AND q.topic_slug = ?
+      ORDER BY ${LEVEL_ORDER}, q.id LIMIT ${TOPIC_PAGE_SIZE} OFFSET ${offset}`).bind(slug),
+    db.prepare("SELECT level, COUNT(*) AS n FROM questions WHERE status = 'published' AND topic_slug = ? GROUP BY level").bind(slug),
+    db.prepare("SELECT id FROM questions WHERE status = 'published' AND topic_slug = ? ORDER BY id").bind(slug),
+  ]);
+  const qs = (rows.results as unknown as QuestionRow[]).map(toQuestion);
+  const byLevel = new Map((levelRows.results as { level: string; n: number }[]).map((r) => [r.level, r.n]));
+  const allIds = (idRows.results as { id: number }[]).map((r) => r.id);
+  const total = allIds.length;
+  const pages = Math.max(1, Math.ceil(total / TOPIC_PAGE_SIZE));
+  if (pageNo > pages) throw new NotFound();
 
-  const levelCounts = LEVELS.map((l) => [l, qs.filter((q) => q.level === l).length] as const);
-  const levelText = levelCounts.filter(([, n]) => n).map(([l, n]) => `${n} ${l.toLowerCase()}`).join(' · ');
+  const levelText = LEVELS.filter((l) => byLevel.get(l)).map((l) => `${byLevel.get(l)} ${l.toLowerCase()}`).join(' · ');
   const essentials = t.essentials.map((p, i) => checklistItem(`${t.slug}:e${i}`, p)).join('\n');
   const groups = LEVELS.map((level) => {
     const cards = qs.filter((q) => q.level === level).map(questionCard);
@@ -81,6 +99,10 @@ export async function topicPage(db: D1Database, slug: string): Promise<Response>
       ? `    <h2 class="kp-level-head"><span class="it-badge level-${level.toLowerCase()}">${level}</span></h2>\n${cards.join('\n')}`
       : '';
   }).filter(Boolean);
+  const first = offset + 1;
+  const last = offset + qs.length;
+  const pageNote = pages > 1 ? ` · showing ${first}–${last}, page ${pageNo} of ${pages}` : '';
+  const questionPager = pagerNav(pageNo, pages, (n) => `${topicPath(t.slug, n)}#questions`, `${t.title} question pages`);
 
   const prev = topics[index - 1];
   const next = topics[index + 1];
@@ -88,32 +110,7 @@ export async function topicPage(db: D1Database, slug: string): Promise<Response>
     (prev ? `<a href="/knowledge/${esc(prev.slug)}/">← ${esc(prev.title)}</a>` : '<span></span>') +
     (next ? `<a href="/knowledge/${esc(next.slug)}/">${esc(next.title)} →</a>` : '<span></span>') + '</nav>';
 
-  const body = `${sidebar(topics, t.slug)}
-
-  <main class="kp-main" data-topic="${esc(t.slug)}">
-    <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/knowledge/">knowledge</a> / ${esc(t.slug)}</div>
-    <h1 class="section-head">${esc(t.title)} — knowledge points</h1>
-    <p class="section-sub">${esc(t.summary)}</p>
-    <p class="kp-intro">${rich(t.intro)}</p>
-
-    <div class="kp-toolbar">
-      <span class="kp-stats">${t.pointCount} knowledge points · ${qs.length} interview question${qs.length !== 1 ? 's' : ''} (${levelText})</span>
-      <span class="kp-known" id="kpKnown" aria-live="polite"></span>
-    </div>
-    <div class="kp-actions">
-      <div class="grepbar kp-search">
-        <span class="prompt">grep -i</span>
-        <label for="kpSearch" class="sr-only">Filter knowledge points</label>
-        <input type="text" id="kpSearch" placeholder="filter this topic…" autocomplete="off">
-        <span class="cursor"></span>
-      </div>
-      <a class="btn primary" href="/interview/?topic=${esc(t.slug)}">Practise ${esc(t.title)} questions →</a>
-      <button class="btn" type="button" id="kpHideKnown" aria-pressed="false">Hide known</button>
-      <button class="btn" type="button" id="kpReset">Reset ticks</button>
-    </div>
-    <p class="kp-hint muted-inline">Tick the points you can explain confidently. Ticks are saved in this browser only.</p>
-
-    <article class="card kp-card" id="essentials">
+  const essentialsCard = `    <article class="card kp-card" id="essentials">
       <div class="card-bar">
         <div class="dots"><span></span><span></span><span></span></div>
         <span class="card-title"><b>essentials</b> · ${t.essentials.length} points</span>
@@ -126,17 +123,44 @@ ${essentials}
       </div>
     </article>
 
-    <h2 class="kp-section-head">From the interview questions</h2>
+`;
+
+  const body = `${sidebar(topics, t.slug)}
+
+  <main class="kp-main" data-topic="${esc(t.slug)}" data-total="${t.pointCount}" data-qids="${allIds.join(',')}" data-essentials="${t.essentials.length}">
+    <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/knowledge/">knowledge</a> / ${esc(t.slug)}</div>
+    <h1 class="section-head">${esc(t.title)} — knowledge points</h1>
+    <p class="section-sub">${esc(t.summary)}</p>
+    <p class="kp-intro">${rich(t.intro)}</p>
+
+    <div class="kp-toolbar">
+      <span class="kp-stats">${t.pointCount} knowledge points · ${total} interview question${total !== 1 ? 's' : ''} (${levelText})${pageNote}</span>
+      <span class="kp-known" id="kpKnown" aria-live="polite"></span>
+    </div>
+    <div class="kp-actions">
+      <div class="grepbar kp-search">
+        <span class="prompt">grep -i</span>
+        <label for="kpSearch" class="sr-only">Filter knowledge points</label>
+        <input type="text" id="kpSearch" placeholder="${pages > 1 ? 'filter this page…' : 'filter this topic…'}" autocomplete="off">
+        <span class="cursor"></span>
+      </div>
+      <a class="btn primary" href="/interview/?topic=${esc(t.slug)}">Practise ${esc(t.title)} questions →</a>
+      <button class="btn" type="button" id="kpHideKnown" aria-pressed="false">Hide known</button>
+      <button class="btn" type="button" id="kpReset">Reset ticks</button>
+    </div>
+    <p class="kp-hint muted-inline">Tick the points you can explain confidently. Ticks are saved in this browser only.</p>
+
+${pageNo === 1 ? essentialsCard : ''}    <h2 class="kp-section-head" id="questions">From the interview questions${pages > 1 ? ` <span class="muted-inline">(page ${pageNo} of ${pages})</span>` : ''}</h2>
 ${groups.join('\n')}
 
     <p class="muted-inline kp-empty" id="kpEmpty" hidden>No knowledge points match this filter.</p>
-${pager}
+${questionPager}${pager}
   </main>`;
 
   return htmlResponse(page({
-    title: `${t.title} Interview Knowledge Points — ${t.pointCount} Key Concepts | DevFixTools`,
-    description: `${t.title} knowledge points for technical interviews: ${t.pointCount} key concepts with model answers. ${t.summary}`,
-    canonical: `/knowledge/${t.slug}/`,
+    title: `${t.title} Interview Knowledge Points — ${t.pointCount} Key Concepts${pageNo > 1 ? ` — Page ${pageNo}` : ''} | DevFixTools`,
+    description: `${t.title} knowledge points for technical interviews${pageNo > 1 ? ` (page ${pageNo} of ${pages})` : ''}: ${t.pointCount} key concepts with model answers. ${t.summary}`,
+    canonical: topicPath(t.slug, pageNo),
     shellClass: 'shell',
     body,
     scripts: ['/assets/js/knowledge.js'],
