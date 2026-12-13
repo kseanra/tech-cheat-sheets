@@ -64,6 +64,8 @@ a{color:var(--violet);}
   gap:10px;
 }
 .filename b{color:var(--paper); font-weight:700;}
+.filename .logo-mark{display:block; flex-shrink:0;}
+.filename .brand-k{color:var(--violet);}
 
 .primary-nav{
   display:flex;

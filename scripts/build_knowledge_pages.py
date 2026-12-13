@@ -25,10 +25,6 @@ OUT = ROOT / "knowledge"
 SITE = "https://www.kaden.co.nz"
 LEVELS = ["Beginner", "Intermediate", "Advanced"]
 
-FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' "
-           "height='100' rx='22' fill='%230B0E14'/%3E%3Ctext x='50' y='66' font-size='46' font-family='monospace' "
-           "font-weight='700' fill='%23F2A65A' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E")
-
 AD_RAIL = """  <aside class="ad-rail">
     <span class="ad-label">Advertisement</span>
     <ins class="adsbygoogle"
@@ -76,7 +72,9 @@ def page(title: str, description: str, canonical: str, shell_class: str, body: s
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{SITE}{canonical}">
-<link rel="icon" href="{FAVICON}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/main.css">
