@@ -963,3 +963,11 @@ kbd{font-family:var(--mono); font-size:10.5px; border:1px solid var(--hairline);
 .it-practical-callout{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding:14px 18px; margin:0 0 24px;}
 .it-practical-callout p{margin:0; color:var(--fog); font-size:13.5px;}
 .it-practical-callout b{color:var(--paper);}
+/* Numbered pager (interview bank, knowledge topic pages) */
+.pager{align-items:center; flex-wrap:wrap;}
+.pager-pages{display:flex; flex-wrap:wrap; gap:6px; justify-content:center;}
+.pager-pages a, .pager-current, .pager-gap{min-width:30px; padding:4px 8px; text-align:center; border-radius:4px;}
+.pager-pages a{border:1px solid var(--hairline);}
+.pager-pages a:hover{border-color:var(--amber); color:var(--amber);}
+.pager-current{background:var(--amber); color:#0B0E14; font-weight:600;}
+.pager-gap, .pager-off{color:var(--fog);}

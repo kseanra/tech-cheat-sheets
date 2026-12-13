@@ -37,6 +37,12 @@ function route(env: WorkerEnv, url: URL): (() => Promise<Response>) | null {
   if (p === '/knowledge/') return () => knowledgeIndex(env.DB);
   const topic = p.match(/^\/knowledge\/([a-z0-9-]+)\/$/);
   if (topic) return () => topicPage(env.DB, topic[1]);
+  const topicPaged = p.match(/^\/knowledge\/([a-z0-9-]+)\/page\/(\d+)\/$/);
+  if (topicPaged) {
+    const n = Number(topicPaged[2]);
+    if (n < 2) return async () => Response.redirect(`${url.origin}/knowledge/${topicPaged[1]}/`, 301);
+    return () => topicPage(env.DB, topicPaged[1], n);
+  }
   if (p === '/sitemap.xml') return () => sitemap(env.DB, env.ASSETS, url);
   return null;
 }
@@ -77,6 +83,8 @@ export default {
       if (e instanceof NotFound) return notFound();
       console.error('render failed, serving static fallback', url.pathname, e);
       if (url.pathname.startsWith('/interview/page/')) return Response.redirect(`${url.origin}/interview/`, 302);
+      const paged = url.pathname.match(/^(\/knowledge\/[a-z0-9-]+\/)page\/\d+\/$/);
+      if (paged) return Response.redirect(`${url.origin}${paged[1]}`, 302);
       return env.ASSETS.fetch(request);
     }
   },

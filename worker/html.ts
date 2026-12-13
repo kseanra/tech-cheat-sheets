@@ -106,3 +106,32 @@ export function htmlResponse(body: string, status = 200): Response {
 }
 
 export class NotFound extends Error {}
+
+/** Page numbers to show: first, last and a window around the current page, with null for a gap. */
+export function pageWindow(current: number, pages: number, radius = 2): (number | null)[] {
+  const out: (number | null)[] = [];
+  for (let n = 1; n <= pages; n++) {
+    if (n === 1 || n === pages || Math.abs(n - current) <= radius) out.push(n);
+    else if (out[out.length - 1] !== null) out.push(null);
+  }
+  return out;
+}
+
+/** Prev / numbered / next links for a paginated list. Empty string when there is one page. */
+export function pagerNav(current: number, pages: number, href: (n: number) => string, label: string): string {
+  if (pages <= 1) return '';
+  const link = (n: number, text: string, rel = '') =>
+    `<a${rel ? ` rel="${rel}"` : ''} href="${esc(href(n))}"${rel ? ` aria-label="${rel === 'prev' ? 'Previous' : 'Next'} page"` : ''}>${text}</a>`;
+  const numbers = pageWindow(current, pages)
+    .map((n) => n === null
+      ? '<span class="pager-gap">…</span>'
+      : n === current
+        ? `<span class="pager-current" aria-current="page">${n}</span>`
+        : link(n, String(n)))
+    .join('');
+  return `    <nav class="kp-pager pager" aria-label="${esc(label)}">` +
+    (current > 1 ? link(current - 1, '← prev', 'prev') : '<span class="pager-off">← prev</span>') +
+    `<span class="pager-pages">${numbers}</span>` +
+    (current < pages ? link(current + 1, 'next →', 'next') : '<span class="pager-off">next →</span>') +
+    '</nav>\n';
+}
