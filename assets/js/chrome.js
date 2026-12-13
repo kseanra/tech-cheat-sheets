@@ -33,7 +33,6 @@
 
     return (
       '<div class="titlebar">' +
-        '<div class="dots"><span></span><span></span><span></span></div>' +
         '<a class="filename" href="/"><img class="logo-mark" src="/assets/img/logo-mark.svg" width="26" height="26" alt=""><b><span class="brand-k">Kaden\'s</span> DevPrep Hub</b></a>' +
         '<nav class="primary-nav">' + navHtml + '</nav>' +
         '<div class="grepbar">' +
