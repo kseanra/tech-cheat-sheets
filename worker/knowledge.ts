@@ -31,13 +31,13 @@ function checklistItem(key: string, text: string, extraSearch = ''): string {
 function sidebar(topics: Topic[], active: string | null): string {
   const label = (n: number) => `${n} interview question${n === 1 ? '' : 's'}`;
   const total = topics.reduce((n, t) => n + t.questionCount, 0);
-  const links = [`    <a class="tab-btn${active === null ? ' active' : ''}" href="/knowledge/">all topics` +
+  const links = [`    <a class="tab-btn${active === null ? ' active' : ''}" href="/knowledge/">All topics` +
     `<span class="count" title="${label(total)}">${total}</span></a>`];
   for (const t of topics) {
-    links.push(`    <a class="tab-btn${t.slug === active ? ' active' : ''}" href="/knowledge/${esc(t.slug)}/">${esc(t.title.toLowerCase())}` +
+    links.push(`    <a class="tab-btn${t.slug === active ? ' active' : ''}" href="/knowledge/${esc(t.slug)}/">${esc(t.title)}` +
       `<span class="count" title="${label(t.questionCount)}">${t.questionCount}</span></a>`);
   }
-  return `  <nav class="sidebar" id="tabs">\n    <div class="eyebrow">// knowledge</div>\n${links.join('\n')}\n  </nav>`;
+  return `  <nav class="sidebar" id="tabs">\n    <div class="eyebrow">Topics</div>\n${links.join('\n')}\n  </nav>`;
 }
 
 function questionCard(q: Question): string {

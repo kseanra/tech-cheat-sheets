@@ -17,6 +17,7 @@
   var DATA_URL = '/assets/data/interview-questions.json';   // fallback if the API is unavailable
   var useApi = true;           // false once we fall back to the static JSON
   var STORAGE_KEY = 'devfixtools.interview.session.v1';
+  var HISTORY_KEY = 'devprep.practised.v1';     // every question ever scored, read by the home page
   var LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
   var SUGGESTED_SECONDS = {Beginner:120, Intermediate:240, Advanced:360};
   var SCORE_LABELS = {2:'Strong', 1:'Partial', 0:'Missed'};
@@ -276,29 +277,26 @@
     var target = SUGGESTED_SECONDS[q.level];
     var isLast = state.index === total - 1;
 
-    var h = '<div class="tool-panel"><div class="panel-label"><span>' + (state.candidate ? esc(state.candidate) + ' · ' : '') +
-            'Question ' + (state.index + 1) + ' of ' + total + '</span>' +
-            '<span class="it-timer" id="itTimer"><span id="itElapsed">' + fmt(r.seconds) + '</span> <span class="muted-inline">/ ' + fmt(target) + '</span>' +
-            '<button type="button" class="it-link" id="itPause">pause</button></span></div>';
-    h += '<div class="it-progress" role="progressbar" aria-label="Questions scored" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + scored + '"><div style="width:' + (scored / total * 100) + '%"></div></div>';
-    h += '<div class="it-pad">';
+    var h = '<div class="it-session">';
+    h += '<div class="it-session-top">' +
+         '<span class="it-session-title">' + (state.candidate ? esc(state.candidate) + ' · ' : '') + 'Mock interview</span>' +
+         '<div class="it-progress" role="progressbar" aria-label="Questions scored" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + scored + '"><div style="width:' + (scored / total * 100) + '%"></div></div>' +
+         '<span class="it-session-count">' + (state.index + 1) + ' / ' + total + '</span>' +
+         '<span class="it-timer" id="itTimer"><span id="itElapsed">' + fmt(r.seconds) + '</span> <span class="muted-inline">/ ' + fmt(target) + '</span>' +
+         '<button type="button" class="it-link" id="itPause">pause</button></span></div>';
 
-    h += '<nav class="it-dots" aria-label="Jump to question">';
-    state.ids.forEach(function(id, i){
-      var s = state.results[id] ? state.results[id].score : null;
-      h += '<button type="button" class="it-dot' + (i === state.index ? ' is-current' : '') + (s === null ? '' : ' score-' + s) + '" data-go="' + i + '"' +
-           (i === state.index ? ' aria-current="step"' : '') + ' aria-label="Question ' + (i + 1) + (s === null ? '' : ', ' + SCORE_LABELS[s]) + '">' + (i + 1) + '</button>';
-    });
-    h += '</nav>';
-
-    h += '<div class="it-tags"><span class="tag">' + esc(q.topic) + '</span><span class="it-badge level-' + q.level.toLowerCase() + '">' + q.level + '</span>' +
+    h += '<div class="it-session-grid"><div class="it-session-main">';
+    h += '<article class="it-card">';
+    h += '<div class="it-tags"><span class="it-pill">' + esc(q.topic) + '</span><span class="it-badge level-' + q.level.toLowerCase() + '">' + q.level + '</span>' +
          (q.isScenario ? '<span class="it-badge it-scenario">Scenario</span>' : '') + '<span class="muted-inline it-qid">Q' + q.id + '</span></div>';
     h += '<h2 class="it-question">' + rich(q.question) + '</h2>';
+    if (!revealed) h += '<p class="it-hint">Answer out loud first, then reveal the model answer and score yourself.</p>';
 
     h += revealed ? answerHtml(q, true, r.covered)
                   : '<button type="button" class="btn it-reveal" id="itReveal">Reveal model answer <kbd>R</kbd></button>';
+    h += '</article>';
 
-    h += '<div class="it-field it-scoring"><span class="it-label">Score this answer</span><div class="it-score-row" role="radiogroup" aria-label="Score">';
+    h += '<div class="it-scoring"><span class="it-label">How did you do?</span><div class="it-score-row" role="radiogroup" aria-label="Score">';
     [2, 1, 0].forEach(function(s){
       h += '<button type="button" role="radio" aria-checked="' + (r.score === s) + '" class="btn it-score score-' + s + (r.score === s ? ' is-on' : '') + '" data-score="' + s + '">' +
            SCORE_LABELS[s] + ' <kbd>' + (s + 1) + '</kbd></button>';
@@ -311,15 +309,26 @@
     }
     h += '</div>';
 
-    h += '<div class="it-field"><label class="it-label" for="itNotes">Interviewer notes</label>' +
-         '<textarea class="it-input it-notes" id="itNotes" rows="3" placeholder="What did they say well? What was missing?">' + esc(r.notes) + '</textarea></div>';
+    h += '<div class="it-field"><label class="it-label" for="itNotes">Notes</label>' +
+         '<textarea class="it-input it-notes" id="itNotes" rows="3" placeholder="What did you say well? What was missing?">' + esc(r.notes) + '</textarea></div>';
 
-    h += '<div class="it-nav"><button class="btn" id="itQuit">Quit</button><span class="it-nav-right">' +
+    h += '<div class="it-nav"><button class="btn" id="itQuit">Exit session</button><span class="it-nav-right">' +
          '<button class="btn" id="itPrev"' + (state.index === 0 ? ' disabled' : '') + '>← Previous</button>' +
          (isLast ? '<button class="btn primary" id="itFinish">Finish &amp; see results</button>'
-                 : '<button class="btn primary" id="itNext">Next →</button>') + '</span></div>';
+                 : '<button class="btn primary" id="itNext">Next question →</button>') + '</span></div>';
     if (!isLast && scored > 0) h += '<p class="muted-inline it-center"><button type="button" class="it-link" id="itFinishEarly">finish early</button> — unscored questions are left out of the score.</p>';
-    h += '</div></div>';
+    h += '</div>';
+
+    h += '<aside class="it-queue" aria-label="Questions in this session"><div class="it-queue-head">This session</div><ol class="it-queue-list">';
+    state.ids.forEach(function(id, i){
+      var s = state.results[id] ? state.results[id].score : null;
+      var qq = byId(id);
+      h += '<li><button type="button" class="it-queue-item' + (i === state.index ? ' is-current' : '') + (s === null ? '' : ' score-' + s) + '" data-go="' + i + '"' +
+           (i === state.index ? ' aria-current="step"' : '') + '><span class="it-queue-dot" aria-hidden="true"></span>' +
+           '<span class="it-queue-text">' + (i + 1) + '. ' + esc(plain(qq ? qq.question : 'Question')) + '</span>' +
+           (s === null ? '' : '<span class="sr-only">, ' + SCORE_LABELS[s] + '</span>') + '</button></li>';
+    });
+    h += '</ol></aside></div></div>';
     app.innerHTML = h;
 
     // timer
@@ -367,7 +376,18 @@
   }
 
   function doReveal(){ if (!revealed){ revealed = true; renderSession(true); } }
-  function setScore(s){ result(state.ids[state.index]).score = s; revealed = true; save(); renderSession(true); }
+  function setScore(s){
+    var id = state.ids[state.index];
+    result(id).score = s; revealed = true; save(); rememberPractised(id, s); renderSession(true);
+  }
+  /** Keeps every question ever scored (id -> last score) for the home page dashboard. */
+  function rememberPractised(id, s){
+    try {
+      var h = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}');
+      h[id] = {s:s, t:Date.now()};
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(h));
+    } catch (e) { /* storage unavailable */ }
+  }
   function go(i){
     if (i < 0 || i >= state.ids.length) return;
     state.index = i; save(); renderSession();
@@ -591,6 +611,21 @@
       setupPrefs.count = Math.min(match.count, 50);
     }
     renderSetup();
+    var params = new URLSearchParams(location.search);
+    // /interview/?resume=1 reopens the saved session (the home page's "Resume" button).
+    if (params.get('resume')){
+      var saved = loadSaved();
+      if (saved){ state = saved; if (state.finishedAt) renderSummary(); else renderSession(); }
+    }
+    // /interview/?quick=5 starts a short random session across all topics (home page "Quick 5").
+    var quick = Number(params.get('quick'));
+    if (!state && quick > 0){
+      setupPrefs.topics = topics.map(function(t){ return t.topic; });
+      setupPrefs.levels = LEVELS.slice();
+      setupPrefs.count = Math.min(quick, 50);
+      setupPrefs.shuffle = true;
+      startSession();
+    }
   }).catch(function(err){
     app.innerHTML = '<div class="tool-error visible" role="alert">Could not load the question bank (' + esc(err.message) +
                     '). The full list of questions is still below.</div>';

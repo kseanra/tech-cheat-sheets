@@ -12,100 +12,122 @@
 <link rel="alternate icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/main.css">
+<script>try{var t=localStorage.getItem('devprep.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
 
 <div id="site-header"></div>
 
 <div class="shell no-sidebar">
-  <main class="wide home">
-    <div class="hero home-hero">
-      <div class="eyebrow">// Kaden's DevPrep Hub</div>
-      <h1>Prepare for your next <span>developer interview</span>.</h1>
-      <p>Practise real senior developer interview questions with model answers, learn the key points interviewers listen for, and prove it with hands-on practical tests. C#/.NET, ASP.NET Core, React, TypeScript, SQL and more. No login, and your progress stays in your browser.</p>
-      <div class="hero-actions">
-        <a class="btn primary" href="/interview/">Start interview practice →</a>
-        <a class="btn" href="/knowledge/">Browse knowledge points</a>
+  <main class="wide dash">
+    <div class="dash-head">
+      <div>
+        <p class="dash-kicker" id="dashKicker">Kaden's DevPrep Hub</p>
+        <h1 id="dashTitle">Prepare for your next developer interview</h1>
+        <p>Practise real senior developer interview questions with model answers, learn the key points interviewers listen for, and prove it with hands-on practical tests. No login: your progress stays in this browser.</p>
       </div>
     </div>
 
-    <div class="feature-grid">
-      <a class="feature-card" href="/interview/">
-        <div class="f-kicker">interview</div>
-        <h2>Technical interview practice</h2>
-        <p>Run a scored mock interview, or browse the question bank by topic and level. Each question has a model answer and the key points to cover.</p>
-        <ul class="f-list">
-          <li>Beginner to advanced questions</li>
-          <li>Mock interview mode with scoring</li>
-          <li>Searchable, filterable question bank</li>
-        </ul>
-        <span class="f-cta">Start practising →</span>
-      </a>
-      <a class="feature-card" href="/knowledge/">
-        <div class="f-kicker">knowledge</div>
-        <h2>Knowledge points by topic</h2>
-        <p>The concepts interviewers expect you to explain without notes, one page per topic, with a tick-off checklist to track what you know.</p>
-        <ul class="f-list">
-          <li>Essentials first, then deeper points</li>
-          <li>Progress saved in your browser</li>
-          <li>Linked to the matching questions</li>
-        </ul>
-        <span class="f-cta">Start studying →</span>
-      </a>
-    </div>
+    <section class="dash-top" aria-label="Your progress">
+      <div class="dash-continue" id="dashContinue">
+        <span class="dash-label" id="dashContinueLabel">Start here</span>
+        <h2 id="dashContinueTitle">Run your first mock interview</h2>
+        <p id="dashContinueText">Pick topics and levels, answer one question at a time, reveal the model answer and score yourself.</p>
+        <div class="dash-bar" id="dashContinueBar" hidden><div></div></div>
+        <div class="dash-actions">
+          <a class="dash-main" id="dashContinueMain" href="/interview/#itApp">Start a mock interview →</a>
+          <a class="dash-alt" id="dashContinueAlt" href="/interview/?quick=5">Quick 5</a>
+        </div>
+      </div>
+      <div class="dash-stats">
+        <div class="dash-stat"><span>Questions practised</span><b><span id="dashPractised">0</span> <small>/ <span id="dashQuestionTotal">70</span></small></b></div>
+        <div class="dash-stat is-amber"><span>Knowledge points ticked</span><b><span id="dashKnown">0</span> <small id="dashKnownTopics">in 0 topics</small></b></div>
+      </div>
+    </section>
 
-    <a class="practical-strip" href="/interview/practical/">
-      <span class="f-kicker">practical tests</span>
-      <span class="p-text"><b>One-hour coding tasks</b> on a real React and ASP.NET Core Web API app, each with tests and a model answer.</span>
-      <span class="f-cta">Open practical tests →</span>
-    </a>
+    <section class="dash-section">
+      <h2>Start a session</h2>
+      <div class="dash-modes">
+        <a class="dash-mode" href="/interview/?quick=5"><b>Quick 5</b><span>Five random questions across every topic, about ten minutes.</span></a>
+        <a class="dash-mode" href="/interview/#itApp"><b>Full mock interview</b><span>Choose topics, levels and length. Scored at the end with a breakdown.</span></a>
+        <a class="dash-mode" href="/interview/practical/"><b>Practical test</b><span>One-hour coding tasks on a real React and ASP.NET Core Web API app.</span></a>
+      </div>
+    </section>
 
-    <div class="section-block">
-      <div class="section-block-head">
-        <h2>Study by topic</h2>
-        <a href="/knowledge/">all topics →</a>
+    <section class="dash-section">
+      <div class="dash-section-head"><h2>Your topics</h2><a href="/knowledge/">All knowledge points →</a></div>
+      <div class="dash-topics">
+<!-- HOME-TOPICS:START (generated by scripts/build_interview_bank.py; do not edit by hand) -->
+        <a class="dash-topic core" href="/knowledge/csharp-dotnet/" data-slug="csharp-dotnet">
+          <svg class="dash-ring" width="46" height="46" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15" fill="none" stroke-width="4"/><circle class="ring-fg" cx="18" cy="18" r="15" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 94.25" transform="rotate(-90 18 18)"/></svg>
+          <span><b>C# / .NET</b><small class="dash-topic-meta">8 questions · not started</small></span>
+        </a>
+        <a class="dash-topic core" href="/knowledge/aspnet-core/" data-slug="aspnet-core">
+          <svg class="dash-ring" width="46" height="46" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15" fill="none" stroke-width="4"/><circle class="ring-fg" cx="18" cy="18" r="15" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 94.25" transform="rotate(-90 18 18)"/></svg>
+          <span><b>ASP.NET Core</b><small class="dash-topic-meta">9 questions · not started</small></span>
+        </a>
+        <a class="dash-topic core" href="/knowledge/react/" data-slug="react">
+          <svg class="dash-ring" width="46" height="46" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15" fill="none" stroke-width="4"/><circle class="ring-fg" cx="18" cy="18" r="15" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 94.25" transform="rotate(-90 18 18)"/></svg>
+          <span><b>React</b><small class="dash-topic-meta">9 questions · not started</small></span>
+        </a>
+        <a class="dash-topic core" href="/knowledge/typescript/" data-slug="typescript">
+          <svg class="dash-ring" width="46" height="46" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15" fill="none" stroke-width="4"/><circle class="ring-fg" cx="18" cy="18" r="15" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 94.25" transform="rotate(-90 18 18)"/></svg>
+          <span><b>TypeScript</b><small class="dash-topic-meta">6 questions · not started</small></span>
+        </a>
+        <a class="dash-topic" href="/knowledge/ef-core/" data-slug="ef-core">
+          <svg class="dash-ring" width="46" height="46" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15" fill="none" stroke-width="4"/><circle class="ring-fg" cx="18" cy="18" r="15" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 94.25" transform="rotate(-90 18 18)"/></svg>
+          <span><b>Entity Framework Core</b><small class="dash-topic-meta">3 questions · not started</small></span>
+        </a>
+        <a class="dash-topic" href="/knowledge/sql-server/" data-slug="sql-server">
+          <svg class="dash-ring" width="46" height="46" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15" fill="none" stroke-width="4"/><circle class="ring-fg" cx="18" cy="18" r="15" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 94.25" transform="rotate(-90 18 18)"/></svg>
+          <span><b>SQL Server</b><small class="dash-topic-meta">3 questions · not started</small></span>
+        </a>
+        <a class="dash-topic" href="/knowledge/redis/" data-slug="redis">
+          <svg class="dash-ring" width="46" height="46" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15" fill="none" stroke-width="4"/><circle class="ring-fg" cx="18" cy="18" r="15" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 94.25" transform="rotate(-90 18 18)"/></svg>
+          <span><b>Redis</b><small class="dash-topic-meta">1 question · not started</small></span>
+        </a>
+        <a class="dash-topic" href="/knowledge/signalr/" data-slug="signalr">
+          <svg class="dash-ring" width="46" height="46" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15" fill="none" stroke-width="4"/><circle class="ring-fg" cx="18" cy="18" r="15" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 94.25" transform="rotate(-90 18 18)"/></svg>
+          <span><b>SignalR</b><small class="dash-topic-meta">2 questions · not started</small></span>
+        </a>
+        <a class="dash-topic" href="/knowledge/kendo-ui/" data-slug="kendo-ui">
+          <svg class="dash-ring" width="46" height="46" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15" fill="none" stroke-width="4"/><circle class="ring-fg" cx="18" cy="18" r="15" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 94.25" transform="rotate(-90 18 18)"/></svg>
+          <span><b>Kendo UI</b><small class="dash-topic-meta">1 question · not started</small></span>
+        </a>
+        <a class="dash-topic" href="/knowledge/webpack/" data-slug="webpack">
+          <svg class="dash-ring" width="46" height="46" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15" fill="none" stroke-width="4"/><circle class="ring-fg" cx="18" cy="18" r="15" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 94.25" transform="rotate(-90 18 18)"/></svg>
+          <span><b>Webpack</b><small class="dash-topic-meta">1 question · not started</small></span>
+        </a>
+        <a class="dash-topic" href="/knowledge/aws/" data-slug="aws">
+          <svg class="dash-ring" width="46" height="46" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15" fill="none" stroke-width="4"/><circle class="ring-fg" cx="18" cy="18" r="15" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 94.25" transform="rotate(-90 18 18)"/></svg>
+          <span><b>AWS</b><small class="dash-topic-meta">2 questions · not started</small></span>
+        </a>
+        <a class="dash-topic" href="/knowledge/data-structures-algorithms/" data-slug="data-structures-algorithms">
+          <svg class="dash-ring" width="46" height="46" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15" fill="none" stroke-width="4"/><circle class="ring-fg" cx="18" cy="18" r="15" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 94.25" transform="rotate(-90 18 18)"/></svg>
+          <span><b>Data Structures &amp; Algorithms</b><small class="dash-topic-meta">4 questions · not started</small></span>
+        </a>
+        <a class="dash-topic" href="/knowledge/system-design/" data-slug="system-design">
+          <svg class="dash-ring" width="46" height="46" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15" fill="none" stroke-width="4"/><circle class="ring-fg" cx="18" cy="18" r="15" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 94.25" transform="rotate(-90 18 18)"/></svg>
+          <span><b>System Design</b><small class="dash-topic-meta">1 question · not started</small></span>
+        </a>
+        <a class="dash-topic" href="/knowledge/ai/" data-slug="ai">
+          <svg class="dash-ring" width="46" height="46" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15" fill="none" stroke-width="4"/><circle class="ring-fg" cx="18" cy="18" r="15" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 94.25" transform="rotate(-90 18 18)"/></svg>
+          <span><b>AI</b><small class="dash-topic-meta">20 questions · not started</small></span>
+        </a>
+      <!-- HOME-TOPICS:END -->
       </div>
-      <div class="topic-chips">
-        <a class="topic-chip core" href="/knowledge/csharp-dotnet/">C# and .NET 8</a>
-        <a class="topic-chip core" href="/knowledge/aspnet-core/">ASP.NET Core</a>
-        <a class="topic-chip core" href="/knowledge/react/">React</a>
-        <a class="topic-chip core" href="/knowledge/typescript/">TypeScript</a>
-        <a class="topic-chip" href="/knowledge/ef-core/">Entity Framework Core</a>
-        <a class="topic-chip" href="/knowledge/sql-server/">SQL Server</a>
-        <a class="topic-chip" href="/knowledge/redis/">Redis</a>
-        <a class="topic-chip" href="/knowledge/signalr/">SignalR</a>
-        <a class="topic-chip" href="/knowledge/kendo-ui/">Kendo UI</a>
-        <a class="topic-chip" href="/knowledge/webpack/">Webpack</a>
-        <a class="topic-chip" href="/knowledge/aws/">AWS</a>
-        <a class="topic-chip" href="/knowledge/data-structures-algorithms/">Data Structures and Algorithms</a>
-        <a class="topic-chip" href="/knowledge/system-design/">System Design</a>
-        <a class="topic-chip" href="/knowledge/ai/">AI</a>
-      </div>
-    </div>
+    </section>
 
-    <div class="section-block">
-      <div class="section-block-head">
-        <h2>How to prepare</h2>
+    <section class="dash-section">
+      <h2>More developer resources</h2>
+      <div class="dash-more">
+        <a href="/tools/"><b>Tools</b>JSON formatter, JWT and Base64 decoders, regex tester and more, all in your browser.</a>
+        <a href="/guides/"><b>Guides</b>Cheat sheets for CSS, JavaScript, Python, Git, Docker and HTTP APIs.</a>
+        <a href="/errors/"><b>Error fixes</b>Copy-pasteable fixes for common Docker, Git, Node, .NET and database errors.</a>
       </div>
-      <ol class="prep-steps">
-        <li><b>Learn the concepts.</b> Work through the <a href="/knowledge/">knowledge points</a> for your stack, starting with the core topics, and tick off what you can explain.</li>
-        <li><b>Practise answering.</b> Run a <a href="/interview/">mock interview</a> on one topic at a time, say your answer out loud, then compare it with the model answer.</li>
-        <li><b>Prove it in code.</b> Finish with a <a href="/interview/practical/">practical test</a> under a one-hour time limit.</li>
-      </ol>
-    </div>
-
-    <div class="section-block secondary-block">
-      <div class="section-block-head">
-        <h2>More developer resources</h2>
-      </div>
-      <div class="secondary-links">
-        <a href="/tools/"><b>Tools</b><span>JSON formatter, JWT and Base64 decoders, regex tester and more, all in your browser.</span></a>
-        <a href="/guides/"><b>Guides</b><span>Cheat sheets for CSS, JavaScript, Python, Git, Docker and HTTP APIs.</span></a>
-        <a href="/errors/"><b>Error fixes</b><span>Copy-pasteable fixes for common Docker, Git, Node, .NET and database errors.</span></a>
-      </div>
-    </div>
+    </section>
   </main>
 
   <aside class="ad-rail">
@@ -123,5 +145,6 @@
 
 <script src="/assets/js/site-search.js"></script>
 <script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/home.js"></script>
 </body>
 </html>
