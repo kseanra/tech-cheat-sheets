@@ -71,6 +71,11 @@
           '<nav class="rail-nav" aria-label="Main">' + links(SECTIONS, path) + '</nav>' +
           '<div class="rail-label">Resources</div>' +
           '<nav class="rail-nav rail-nav-more" aria-label="Resources">' + links(MORE, path) + '</nav>' +
+          '<button type="button" class="theme-toggle" id="themeToggle">' +
+            '<svg class="rail-icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>' +
+            '<svg class="rail-icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' +
+            '<span id="themeToggleLabel">Theme</span>' +
+          '</button>' +
         '</div>' +
       '</header>'
     );
@@ -97,6 +102,31 @@
 
   mount('site-header', buildHeader());
   mount('site-footer', buildFooter());
+
+  // ---- dark / light theme: an explicit choice is saved; otherwise the system setting wins ----
+  // (The <head> of every page applies a saved choice before first paint, so there is no flash.)
+  var THEME_KEY = 'devprep.theme';
+  var systemLight = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  function currentTheme(){
+    return document.documentElement.getAttribute('data-theme') || (systemLight && systemLight.matches ? 'light' : 'dark');
+  }
+  function labelTheme(){
+    var label = document.getElementById('themeToggleLabel');
+    var btn = document.getElementById('themeToggle');
+    if (!label || !btn) return;
+    var next = currentTheme() === 'light' ? 'dark' : 'light';
+    label.textContent = next === 'light' ? 'Light mode' : 'Dark mode';
+    btn.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+  }
+  var themeToggle = document.getElementById('themeToggle');
+  if (themeToggle) themeToggle.addEventListener('click', function(){
+    var next = currentTheme() === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* private mode: applies to this page only */ }
+    labelTheme();
+  });
+  if (systemLight && systemLight.addEventListener) systemLight.addEventListener('change', labelTheme);
+  labelTheme();
 
   var railToggle = document.getElementById('railToggle');
   if (railToggle) railToggle.addEventListener('click', function(){
