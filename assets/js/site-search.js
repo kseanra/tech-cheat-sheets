@@ -38,6 +38,7 @@ window.SITE_INDEX = [
   {title:'AWS knowledge points', url:'/knowledge/aws/', category:'knowledge', keywords:'aws aws interview knowledge points key concepts'},
   {title:'Data Structures and Algorithms knowledge points', url:'/knowledge/data-structures-algorithms/', category:'knowledge', keywords:'data structures & algorithms data structures and algorithms interview knowledge points key concepts'},
   {title:'System Design knowledge points', url:'/knowledge/system-design/', category:'knowledge', keywords:'system design system design interview knowledge points key concepts'},
+  {title:'AI knowledge points', url:'/knowledge/ai/', category:'knowledge', keywords:'ai artificial intelligence llm large language models rag retrieval augmented generation ai agents prompt engineering vector databases embeddings mcp model context protocol semantic kernel azure openai ai system design responsible ai interview knowledge points key concepts'},
 
   {title:'Docker errors',                          url:'/errors/docker/', category:'error', keywords:'docker error solutions index'},
   {title:'Docker: container name already in use', url:'/errors/docker/container-name-in-use/', category:'error', keywords:'docker error container name already in use conflict'},

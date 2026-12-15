@@ -5,6 +5,16 @@ Tool or Guide" task. Newest entries first. Never re-implement anything listed
 as `SHIPPED`; when starting a run, prefer the highest-priority `PLANNED` item
 over searching for a brand-new idea.
 
+## 2026-12-15 — New AI topic in /knowledge/ and /interview/
+
+New topic `ai` ("AI") covering LLMs, RAG, AI Agents, Prompt Engineering,
+Vector Databases, MCP, Semantic Kernel, Azure OpenAI, AI System Design and
+Responsible AI: 30 essentials (3 per subtopic, prefixed with the subtopic name)
+and 20 interview questions, ids 51–70 (2 per subtopic; 7 beginner,
+8 intermediate, 5 advanced; 6 scenarios). Added to knowledge-topics.json and
+interview-questions.json, static fallbacks rebuilt, plus sitemap, site search
+and the homepage topic chips. Live in D1 after `npm run db:seed:remote`.
+
 ## 2026-12-12 — New /interview/practical/ section: Practical Tests
 
 One-hour React and ASP.NET Core Web API coding tasks built on branches of

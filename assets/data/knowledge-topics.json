@@ -245,5 +245,44 @@
       "Cover security (authentication, authorisation, encryption in transit and at rest) and observability (logs, metrics, traces, alerts).",
       "Finish by naming the bottlenecks and what you would change at 10× the load."
     ]
+  },
+  {
+    "topic": "AI",
+    "slug": "ai",
+    "title": "AI",
+    "summary": "LLMs, RAG, AI agents, prompt engineering, vector databases, MCP, Semantic Kernel, Azure OpenAI, AI system design and responsible AI.",
+    "intro": "AI interviews for application developers are less about training models and more about building reliable products on top of them. Expect questions on how LLMs behave, how to ground them in your own data with RAG, how agents call tools, and how to ship it on Azure safely. The points below are grouped by subtopic: LLMs, RAG, AI Agents, Prompt Engineering, Vector Databases, MCP, Semantic Kernel, Azure OpenAI, AI System Design and Responsible AI.",
+    "essentials": [
+      "**LLMs:** a large language model predicts the next token from the tokens before it. It has no memory between calls: everything it knows about the conversation must be sent in the prompt.",
+      "**LLMs:** the context window caps input plus output tokens, and you pay per token. Longer prompts cost more and add latency, so send only what the task needs.",
+      "**LLMs:** temperature and top-p control randomness. Use low values for extraction and classification, higher ones for creative text. Hallucinations happen because the model generates plausible text, not verified facts.",
+      "**RAG:** Retrieval-Augmented Generation fetches relevant passages from your own data at question time and puts them in the prompt, so answers are grounded and current without retraining the model.",
+      "**RAG:** the ingestion pipeline is load, clean, chunk, embed and index. Chunk size and overlap matter: too small loses context, too large dilutes relevance and wastes tokens.",
+      "**RAG:** most RAG failures are retrieval failures. Hybrid search (keyword + vector), metadata filters and a re-ranker usually help more than a bigger model.",
+      "**AI Agents:** an agent is an LLM in a loop: it decides on an action, calls a tool, reads the result and repeats until the goal is met or a limit is reached.",
+      "**AI Agents:** tools are described to the model with a name, description and JSON schema. The model only asks for a call; your code runs it, so validate arguments and enforce permissions there.",
+      "**AI Agents:** cap iterations, time and cost, keep a trace of every step, and require human approval for actions that cannot be undone.",
+      "**Prompt Engineering:** put stable instructions in the system message, and be specific about role, task, constraints and output format.",
+      "**Prompt Engineering:** few-shot examples show the format and edge cases better than long descriptions. For multi-step problems, ask the model to work step by step or split the task into several calls.",
+      "**Prompt Engineering:** use structured output (JSON schema) when code consumes the result, and keep prompts in source control with tests so changes can be evaluated.",
+      "**Vector Databases:** an embedding turns text into a vector so that similar meanings sit close together. Similarity is usually cosine similarity or dot product.",
+      "**Vector Databases:** approximate nearest-neighbour indexes such as HNSW trade a little recall for much faster search over millions of vectors.",
+      "**Vector Databases:** options include Azure AI Search, PostgreSQL with pgvector, Qdrant, Pinecone and Redis. Re-embed everything when you change the embedding model, because vectors from different models are not comparable.",
+      "**MCP:** the Model Context Protocol is an open standard for connecting AI applications to tools and data. A host app runs MCP clients that talk to MCP servers over JSON-RPC.",
+      "**MCP:** servers expose three main primitives: tools (actions the model can call), resources (data the app can read) and prompts (reusable templates).",
+      "**MCP:** local servers usually run over stdio, remote ones over Streamable HTTP with OAuth. Treat every server as untrusted code: review it, scope its access and watch for prompt injection in tool results.",
+      "**Semantic Kernel:** Microsoft's open-source SDK for .NET, Python and Java that wires LLMs into apps through a `Kernel`, AI services, plugins of `[KernelFunction]` methods and automatic function calling.",
+      "**Semantic Kernel:** it adds dependency injection, filters (for logging, approval and safety checks), memory/vector store connectors and an agent framework on top of the raw model APIs.",
+      "**Semantic Kernel:** Microsoft Agent Framework (1.0 in April 2026) is the successor that combines Semantic Kernel and AutoGen; new agent projects should start there, and Microsoft provides a migration guide for SK code.",
+      "**Azure OpenAI:** OpenAI models hosted in Azure (part of Microsoft Foundry) with Azure networking, Entra ID authentication, regional data residency and built-in content filtering.",
+      "**Azure OpenAI:** you call a deployment name, not a model name. Deployment types such as Standard, Global, Data Zone and Provisioned (PTU) differ in where data is processed, price and guaranteed throughput.",
+      "**Azure OpenAI:** quotas are tokens per minute and requests per minute; handle HTTP 429 with retry and backoff, and prefer managed identity over API keys.",
+      "**AI System Design:** start from the use case and how quality will be measured, then pick the simplest approach that works: prompt only, then RAG, then agents, and fine-tuning last.",
+      "**AI System Design:** control cost and latency with model routing (small model first), caching, streaming responses, token limits and batching of offline work.",
+      "**AI System Design:** build evaluation in from day one: a test set of real questions, automated checks (groundedness, relevance, format) and monitoring of quality, cost and latency in production.",
+      "**Responsible AI:** Microsoft's principles are fairness, reliability and safety, privacy and security, inclusiveness, transparency and accountability.",
+      "**Responsible AI:** defend against prompt injection and data leakage: separate instructions from untrusted content, filter inputs and outputs, and never let the model hold secrets or more permissions than the user.",
+      "**Responsible AI:** tell users they are talking to AI, show sources, keep a human in the loop for high-impact decisions, and red-team the system before release."
+    ]
   }
 ]

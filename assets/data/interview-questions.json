@@ -1009,5 +1009,467 @@
       "Reasoning matters more than naming every service."
     ],
     "isScenario": true
+  },
+  {
+    "id": 51,
+    "level": "Beginner",
+    "isImportantTopic": false,
+    "topic": "AI",
+    "topicSlug": "ai",
+    "question": "What is a large language model (LLM), and what are tokens and the context window?",
+    "answer": "An LLM is a neural network (a transformer) trained on large amounts of text to predict the next token. A token is a chunk of text, roughly three quarters of an English word on average. The context window is the maximum number of tokens the model can handle in one request, counting both the prompt and the generated output. The model keeps no state between requests, so a chat app resends the conversation history each time.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Pricing and rate limits are per token, usually with output tokens costing more than input.",
+      "Long histories must be trimmed or summarised to stay inside the context window.",
+      "The model knows nothing after its training cut-off unless you give it the information in the prompt.",
+      "Code and non-English text often use more tokens per word."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 52,
+    "level": "Intermediate",
+    "isImportantTopic": false,
+    "topic": "AI",
+    "topicSlug": "ai",
+    "question": "Why do LLMs hallucinate, and how do you reduce it in an application?",
+    "answer": "The model generates the most plausible continuation of the text, not a checked fact, so when it lacks the information it can produce a confident, wrong answer. You reduce it by changing the system around the model:",
+    "answerSteps": [
+      "Ground the answer in retrieved sources (RAG) and tell the model to answer only from them.",
+      "Allow \"I don't know\" when the sources do not contain the answer.",
+      "Lower the temperature for factual tasks.",
+      "Ask for citations and check them, or run a separate groundedness check.",
+      "Use tools for exact data (database lookups, calculations) instead of the model's memory."
+    ],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Hallucination cannot be removed completely; design the UX so users can verify answers.",
+      "Measure it with an evaluation set rather than by spot checks.",
+      "A bigger model helps less than better retrieval and clearer instructions."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 53,
+    "level": "Beginner",
+    "isImportantTopic": false,
+    "topic": "AI",
+    "topicSlug": "ai",
+    "question": "What is Retrieval-Augmented Generation (RAG), and why use it instead of fine-tuning?",
+    "answer": "RAG retrieves the passages most relevant to the user's question from your own content (usually by vector or hybrid search) and adds them to the prompt, so the model answers from that context. It is preferred over fine-tuning for knowledge because the data can change without retraining, answers can cite their sources, access control can be applied at retrieval time, and it is much cheaper. Fine-tuning is better for teaching a style, format or narrow task than for adding facts.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "RAG = retrieve, augment the prompt, generate.",
+      "Fresh data is just re-indexed; no model training is needed.",
+      "Security trimming: only retrieve documents the user may see.",
+      "Fine-tuning changes behaviour; RAG supplies knowledge."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 54,
+    "level": "Advanced",
+    "isImportantTopic": false,
+    "topic": "AI",
+    "topicSlug": "ai",
+    "question": "Users say your RAG chatbot gives wrong or incomplete answers. How do you diagnose and improve it?",
+    "answer": "Separate retrieval problems from generation problems, then fix the weaker stage:",
+    "answerSteps": [
+      "**Collect failures:** log the question, the retrieved chunks and the answer for each bad case.",
+      "**Check retrieval:** was the right passage in the top results? If not, the problem is retrieval.",
+      "**Fix retrieval:** better chunking (by heading, with overlap), hybrid keyword + vector search, metadata filters, a semantic re-ranker, query rewriting for vague or multi-part questions.",
+      "**Fix ingestion:** clean extracted text, handle tables and PDFs properly, and keep the index up to date.",
+      "**Fix generation:** if the right context was there, tighten the prompt, ask for citations, and allow \"I don't know\".",
+      "**Evaluate:** build a test set and score retrieval recall and answer groundedness before and after each change."
+    ],
+    "answerStepsOrdered": true,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Start from failing real questions, not guesses, and keep them as a regression test set.",
+      "Most problems are retrieval problems: wrong chunks or no chunks.",
+      "Measure with retrieval metrics (recall@k) and answer metrics (groundedness, relevance).",
+      "Change one thing at a time and re-run the evaluation."
+    ],
+    "isScenario": true
+  },
+  {
+    "id": 55,
+    "level": "Intermediate",
+    "isImportantTopic": false,
+    "topic": "AI",
+    "topicSlug": "ai",
+    "question": "What is an AI agent, and how does it differ from a single LLM call or a fixed workflow?",
+    "answer": "A single LLM call takes a prompt and returns text. A workflow chains calls in an order the developer fixed. An agent lets the model decide the next step: it runs in a loop where the model picks a tool, your code executes it, the result is fed back, and the loop continues until the task is done or a limit is reached. Agents handle open-ended tasks better but are less predictable, slower and more expensive.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Prefer a fixed workflow when the steps are known; use an agent only when they are not.",
+      "Tool calling (function calling) is the mechanism agents use to act.",
+      "Always set limits on iterations, tokens and time.",
+      "Multi-agent setups split work across specialised agents with an orchestrator."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 56,
+    "level": "Advanced",
+    "isImportantTopic": false,
+    "topic": "AI",
+    "topicSlug": "ai",
+    "question": "Design an agent that can update customer orders. How do you keep it safe and reliable?",
+    "answer": "Treat the model as an untrusted planner and put the guarantees in code:",
+    "answerSteps": [
+      "**Narrow tools:** expose specific functions (`GetOrder`, `ChangeDeliveryDate`) with strict JSON schemas, not a generic SQL or HTTP tool.",
+      "**Authorisation in code:** run each tool as the signed-in user and check they own the order; never trust ids the model invents.",
+      "**Validation:** validate every argument and business rule server-side before acting.",
+      "**Human in the loop:** show a confirmation for refunds, cancellations and anything that cannot be undone.",
+      "**Limits:** cap loop iterations, tokens, time and cost; make tool calls idempotent so retries are safe.",
+      "**Observability:** log prompts, tool calls, results and decisions with a correlation id (OpenTelemetry).",
+      "**Fallback:** hand over to a human agent when confidence is low or the loop limit is hit."
+    ],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "The model can be tricked by prompt injection, so permissions must be enforced outside it.",
+      "Irreversible actions need human approval.",
+      "Every step should be traceable for debugging and audit.",
+      "Evaluate the agent on recorded scenarios before each release."
+    ],
+    "isScenario": true
+  },
+  {
+    "id": 57,
+    "level": "Beginner",
+    "isImportantTopic": false,
+    "topic": "AI",
+    "topicSlug": "ai",
+    "question": "What makes a good prompt? Name some prompt engineering techniques.",
+    "answer": "A good prompt is clear and specific: it gives the model a role, the task, the context it needs, the constraints, and the exact output format. Common techniques:",
+    "answerSteps": [
+      "**System message:** role, rules and tone that apply to every request.",
+      "**Zero-shot vs few-shot:** add a few input/output examples to show the format.",
+      "**Step-by-step reasoning:** ask the model to reason before answering for multi-step problems, or use a reasoning model.",
+      "**Prompt chaining:** split a big task into smaller calls (extract, then summarise, then format).",
+      "**Structured output:** ask for JSON that matches a schema when code reads the result."
+    ],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Put stable rules in the system message and user data in the user message.",
+      "Use delimiters (XML tags, triple quotes) to separate instructions from content.",
+      "Show examples of the edge cases, not only the happy path.",
+      "Iterate against a small test set, not a single example."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 58,
+    "level": "Intermediate",
+    "isImportantTopic": false,
+    "topic": "AI",
+    "topicSlug": "ai",
+    "question": "How do you get reliable structured output (for example JSON) from an LLM in a .NET application?",
+    "answer": "Use the model's structured output feature with a JSON schema instead of only asking for JSON in the prompt. With Azure OpenAI or OpenAI, set the response format to a JSON schema (strict mode) generated from a C# type, then deserialise the reply into that type. Keep validation in code: check required fields and business rules, and retry or fall back if the result is invalid. Keep the temperature low for extraction tasks.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": "record Invoice(string Supplier, DateOnly Date, decimal Total);\n\nvar options = new ChatCompletionOptions\n{\n    ResponseFormat = ChatResponseFormat.CreateJsonSchemaFormat(\n        jsonSchemaFormatName: \"invoice\",\n        jsonSchema: BinaryData.FromString(invoiceSchemaJson),\n        jsonSchemaIsStrict: true)\n};\nChatCompletion reply = await chat.CompleteChatAsync(messages, options);\nvar invoice = JsonSerializer.Deserialize<Invoice>(reply.Content[0].Text);",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "Strict JSON schema mode guarantees the shape, not that the values are correct.",
+      "Generate the schema from your C# record so code and prompt stay in sync.",
+      "Always validate after deserialising; treat model output as user input.",
+      "Function calling is another way to get structured arguments."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 59,
+    "level": "Beginner",
+    "isImportantTopic": false,
+    "topic": "AI",
+    "topicSlug": "ai",
+    "question": "What are embeddings and vector databases, and how is similarity measured?",
+    "answer": "An embedding model turns a piece of text (or an image) into a list of numbers, a vector, so that items with similar meaning end up close together. A vector database stores these vectors and finds the nearest ones to a query vector. Closeness is usually measured by cosine similarity (the angle between vectors) or dot product; Euclidean distance is also used.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Embed the query with the same model used for the documents.",
+      "Vectors from different embedding models cannot be mixed.",
+      "Store metadata (source, permissions, date) with each vector for filtering.",
+      "Semantic search finds meaning, keyword search finds exact terms; combine them."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 60,
+    "level": "Intermediate",
+    "isImportantTopic": false,
+    "topic": "AI",
+    "topicSlug": "ai",
+    "question": "How do vector indexes like HNSW work at a high level, and how would you choose a vector store?",
+    "answer": "Exact nearest-neighbour search compares the query with every vector, which is too slow at scale. Approximate nearest-neighbour (ANN) indexes trade a little accuracy for speed. HNSW (Hierarchical Navigable Small World) builds a layered graph: the search starts on a sparse top layer, jumps close to the target, then refines on denser layers. Choose a store by what you already run and what you need: Azure AI Search for hybrid search, filters and semantic ranking in Azure; PostgreSQL with pgvector or SQL Server's vector support to keep vectors next to relational data; Qdrant, Pinecone or Redis for dedicated or very low-latency use.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "ANN means approximate: tune index parameters to balance recall and latency.",
+      "Metadata filtering and hybrid search are often more important than raw speed.",
+      "Consider cost, scale, hosting, security and backup, not just benchmarks.",
+      "Plan for re-indexing when content or the embedding model changes."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 61,
+    "level": "Beginner",
+    "isImportantTopic": false,
+    "topic": "AI",
+    "topicSlug": "ai",
+    "question": "What is the Model Context Protocol (MCP), and what problem does it solve?",
+    "answer": "MCP is an open protocol, started by Anthropic and now widely adopted, that standardises how AI applications connect to tools and data. Before it, every app needed custom integrations for every service (an N×M problem). With MCP a service is wrapped once as an MCP server and any MCP-capable host (Claude, VS Code, Copilot, custom agents) can use it. The host runs an MCP client per server; they exchange JSON-RPC 2.0 messages.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Roles: host (the AI app), client (one connection), server (exposes capabilities).",
+      "Server primitives: tools, resources and prompts.",
+      "Transports: stdio for local servers, Streamable HTTP for remote ones.",
+      "It is to AI tools roughly what USB or LSP is to devices and editors."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 62,
+    "level": "Advanced",
+    "isImportantTopic": false,
+    "topic": "AI",
+    "topicSlug": "ai",
+    "question": "You are building an MCP server that exposes your company's internal APIs. What do you need to think about?",
+    "answer": "Design it as a public API with an extra threat, the model itself:",
+    "answerSteps": [
+      "**Primitives:** expose actions as tools with clear names, descriptions and input schemas; read-only data as resources; common workflows as prompts.",
+      "**Transport:** stdio if it runs on the user's machine; Streamable HTTP behind your gateway if it is remote. The latest spec (2026-07-28) is stateless, so any instance can serve any request behind a load balancer.",
+      "**Auth:** OAuth 2.1 with the user's identity so calls carry their permissions; validate tokens on every request.",
+      "**Safety:** validate inputs, mark destructive tools so hosts ask for confirmation, rate-limit, and sanitise data that comes back from internal systems.",
+      "**Operations:** log every tool call, monitor errors and latency, and keep tool descriptions short because they cost tokens in every request."
+    ],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Tool results are untrusted input to the model and can carry prompt injection.",
+      "Least privilege: a server should only reach what its users may reach.",
+      "Remote MCP servers should use OAuth, not shared API keys.",
+      "Version and test the server like any other API."
+    ],
+    "isScenario": true
+  },
+  {
+    "id": 63,
+    "level": "Intermediate",
+    "isImportantTopic": false,
+    "topic": "AI",
+    "topicSlug": "ai",
+    "question": "What is Semantic Kernel, and what are its main building blocks?",
+    "answer": "Semantic Kernel (SK) is Microsoft's open-source SDK for adding LLMs to .NET, Python and Java applications. The `Kernel` is a container for AI services (chat completion, embeddings) and plugins. A plugin is a class whose methods are marked `[KernelFunction]` with descriptions, so the model can call them through automatic function calling. SK also provides prompt templates, filters that run around function calls and prompts, vector store connectors for RAG, and agent abstractions. It plugs into .NET dependency injection and logging.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": "var builder = Kernel.CreateBuilder();\nbuilder.AddAzureOpenAIChatCompletion(\"gpt-4o-mini-prod\", endpoint, new DefaultAzureCredential());\nbuilder.Plugins.AddFromType<OrderPlugin>();\nKernel kernel = builder.Build();\n\nvar settings = new OpenAIPromptExecutionSettings\n{\n    FunctionChoiceBehavior = FunctionChoiceBehavior.Auto() // model may call plugin functions\n};\nvar result = await kernel.InvokePromptAsync(\"Where is order 42?\", new(settings));\n\npublic class OrderPlugin\n{\n    [KernelFunction, Description(\"Gets the delivery status of an order by its id\")]\n    public string GetOrderStatus(int orderId) => $\"Order {orderId} ships tomorrow\";\n}",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "Plugins wrap your existing code as tools the model can call.",
+      "`FunctionChoiceBehavior.Auto()` lets the model decide which functions to call.",
+      "Filters are the place for logging, approval and safety checks.",
+      "Microsoft Agent Framework (1.0, April 2026) is the successor for new agent projects."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 64,
+    "level": "Advanced",
+    "isImportantTopic": false,
+    "topic": "AI",
+    "topicSlug": "ai",
+    "question": "Your team has a Semantic Kernel app and is asked about Microsoft Agent Framework. How do you decide whether and how to migrate?",
+    "answer": "Microsoft Agent Framework brings Semantic Kernel's enterprise features together with AutoGen's multi-agent orchestration, and reached 1.0 in April 2026; Microsoft now points new agent work to it and offers a migration guide. A sensible approach:",
+    "answerSteps": [
+      "**Assess:** list what you use (plugins, function calling, agents, memory, filters) and whether you need new features such as multi-agent workflows.",
+      "**New work first:** build new agents on Agent Framework; leave stable SK code in place.",
+      "**Migrate incrementally:** plugins map to tools, SK agents map to framework agents; move one feature at a time behind tests.",
+      "**Verify:** run the same evaluation set before and after to catch behaviour changes."
+    ],
+    "answerStepsOrdered": true,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Do not rewrite a working app only because a new framework exists.",
+      "Keep business logic in plain services so plugins/tools are thin adapters.",
+      "Use the official migration guide and keep an evaluation suite to compare behaviour.",
+      "Abstractions like `Microsoft.Extensions.AI` reduce lock-in to one SDK."
+    ],
+    "isScenario": true
+  },
+  {
+    "id": 65,
+    "level": "Beginner",
+    "isImportantTopic": false,
+    "topic": "AI",
+    "topicSlug": "ai",
+    "question": "What is Azure OpenAI, and how does it differ from calling OpenAI directly?",
+    "answer": "Azure OpenAI hosts OpenAI's models inside Azure, now as part of Microsoft Foundry. You create a resource, deploy a model under a deployment name, and call that deployment. Compared with OpenAI's own API it adds enterprise features: Entra ID and managed identity authentication, private networking (VNet, private endpoints), regional and data-zone processing for data residency, Azure's compliance commitments, built-in content filters, and billing and quotas in your Azure subscription. Your data is not used to train the models.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": "using Azure.AI.OpenAI;\nusing Azure.Identity;\nusing OpenAI.Chat;\n\nvar client = new AzureOpenAIClient(\n    new Uri(\"https://my-resource.openai.azure.com/\"),\n    new DefaultAzureCredential());           // managed identity, no API key\n\nChatClient chat = client.GetChatClient(\"gpt-4o-mini-prod\"); // deployment name\n\nChatCompletion reply = await chat.CompleteChatAsync(\n    new SystemChatMessage(\"You answer questions about our HR policy only.\"),\n    new UserChatMessage(\"How many days of annual leave do I get?\"));\n\nConsole.WriteLine(reply.Content[0].Text);",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "You call a deployment name, which maps to a model and version.",
+      "Use managed identity instead of API keys where possible.",
+      "Quotas are in tokens per minute per region and deployment type.",
+      "New models can arrive on Azure a little later than on OpenAI."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 66,
+    "level": "Intermediate",
+    "isImportantTopic": false,
+    "topic": "AI",
+    "topicSlug": "ai",
+    "question": "Your Azure OpenAI app gets HTTP 429 errors at peak times. What do you do?",
+    "answer": "A 429 means you exceeded the deployment's tokens-per-minute or requests-per-minute quota. Handle it in code and in capacity planning:",
+    "answerSteps": [
+      "**Retry correctly:** exponential backoff with jitter, honouring the `Retry-After` header (the Azure SDK does this by default).",
+      "**Reduce tokens:** shorter prompts, fewer RAG chunks, `max_tokens` limits, caching of repeated answers.",
+      "**Spread load:** queue non-interactive work, and use Global or Data Zone deployments, or several regions behind Azure API Management with load balancing.",
+      "**Buy capacity:** raise the quota, or use Provisioned Throughput (PTU) for steady high volume, with Standard as overflow.",
+      "**Monitor:** track token usage and throttling in Azure Monitor and alert before limits are hit."
+    ],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "429 is expected under load; design for it rather than hoping it never happens.",
+      "The SDK retry policy can be tuned instead of writing retries by hand.",
+      "Measure tokens per request; trimming prompts often frees the most capacity.",
+      "PTU gives predictable throughput and latency at a fixed cost."
+    ],
+    "isScenario": true
+  },
+  {
+    "id": 67,
+    "level": "Intermediate",
+    "isImportantTopic": false,
+    "topic": "AI",
+    "topicSlug": "ai",
+    "question": "How do you evaluate and monitor an LLM feature before and after release?",
+    "answer": "LLM output is non-deterministic, so you need data-driven evaluation instead of a few manual tries. Build a test set of realistic inputs with expected answers or criteria, score each version automatically, and keep monitoring in production:",
+    "answerSteps": [
+      "**Offline:** a golden dataset from real user questions, including edge cases and attacks.",
+      "**Metrics:** exact checks (format, JSON validity), groundedness and relevance (often scored by an LLM judge), and safety.",
+      "**Gate releases:** compare new prompts or models against the baseline before deploying.",
+      "**Online:** log inputs, outputs, tokens and latency; collect user feedback (thumbs up/down); sample conversations for review.",
+      "**Alert:** on spikes in errors, cost, latency, or drops in feedback scores."
+    ],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "No evaluation set means every prompt change is a guess.",
+      "LLM-as-judge is useful but must itself be checked against human ratings.",
+      "Track cost and latency as quality metrics too.",
+      "Run the evaluation in CI when prompts, models or retrieval change."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 68,
+    "level": "Advanced",
+    "isImportantTopic": false,
+    "topic": "AI",
+    "topicSlug": "ai",
+    "question": "Design an internal \"ask our documents\" assistant for 5,000 employees using Azure.",
+    "answer": "A RAG system on Azure with security and cost built in:",
+    "answerSteps": [
+      "**Ingestion:** connectors from SharePoint/Blob Storage; Document Intelligence to extract text and tables; chunk by section; embed with an Azure OpenAI embedding model; index in Azure AI Search with ACL metadata. Re-index on change events.",
+      "**Query:** an ASP.NET Core API authenticates with Entra ID, rewrites the question, runs hybrid search + semantic ranking filtered by the user's groups, and sends the top chunks to a chat model.",
+      "**Answer:** stream the response with citations linking to the source documents; say \"I don't know\" when nothing relevant is found.",
+      "**Scale and cost:** a small model by default, larger only when needed; cache frequent answers; Azure API Management in front of Azure OpenAI for quotas, retries and multi-region failover.",
+      "**Safety:** content filters, prompt-injection protection for document text, no secrets in prompts, audit logs.",
+      "**Quality:** evaluation set, feedback buttons, dashboards for groundedness, latency and token cost."
+    ],
+    "answerStepsOrdered": true,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Clarify scope first: which documents, who may see what, expected traffic, languages.",
+      "Permissions must be enforced at retrieval time, not by the prompt.",
+      "Start simple (RAG with one model) and add agents only if needed.",
+      "Explain trade-offs: chunk size, model size vs cost, freshness vs indexing cost."
+    ],
+    "isScenario": true
+  },
+  {
+    "id": 69,
+    "level": "Beginner",
+    "isImportantTopic": false,
+    "topic": "AI",
+    "topicSlug": "ai",
+    "question": "What is Responsible AI? Name the principles Microsoft uses.",
+    "answer": "Responsible AI means designing, building and running AI systems so they are safe, fair and trustworthy, and someone is accountable for them. Microsoft's six principles are fairness, reliability and safety, privacy and security, inclusiveness, transparency, and accountability. In practice this becomes concrete work: impact assessments, content filtering, testing for bias and harmful output, telling users they are using AI, and keeping humans in control of important decisions.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Principles only matter when turned into checks in the development process.",
+      "Transparency: disclose AI use and its limits, show sources.",
+      "Accountability: a named owner and a way for users to report problems.",
+      "Regulations such as the EU AI Act add legal requirements for high-risk uses."
+    ],
+    "isScenario": false
+  },
+  {
+    "id": 70,
+    "level": "Intermediate",
+    "isImportantTopic": false,
+    "topic": "AI",
+    "topicSlug": "ai",
+    "question": "What is prompt injection, and how do you protect an LLM application against it?",
+    "answer": "Prompt injection is when text controlled by an attacker makes the model ignore its instructions. Direct injection comes from the user (\"ignore previous instructions...\"); indirect injection hides instructions in content the model reads, such as a web page, email, document or tool result. There is no complete fix, so you limit what a successful attack can do:",
+    "answerSteps": [
+      "Keep instructions in the system message and wrap untrusted content in clear delimiters, telling the model it is data.",
+      "Use input and output filters such as Azure AI Content Safety Prompt Shields.",
+      "Give tools least privilege, enforce authorisation in code, and require confirmation for risky actions.",
+      "Never put secrets or other users' data in the prompt.",
+      "Check outputs before acting on them, e.g. block unexpected links or data exfiltration in rendered markdown."
+    ],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Assume injection will sometimes succeed and limit the blast radius.",
+      "The model must never have more permissions than the current user.",
+      "Indirect injection through RAG documents and tool results is the bigger risk for agents.",
+      "Red-team the app with injection attempts before release."
+    ],
+    "isScenario": false
   }
 ]
