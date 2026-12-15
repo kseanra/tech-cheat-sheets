@@ -10,6 +10,9 @@ The interview page has two views of the same data:
 After editing assets/data/interview-questions.json, run from the repo root:
 
     python3 scripts/build_interview_bank.py
+
+It also rewrites the topic cards on the home page (between the HOME-TOPICS
+markers in index.html) and the question total shown there.
 """
 import html
 import json
@@ -21,6 +24,15 @@ DATA = ROOT / "assets" / "data" / "interview-questions.json"
 PAGE = ROOT / "interview" / "index.html"
 START = re.compile(r"<!-- QUESTION-BANK:START[^>]*-->")
 END = "<!-- QUESTION-BANK:END -->"
+HOME = ROOT / "index.html"
+TOPICS = ROOT / "assets" / "data" / "knowledge-topics.json"
+HOME_START = re.compile(r"<!-- HOME-TOPICS:START[^>]*-->")
+HOME_END = "<!-- HOME-TOPICS:END -->"
+CORE = {"csharp-dotnet", "aspnet-core", "react", "typescript"}
+RING = ('<svg class="dash-ring" width="46" height="46" viewBox="0 0 36 36" aria-hidden="true">'
+        '<circle class="ring-bg" cx="18" cy="18" r="15" fill="none" stroke-width="4"/>'
+        '<circle class="ring-fg" cx="18" cy="18" r="15" fill="none" stroke-width="4" stroke-linecap="round" '
+        'stroke-dasharray="0 94.25" transform="rotate(-90 18 18)"/></svg>')
 
 
 def rich(text: str) -> str:
@@ -90,6 +102,35 @@ def main() -> None:
                   rf"\1({len(questions)} questions)", page)
     PAGE.write_text(page, encoding="utf-8", newline="\n")
     print(f"Wrote {len(questions)} questions into {PAGE.relative_to(ROOT)}")
+
+    write_home(questions)
+
+
+def write_home(questions: list) -> None:
+    """Topic cards on the home page: one per knowledge topic, with its question count."""
+    topics = json.loads(TOPICS.read_text(encoding="utf-8"))
+    counts: dict = {}
+    for q in questions:
+        counts[q["topicSlug"]] = counts.get(q["topicSlug"], 0) + 1
+    cards = []
+    for t in topics:
+        n = counts.get(t["slug"], 0)
+        cls = "dash-topic core" if t["slug"] in CORE else "dash-topic"
+        cards.append(
+            f'        <a class="{cls}" href="/knowledge/{t["slug"]}/" data-slug="{t["slug"]}">\n'
+            f"          {RING}\n"
+            f'          <span><b>{html.escape(t["topic"])}</b><small class="dash-topic-meta">'
+            f'{n} question{"" if n == 1 else "s"} · not started</small></span>\n'
+            "        </a>")
+    page = HOME.read_text(encoding="utf-8")
+    start = HOME_START.search(page)
+    end = page.index(HOME_END)
+    if not start or end < start.end():
+        raise SystemExit("HOME-TOPICS markers not found in index.html")
+    page = page[: start.end()] + "\n" + "\n".join(cards) + "\n      " + page[end:]
+    page = re.sub(r'(<span id="dashQuestionTotal">)\d+', rf"\g<1>{len(questions)}", page)
+    HOME.write_text(page, encoding="utf-8", newline="\n")
+    print(f"Wrote {len(topics)} topic cards into {HOME.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

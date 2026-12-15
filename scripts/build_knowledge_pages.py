@@ -76,7 +76,7 @@ def page(title: str, description: str, canonical: str, shell_class: str, body: s
 <link rel="alternate icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
@@ -116,12 +116,12 @@ def sidebar(active_slug: str | None) -> str:
     def count(n: int) -> str:
         return f'<span class="count" title="{n} interview question{"" if n == 1 else "s"}">{n}</span>'
     total = sum(len(questions_for(t["topic"])) for t in TOPICS)
-    links = [f'    <a class="tab-btn{" active" if active_slug is None else ""}" href="/knowledge/">all topics{count(total)}</a>']
+    links = [f'    <a class="tab-btn{" active" if active_slug is None else ""}" href="/knowledge/">All topics{count(total)}</a>']
     for t in TOPICS:
         cls = " active" if t["slug"] == active_slug else ""
-        links.append(f'    <a class="tab-btn{cls}" href="/knowledge/{t["slug"]}/">{esc(t["title"].lower())}'
+        links.append(f'    <a class="tab-btn{cls}" href="/knowledge/{t["slug"]}/">{esc(t["title"])}'
                      f'{count(len(questions_for(t["topic"])))}</a>')
-    return '  <nav class="sidebar" id="tabs">\n    <div class="eyebrow">// knowledge</div>\n' + "\n".join(links) + "\n  </nav>"
+    return '  <nav class="sidebar" id="tabs">\n    <div class="eyebrow">Topics</div>\n' + "\n".join(links) + "\n  </nav>"
 
 
 def question_card(q: dict) -> str:
