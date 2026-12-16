@@ -54,6 +54,50 @@ function answerBlock(q: Question, h: 'h2' | 'h4'): string {
   return lines.join('\n');
 }
 
+/** The longer write-up kept in questions.deep_dive; shown only on the question's own page. */
+export interface DeepDive {
+  why?: string;
+  example?: string;
+  exampleCode?: string | null;
+  exampleLanguage?: string | null;
+  exampleNote?: string;
+  mistakes?: string[];
+  followUp?: string;
+  followUpAnswer?: string;
+}
+
+/** Reads deep_dive on its own, so pages keep working if migration 0004 has not run yet. */
+async function loadDeepDive(db: D1Database, id: number): Promise<DeepDive> {
+  try {
+    const row = await db.prepare('SELECT deep_dive FROM questions WHERE id = ?').bind(id).first<{ deep_dive: string }>();
+    return row ? (JSON.parse(row.deep_dive) as DeepDive) : {};
+  } catch {
+    return {};
+  }
+}
+
+const paras = (text: string) => text.split(/\n\s*\n/).map((t) => `          <p>${rich(t.trim())}</p>`);
+
+export function deepDiveBlock(d: DeepDive): string {
+  const lines: string[] = [];
+  if (d.why) lines.push('          <h2 class="it-answer-head">Why interviewers ask this</h2>', ...paras(d.why));
+  if (d.example || d.exampleCode) {
+    lines.push('          <h2 class="it-answer-head">Worked example</h2>');
+    if (d.example) lines.push(...paras(d.example));
+    if (d.exampleCode) lines.push(`          <pre class="it-code" data-lang="${esc(d.exampleLanguage || 'code')}"><code>${esc(d.exampleCode)}</code></pre>`);
+    if (d.exampleNote) lines.push(...paras(d.exampleNote));
+  }
+  if (d.mistakes?.length) {
+    lines.push('          <h2 class="it-answer-head">Common mistakes</h2>', '          <ul class="it-keypoints">',
+      ...d.mistakes.map((m) => `            <li>${rich(m)}</li>`), '          </ul>');
+  }
+  if (d.followUp) {
+    lines.push('          <h2 class="it-answer-head">Likely follow-up question</h2>', `          <p><b>${rich(d.followUp)}</b></p>`);
+    if (d.followUpAnswer) lines.push(...paras(d.followUpAnswer));
+  }
+  return lines.length ? ['        <div class="it-answer it-deep-dive">', ...lines, '        </div>'].join('\n') : '';
+}
+
 interface BankFilter {
   topic: string;
   level: string;
@@ -157,6 +201,7 @@ export async function questionPage(db: D1Database, url: URL, key: string): Promi
     .first<QuestionRow>();
   if (!row) throw new NotFound();
   const q = toQuestion(row);
+  const deep = deepDiveBlock(await loadDeepDive(db, q.id));
   const [prev, next] = await db.batch([
     db.prepare("SELECT slug, question FROM questions WHERE status = 'published' AND id < ? ORDER BY id DESC LIMIT 1").bind(q.id),
     db.prepare("SELECT slug, question FROM questions WHERE status = 'published' AND id > ? ORDER BY id LIMIT 1").bind(q.id),
@@ -174,6 +219,7 @@ export async function questionPage(db: D1Database, url: URL, key: string): Promi
     </div>
     <article class="it-q-page" id="q${q.id}">
 ${answerBlock(q, 'h2')}
+${deep}
     </article>
     <div class="kp-actions">
       <a class="btn primary" href="/interview/?topic=${esc(q.topicSlug)}">Practise ${esc(q.topic)} questions →</a>

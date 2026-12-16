@@ -86,6 +86,7 @@
       '<footer class="site-footer">' +
         '<span>Kaden\'s DevPrep Hub &mdash; interview practice &amp; knowledge points for developers</span>' +
         '<span class="foot-links">' +
+          '<a href="/about/">about</a>' +
           '<a href="/contact/">contact</a>' +
           '<a href="/privacy/">privacy</a>' +
           '<a href="/terms/">terms</a>' +

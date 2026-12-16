@@ -1,7 +1,4 @@
-# Retired pages (Dec 2026): the empty Blog placeholder and the About page.
+# Retired pages (Dec 2026): the empty Blog placeholder. (The About page was retired too, then brought back.)
 /blog      /  301
 /blog/     /  301
 /blog/*    /  301
-/about     /contact/  301
-/about/    /contact/  301
-/about/*   /contact/  301

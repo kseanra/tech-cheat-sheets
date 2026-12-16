@@ -38,6 +38,19 @@
         <div class="g-desc">The three real causes: daemon not running, socket permissions, or a stray DOCKER_HOST.</div>
       </a>
     </div>
+  
+    <div class="prose">
+      <h2>How to read a Docker error</h2>
+      <p>Most Docker errors come from one of three places, and knowing which one you are looking at saves a lot of guessing. The first is the <b>client</b>: the <code>docker</code> command you typed could not reach the daemon at all, so nothing ran. Messages that mention a socket, <code>DOCKER_HOST</code> or "Is the docker daemon running?" belong here. The second is the <b>daemon</b>: it received your request but refused it, usually because of a conflict with something that already exists, such as a container name, a port that is already bound, or a volume that is still in use. The third is the <b>container itself</b>: Docker did its job, but the process inside exited, crashed or could not find a file. Those show up in <code>docker logs</code> rather than in the command output.</p>
+      <h2>A quick checklist before you search</h2>
+      <ul>
+        <li>Run <code>docker version</code>. If the Server section is missing, the daemon is not reachable and every other command will fail too.</li>
+        <li>Run <code>docker ps -a</code> to see stopped containers. Many "name in use" and "port is already allocated" errors are caused by a container that exited but was never removed.</li>
+        <li>Read <code>docker logs &lt;container&gt;</code> for anything that starts and then stops. The real error is almost always in the last few lines.</li>
+        <li>On Windows and macOS, check that Docker Desktop is running and has finished starting. The tray icon turning steady is the signal.</li>
+      </ul>
+      <p>For day-to-day commands, volumes and Compose, see the <a href="/guides/docker/">Docker guide</a>. Docker and containers also come up in interviews about deployment; see the <a href="/knowledge/aws/">AWS knowledge points</a> for how containers are hosted with ECS and Fargate.</p>
+    </div>
   </main>
 
   <aside class="ad-rail">

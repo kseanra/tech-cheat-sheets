@@ -43,6 +43,20 @@
         <div class="g-desc">Not an error — but commits made here can vanish if you're not careful.</div>
       </a>
     </div>
+  
+    <div class="prose">
+      <h2>Why Git errors look scarier than they are</h2>
+      <p>Git almost never throws work away on its own. Nearly every message on this page is Git stopping to ask you a question, not Git losing data. A merge conflict means two branches changed the same lines and Git will not guess which version you want. A detached HEAD means you checked out a specific commit rather than a branch, so new commits have no branch name pointing at them yet. "Not a git repository" means the command was run from a folder that has no <code>.git</code> directory above it.</p>
+      <h2>Your safety net: the reflog</h2>
+      <p>If you think you have lost commits, run <code>git reflog</code> before anything else. It records every position <code>HEAD</code> has been at for roughly the last 90 days, including commits made in a detached HEAD state and commits removed by a reset. Find the hash you want and run <code>git branch rescue &lt;hash&gt;</code> to give it a name again. Uncommitted changes are the exception: Git cannot recover work that was never committed or stashed, which is why <code>git stash</code> before a risky command is a good habit.</p>
+      <h2>A quick checklist</h2>
+      <ul>
+        <li>Run <code>git status</code>. It tells you which branch you are on, whether a merge or rebase is in progress, and the exact command to continue or abort.</li>
+        <li>Use <code>git merge --abort</code> or <code>git rebase --abort</code> to get back to where you started if a merge or rebase goes wrong.</li>
+        <li>Avoid <code>git push --force</code> on shared branches. Use <code>--force-with-lease</code>, which refuses to overwrite commits you have not seen.</li>
+      </ul>
+      <p>For the commands themselves, see the <a href="/guides/cli/">CLI and Git guide</a>.</p>
+    </div>
   </main>
 
   <aside class="ad-rail">
