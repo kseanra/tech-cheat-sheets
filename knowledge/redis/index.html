@@ -69,7 +69,7 @@
     <p class="kp-intro">Redis comes up as the answer to slow reads, shared state across servers and real-time fan-out. Interviewers want to know you can cache safely — with expiry, invalidation and a plan for when Redis is unavailable.</p>
 
     <div class="kp-toolbar">
-      <span class="kp-stats">15 knowledge points · 1 interview question (1 intermediate)</span>
+      <span class="kp-stats">15 knowledge points · 1 interview question (1 mid)</span>
       <span class="kp-known" id="kpKnown" aria-live="polite"></span>
     </div>
     <div class="kp-actions">
@@ -79,6 +79,8 @@
         <input type="text" id="kpSearch" placeholder="filter this topic…" autocomplete="off">
         <span class="cursor"></span>
       </div>
+      <label for="kpTag" class="sr-only">Filter by tag</label>
+      <select id="kpTag" class="it-select"><option value="">All tags</option><option value="performance">Performance</option><option value="caching">Caching</option></select>
       <a class="btn primary" href="/interview/?topic=redis">Practise Redis questions →</a>
       <button class="btn" type="button" id="kpHideKnown" aria-pressed="false">Hide known</button>
       <button class="btn" type="button" id="kpReset">Reset ticks</button>
@@ -108,22 +110,23 @@
     </article>
 
     <h2 class="kp-section-head">From the interview questions</h2>
-    <h2 class="kp-level-head"><span class="it-badge level-intermediate">Intermediate</span></h2>
-      <article class="card kp-card" id="q30" data-search="how would you use redis for caching in a .net api? what is the cache-aside pattern? intermediate in cache-aside, the app checks redis first. on a miss it reads from the database, writes the result to redis with a ttl, and returns it. when data changes, the app removes or updates the key. in .net use idistributedcache, the .net 9+ hybridcache, or stackexchange.redis directly.">
+    <h2 class="kp-level-head"><span class="it-badge level-mid">Mid</span></h2>
+      <article class="card kp-card" id="q30" data-level="Mid" data-tags="caching performance" data-search="how would you use redis for caching in a .net api? what is the cache-aside pattern? mid caching performance in cache-aside, the app checks redis first. on a miss it reads from the database, writes the result to redis with a ttl, and returns it. when data changes, the app removes or updates the key. in .net use idistributedcache, the .net 9+ hybridcache, or stackexchange.redis directly.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q30</b> · intermediate</span>
+          <span class="card-title"><b>Q30</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q30"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">How would you use Redis for caching in a .NET API? What is the cache-aside pattern?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=caching#question-bank">Caching</a><a class="it-tag" href="/interview/?tag=performance#question-bank">Performance</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="always set a ttl, with random jitter so keys don&#x27;t expire together. how would you use redis for caching in a .net api? what is the cache-aside pattern? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q30:0"><span>Always set a TTL, with random jitter so keys don&#x27;t expire together.</span></label></li>
-          <li class="kp-item" data-search="know how to prevent a cache stampede. how would you use redis for caching in a .net api? what is the cache-aside pattern? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q30:1"><span>Know how to prevent a cache stampede.</span></label></li>
-          <li class="kp-item" data-search="use a clear key scheme such as tasks:project:{id}. how would you use redis for caching in a .net api? what is the cache-aside pattern? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q30:2"><span>Use a clear key scheme such as <code>tasks:project:{id}</code>.</span></label></li>
-          <li class="kp-item" data-search="avoid keys * in production; use scan. how would you use redis for caching in a .net api? what is the cache-aside pattern? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q30:3"><span>Avoid <code>KEYS *</code> in production; use <code>SCAN</code>.</span></label></li>
-          <li class="kp-item" data-search="redis also serves sessions, rate limiting, distributed locks and pub/sub. how would you use redis for caching in a .net api? what is the cache-aside pattern? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q30:4"><span>Redis also serves sessions, rate limiting, distributed locks and pub/sub.</span></label></li>
+          <li class="kp-item" data-search="always set a ttl, with random jitter so keys don&#x27;t expire together. how would you use redis for caching in a .net api? what is the cache-aside pattern? mid caching performance"><label class="kp-check"><input type="checkbox" data-kp="q30:0"><span>Always set a TTL, with random jitter so keys don&#x27;t expire together.</span></label></li>
+          <li class="kp-item" data-search="know how to prevent a cache stampede. how would you use redis for caching in a .net api? what is the cache-aside pattern? mid caching performance"><label class="kp-check"><input type="checkbox" data-kp="q30:1"><span>Know how to prevent a cache stampede.</span></label></li>
+          <li class="kp-item" data-search="use a clear key scheme such as tasks:project:{id}. how would you use redis for caching in a .net api? what is the cache-aside pattern? mid caching performance"><label class="kp-check"><input type="checkbox" data-kp="q30:2"><span>Use a clear key scheme such as <code>tasks:project:{id}</code>.</span></label></li>
+          <li class="kp-item" data-search="avoid keys * in production; use scan. how would you use redis for caching in a .net api? what is the cache-aside pattern? mid caching performance"><label class="kp-check"><input type="checkbox" data-kp="q30:3"><span>Avoid <code>KEYS *</code> in production; use <code>SCAN</code>.</span></label></li>
+          <li class="kp-item" data-search="redis also serves sessions, rate limiting, distributed locks and pub/sub. how would you use redis for caching in a .net api? what is the cache-aside pattern? mid caching performance"><label class="kp-check"><input type="checkbox" data-kp="q30:4"><span>Redis also serves sessions, rate limiting, distributed locks and pub/sub.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>

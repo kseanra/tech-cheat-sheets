@@ -69,7 +69,7 @@
     <p class="kp-intro">TypeScript questions check whether you use the type system to prevent bugs rather than to silence the compiler. Be ready to model data precisely, narrow unknown values safely, and explain where static types stop and runtime checks must begin.</p>
 
     <div class="kp-toolbar">
-      <span class="kp-stats">28 knowledge points · 6 interview questions (2 beginner · 3 intermediate · 1 advanced)</span>
+      <span class="kp-stats">28 knowledge points · 6 interview questions (2 junior · 3 mid · 1 senior)</span>
       <span class="kp-known" id="kpKnown" aria-live="polite"></span>
     </div>
     <div class="kp-actions">
@@ -79,6 +79,10 @@
         <input type="text" id="kpSearch" placeholder="filter this topic…" autocomplete="off">
         <span class="cursor"></span>
       </div>
+      <label for="kpLevel" class="sr-only">Filter by level</label>
+      <select id="kpLevel" class="it-select"><option value="">All levels</option><option>Junior</option><option>Mid</option><option>Senior</option></select>
+      <label for="kpTag" class="sr-only">Filter by tag</label>
+      <select id="kpTag" class="it-select"><option value="">All tags</option><option value="type-system">Type system</option><option value="api-design">API design</option></select>
       <a class="btn primary" href="/interview/?topic=typescript">Practise TypeScript questions →</a>
       <button class="btn" type="button" id="kpHideKnown" aria-pressed="false">Hide known</button>
       <button class="btn" type="button" id="kpReset">Reset ticks</button>
@@ -108,21 +112,22 @@
     </article>
 
     <h2 class="kp-section-head">From the interview questions</h2>
-    <h2 class="kp-level-head"><span class="it-badge level-beginner">Beginner</span></h2>
-      <article class="card kp-card" id="q3" data-search="what is the difference between type and interface in typescript? beginner both describe the shape of an object. an interface can be extended and reopened: two declarations with the same name merge into one. a type alias can describe anything, including unions (&#x27;open&#x27; | &#x27;closed&#x27;), tuples and mapped types, but it can&#x27;t be reopened.">
+    <h2 class="kp-level-head"><span class="it-badge level-junior">Junior</span></h2>
+      <article class="card kp-card" id="q3" data-level="Junior" data-tags="type-system" data-search="what is the difference between type and interface in typescript? junior type system both describe the shape of an object. an interface can be extended and reopened: two declarations with the same name merge into one. a type alias can describe anything, including unions (&#x27;open&#x27; | &#x27;closed&#x27;), tuples and mapped types, but it can&#x27;t be reopened.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q3</b> · beginner</span>
+          <span class="card-title"><b>Q3</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q3"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is the difference between <code>type</code> and <code>interface</code> in TypeScript?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=type-system#question-bank">Type system</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="use interface for object shapes and public contracts such as api models and props. what is the difference between type and interface in typescript? beginner"><label class="kp-check"><input type="checkbox" data-kp="q3:0"><span>Use <code>interface</code> for object shapes and public contracts such as API models and props.</span></label></li>
-          <li class="kp-item" data-search="use type for unions, intersections and utility-type compositions. what is the difference between type and interface in typescript? beginner"><label class="kp-check"><input type="checkbox" data-kp="q3:1"><span>Use <code>type</code> for unions, intersections and utility-type compositions.</span></label></li>
-          <li class="kp-item" data-search="only interfaces merge declarations, which helps when extending library types. what is the difference between type and interface in typescript? beginner"><label class="kp-check"><input type="checkbox" data-kp="q3:2"><span>Only interfaces merge declarations, which helps when extending library types.</span></label></li>
-          <li class="kp-item" data-search="be consistent across the codebase. what is the difference between type and interface in typescript? beginner"><label class="kp-check"><input type="checkbox" data-kp="q3:3"><span>Be consistent across the codebase.</span></label></li>
+          <li class="kp-item" data-search="use interface for object shapes and public contracts such as api models and props. what is the difference between type and interface in typescript? junior type system"><label class="kp-check"><input type="checkbox" data-kp="q3:0"><span>Use <code>interface</code> for object shapes and public contracts such as API models and props.</span></label></li>
+          <li class="kp-item" data-search="use type for unions, intersections and utility-type compositions. what is the difference between type and interface in typescript? junior type system"><label class="kp-check"><input type="checkbox" data-kp="q3:1"><span>Use <code>type</code> for unions, intersections and utility-type compositions.</span></label></li>
+          <li class="kp-item" data-search="only interfaces merge declarations, which helps when extending library types. what is the difference between type and interface in typescript? junior type system"><label class="kp-check"><input type="checkbox" data-kp="q3:2"><span>Only interfaces merge declarations, which helps when extending library types.</span></label></li>
+          <li class="kp-item" data-search="be consistent across the codebase. what is the difference between type and interface in typescript? junior type system"><label class="kp-check"><input type="checkbox" data-kp="q3:3"><span>Be consistent across the codebase.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -131,19 +136,20 @@
           <a class="kp-link" href="/interview/#q3">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q7" data-search="what is the difference between any and unknown? beginner any turns off type checking, so you can do anything with the value and mistakes slip through. unknown also accepts any value, but you must narrow it before using it, for example with typeof, instanceof or a type guard. unknown is the safe choice for data whose type you don&#x27;t know yet, such as parsed json or a caught error.">
+      <article class="card kp-card" id="q7" data-level="Junior" data-tags="type-system" data-search="what is the difference between any and unknown? junior type system any turns off type checking, so you can do anything with the value and mistakes slip through. unknown also accepts any value, but you must narrow it before using it, for example with typeof, instanceof or a type guard. unknown is the safe choice for data whose type you don&#x27;t know yet, such as parsed json or a caught error.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q7</b> · beginner</span>
+          <span class="card-title"><b>Q7</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q7"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is the difference between <code>any</code> and <code>unknown</code>?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=type-system#question-bank">Type system</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="prefer unknown over any. what is the difference between any and unknown? beginner"><label class="kp-check"><input type="checkbox" data-kp="q7:0"><span>Prefer <code>unknown</code> over <code>any</code>.</span></label></li>
-          <li class="kp-item" data-search="narrow with typeof x === &#x27;string&#x27; or a custom type guard. what is the difference between any and unknown? beginner"><label class="kp-check"><input type="checkbox" data-kp="q7:1"><span>Narrow with <code>typeof x === &#x27;string&#x27;</code> or a custom type guard.</span></label></li>
-          <li class="kp-item" data-search="in a catch (e) block, e is unknown in strict mode. what is the difference between any and unknown? beginner"><label class="kp-check"><input type="checkbox" data-kp="q7:2"><span>In a <code>catch (e)</code> block, <code>e</code> is <code>unknown</code> in strict mode.</span></label></li>
+          <li class="kp-item" data-search="prefer unknown over any. what is the difference between any and unknown? junior type system"><label class="kp-check"><input type="checkbox" data-kp="q7:0"><span>Prefer <code>unknown</code> over <code>any</code>.</span></label></li>
+          <li class="kp-item" data-search="narrow with typeof x === &#x27;string&#x27; or a custom type guard. what is the difference between any and unknown? junior type system"><label class="kp-check"><input type="checkbox" data-kp="q7:1"><span>Narrow with <code>typeof x === &#x27;string&#x27;</code> or a custom type guard.</span></label></li>
+          <li class="kp-item" data-search="in a catch (e) block, e is unknown in strict mode. what is the difference between any and unknown? junior type system"><label class="kp-check"><input type="checkbox" data-kp="q7:2"><span>In a <code>catch (e)</code> block, <code>e</code> is <code>unknown</code> in strict mode.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -152,20 +158,21 @@
           <a class="kp-link" href="/interview/#q7">open in the interview question bank →</a>
         </div>
       </article>
-    <h2 class="kp-level-head"><span class="it-badge level-intermediate">Intermediate</span></h2>
-      <article class="card kp-card" id="q25" data-search="what are generics? write a typed api helper. intermediate generics let you write code that works with many types while keeping type safety; the caller decides the type.">
+    <h2 class="kp-level-head"><span class="it-badge level-mid">Mid</span></h2>
+      <article class="card kp-card" id="q25" data-level="Mid" data-tags="type-system api-design" data-search="what are generics? write a typed api helper. mid type system api design generics let you write code that works with many types while keeping type safety; the caller decides the type.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q25</b> · intermediate</span>
+          <span class="card-title"><b>Q25</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q25"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What are generics? Write a typed API helper.</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=type-system#question-bank">Type system</a><a class="it-tag" href="/interview/?tag=api-design#question-bank">API design</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="constrain with &lt;t extends { id: string }&gt;. what are generics? write a typed api helper. intermediate"><label class="kp-check"><input type="checkbox" data-kp="q25:0"><span>Constrain with <code>&lt;T extends { id: string }&gt;</code>.</span></label></li>
-          <li class="kp-item" data-search="the cast doesn&#x27;t check at runtime; validate external data. what are generics? write a typed api helper. intermediate"><label class="kp-check"><input type="checkbox" data-kp="q25:1"><span>The cast doesn&#x27;t check at runtime; validate external data.</span></label></li>
-          <li class="kp-item" data-search="generic components are common, e.g. datatable&lt;t&gt;. what are generics? write a typed api helper. intermediate"><label class="kp-check"><input type="checkbox" data-kp="q25:2"><span>Generic components are common, e.g. <code>DataTable&lt;T&gt;</code>.</span></label></li>
+          <li class="kp-item" data-search="constrain with &lt;t extends { id: string }&gt;. what are generics? write a typed api helper. mid type system api design"><label class="kp-check"><input type="checkbox" data-kp="q25:0"><span>Constrain with <code>&lt;T extends { id: string }&gt;</code>.</span></label></li>
+          <li class="kp-item" data-search="the cast doesn&#x27;t check at runtime; validate external data. what are generics? write a typed api helper. mid type system api design"><label class="kp-check"><input type="checkbox" data-kp="q25:1"><span>The cast doesn&#x27;t check at runtime; validate external data.</span></label></li>
+          <li class="kp-item" data-search="generic components are common, e.g. datatable&lt;t&gt;. what are generics? write a typed api helper. mid type system api design"><label class="kp-check"><input type="checkbox" data-kp="q25:2"><span>Generic components are common, e.g. <code>DataTable&lt;T&gt;</code>.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -180,18 +187,19 @@ const tasks = await get&lt;TaskDto[]&gt;(&#x27;/api/tasks&#x27;);</code></pre></
           <a class="kp-link" href="/interview/#q25">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q26" data-search="explain partial, pick, omit and record with a real use for each. intermediate utility types derive new types from an existing model: partial&lt;task&gt;: every property optional — a patch/update payload. pick&lt;task, &#x27;id&#x27; | &#x27;title&#x27;&gt;: only the listed properties — a lightweight list item. omit&lt;task, &#x27;id&#x27; | &#x27;createdat&#x27;&gt;: removes properties — a create form where the server sets them. record&lt;status, string&gt;: maps every key to a value — a status-to-colour lookup the compiler forces you to complete.">
+      <article class="card kp-card" id="q26" data-level="Mid" data-tags="type-system" data-search="explain partial, pick, omit and record with a real use for each. mid type system utility types derive new types from an existing model: partial&lt;task&gt;: every property optional — a patch/update payload. pick&lt;task, &#x27;id&#x27; | &#x27;title&#x27;&gt;: only the listed properties — a lightweight list item. omit&lt;task, &#x27;id&#x27; | &#x27;createdat&#x27;&gt;: removes properties — a create form where the server sets them. record&lt;status, string&gt;: maps every key to a value — a status-to-colour lookup the compiler forces you to complete.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q26</b> · intermediate</span>
+          <span class="card-title"><b>Q26</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q26"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">Explain <code>Partial</code>, <code>Pick</code>, <code>Omit</code> and <code>Record</code> with a real use for each.</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=type-system#question-bank">Type system</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="utility types keep derived types in sync with one source model. explain partial, pick, omit and record with a real use for each. intermediate"><label class="kp-check"><input type="checkbox" data-kp="q26:0"><span>Utility types keep derived types in sync with one source model.</span></label></li>
-          <li class="kp-item" data-search="also know required, readonly, returntype and awaited. explain partial, pick, omit and record with a real use for each. intermediate"><label class="kp-check"><input type="checkbox" data-kp="q26:1"><span>Also know <code>Required</code>, <code>Readonly</code>, <code>ReturnType</code> and <code>Awaited</code>.</span></label></li>
+          <li class="kp-item" data-search="utility types keep derived types in sync with one source model. explain partial, pick, omit and record with a real use for each. mid type system"><label class="kp-check"><input type="checkbox" data-kp="q26:0"><span>Utility types keep derived types in sync with one source model.</span></label></li>
+          <li class="kp-item" data-search="also know required, readonly, returntype and awaited. explain partial, pick, omit and record with a real use for each. mid type system"><label class="kp-check"><input type="checkbox" data-kp="q26:1"><span>Also know <code>Required</code>, <code>Readonly</code>, <code>ReturnType</code> and <code>Awaited</code>.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -200,19 +208,20 @@ const tasks = await get&lt;TaskDto[]&gt;(&#x27;/api/tasks&#x27;);</code></pre></
           <a class="kp-link" href="/interview/#q26">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q27" data-search="what is a discriminated union, and why is it useful? intermediate it is a union of types sharing a literal tag field. typescript narrows the type when you check the tag, so impossible states can&#x27;t be represented.">
+      <article class="card kp-card" id="q27" data-level="Mid" data-tags="type-system" data-search="what is a discriminated union, and why is it useful? mid type system it is a union of types sharing a literal tag field. typescript narrows the type when you check the tag, so impossible states can&#x27;t be represented.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q27</b> · intermediate</span>
+          <span class="card-title"><b>Q27</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q27"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is a discriminated union, and why is it useful?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=type-system#question-bank">Type system</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="replaces fragile combinations like isloading + error + data. what is a discriminated union, and why is it useful? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q27:0"><span>Replaces fragile combinations like <code>isLoading</code> + <code>error</code> + <code>data</code>.</span></label></li>
-          <li class="kp-item" data-search="use the never check to ensure every case is handled. what is a discriminated union, and why is it useful? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q27:1"><span>Use the <code>never</code> check to ensure every case is handled.</span></label></li>
-          <li class="kp-item" data-search="good fit for reducer actions and api results. what is a discriminated union, and why is it useful? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q27:2"><span>Good fit for reducer actions and API results.</span></label></li>
+          <li class="kp-item" data-search="replaces fragile combinations like isloading + error + data. what is a discriminated union, and why is it useful? mid type system"><label class="kp-check"><input type="checkbox" data-kp="q27:0"><span>Replaces fragile combinations like <code>isLoading</code> + <code>error</code> + <code>data</code>.</span></label></li>
+          <li class="kp-item" data-search="use the never check to ensure every case is handled. what is a discriminated union, and why is it useful? mid type system"><label class="kp-check"><input type="checkbox" data-kp="q27:1"><span>Use the <code>never</code> check to ensure every case is handled.</span></label></li>
+          <li class="kp-item" data-search="good fit for reducer actions and api results. what is a discriminated union, and why is it useful? mid type system"><label class="kp-check"><input type="checkbox" data-kp="q27:2"><span>Good fit for reducer actions and API results.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -233,20 +242,21 @@ function render(s: State) {
           <a class="kp-link" href="/interview/#q27">open in the interview question bank →</a>
         </div>
       </article>
-    <h2 class="kp-level-head"><span class="it-badge level-advanced">Advanced</span></h2>
-      <article class="card kp-card" id="q44" data-search="typescript types disappear at runtime. how do you keep api data type-safe end to end? advanced validate at the boundary: parse responses with a schema library such as zod and derive the ts type from the schema, so type and check always match. generate client types from the backend&#x27;s openapi document (nswag, orval, openapi-typescript) so c# dtos and ts types never drift. turn on strict and nouncheckedindexedaccess.">
+    <h2 class="kp-level-head"><span class="it-badge level-senior">Senior</span></h2>
+      <article class="card kp-card" id="q44" data-level="Senior" data-tags="type-system api-design" data-search="typescript types disappear at runtime. how do you keep api data type-safe end to end? senior type system api design validate at the boundary: parse responses with a schema library such as zod and derive the ts type from the schema, so type and check always match. generate client types from the backend&#x27;s openapi document (nswag, orval, openapi-typescript) so c# dtos and ts types never drift. turn on strict and nouncheckedindexedaccess.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q44</b> · advanced</span>
+          <span class="card-title"><b>Q44</b> · senior</span>
           
           <span class="kp-progress" data-progress-for="q44"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">TypeScript types disappear at runtime. How do you keep API data type-safe end to end?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=type-system#question-bank">Type system</a><a class="it-tag" href="/interview/?tag=api-design#question-bank">API design</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="a cast (as task) is a promise to the compiler, not a check. typescript types disappear at runtime. how do you keep api data type-safe end to end? advanced"><label class="kp-check"><input type="checkbox" data-kp="q44:0"><span>A cast (<code>as Task</code>) is a promise to the compiler, not a check.</span></label></li>
-          <li class="kp-item" data-search="one source of truth: generated or schema-derived types. typescript types disappear at runtime. how do you keep api data type-safe end to end? advanced"><label class="kp-check"><input type="checkbox" data-kp="q44:1"><span>One source of truth: generated or schema-derived types.</span></label></li>
-          <li class="kp-item" data-search="user-defined type guards (x is task) for custom narrowing. typescript types disappear at runtime. how do you keep api data type-safe end to end? advanced"><label class="kp-check"><input type="checkbox" data-kp="q44:2"><span>User-defined type guards (<code>x is Task</code>) for custom narrowing.</span></label></li>
+          <li class="kp-item" data-search="a cast (as task) is a promise to the compiler, not a check. typescript types disappear at runtime. how do you keep api data type-safe end to end? senior type system api design"><label class="kp-check"><input type="checkbox" data-kp="q44:0"><span>A cast (<code>as Task</code>) is a promise to the compiler, not a check.</span></label></li>
+          <li class="kp-item" data-search="one source of truth: generated or schema-derived types. typescript types disappear at runtime. how do you keep api data type-safe end to end? senior type system api design"><label class="kp-check"><input type="checkbox" data-kp="q44:1"><span>One source of truth: generated or schema-derived types.</span></label></li>
+          <li class="kp-item" data-search="user-defined type guards (x is task) for custom narrowing. typescript types disappear at runtime. how do you keep api data type-safe end to end? senior type system api design"><label class="kp-check"><input type="checkbox" data-kp="q44:2"><span>User-defined type guards (<code>x is Task</code>) for custom narrowing.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>

@@ -7,11 +7,12 @@
  *
  *   /knowledge/<slug>/page/N/  later pages of a topic's questions
  *
- * Topic pages show TOPIC_PAGE_SIZE questions per page, ordered beginner → advanced. The
+ * Topic pages show TOPIC_PAGE_SIZE questions per page, ordered junior → senior. The
  * essentials card is on page 1 only. Every page carries the topic's full list of question
  * ids and point total, so knowledge.js can count progress over the whole topic.
  */
-import { LEVELS, QUESTION_COLUMNS, QUESTION_FROM, allTopics, toQuestion, type Question, type QuestionRow, type Topic } from './data';
+import { LEVELS, QUESTION_COLUMNS, QUESTION_FROM, TAGS, allTopics, tagLabel, toQuestion, type Question, type QuestionRow, type Topic } from './data';
+import { tagChips } from './interview';
 import { NotFound, brandTitle, clip, esc, htmlResponse, page, pagerNav, plain, rich } from './html';
 
 export const TOPIC_PAGE_SIZE = 10;
@@ -41,7 +42,7 @@ function sidebar(topics: Topic[], active: string | null): string {
 }
 
 function questionCard(q: Question): string {
-  const search = `${plain(q.question)} ${q.level}`.toLowerCase();
+  const search = `${plain(q.question)} ${q.level} ${q.tags.map(tagLabel).join(' ')}`.toLowerCase();
   const items = q.keyPoints.map((p, i) => checklistItem(`q${q.id}:${i}`, p, search)).join('\n');
   let steps = '';
   if (q.answerSteps.length) {
@@ -51,7 +52,7 @@ function questionCard(q: Question): string {
   const code = q.code ? `<pre class="it-code" data-lang="${esc(q.codeLanguage || 'code')}"><code>${esc(q.code)}</code></pre>` : '';
   const scenario = q.isScenario ? '<span class="tag">scenario</span>' : '';
   const cardSearch = [search, plain(q.answer), ...q.answerSteps.map(plain)].join(' ').toLowerCase();
-  return `      <article class="card kp-card" id="q${q.id}" data-search="${esc(cardSearch)}">
+  return `      <article class="card kp-card" id="q${q.id}" data-level="${esc(q.level)}" data-tags="${esc(q.tags.join(' '))}" data-search="${esc(cardSearch)}">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
           <span class="card-title"><b>Q${q.id}</b> · ${esc(q.level.toLowerCase())}</span>
@@ -60,7 +61,8 @@ function questionCard(q: Question): string {
         </div>
         <div class="kp-body">
           <h3 class="kp-question">${rich(q.question)}</h3>
-          <ul class="kp-list">
+${q.tags.length ? `          <p class="it-tag-row">${tagChips(q.tags)}</p>
+` : ''}          <ul class="kp-list">
 ${items}
           </ul>
           <details class="kp-answer">
@@ -70,6 +72,25 @@ ${items}
           <a class="kp-link" href="/interview/q/${esc(q.slug)}/">open this question on its own page →</a>
         </div>
       </article>`;
+}
+
+/** Level and tag menus for the questions on this page; knowledge.js filters the cards in place. */
+function filterSelects(qs: Question[]): string {
+  if (!qs.length) return '';
+  const levels = LEVELS.filter((l) => qs.some((q) => q.level === l));
+  const used = new Set(qs.flatMap((q) => q.tags));
+  const tags = TAGS.filter((t) => used.has(t.slug));
+  const levelSel = levels.length > 1
+    ? `      <label for="kpLevel" class="sr-only">Filter by level</label>
+      <select id="kpLevel" class="it-select"><option value="">All levels</option>${levels.map((l) => `<option>${l}</option>`).join('')}</select>
+`
+    : '';
+  const tagSel = tags.length > 1
+    ? `      <label for="kpTag" class="sr-only">Filter by tag</label>
+      <select id="kpTag" class="it-select"><option value="">All tags</option>${tags.map((t) => `<option value="${esc(t.slug)}">${esc(t.label)}</option>`).join('')}</select>
+`
+    : '';
+  return (levelSel + tagSel).replace(/\n$/, '');
 }
 
 export async function topicPage(db: D1Database, slug: string, pageNo = 1): Promise<Response> {
@@ -99,6 +120,7 @@ export async function topicPage(db: D1Database, slug: string, pageNo = 1): Promi
       ? `    <h2 class="kp-level-head"><span class="it-badge level-${level.toLowerCase()}">${level}</span></h2>\n${cards.join('\n')}`
       : '';
   }).filter(Boolean);
+  const filters = filterSelects(qs);
   const first = offset + 1;
   const last = offset + qs.length;
   const pageNote = pages > 1 ? ` · showing ${first}–${last}, page ${pageNo} of ${pages}` : '';
@@ -144,6 +166,7 @@ ${essentials}
         <input type="text" id="kpSearch" placeholder="${pages > 1 ? 'filter this page…' : 'filter this topic…'}" autocomplete="off">
         <span class="cursor"></span>
       </div>
+${filters}
       <a class="btn primary" href="/interview/?topic=${esc(t.slug)}">Practise ${esc(t.title)} questions →</a>
       <button class="btn" type="button" id="kpHideKnown" aria-pressed="false">Hide known</button>
       <button class="btn" type="button" id="kpReset">Reset ticks</button>
@@ -188,7 +211,7 @@ export async function knowledgeIndex(db: D1Database): Promise<Response> {
 
     <div class="prose kp-index-prose">
       <p>Each topic page lists the <b>essentials</b> you should be able to explain without notes, followed by the key points from every
-      <a href="/interview/">interview practice</a> question on that topic, grouped from beginner to advanced. Tick the points you know to
+      <a href="/interview/">interview practice</a> question on that topic, grouped from junior to senior level and tagged by concept. Tick the points you know to
       track your progress (saved in your browser only), filter to find a concept quickly, and open any model answer in place.</p>
       <p>Start with the four core topics — C# and .NET, ASP.NET Core, React and TypeScript — then fill gaps in data, infrastructure and
       system design. When a topic feels solid, test yourself with a scored mock interview on just that topic.</p>

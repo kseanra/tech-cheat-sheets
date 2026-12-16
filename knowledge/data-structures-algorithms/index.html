@@ -69,7 +69,7 @@
     <p class="kp-intro">Even senior interviews include data structures, usually framed as a real problem. Interviewers want you to pick the right structure, state the time and space cost, and explain the trade-off out loud.</p>
 
     <div class="kp-toolbar">
-      <span class="kp-stats">22 knowledge points · 4 interview questions (2 beginner · 1 intermediate · 1 advanced)</span>
+      <span class="kp-stats">22 knowledge points · 4 interview questions (2 junior · 1 mid · 1 senior)</span>
       <span class="kp-known" id="kpKnown" aria-live="polite"></span>
     </div>
     <div class="kp-actions">
@@ -79,6 +79,10 @@
         <input type="text" id="kpSearch" placeholder="filter this topic…" autocomplete="off">
         <span class="cursor"></span>
       </div>
+      <label for="kpLevel" class="sr-only">Filter by level</label>
+      <select id="kpLevel" class="it-select"><option value="">All levels</option><option>Junior</option><option>Mid</option><option>Senior</option></select>
+      <label for="kpTag" class="sr-only">Filter by tag</label>
+      <select id="kpTag" class="it-select"><option value="">All tags</option><option value="performance">Performance</option><option value="data-structures">Data structures</option></select>
       <a class="btn primary" href="/interview/?topic=data-structures-algorithms">Practise Data Structures and Algorithms questions →</a>
       <button class="btn" type="button" id="kpHideKnown" aria-pressed="false">Hide known</button>
       <button class="btn" type="button" id="kpReset">Reset ticks</button>
@@ -108,20 +112,21 @@
     </article>
 
     <h2 class="kp-section-head">From the interview questions</h2>
-    <h2 class="kp-level-head"><span class="it-badge level-beginner">Beginner</span></h2>
-      <article class="card kp-card" id="q11" data-search="what is big-o notation? compare an array and a linked list. beginner big-o describes how the time or memory an algorithm needs grows with the input. an array stores items next to each other, giving o(1) access by index, but inserting or deleting in the middle is o(n) because items shift. a linked list stores nodes pointing to the next node: inserting or deleting at a known node is o(1), but finding an item by position is o(n).">
+    <h2 class="kp-level-head"><span class="it-badge level-junior">Junior</span></h2>
+      <article class="card kp-card" id="q11" data-level="Junior" data-tags="data-structures performance" data-search="what is big-o notation? compare an array and a linked list. junior data structures performance big-o describes how the time or memory an algorithm needs grows with the input. an array stores items next to each other, giving o(1) access by index, but inserting or deleting in the middle is o(n) because items shift. a linked list stores nodes pointing to the next node: inserting or deleting at a known node is o(1), but finding an item by position is o(n).">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q11</b> · beginner</span>
+          <span class="card-title"><b>Q11</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q11"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is Big-O notation? Compare an array and a linked list.</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=data-structures#question-bank">Data structures</a><a class="it-tag" href="/interview/?tag=performance#question-bank">Performance</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="fastest first: o(1) &lt; o(log n) &lt; o(n) &lt; o(n log n) &lt; o(n²). what is big-o notation? compare an array and a linked list. beginner"><label class="kp-check"><input type="checkbox" data-kp="q11:0"><span>Fastest first: O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²).</span></label></li>
-          <li class="kp-item" data-search="arrays are cache-friendly; list&lt;t&gt; is a resizable array. what is big-o notation? compare an array and a linked list. beginner"><label class="kp-check"><input type="checkbox" data-kp="q11:1"><span>Arrays are cache-friendly; <code>List&lt;T&gt;</code> is a resizable array.</span></label></li>
-          <li class="kp-item" data-search="linkedlist&lt;t&gt; is rarely the right choice in practice. what is big-o notation? compare an array and a linked list. beginner"><label class="kp-check"><input type="checkbox" data-kp="q11:2"><span><code>LinkedList&lt;T&gt;</code> is rarely the right choice in practice.</span></label></li>
+          <li class="kp-item" data-search="fastest first: o(1) &lt; o(log n) &lt; o(n) &lt; o(n log n) &lt; o(n²). what is big-o notation? compare an array and a linked list. junior data structures performance"><label class="kp-check"><input type="checkbox" data-kp="q11:0"><span>Fastest first: O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²).</span></label></li>
+          <li class="kp-item" data-search="arrays are cache-friendly; list&lt;t&gt; is a resizable array. what is big-o notation? compare an array and a linked list. junior data structures performance"><label class="kp-check"><input type="checkbox" data-kp="q11:1"><span>Arrays are cache-friendly; <code>List&lt;T&gt;</code> is a resizable array.</span></label></li>
+          <li class="kp-item" data-search="linkedlist&lt;t&gt; is rarely the right choice in practice. what is big-o notation? compare an array and a linked list. junior data structures performance"><label class="kp-check"><input type="checkbox" data-kp="q11:2"><span><code>LinkedList&lt;T&gt;</code> is rarely the right choice in practice.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -130,18 +135,19 @@
           <a class="kp-link" href="/interview/#q11">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q12" data-search="what is the difference between a stack and a queue? give a real use for each. beginner a stack is last-in-first-out (lifo): push and pop at the same end. undo/redo, the call stack and bracket matching use stacks. a queue is first-in-first-out (fifo): add at the back, remove from the front. job processing, breadth-first search and message queues such as aws sqs use queues.">
+      <article class="card kp-card" id="q12" data-level="Junior" data-tags="data-structures" data-search="what is the difference between a stack and a queue? give a real use for each. junior data structures a stack is last-in-first-out (lifo): push and pop at the same end. undo/redo, the call stack and bracket matching use stacks. a queue is first-in-first-out (fifo): add at the back, remove from the front. job processing, breadth-first search and message queues such as aws sqs use queues.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q12</b> · beginner</span>
+          <span class="card-title"><b>Q12</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q12"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is the difference between a stack and a queue? Give a real use for each.</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=data-structures#question-bank">Data structures</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="push, pop, enqueue and dequeue are all o(1). what is the difference between a stack and a queue? give a real use for each. beginner"><label class="kp-check"><input type="checkbox" data-kp="q12:0"><span>Push, pop, enqueue and dequeue are all O(1).</span></label></li>
-          <li class="kp-item" data-search="in c#: stack&lt;t&gt;, queue&lt;t&gt;, and priorityqueue&lt;telement, tpriority&gt; (.net 6+). what is the difference between a stack and a queue? give a real use for each. beginner"><label class="kp-check"><input type="checkbox" data-kp="q12:1"><span>In C#: <code>Stack&lt;T&gt;</code>, <code>Queue&lt;T&gt;</code>, and <code>PriorityQueue&lt;TElement, TPriority&gt;</code> (.NET 6+).</span></label></li>
+          <li class="kp-item" data-search="push, pop, enqueue and dequeue are all o(1). what is the difference between a stack and a queue? give a real use for each. junior data structures"><label class="kp-check"><input type="checkbox" data-kp="q12:0"><span>Push, pop, enqueue and dequeue are all O(1).</span></label></li>
+          <li class="kp-item" data-search="in c#: stack&lt;t&gt;, queue&lt;t&gt;, and priorityqueue&lt;telement, tpriority&gt; (.net 6+). what is the difference between a stack and a queue? give a real use for each. junior data structures"><label class="kp-check"><input type="checkbox" data-kp="q12:1"><span>In C#: <code>Stack&lt;T&gt;</code>, <code>Queue&lt;T&gt;</code>, and <code>PriorityQueue&lt;TElement, TPriority&gt;</code> (.NET 6+).</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -150,21 +156,22 @@
           <a class="kp-link" href="/interview/#q12">open in the interview question bank →</a>
         </div>
       </article>
-    <h2 class="kp-level-head"><span class="it-badge level-intermediate">Intermediate</span></h2>
-      <article class="card kp-card" id="q33" data-search="how does a hash table work? what happens on a collision? intermediate a hash table runs each key through a hash function to choose a bucket, giving average o(1) lookup, insert and delete. a collision is two keys landing in the same bucket, handled by chaining (a small list per bucket) or open addressing (try the next free slot). when too full, the table resizes and rehashes. dictionary&lt;tkey, tvalue&gt; and hashset&lt;t&gt; are hash tables.">
+    <h2 class="kp-level-head"><span class="it-badge level-mid">Mid</span></h2>
+      <article class="card kp-card" id="q33" data-level="Mid" data-tags="data-structures" data-search="how does a hash table work? what happens on a collision? mid data structures a hash table runs each key through a hash function to choose a bucket, giving average o(1) lookup, insert and delete. a collision is two keys landing in the same bucket, handled by chaining (a small list per bucket) or open addressing (try the next free slot). when too full, the table resizes and rehashes. dictionary&lt;tkey, tvalue&gt; and hashset&lt;t&gt; are hash tables.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q33</b> · intermediate</span>
+          <span class="card-title"><b>Q33</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q33"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">How does a hash table work? What happens on a collision?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=data-structures#question-bank">Data structures</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="worst case is o(n) if many keys collide. how does a hash table work? what happens on a collision? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q33:0"><span>Worst case is O(n) if many keys collide.</span></label></li>
-          <li class="kp-item" data-search="override gethashcode whenever you override equals (records do it for you). how does a hash table work? what happens on a collision? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q33:1"><span>Override <code>GetHashCode</code> whenever you override <code>Equals</code> (records do it for you).</span></label></li>
-          <li class="kp-item" data-search="don&#x27;t mutate an object while it is a key. how does a hash table work? what happens on a collision? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q33:2"><span>Don&#x27;t mutate an object while it is a key.</span></label></li>
-          <li class="kp-item" data-search="use a dictionary to turn o(n²) into o(n), as in two sum. how does a hash table work? what happens on a collision? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q33:3"><span>Use a dictionary to turn O(n²) into O(n), as in Two Sum.</span></label></li>
+          <li class="kp-item" data-search="worst case is o(n) if many keys collide. how does a hash table work? what happens on a collision? mid data structures"><label class="kp-check"><input type="checkbox" data-kp="q33:0"><span>Worst case is O(n) if many keys collide.</span></label></li>
+          <li class="kp-item" data-search="override gethashcode whenever you override equals (records do it for you). how does a hash table work? what happens on a collision? mid data structures"><label class="kp-check"><input type="checkbox" data-kp="q33:1"><span>Override <code>GetHashCode</code> whenever you override <code>Equals</code> (records do it for you).</span></label></li>
+          <li class="kp-item" data-search="don&#x27;t mutate an object while it is a key. how does a hash table work? what happens on a collision? mid data structures"><label class="kp-check"><input type="checkbox" data-kp="q33:2"><span>Don&#x27;t mutate an object while it is a key.</span></label></li>
+          <li class="kp-item" data-search="use a dictionary to turn o(n²) into o(n), as in two sum. how does a hash table work? what happens on a collision? mid data structures"><label class="kp-check"><input type="checkbox" data-kp="q33:3"><span>Use a dictionary to turn O(n²) into O(n), as in Two Sum.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -173,20 +180,21 @@
           <a class="kp-link" href="/interview/#q33">open in the interview question bank →</a>
         </div>
       </article>
-    <h2 class="kp-level-head"><span class="it-badge level-advanced">Advanced</span></h2>
-      <article class="card kp-card" id="q49" data-search="tasks in a project can depend on other tasks. how do you find a valid order to run them in, and detect circular dependencies? advanced model tasks as a directed graph (edge a → b means a must finish first) and run a topological sort. with kahn&#x27;s algorithm, queue every task with no remaining dependencies; repeatedly dequeue one, add it to the result, and decrement its dependants. if the result has fewer tasks than the graph, there is a cycle. runs in o(v + e).">
+    <h2 class="kp-level-head"><span class="it-badge level-senior">Senior</span></h2>
+      <article class="card kp-card" id="q49" data-level="Senior" data-tags="data-structures" data-search="tasks in a project can depend on other tasks. how do you find a valid order to run them in, and detect circular dependencies? senior data structures model tasks as a directed graph (edge a → b means a must finish first) and run a topological sort. with kahn&#x27;s algorithm, queue every task with no remaining dependencies; repeatedly dequeue one, add it to the result, and decrement its dependants. if the result has fewer tasks than the graph, there is a cycle. runs in o(v + e).">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q49</b> · advanced</span>
+          <span class="card-title"><b>Q49</b> · senior</span>
           <span class="tag">scenario</span>
           <span class="kp-progress" data-progress-for="q49"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">Tasks in a project can depend on other tasks. How do you find a valid order to run them in, and detect circular dependencies?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=data-structures#question-bank">Data structures</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="bfs uses a queue (shortest paths, unweighted); dfs uses a stack/recursion (cycle detection, paths). tasks in a project can depend on other tasks. how do you find a valid order to run them in, and detect circular dependencies? advanced"><label class="kp-check"><input type="checkbox" data-kp="q49:0"><span>BFS uses a queue (shortest paths, unweighted); DFS uses a stack/recursion (cycle detection, paths).</span></label></li>
-          <li class="kp-item" data-search="trees are acyclic graphs; balanced bsts give o(log n) lookups. tasks in a project can depend on other tasks. how do you find a valid order to run them in, and detect circular dependencies? advanced"><label class="kp-check"><input type="checkbox" data-kp="q49:1"><span>Trees are acyclic graphs; balanced BSTs give O(log n) lookups.</span></label></li>
-          <li class="kp-item" data-search="use an adjacency list for sparse graphs. tasks in a project can depend on other tasks. how do you find a valid order to run them in, and detect circular dependencies? advanced"><label class="kp-check"><input type="checkbox" data-kp="q49:2"><span>Use an adjacency list for sparse graphs.</span></label></li>
+          <li class="kp-item" data-search="bfs uses a queue (shortest paths, unweighted); dfs uses a stack/recursion (cycle detection, paths). tasks in a project can depend on other tasks. how do you find a valid order to run them in, and detect circular dependencies? senior data structures"><label class="kp-check"><input type="checkbox" data-kp="q49:0"><span>BFS uses a queue (shortest paths, unweighted); DFS uses a stack/recursion (cycle detection, paths).</span></label></li>
+          <li class="kp-item" data-search="trees are acyclic graphs; balanced bsts give o(log n) lookups. tasks in a project can depend on other tasks. how do you find a valid order to run them in, and detect circular dependencies? senior data structures"><label class="kp-check"><input type="checkbox" data-kp="q49:1"><span>Trees are acyclic graphs; balanced BSTs give O(log n) lookups.</span></label></li>
+          <li class="kp-item" data-search="use an adjacency list for sparse graphs. tasks in a project can depend on other tasks. how do you find a valid order to run them in, and detect circular dependencies? senior data structures"><label class="kp-check"><input type="checkbox" data-kp="q49:2"><span>Use an adjacency list for sparse graphs.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>

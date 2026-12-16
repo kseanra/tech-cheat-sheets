@@ -3,14 +3,17 @@
  *
  *   GET /api/v1/topics
  *   GET /api/v1/topics/:slug
- *   GET /api/v1/questions?topic=&level=&scenario=1&limit=20&cursor=
- *   GET /api/v1/questions/practice?topic=a,b&level=Beginner,Advanced&scenario=1&count=10[&order=id]
+ *   GET /api/v1/questions?topic=&level=&tag=&scenario=1&limit=20&cursor=
+ *   GET /api/v1/questions/practice?topic=a,b&level=Junior,Senior&tag=async&scenario=1&count=10[&order=id]
+ *   GET /api/v1/tags
+ *
+ * level is Junior, Mid or Senior (the old Beginner/Intermediate/Advanced are still accepted).
  *   GET /api/v1/practice/stats
  *   GET /api/v1/questions/:idOrSlug
  *
  */
 import {
-  LEVELS, QUESTION_COLUMNS, QUESTION_FROM, TOPIC_SELECT, allTopics, toQuestion, toTopic,
+  LEVELS, QUESTION_COLUMNS, QUESTION_FROM, TAGS, TOPIC_SELECT, allTopics, isTag, normalLevel, toQuestion, toTopic,
   type Env, type QuestionRow, type Topic, type TopicRow,
 } from './data';
 
@@ -75,13 +78,22 @@ function filters(url: URL, base = LISTED): { where: string; binds: unknown[] } {
     clauses.push(`q.topic_slug IN (${topics.map(() => '?').join(',')})`);
     binds.push(...topics);
   }
-  const levels = listParam(url, 'level');
-  for (const l of levels) {
-    if (!(LEVELS as readonly string[]).includes(l)) throw new BadRequest(`level must be one of ${LEVELS.join(', ')}`);
-  }
+  const levels = listParam(url, 'level').map((l) => {
+    const n = normalLevel(l);
+    if (!n) throw new BadRequest(`level must be one of ${LEVELS.join(', ')}`);
+    return n;
+  });
   if (levels.length) {
     clauses.push(`q.level IN (${levels.map(() => '?').join(',')})`);
     binds.push(...levels);
+  }
+  const tags = listParam(url, 'tag');
+  for (const t of tags) {
+    if (!isTag(t)) throw new BadRequest(`unknown tag '${t}' (see /api/v1/tags)`);
+  }
+  if (tags.length) {
+    clauses.push(`EXISTS (SELECT 1 FROM json_each(q.tags) WHERE json_each.value IN (${tags.map(() => '?').join(',')}))`);
+    binds.push(...tags);
   }
   const scenario = url.searchParams.get('scenario');
   if (scenario === '1' || scenario === '0') {
@@ -145,7 +157,9 @@ async function practiceStats(db: D1Database): Promise<Response> {
   for (const r of results) {
     const t = topics.get(r.slug) ?? { slug: r.slug, topic: r.name, important: false, levels: {} };
     t.important ||= r.important === 1;
-    t.levels[r.level] = { count: r.n, scenarios: r.scenarios };
+    const level = normalLevel(r.level) || r.level;
+    const c = t.levels[level] ?? { count: 0, scenarios: 0 };
+    t.levels[level] = { count: c.count + r.n, scenarios: c.scenarios + r.scenarios };
     topics.set(r.slug, t);
   }
   return json({ topics: [...topics.values()] });
@@ -180,6 +194,7 @@ export async function handleApi(request: Request, env: Env): Promise<Response> {
   const parts = url.pathname.replace(/^\/api\/v1\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
   try {
     if (parts[0] === 'topics' && parts.length === 1) return await listTopics(env.DB);
+    if (parts[0] === 'tags' && parts.length === 1) return json({ items: TAGS });
     if (parts[0] === 'topics' && parts.length === 2) return await getTopic(env.DB, parts[1]);
     if (parts[0] === 'questions' && parts.length === 1) return await listQuestions(env.DB, url);
     if (parts[0] === 'questions' && parts[1] === 'practice' && parts.length === 2) return await practiceSet(env.DB, url);

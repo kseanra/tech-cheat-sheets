@@ -69,7 +69,7 @@
     <p class="kp-intro">React interviews focus on how rendering works and how you structure state. Expect to explain when a component re-renders, where each piece of state should live, how you fetch data safely, and how you keep large screens fast.</p>
 
     <div class="kp-toolbar">
-      <span class="kp-stats">37 knowledge points · 9 interview questions (3 beginner · 3 intermediate · 3 advanced)</span>
+      <span class="kp-stats">37 knowledge points · 9 interview questions (3 junior · 3 mid · 3 senior)</span>
       <span class="kp-known" id="kpKnown" aria-live="polite"></span>
     </div>
     <div class="kp-actions">
@@ -79,6 +79,10 @@
         <input type="text" id="kpSearch" placeholder="filter this topic…" autocomplete="off">
         <span class="cursor"></span>
       </div>
+      <label for="kpLevel" class="sr-only">Filter by level</label>
+      <select id="kpLevel" class="it-select"><option value="">All levels</option><option>Junior</option><option>Mid</option><option>Senior</option></select>
+      <label for="kpTag" class="sr-only">Filter by tag</label>
+      <select id="kpTag" class="it-select"><option value="">All tags</option><option value="async">Async</option><option value="react-hooks">React hooks</option><option value="state-management">State management</option><option value="performance">Performance</option><option value="architecture">Architecture</option></select>
       <a class="btn primary" href="/interview/?topic=react">Practise React questions →</a>
       <button class="btn" type="button" id="kpHideKnown" aria-pressed="false">Hide known</button>
       <button class="btn" type="button" id="kpReset">Reset ticks</button>
@@ -108,20 +112,21 @@
     </article>
 
     <h2 class="kp-section-head">From the interview questions</h2>
-    <h2 class="kp-level-head"><span class="it-badge level-beginner">Beginner</span></h2>
-      <article class="card kp-card" id="q4" data-search="what is the difference between props and state? beginner props are inputs that a parent passes to a child; they are read-only inside the child. state is data that a component owns and can change over time with usestate or usereducer. when props or state change, react re-renders the component.">
+    <h2 class="kp-level-head"><span class="it-badge level-junior">Junior</span></h2>
+      <article class="card kp-card" id="q4" data-level="Junior" data-tags="state-management" data-search="what is the difference between props and state? junior state management props are inputs that a parent passes to a child; they are read-only inside the child. state is data that a component owns and can change over time with usestate or usereducer. when props or state change, react re-renders the component.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q4</b> · beginner</span>
+          <span class="card-title"><b>Q4</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q4"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is the difference between props and state?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=state-management#question-bank">State management</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="props flow down; events flow up through callbacks. what is the difference between props and state? beginner"><label class="kp-check"><input type="checkbox" data-kp="q4:0"><span>Props flow down; events flow up through callbacks.</span></label></li>
-          <li class="kp-item" data-search="never mutate props or state directly; always use the setter. what is the difference between props and state? beginner"><label class="kp-check"><input type="checkbox" data-kp="q4:1"><span>Never mutate props or state directly; always use the setter.</span></label></li>
-          <li class="kp-item" data-search="lift state up to the closest common parent when siblings need to share it. what is the difference between props and state? beginner"><label class="kp-check"><input type="checkbox" data-kp="q4:2"><span>Lift state up to the closest common parent when siblings need to share it.</span></label></li>
+          <li class="kp-item" data-search="props flow down; events flow up through callbacks. what is the difference between props and state? junior state management"><label class="kp-check"><input type="checkbox" data-kp="q4:0"><span>Props flow down; events flow up through callbacks.</span></label></li>
+          <li class="kp-item" data-search="never mutate props or state directly; always use the setter. what is the difference between props and state? junior state management"><label class="kp-check"><input type="checkbox" data-kp="q4:1"><span>Never mutate props or state directly; always use the setter.</span></label></li>
+          <li class="kp-item" data-search="lift state up to the closest common parent when siblings need to share it. what is the difference between props and state? junior state management"><label class="kp-check"><input type="checkbox" data-kp="q4:2"><span>Lift state up to the closest common parent when siblings need to share it.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -130,20 +135,21 @@
           <a class="kp-link" href="/interview/#q4">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q8" data-search="what does useeffect do, and how does its dependency array work? beginner useeffect runs side effects after render, such as fetching data, subscriptions and timers. the dependency array controls when it runs again: no array means after every render, [] means once after the first render, and [id] means whenever id changes. if the effect returns a function, react calls it to clean up before the next run and on unmount.">
+      <article class="card kp-card" id="q8" data-level="Junior" data-tags="react-hooks" data-search="what does useeffect do, and how does its dependency array work? junior react hooks useeffect runs side effects after render, such as fetching data, subscriptions and timers. the dependency array controls when it runs again: no array means after every render, [] means once after the first render, and [id] means whenever id changes. if the effect returns a function, react calls it to clean up before the next run and on unmount.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q8</b> · beginner</span>
+          <span class="card-title"><b>Q8</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q8"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What does <code>useEffect</code> do, and how does its dependency array work?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=react-hooks#question-bank">React hooks</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="missing dependencies cause stale values; follow the exhaustive-deps lint rule. what does useeffect do, and how does its dependency array work? beginner"><label class="kp-check"><input type="checkbox" data-kp="q8:0"><span>Missing dependencies cause stale values; follow the <code>exhaustive-deps</code> lint rule.</span></label></li>
-          <li class="kp-item" data-search="always clean up subscriptions and timers. what does useeffect do, and how does its dependency array work? beginner"><label class="kp-check"><input type="checkbox" data-kp="q8:1"><span>Always clean up subscriptions and timers.</span></label></li>
-          <li class="kp-item" data-search="in development, strict mode runs effects twice to expose missing cleanup. what does useeffect do, and how does its dependency array work? beginner"><label class="kp-check"><input type="checkbox" data-kp="q8:2"><span>In development, Strict Mode runs effects twice to expose missing cleanup.</span></label></li>
-          <li class="kp-item" data-search="don&#x27;t use an effect to compute derived data; calculate it during render. what does useeffect do, and how does its dependency array work? beginner"><label class="kp-check"><input type="checkbox" data-kp="q8:3"><span>Don&#x27;t use an effect to compute derived data; calculate it during render.</span></label></li>
+          <li class="kp-item" data-search="missing dependencies cause stale values; follow the exhaustive-deps lint rule. what does useeffect do, and how does its dependency array work? junior react hooks"><label class="kp-check"><input type="checkbox" data-kp="q8:0"><span>Missing dependencies cause stale values; follow the <code>exhaustive-deps</code> lint rule.</span></label></li>
+          <li class="kp-item" data-search="always clean up subscriptions and timers. what does useeffect do, and how does its dependency array work? junior react hooks"><label class="kp-check"><input type="checkbox" data-kp="q8:1"><span>Always clean up subscriptions and timers.</span></label></li>
+          <li class="kp-item" data-search="in development, strict mode runs effects twice to expose missing cleanup. what does useeffect do, and how does its dependency array work? junior react hooks"><label class="kp-check"><input type="checkbox" data-kp="q8:2"><span>In development, Strict Mode runs effects twice to expose missing cleanup.</span></label></li>
+          <li class="kp-item" data-search="don&#x27;t use an effect to compute derived data; calculate it during render. what does useeffect do, and how does its dependency array work? junior react hooks"><label class="kp-check"><input type="checkbox" data-kp="q8:3"><span>Don&#x27;t use an effect to compute derived data; calculate it during render.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -155,19 +161,20 @@
           <a class="kp-link" href="/interview/#q8">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q14" data-search="why does react need a key when it renders a list? beginner keys let react match each item between renders so it can update, reorder or remove only what changed. use a stable, unique id from the data. array indexes as keys cause bugs when the list is reordered or filtered, such as input values sticking to the wrong row.">
+      <article class="card kp-card" id="q14" data-level="Junior" data-tags="performance" data-search="why does react need a key when it renders a list? junior performance keys let react match each item between renders so it can update, reorder or remove only what changed. use a stable, unique id from the data. array indexes as keys cause bugs when the list is reordered or filtered, such as input values sticking to the wrong row.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q14</b> · beginner</span>
+          <span class="card-title"><b>Q14</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q14"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">Why does React need a <code>key</code> when it renders a list?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=performance#question-bank">Performance</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="unique among siblings and stable over time. why does react need a key when it renders a list? beginner"><label class="kp-check"><input type="checkbox" data-kp="q14:0"><span>Unique among siblings and stable over time.</span></label></li>
-          <li class="kp-item" data-search="avoid math.random() and indexes for dynamic lists. why does react need a key when it renders a list? beginner"><label class="kp-check"><input type="checkbox" data-kp="q14:1"><span>Avoid <code>Math.random()</code> and indexes for dynamic lists.</span></label></li>
-          <li class="kp-item" data-search="changing a component&#x27;s key remounts it, a handy way to reset its state. why does react need a key when it renders a list? beginner"><label class="kp-check"><input type="checkbox" data-kp="q14:2"><span>Changing a component&#x27;s key remounts it, a handy way to reset its state.</span></label></li>
+          <li class="kp-item" data-search="unique among siblings and stable over time. why does react need a key when it renders a list? junior performance"><label class="kp-check"><input type="checkbox" data-kp="q14:0"><span>Unique among siblings and stable over time.</span></label></li>
+          <li class="kp-item" data-search="avoid math.random() and indexes for dynamic lists. why does react need a key when it renders a list? junior performance"><label class="kp-check"><input type="checkbox" data-kp="q14:1"><span>Avoid <code>Math.random()</code> and indexes for dynamic lists.</span></label></li>
+          <li class="kp-item" data-search="changing a component&#x27;s key remounts it, a handy way to reset its state. why does react need a key when it renders a list? junior performance"><label class="kp-check"><input type="checkbox" data-kp="q14:2"><span>Changing a component&#x27;s key remounts it, a handy way to reset its state.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -176,20 +183,21 @@
           <a class="kp-link" href="/interview/#q14">open in the interview question bank →</a>
         </div>
       </article>
-    <h2 class="kp-level-head"><span class="it-badge level-intermediate">Intermediate</span></h2>
-      <article class="card kp-card" id="q22" data-search="when do you use usememo, usecallback and react.memo? intermediate react.memo skips re-rendering a component when its props haven&#x27;t changed. usecallback keeps a function reference stable between renders, and usememo caches an expensive calculation. they work together: a memoised child only helps if the callbacks and objects passed to it are also stable.">
+    <h2 class="kp-level-head"><span class="it-badge level-mid">Mid</span></h2>
+      <article class="card kp-card" id="q22" data-level="Mid" data-tags="react-hooks performance" data-search="when do you use usememo, usecallback and react.memo? mid react hooks performance react.memo skips re-rendering a component when its props haven&#x27;t changed. usecallback keeps a function reference stable between renders, and usememo caches an expensive calculation. they work together: a memoised child only helps if the callbacks and objects passed to it are also stable.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q22</b> · intermediate</span>
+          <span class="card-title"><b>Q22</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q22"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">When do you use <code>useMemo</code>, <code>useCallback</code> and <code>React.memo</code>?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=react-hooks#question-bank">React hooks</a><a class="it-tag" href="/interview/?tag=performance#question-bank">Performance</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="don&#x27;t memoise everything; measure with the react profiler first. when do you use usememo, usecallback and react.memo? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q22:0"><span>Don&#x27;t memoise everything; measure with the React Profiler first.</span></label></li>
-          <li class="kp-item" data-search="use for expensive calculations, large lists, or props to memoised children. when do you use usememo, usecallback and react.memo? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q22:1"><span>Use for expensive calculations, large lists, or props to memoised children.</span></label></li>
-          <li class="kp-item" data-search="the react compiler can memoise automatically in projects that use it. when do you use usememo, usecallback and react.memo? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q22:2"><span>The React Compiler can memoise automatically in projects that use it.</span></label></li>
+          <li class="kp-item" data-search="don&#x27;t memoise everything; measure with the react profiler first. when do you use usememo, usecallback and react.memo? mid react hooks performance"><label class="kp-check"><input type="checkbox" data-kp="q22:0"><span>Don&#x27;t memoise everything; measure with the React Profiler first.</span></label></li>
+          <li class="kp-item" data-search="use for expensive calculations, large lists, or props to memoised children. when do you use usememo, usecallback and react.memo? mid react hooks performance"><label class="kp-check"><input type="checkbox" data-kp="q22:1"><span>Use for expensive calculations, large lists, or props to memoised children.</span></label></li>
+          <li class="kp-item" data-search="the react compiler can memoise automatically in projects that use it. when do you use usememo, usecallback and react.memo? mid react hooks performance"><label class="kp-check"><input type="checkbox" data-kp="q22:2"><span>The React Compiler can memoise automatically in projects that use it.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -198,19 +206,20 @@
           <a class="kp-link" href="/interview/#q22">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q23" data-search="what is the difference between controlled and uncontrolled form inputs? how do you handle form validation? intermediate a controlled input keeps its value in react state (value + onchange), so react is the single source of truth. an uncontrolled input keeps its value in the dom and you read it with a ref. for real forms, use react hook form with a zod schema: fast uncontrolled inputs plus schema validation that also types the form data.">
+      <article class="card kp-card" id="q23" data-level="Mid" data-tags="state-management" data-search="what is the difference between controlled and uncontrolled form inputs? how do you handle form validation? mid state management a controlled input keeps its value in react state (value + onchange), so react is the single source of truth. an uncontrolled input keeps its value in the dom and you read it with a ref. for real forms, use react hook form with a zod schema: fast uncontrolled inputs plus schema validation that also types the form data.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q23</b> · intermediate</span>
+          <span class="card-title"><b>Q23</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q23"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is the difference between controlled and uncontrolled form inputs? How do you handle form validation?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=state-management#question-bank">State management</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="use controlled inputs when the ui must react to every keystroke. what is the difference between controlled and uncontrolled form inputs? how do you handle form validation? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q23:0"><span>Use controlled inputs when the UI must react to every keystroke.</span></label></li>
-          <li class="kp-item" data-search="show errors on blur or submit, not on every key press. what is the difference between controlled and uncontrolled form inputs? how do you handle form validation? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q23:1"><span>Show errors on blur or submit, not on every key press.</span></label></li>
-          <li class="kp-item" data-search="always validate on the server too; client validation is for ux. what is the difference between controlled and uncontrolled form inputs? how do you handle form validation? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q23:2"><span>Always validate on the server too; client validation is for UX.</span></label></li>
+          <li class="kp-item" data-search="use controlled inputs when the ui must react to every keystroke. what is the difference between controlled and uncontrolled form inputs? how do you handle form validation? mid state management"><label class="kp-check"><input type="checkbox" data-kp="q23:0"><span>Use controlled inputs when the UI must react to every keystroke.</span></label></li>
+          <li class="kp-item" data-search="show errors on blur or submit, not on every key press. what is the difference between controlled and uncontrolled form inputs? how do you handle form validation? mid state management"><label class="kp-check"><input type="checkbox" data-kp="q23:1"><span>Show errors on blur or submit, not on every key press.</span></label></li>
+          <li class="kp-item" data-search="always validate on the server too; client validation is for ux. what is the difference between controlled and uncontrolled form inputs? how do you handle form validation? mid state management"><label class="kp-check"><input type="checkbox" data-kp="q23:2"><span>Always validate on the server too; client validation is for UX.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -219,19 +228,20 @@
           <a class="kp-link" href="/interview/#q23">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q24" data-search="several components fetch data with the same loading, error and retry logic. how do you remove the duplication? intermediate extract a custom hook such as usetasks() that returns { data, isloading, error, refetch }. better still, use tanstack query (react query), which gives caching, deduplication, retries, background refresh and invalidation for free.">
+      <article class="card kp-card" id="q24" data-level="Mid" data-tags="react-hooks architecture" data-search="several components fetch data with the same loading, error and retry logic. how do you remove the duplication? mid react hooks architecture extract a custom hook such as usetasks() that returns { data, isloading, error, refetch }. better still, use tanstack query (react query), which gives caching, deduplication, retries, background refresh and invalidation for free.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q24</b> · intermediate</span>
+          <span class="card-title"><b>Q24</b> · mid</span>
           <span class="tag">scenario</span>
           <span class="kp-progress" data-progress-for="q24"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">Several components fetch data with the same loading, error and retry logic. How do you remove the duplication?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=react-hooks#question-bank">React hooks</a><a class="it-tag" href="/interview/?tag=architecture#question-bank">Architecture</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="hooks start with use and follow the rules of hooks. several components fetch data with the same loading, error and retry logic. how do you remove the duplication? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q24:0"><span>Hooks start with <code>use</code> and follow the Rules of Hooks.</span></label></li>
-          <li class="kp-item" data-search="custom hooks share logic, not state. several components fetch data with the same loading, error and retry logic. how do you remove the duplication? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q24:1"><span>Custom hooks share logic, not state.</span></label></li>
-          <li class="kp-item" data-search="keep server state (react query) separate from ui state (usestate, zustand). several components fetch data with the same loading, error and retry logic. how do you remove the duplication? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q24:2"><span>Keep server state (React Query) separate from UI state (<code>useState</code>, Zustand).</span></label></li>
+          <li class="kp-item" data-search="hooks start with use and follow the rules of hooks. several components fetch data with the same loading, error and retry logic. how do you remove the duplication? mid react hooks architecture"><label class="kp-check"><input type="checkbox" data-kp="q24:0"><span>Hooks start with <code>use</code> and follow the Rules of Hooks.</span></label></li>
+          <li class="kp-item" data-search="custom hooks share logic, not state. several components fetch data with the same loading, error and retry logic. how do you remove the duplication? mid react hooks architecture"><label class="kp-check"><input type="checkbox" data-kp="q24:1"><span>Custom hooks share logic, not state.</span></label></li>
+          <li class="kp-item" data-search="keep server state (react query) separate from ui state (usestate, zustand). several components fetch data with the same loading, error and retry logic. how do you remove the duplication? mid react hooks architecture"><label class="kp-check"><input type="checkbox" data-kp="q24:2"><span>Keep server state (React Query) separate from UI state (<code>useState</code>, Zustand).</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -245,20 +255,21 @@
           <a class="kp-link" href="/interview/#q24">open in the interview question bank →</a>
         </div>
       </article>
-    <h2 class="kp-level-head"><span class="it-badge level-advanced">Advanced</span></h2>
-      <article class="card kp-card" id="q41" data-search="how do you choose between context, redux toolkit or zustand, and react query for state management? advanced first separate the kinds of state: server state: react query or rtk query (caching, refetching, invalidation). global client state: context for rarely-changing values; zustand or redux toolkit for frequent or complex updates. local state: usestate/usereducer, close to where it is used. url state: filters and page number in search params so links can be shared.">
+    <h2 class="kp-level-head"><span class="it-badge level-senior">Senior</span></h2>
+      <article class="card kp-card" id="q41" data-level="Senior" data-tags="state-management architecture" data-search="how do you choose between context, redux toolkit or zustand, and react query for state management? senior state management architecture first separate the kinds of state: server state: react query or rtk query (caching, refetching, invalidation). global client state: context for rarely-changing values; zustand or redux toolkit for frequent or complex updates. local state: usestate/usereducer, close to where it is used. url state: filters and page number in search params so links can be shared.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q41</b> · advanced</span>
+          <span class="card-title"><b>Q41</b> · senior</span>
           
           <span class="kp-progress" data-progress-for="q41"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">How do you choose between Context, Redux Toolkit or Zustand, and React Query for state management?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=state-management#question-bank">State management</a><a class="it-tag" href="/interview/?tag=architecture#question-bank">Architecture</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="context passes values down; it is not a full state manager, and every consumer re-renders on change. how do you choose between context, redux toolkit or zustand, and react query for state management? advanced"><label class="kp-check"><input type="checkbox" data-kp="q41:0"><span>Context passes values down; it is not a full state manager, and every consumer re-renders on change.</span></label></li>
-          <li class="kp-item" data-search="redux toolkit suits large teams needing strict patterns and devtools. how do you choose between context, redux toolkit or zustand, and react query for state management? advanced"><label class="kp-check"><input type="checkbox" data-kp="q41:1"><span>Redux Toolkit suits large teams needing strict patterns and devtools.</span></label></li>
-          <li class="kp-item" data-search="don&#x27;t copy server data into global state. how do you choose between context, redux toolkit or zustand, and react query for state management? advanced"><label class="kp-check"><input type="checkbox" data-kp="q41:2"><span>Don&#x27;t copy server data into global state.</span></label></li>
+          <li class="kp-item" data-search="context passes values down; it is not a full state manager, and every consumer re-renders on change. how do you choose between context, redux toolkit or zustand, and react query for state management? senior state management architecture"><label class="kp-check"><input type="checkbox" data-kp="q41:0"><span>Context passes values down; it is not a full state manager, and every consumer re-renders on change.</span></label></li>
+          <li class="kp-item" data-search="redux toolkit suits large teams needing strict patterns and devtools. how do you choose between context, redux toolkit or zustand, and react query for state management? senior state management architecture"><label class="kp-check"><input type="checkbox" data-kp="q41:1"><span>Redux Toolkit suits large teams needing strict patterns and devtools.</span></label></li>
+          <li class="kp-item" data-search="don&#x27;t copy server data into global state. how do you choose between context, redux toolkit or zustand, and react query for state management? senior state management architecture"><label class="kp-check"><input type="checkbox" data-kp="q41:2"><span>Don&#x27;t copy server data into global state.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -267,18 +278,19 @@
           <a class="kp-link" href="/interview/#q41">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q42" data-search="a page that renders 10,000 rows with inline editing is slow. how do you fix it? advanced profile with the react devtools profiler to see what re-renders and why, then: virtualise the list (tanstack virtual, react-window, kendo virtual scrolling). memoise the row component and pass stable callbacks. keep editing state inside the edited row, not at the page top. use usetransition / usedeferredvalue so filtering doesn&#x27;t block typing. page or filter on the server so fewer rows are sent.">
+      <article class="card kp-card" id="q42" data-level="Senior" data-tags="performance" data-search="a page that renders 10,000 rows with inline editing is slow. how do you fix it? senior performance profile with the react devtools profiler to see what re-renders and why, then: virtualise the list (tanstack virtual, react-window, kendo virtual scrolling). memoise the row component and pass stable callbacks. keep editing state inside the edited row, not at the page top. use usetransition / usedeferredvalue so filtering doesn&#x27;t block typing. page or filter on the server so fewer rows are sent.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q42</b> · advanced</span>
+          <span class="card-title"><b>Q42</b> · senior</span>
           <span class="tag">scenario</span>
           <span class="kp-progress" data-progress-for="q42"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">A page that renders 10,000 rows with inline editing is slow. How do you fix it?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=performance#question-bank">Performance</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="fix the cause: usually too many re-renders or too many dom nodes. a page that renders 10,000 rows with inline editing is slow. how do you fix it? advanced"><label class="kp-check"><input type="checkbox" data-kp="q42:0"><span>Fix the cause: usually too many re-renders or too many DOM nodes.</span></label></li>
-          <li class="kp-item" data-search="stable keys and immutable updates make memoisation work. a page that renders 10,000 rows with inline editing is slow. how do you fix it? advanced"><label class="kp-check"><input type="checkbox" data-kp="q42:1"><span>Stable keys and immutable updates make memoisation work.</span></label></li>
+          <li class="kp-item" data-search="fix the cause: usually too many re-renders or too many dom nodes. a page that renders 10,000 rows with inline editing is slow. how do you fix it? senior performance"><label class="kp-check"><input type="checkbox" data-kp="q42:0"><span>Fix the cause: usually too many re-renders or too many DOM nodes.</span></label></li>
+          <li class="kp-item" data-search="stable keys and immutable updates make memoisation work. a page that renders 10,000 rows with inline editing is slow. how do you fix it? senior performance"><label class="kp-check"><input type="checkbox" data-kp="q42:1"><span>Stable keys and immutable updates make memoisation work.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -287,19 +299,20 @@
           <a class="kp-link" href="/interview/#q42">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q43" data-search="a user types quickly in a search box and sometimes sees results for an older search. why, and how do you fix it? advanced it&#x27;s a race condition: several requests are in flight, and a slow older one finishes last and overwrites newer results. cancel the previous request with an abortcontroller in the effect cleanup and debounce the input. react query handles this when the query key includes the search term.">
+      <article class="card kp-card" id="q43" data-level="Senior" data-tags="async react-hooks" data-search="a user types quickly in a search box and sometimes sees results for an older search. why, and how do you fix it? senior async react hooks it&#x27;s a race condition: several requests are in flight, and a slow older one finishes last and overwrites newer results. cancel the previous request with an abortcontroller in the effect cleanup and debounce the input. react query handles this when the query key includes the search term.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q43</b> · advanced</span>
+          <span class="card-title"><b>Q43</b> · senior</span>
           <span class="tag">scenario</span>
           <span class="kp-progress" data-progress-for="q43"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">A user types quickly in a search box and sometimes sees results for an older search. Why, and how do you fix it?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=async#question-bank">Async</a><a class="it-tag" href="/interview/?tag=react-hooks#question-bank">React hooks</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="cancel in-flight work in the effect cleanup. a user types quickly in a search box and sometimes sees results for an older search. why, and how do you fix it? advanced"><label class="kp-check"><input type="checkbox" data-kp="q43:0"><span>Cancel in-flight work in the effect cleanup.</span></label></li>
-          <li class="kp-item" data-search="debounce input (e.g. 300 ms). a user types quickly in a search box and sometimes sees results for an older search. why, and how do you fix it? advanced"><label class="kp-check"><input type="checkbox" data-kp="q43:1"><span>Debounce input (e.g. 300 ms).</span></label></li>
-          <li class="kp-item" data-search="honour the cancellationtoken on the server. a user types quickly in a search box and sometimes sees results for an older search. why, and how do you fix it? advanced"><label class="kp-check"><input type="checkbox" data-kp="q43:2"><span>Honour the <code>CancellationToken</code> on the server.</span></label></li>
+          <li class="kp-item" data-search="cancel in-flight work in the effect cleanup. a user types quickly in a search box and sometimes sees results for an older search. why, and how do you fix it? senior async react hooks"><label class="kp-check"><input type="checkbox" data-kp="q43:0"><span>Cancel in-flight work in the effect cleanup.</span></label></li>
+          <li class="kp-item" data-search="debounce input (e.g. 300 ms). a user types quickly in a search box and sometimes sees results for an older search. why, and how do you fix it? senior async react hooks"><label class="kp-check"><input type="checkbox" data-kp="q43:1"><span>Debounce input (e.g. 300 ms).</span></label></li>
+          <li class="kp-item" data-search="honour the cancellationtoken on the server. a user types quickly in a search box and sometimes sees results for an older search. why, and how do you fix it? senior async react hooks"><label class="kp-check"><input type="checkbox" data-kp="q43:2"><span>Honour the <code>CancellationToken</code> on the server.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>

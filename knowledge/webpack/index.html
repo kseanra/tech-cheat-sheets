@@ -69,7 +69,7 @@
     <p class="kp-intro">Webpack questions test that you understand what happens between your source files and the browser: how modules are resolved and transformed, how bundles are split and cached, and how to diagnose a build that is slow or too big.</p>
 
     <div class="kp-toolbar">
-      <span class="kp-stats">14 knowledge points · 1 interview question (1 beginner)</span>
+      <span class="kp-stats">14 knowledge points · 1 interview question (1 junior)</span>
       <span class="kp-known" id="kpKnown" aria-live="polite"></span>
     </div>
     <div class="kp-actions">
@@ -79,6 +79,7 @@
         <input type="text" id="kpSearch" placeholder="filter this topic…" autocomplete="off">
         <span class="cursor"></span>
       </div>
+
       <a class="btn primary" href="/interview/?topic=webpack">Practise Webpack questions →</a>
       <button class="btn" type="button" id="kpHideKnown" aria-pressed="false">Hide known</button>
       <button class="btn" type="button" id="kpReset">Reset ticks</button>
@@ -108,21 +109,22 @@
     </article>
 
     <h2 class="kp-section-head">From the interview questions</h2>
-    <h2 class="kp-level-head"><span class="it-badge level-beginner">Beginner</span></h2>
-      <article class="card kp-card" id="q15" data-search="what does webpack do? what is the difference between a loader and a plugin? beginner webpack is a module bundler: it starts at an entry file, follows every import, and outputs optimised bundles for the browser. a loader transforms individual files as they&#x27;re imported (ts-loader, babel-loader, css-loader). a plugin works on the whole build (htmlwebpackplugin, minicssextractplugin, defineplugin).">
+    <h2 class="kp-level-head"><span class="it-badge level-junior">Junior</span></h2>
+      <article class="card kp-card" id="q15" data-level="Junior" data-tags="tooling" data-search="what does webpack do? what is the difference between a loader and a plugin? junior build tooling webpack is a module bundler: it starts at an entry file, follows every import, and outputs optimised bundles for the browser. a loader transforms individual files as they&#x27;re imported (ts-loader, babel-loader, css-loader). a plugin works on the whole build (htmlwebpackplugin, minicssextractplugin, defineplugin).">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q15</b> · beginner</span>
+          <span class="card-title"><b>Q15</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q15"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What does Webpack do? What is the difference between a loader and a plugin?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=tooling#question-bank">Build tooling</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="loaders work per file; plugins work on the whole build. what does webpack do? what is the difference between a loader and a plugin? beginner"><label class="kp-check"><input type="checkbox" data-kp="q15:0"><span>Loaders work per file; plugins work on the whole build.</span></label></li>
-          <li class="kp-item" data-search="code splitting with dynamic import() and content-hashed file names for caching. what does webpack do? what is the difference between a loader and a plugin? beginner"><label class="kp-check"><input type="checkbox" data-kp="q15:1"><span>Code splitting with dynamic <code>import()</code> and content-hashed file names for caching.</span></label></li>
-          <li class="kp-item" data-search="mode: &#x27;production&#x27; turns on minification and tree shaking. what does webpack do? what is the difference between a loader and a plugin? beginner"><label class="kp-check"><input type="checkbox" data-kp="q15:2"><span><code>mode: &#x27;production&#x27;</code> turns on minification and tree shaking.</span></label></li>
-          <li class="kp-item" data-search="know why teams move to vite, and when webpack still makes sense (complex config, module federation). what does webpack do? what is the difference between a loader and a plugin? beginner"><label class="kp-check"><input type="checkbox" data-kp="q15:3"><span>Know why teams move to Vite, and when Webpack still makes sense (complex config, Module Federation).</span></label></li>
+          <li class="kp-item" data-search="loaders work per file; plugins work on the whole build. what does webpack do? what is the difference between a loader and a plugin? junior build tooling"><label class="kp-check"><input type="checkbox" data-kp="q15:0"><span>Loaders work per file; plugins work on the whole build.</span></label></li>
+          <li class="kp-item" data-search="code splitting with dynamic import() and content-hashed file names for caching. what does webpack do? what is the difference between a loader and a plugin? junior build tooling"><label class="kp-check"><input type="checkbox" data-kp="q15:1"><span>Code splitting with dynamic <code>import()</code> and content-hashed file names for caching.</span></label></li>
+          <li class="kp-item" data-search="mode: &#x27;production&#x27; turns on minification and tree shaking. what does webpack do? what is the difference between a loader and a plugin? junior build tooling"><label class="kp-check"><input type="checkbox" data-kp="q15:2"><span><code>mode: &#x27;production&#x27;</code> turns on minification and tree shaking.</span></label></li>
+          <li class="kp-item" data-search="know why teams move to vite, and when webpack still makes sense (complex config, module federation). what does webpack do? what is the difference between a loader and a plugin? junior build tooling"><label class="kp-check"><input type="checkbox" data-kp="q15:3"><span>Know why teams move to Vite, and when Webpack still makes sense (complex config, Module Federation).</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>

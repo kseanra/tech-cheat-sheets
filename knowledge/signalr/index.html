@@ -69,7 +69,7 @@
     <p class="kp-intro">SignalR questions cover real-time features such as live dashboards, notifications and collaborative editing. Be ready to explain transports, groups, authentication, and what changes when you run more than one server.</p>
 
     <div class="kp-toolbar">
-      <span class="kp-stats">17 knowledge points · 2 interview questions (1 intermediate · 1 advanced)</span>
+      <span class="kp-stats">17 knowledge points · 2 interview questions (1 mid · 1 senior)</span>
       <span class="kp-known" id="kpKnown" aria-live="polite"></span>
     </div>
     <div class="kp-actions">
@@ -79,6 +79,10 @@
         <input type="text" id="kpSearch" placeholder="filter this topic…" autocomplete="off">
         <span class="cursor"></span>
       </div>
+      <label for="kpLevel" class="sr-only">Filter by level</label>
+      <select id="kpLevel" class="it-select"><option value="">All levels</option><option>Mid</option><option>Senior</option></select>
+      <label for="kpTag" class="sr-only">Filter by tag</label>
+      <select id="kpTag" class="it-select"><option value="">All tags</option><option value="real-time">Real-time</option><option value="scaling">Scaling &amp; cloud</option><option value="debugging">Troubleshooting</option></select>
       <a class="btn primary" href="/interview/?topic=signalr">Practise SignalR questions →</a>
       <button class="btn" type="button" id="kpHideKnown" aria-pressed="false">Hide known</button>
       <button class="btn" type="button" id="kpReset">Reset ticks</button>
@@ -108,21 +112,22 @@
     </article>
 
     <h2 class="kp-section-head">From the interview questions</h2>
-    <h2 class="kp-level-head"><span class="it-badge level-intermediate">Intermediate</span></h2>
-      <article class="card kp-card" id="q31" data-search="what is signalr, and how does it work? intermediate signalr is a library for real-time, two-way communication. you write a hub; clients call hub methods and the server pushes messages to all clients, groups or specific users. it picks the best transport automatically: websockets, then server-sent events, then long polling.">
+    <h2 class="kp-level-head"><span class="it-badge level-mid">Mid</span></h2>
+      <article class="card kp-card" id="q31" data-level="Mid" data-tags="real-time" data-search="what is signalr, and how does it work? mid real-time signalr is a library for real-time, two-way communication. you write a hub; clients call hub methods and the server pushes messages to all clients, groups or specific users. it picks the best transport automatically: websockets, then server-sent events, then long polling.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q31</b> · intermediate</span>
+          <span class="card-title"><b>Q31</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q31"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is SignalR, and how does it work?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=real-time#question-bank">Real-time</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="use groups to target subsets, e.g. everyone viewing one project. what is signalr, and how does it work? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q31:0"><span>Use groups to target subsets, e.g. everyone viewing one project.</span></label></li>
-          <li class="kp-item" data-search="use ihubcontext&lt;t&gt; to send from outside the hub. what is signalr, and how does it work? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q31:1"><span>Use <code>IHubContext&lt;T&gt;</code> to send from outside the hub.</span></label></li>
-          <li class="kp-item" data-search="authenticate the connection; for websockets the jwt goes in the query string. what is signalr, and how does it work? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q31:2"><span>Authenticate the connection; for WebSockets the JWT goes in the query string.</span></label></li>
-          <li class="kp-item" data-search="more than one server needs a backplane. what is signalr, and how does it work? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q31:3"><span>More than one server needs a backplane.</span></label></li>
+          <li class="kp-item" data-search="use groups to target subsets, e.g. everyone viewing one project. what is signalr, and how does it work? mid real-time"><label class="kp-check"><input type="checkbox" data-kp="q31:0"><span>Use groups to target subsets, e.g. everyone viewing one project.</span></label></li>
+          <li class="kp-item" data-search="use ihubcontext&lt;t&gt; to send from outside the hub. what is signalr, and how does it work? mid real-time"><label class="kp-check"><input type="checkbox" data-kp="q31:1"><span>Use <code>IHubContext&lt;T&gt;</code> to send from outside the hub.</span></label></li>
+          <li class="kp-item" data-search="authenticate the connection; for websockets the jwt goes in the query string. what is signalr, and how does it work? mid real-time"><label class="kp-check"><input type="checkbox" data-kp="q31:2"><span>Authenticate the connection; for WebSockets the JWT goes in the query string.</span></label></li>
+          <li class="kp-item" data-search="more than one server needs a backplane. what is signalr, and how does it work? mid real-time"><label class="kp-check"><input type="checkbox" data-kp="q31:3"><span>More than one server needs a backplane.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -138,20 +143,21 @@ await hubContext.Clients.Group(projectId).SendAsync(&quot;TaskUpdated&quot;, dto
           <a class="kp-link" href="/interview/#q31">open in the interview question bank →</a>
         </div>
       </article>
-    <h2 class="kp-level-head"><span class="it-badge level-advanced">Advanced</span></h2>
-      <article class="card kp-card" id="q47" data-search="your signalr app works on one server, but after scaling to three ecs tasks some users stop getting updates. why, and how do you fix it? advanced each server knows only its own connections, so a message sent from server a never reaches clients on server b. add a backplane: addsignalr().addstackexchangeredis(...) uses redis pub/sub to forward messages to every server (elasticache on aws). enable sticky sessions on the load balancer for non-websocket transports. azure signalr service is a managed alternative.">
+    <h2 class="kp-level-head"><span class="it-badge level-senior">Senior</span></h2>
+      <article class="card kp-card" id="q47" data-level="Senior" data-tags="real-time scaling debugging" data-search="your signalr app works on one server, but after scaling to three ecs tasks some users stop getting updates. why, and how do you fix it? senior real-time scaling &amp; cloud troubleshooting each server knows only its own connections, so a message sent from server a never reaches clients on server b. add a backplane: addsignalr().addstackexchangeredis(...) uses redis pub/sub to forward messages to every server (elasticache on aws). enable sticky sessions on the load balancer for non-websocket transports. azure signalr service is a managed alternative.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q47</b> · advanced</span>
+          <span class="card-title"><b>Q47</b> · senior</span>
           <span class="tag">scenario</span>
           <span class="kp-progress" data-progress-for="q47"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">Your SignalR app works on one server, but after scaling to three ECS tasks some users stop getting updates. Why, and how do you fix it?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=real-time#question-bank">Real-time</a><a class="it-tag" href="/interview/?tag=scaling#question-bank">Scaling &amp; cloud</a><a class="it-tag" href="/interview/?tag=debugging#question-bank">Troubleshooting</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="a backplane lets any server reach any client. your signalr app works on one server, but after scaling to three ecs tasks some users stop getting updates. why, and how do you fix it? advanced"><label class="kp-check"><input type="checkbox" data-kp="q47:0"><span>A backplane lets any server reach any client.</span></label></li>
-          <li class="kp-item" data-search="sticky sessions are needed unless all clients use websockets with skipnegotiation. your signalr app works on one server, but after scaling to three ecs tasks some users stop getting updates. why, and how do you fix it? advanced"><label class="kp-check"><input type="checkbox" data-kp="q47:1"><span>Sticky sessions are needed unless all clients use WebSockets with <code>SkipNegotiation</code>.</span></label></li>
-          <li class="kp-item" data-search="use withautomaticreconnect and catch up on missed state after reconnecting. your signalr app works on one server, but after scaling to three ecs tasks some users stop getting updates. why, and how do you fix it? advanced"><label class="kp-check"><input type="checkbox" data-kp="q47:2"><span>Use <code>withAutomaticReconnect</code> and catch up on missed state after reconnecting.</span></label></li>
+          <li class="kp-item" data-search="a backplane lets any server reach any client. your signalr app works on one server, but after scaling to three ecs tasks some users stop getting updates. why, and how do you fix it? senior real-time scaling &amp; cloud troubleshooting"><label class="kp-check"><input type="checkbox" data-kp="q47:0"><span>A backplane lets any server reach any client.</span></label></li>
+          <li class="kp-item" data-search="sticky sessions are needed unless all clients use websockets with skipnegotiation. your signalr app works on one server, but after scaling to three ecs tasks some users stop getting updates. why, and how do you fix it? senior real-time scaling &amp; cloud troubleshooting"><label class="kp-check"><input type="checkbox" data-kp="q47:1"><span>Sticky sessions are needed unless all clients use WebSockets with <code>SkipNegotiation</code>.</span></label></li>
+          <li class="kp-item" data-search="use withautomaticreconnect and catch up on missed state after reconnecting. your signalr app works on one server, but after scaling to three ecs tasks some users stop getting updates. why, and how do you fix it? senior real-time scaling &amp; cloud troubleshooting"><label class="kp-check"><input type="checkbox" data-kp="q47:2"><span>Use <code>withAutomaticReconnect</code> and catch up on missed state after reconnecting.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>

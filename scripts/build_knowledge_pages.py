@@ -25,7 +25,31 @@ TOPICS = json.loads((ROOT / "assets/data/knowledge-topics.json").read_text(encod
 QUESTIONS = json.loads((ROOT / "assets/data/interview-questions.json").read_text(encoding="utf-8"))
 OUT = ROOT / "knowledge"
 SITE = "https://www.kaden.co.nz"
-LEVELS = ["Beginner", "Intermediate", "Advanced"]
+LEVELS = ["Junior", "Mid", "Senior"]
+TAG_LIST = json.loads((ROOT / "assets" / "data" / "question-tags.json").read_text(encoding="utf-8"))
+TAG_LABELS = {t["slug"]: t["label"] for t in TAG_LIST}
+
+
+def tag_chips(tags: list) -> str:
+    """Same markup as tagChips() in worker/interview.ts."""
+    return "".join(f'<a class="it-tag" href="/interview/?tag={t}#question-bank">{esc(TAG_LABELS[t])}</a>' for t in tags)
+
+
+def filter_selects(qs: list) -> str:
+    """Same markup as filterSelects() in worker/knowledge.ts."""
+    levels = [l for l in LEVELS if any(q["level"] == l for q in qs)]
+    used = {t for q in qs for t in q.get("tags", [])}
+    tags = [t for t in TAG_LIST if t["slug"] in used]
+    out = []
+    if len(levels) > 1:
+        out.append('      <label for="kpLevel" class="sr-only">Filter by level</label>\n'
+                   '      <select id="kpLevel" class="it-select"><option value="">All levels</option>'
+                   + "".join(f"<option>{l}</option>" for l in levels) + "</select>")
+    if len(tags) > 1:
+        out.append('      <label for="kpTag" class="sr-only">Filter by tag</label>\n'
+                   '      <select id="kpTag" class="it-select"><option value="">All tags</option>'
+                   + "".join(f'<option value="{t["slug"]}">{esc(t["label"])}</option>' for t in tags) + "</select>")
+    return "\n".join(out)
 
 AD_RAIL = """  <aside class="ad-rail">
     <span class="ad-label">Advertisement</span>
@@ -152,7 +176,8 @@ def sidebar(active_slug: str | None) -> str:
 
 
 def question_card(q: dict) -> str:
-    search = " ".join([plain(q["question"]), q["level"]]).lower()
+    tags = q.get("tags", [])
+    search = " ".join([plain(q["question"]), q["level"], *(TAG_LABELS[t] for t in tags)]).lower()
     items = "\n".join(checklist_item(f'q{q["id"]}:{i}', p, search) for i, p in enumerate(q["keyPoints"]))
     steps = ""
     if q["answerSteps"]:
@@ -162,8 +187,9 @@ def question_card(q: dict) -> str:
     if q.get("code"):
         code = f'<pre class="it-code" data-lang="{esc(q.get("codeLanguage") or "code")}"><code>{esc(q["code"])}</code></pre>'
     scenario = '<span class="tag">scenario</span>' if q["isScenario"] else ""
+    chips = f'          <p class="it-tag-row">{tag_chips(tags)}</p>\n' if tags else ""
     card_search = " ".join([search, plain(q["answer"]), *map(plain, q["answerSteps"])]).lower()
-    return f"""      <article class="card kp-card" id="q{q['id']}" data-search="{esc(card_search)}">
+    return f"""      <article class="card kp-card" id="q{q['id']}" data-level="{q['level']}" data-tags="{' '.join(tags)}" data-search="{esc(card_search)}">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
           <span class="card-title"><b>Q{q['id']}</b> · {esc(q['level'].lower())}</span>
@@ -172,7 +198,7 @@ def question_card(q: dict) -> str:
         </div>
         <div class="kp-body">
           <h3 class="kp-question">{rich(q['question'])}</h3>
-          <ul class="kp-list">
+{chips}          <ul class="kp-list">
 {items}
           </ul>
           <details class="kp-answer">
@@ -224,6 +250,7 @@ def topic_page(index: int, t: dict) -> str:
         <input type="text" id="kpSearch" placeholder="filter this topic…" autocomplete="off">
         <span class="cursor"></span>
       </div>
+{filter_selects(qs)}
       <a class="btn primary" href="/interview/?topic={esc(t['slug'])}">Practise {esc(t['title'])} questions →</a>
       <button class="btn" type="button" id="kpHideKnown" aria-pressed="false">Hide known</button>
       <button class="btn" type="button" id="kpReset">Reset ticks</button>
@@ -282,7 +309,7 @@ def index_page() -> str:
 
     <div class="prose kp-index-prose">
       <p>Each topic page lists the <b>essentials</b> you should be able to explain without notes, followed by the key points from every
-      <a href="/interview/">interview practice</a> question on that topic, grouped from beginner to advanced. Tick the points you know to
+      <a href="/interview/">interview practice</a> question on that topic, grouped from junior to senior level and tagged by concept. Tick the points you know to
       track your progress (saved in your browser only), filter to find a concept quickly, and open any model answer in place.</p>
       <p>Start with the four core topics — C# and .NET, ASP.NET Core, React and TypeScript — then fill gaps in data, infrastructure and
       system design. When a topic feels solid, test yourself with a scored mock interview on just that topic.</p>

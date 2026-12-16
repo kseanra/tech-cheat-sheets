@@ -69,7 +69,7 @@
     <p class="kp-intro">EF Core questions are really questions about the SQL it generates. Interviewers want to hear that you know when a query runs, how many round trips it makes, and how to keep writes consistent when several users edit the same data.</p>
 
     <div class="kp-toolbar">
-      <span class="kp-stats">19 knowledge points · 3 interview questions (1 beginner · 1 intermediate · 1 advanced)</span>
+      <span class="kp-stats">19 knowledge points · 3 interview questions (1 junior · 1 mid · 1 senior)</span>
       <span class="kp-known" id="kpKnown" aria-live="polite"></span>
     </div>
     <div class="kp-actions">
@@ -79,6 +79,10 @@
         <input type="text" id="kpSearch" placeholder="filter this topic…" autocomplete="off">
         <span class="cursor"></span>
       </div>
+      <label for="kpLevel" class="sr-only">Filter by level</label>
+      <select id="kpLevel" class="it-select"><option value="">All levels</option><option>Junior</option><option>Mid</option><option>Senior</option></select>
+      <label for="kpTag" class="sr-only">Filter by tag</label>
+      <select id="kpTag" class="it-select"><option value="">All tags</option><option value="concurrency">Concurrency</option><option value="ef-core">EF Core</option><option value="performance">Performance</option><option value="databases">SQL &amp; databases</option></select>
       <a class="btn primary" href="/interview/?topic=ef-core">Practise Entity Framework Core questions →</a>
       <button class="btn" type="button" id="kpHideKnown" aria-pressed="false">Hide known</button>
       <button class="btn" type="button" id="kpReset">Reset ticks</button>
@@ -108,20 +112,21 @@
     </article>
 
     <h2 class="kp-section-head">From the interview questions</h2>
-    <h2 class="kp-level-head"><span class="it-badge level-beginner">Beginner</span></h2>
-      <article class="card kp-card" id="q10" data-search="what is a dbcontext, and what are migrations? beginner dbcontext represents a session with the database. it exposes dbset&lt;t&gt; collections, tracks changes to entities, and writes them in one transaction on savechanges(). migrations are versioned c# files describing schema changes: dotnet ef migrations add creates one and dotnet ef database update applies it, keeping the schema in step with the model.">
+    <h2 class="kp-level-head"><span class="it-badge level-junior">Junior</span></h2>
+      <article class="card kp-card" id="q10" data-level="Junior" data-tags="ef-core databases" data-search="what is a dbcontext, and what are migrations? junior ef core sql &amp; databases dbcontext represents a session with the database. it exposes dbset&lt;t&gt; collections, tracks changes to entities, and writes them in one transaction on savechanges(). migrations are versioned c# files describing schema changes: dotnet ef migrations add creates one and dotnet ef database update applies it, keeping the schema in step with the model.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q10</b> · beginner</span>
+          <span class="card-title"><b>Q10</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q10"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is a <code>DbContext</code>, and what are migrations?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=ef-core#question-bank">EF Core</a><a class="it-tag" href="/interview/?tag=databases#question-bank">SQL &amp; databases</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="dbcontext is a unit of work: short-lived, scoped, not thread-safe. what is a dbcontext, and what are migrations? beginner"><label class="kp-check"><input type="checkbox" data-kp="q10:0"><span><code>DbContext</code> is a unit of work: short-lived, scoped, not thread-safe.</span></label></li>
-          <li class="kp-item" data-search="commit migrations to source control. what is a dbcontext, and what are migrations? beginner"><label class="kp-check"><input type="checkbox" data-kp="q10:1"><span>Commit migrations to source control.</span></label></li>
-          <li class="kp-item" data-search="in production, use sql scripts or bundles instead of calling migrate() at startup. what is a dbcontext, and what are migrations? beginner"><label class="kp-check"><input type="checkbox" data-kp="q10:2"><span>In production, use SQL scripts or bundles instead of calling <code>Migrate()</code> at startup.</span></label></li>
+          <li class="kp-item" data-search="dbcontext is a unit of work: short-lived, scoped, not thread-safe. what is a dbcontext, and what are migrations? junior ef core sql &amp; databases"><label class="kp-check"><input type="checkbox" data-kp="q10:0"><span><code>DbContext</code> is a unit of work: short-lived, scoped, not thread-safe.</span></label></li>
+          <li class="kp-item" data-search="commit migrations to source control. what is a dbcontext, and what are migrations? junior ef core sql &amp; databases"><label class="kp-check"><input type="checkbox" data-kp="q10:1"><span>Commit migrations to source control.</span></label></li>
+          <li class="kp-item" data-search="in production, use sql scripts or bundles instead of calling migrate() at startup. what is a dbcontext, and what are migrations? junior ef core sql &amp; databases"><label class="kp-check"><input type="checkbox" data-kp="q10:2"><span>In production, use SQL scripts or bundles instead of calling <code>Migrate()</code> at startup.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -130,20 +135,21 @@
           <a class="kp-link" href="/interview/#q10">open in the interview question bank →</a>
         </div>
       </article>
-    <h2 class="kp-level-head"><span class="it-badge level-intermediate">Intermediate</span></h2>
-      <article class="card kp-card" id="q28" data-search="what is the n+1 query problem, and how do you fix it? when do you use asnotracking()? intermediate n+1 happens when you load a list (1 query) then trigger a query per item for related data (n queries), often via lazy loading. fix it with eager loading (include) or, better, project to a dto with select so ef writes one efficient query. asnotracking() skips change tracking; use it for read-only queries because it is faster and uses less memory.">
+    <h2 class="kp-level-head"><span class="it-badge level-mid">Mid</span></h2>
+      <article class="card kp-card" id="q28" data-level="Mid" data-tags="ef-core databases performance" data-search="what is the n+1 query problem, and how do you fix it? when do you use asnotracking()? mid ef core sql &amp; databases performance n+1 happens when you load a list (1 query) then trigger a query per item for related data (n queries), often via lazy loading. fix it with eager loading (include) or, better, project to a dto with select so ef writes one efficient query. asnotracking() skips change tracking; use it for read-only queries because it is faster and uses less memory.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q28</b> · intermediate</span>
+          <span class="card-title"><b>Q28</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q28"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is the N+1 query problem, and how do you fix it? When do you use <code>AsNoTracking()</code>?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=ef-core#question-bank">EF Core</a><a class="it-tag" href="/interview/?tag=databases#question-bank">SQL &amp; databases</a><a class="it-tag" href="/interview/?tag=performance#question-bank">Performance</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="watch generated sql in logs or with toquerystring(). what is the n+1 query problem, and how do you fix it? when do you use asnotracking()? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q28:0"><span>Watch generated SQL in logs or with <code>ToQueryString()</code>.</span></label></li>
-          <li class="kp-item" data-search="use assplitquery() for several collection includes to avoid a cartesian explosion. what is the n+1 query problem, and how do you fix it? when do you use asnotracking()? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q28:1"><span>Use <code>AsSplitQuery()</code> for several collection includes to avoid a cartesian explosion.</span></label></li>
-          <li class="kp-item" data-search="avoid lazy loading in web apis. what is the n+1 query problem, and how do you fix it? when do you use asnotracking()? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q28:2"><span>Avoid lazy loading in web APIs.</span></label></li>
+          <li class="kp-item" data-search="watch generated sql in logs or with toquerystring(). what is the n+1 query problem, and how do you fix it? when do you use asnotracking()? mid ef core sql &amp; databases performance"><label class="kp-check"><input type="checkbox" data-kp="q28:0"><span>Watch generated SQL in logs or with <code>ToQueryString()</code>.</span></label></li>
+          <li class="kp-item" data-search="use assplitquery() for several collection includes to avoid a cartesian explosion. what is the n+1 query problem, and how do you fix it? when do you use asnotracking()? mid ef core sql &amp; databases performance"><label class="kp-check"><input type="checkbox" data-kp="q28:1"><span>Use <code>AsSplitQuery()</code> for several collection includes to avoid a cartesian explosion.</span></label></li>
+          <li class="kp-item" data-search="avoid lazy loading in web apis. what is the n+1 query problem, and how do you fix it? when do you use asnotracking()? mid ef core sql &amp; databases performance"><label class="kp-check"><input type="checkbox" data-kp="q28:2"><span>Avoid lazy loading in web APIs.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -155,20 +161,21 @@
           <a class="kp-link" href="/interview/#q28">open in the interview question bank →</a>
         </div>
       </article>
-    <h2 class="kp-level-head"><span class="it-badge level-advanced">Advanced</span></h2>
-      <article class="card kp-card" id="q45" data-search="two managers edit the same task at the same time and the last save silently overwrites the other. how do you prevent this? advanced use optimistic concurrency. add a rowversion column ([timestamp] public byte[] rowversion { get; set; }). ef adds it to each update&#x27;s where clause; if someone else changed the row, nothing updates and ef throws dbupdateconcurrencyexception. return 409 conflict and let the client reload or merge. over http the version can travel as an etag with if-match.">
+    <h2 class="kp-level-head"><span class="it-badge level-senior">Senior</span></h2>
+      <article class="card kp-card" id="q45" data-level="Senior" data-tags="ef-core concurrency" data-search="two managers edit the same task at the same time and the last save silently overwrites the other. how do you prevent this? senior ef core concurrency use optimistic concurrency. add a rowversion column ([timestamp] public byte[] rowversion { get; set; }). ef adds it to each update&#x27;s where clause; if someone else changed the row, nothing updates and ef throws dbupdateconcurrencyexception. return 409 conflict and let the client reload or merge. over http the version can travel as an etag with if-match.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q45</b> · advanced</span>
+          <span class="card-title"><b>Q45</b> · senior</span>
           <span class="tag">scenario</span>
           <span class="kp-progress" data-progress-for="q45"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">Two managers edit the same task at the same time and the last save silently overwrites the other. How do you prevent this?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=ef-core#question-bank">EF Core</a><a class="it-tag" href="/interview/?tag=concurrency#question-bank">Concurrency</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="optimistic locking is the default for web apps; pessimistic locks scale badly. two managers edit the same task at the same time and the last save silently overwrites the other. how do you prevent this? advanced"><label class="kp-check"><input type="checkbox" data-kp="q45:0"><span>Optimistic locking is the default for web apps; pessimistic locks scale badly.</span></label></li>
-          <li class="kp-item" data-search="round-trip the row version with the dto. two managers edit the same task at the same time and the last save silently overwrites the other. how do you prevent this? advanced"><label class="kp-check"><input type="checkbox" data-kp="q45:1"><span>Round-trip the row version with the DTO.</span></label></li>
-          <li class="kp-item" data-search="agree the conflict policy with the business: client wins, server wins or merge. two managers edit the same task at the same time and the last save silently overwrites the other. how do you prevent this? advanced"><label class="kp-check"><input type="checkbox" data-kp="q45:2"><span>Agree the conflict policy with the business: client wins, server wins or merge.</span></label></li>
+          <li class="kp-item" data-search="optimistic locking is the default for web apps; pessimistic locks scale badly. two managers edit the same task at the same time and the last save silently overwrites the other. how do you prevent this? senior ef core concurrency"><label class="kp-check"><input type="checkbox" data-kp="q45:0"><span>Optimistic locking is the default for web apps; pessimistic locks scale badly.</span></label></li>
+          <li class="kp-item" data-search="round-trip the row version with the dto. two managers edit the same task at the same time and the last save silently overwrites the other. how do you prevent this? senior ef core concurrency"><label class="kp-check"><input type="checkbox" data-kp="q45:1"><span>Round-trip the row version with the DTO.</span></label></li>
+          <li class="kp-item" data-search="agree the conflict policy with the business: client wins, server wins or merge. two managers edit the same task at the same time and the last save silently overwrites the other. how do you prevent this? senior ef core concurrency"><label class="kp-check"><input type="checkbox" data-kp="q45:2"><span>Agree the conflict policy with the business: client wins, server wins or merge.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
