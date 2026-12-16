@@ -63,6 +63,8 @@ function notFound(): Response {
   }), 404);
 }
 
+const CACHE_VERSION = '2026-12-16-ga';
+
 export default {
   async fetch(request: Request, env: WorkerEnv, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
@@ -73,11 +75,14 @@ export default {
     if (!render) return env.ASSETS.fetch(request);
 
     const cache = caches.default;
-    const hit = await cache.match(request);
+    // Bump CACHE_VERSION when the shared page shell changes, so edge copies rendered
+    // before the change are not served for up to an hour after a deploy.
+    const cacheKey = new Request(`${url.origin}${url.pathname}?${url.search.slice(1)}${url.search ? '&' : ''}cv=${CACHE_VERSION}`, request);
+    const hit = await cache.match(cacheKey);
     if (hit) return hit;
     try {
       const res = await render();
-      if (res.status === 200 && request.method === 'GET') ctx.waitUntil(cache.put(request, res.clone()));
+      if (res.status === 200 && request.method === 'GET') ctx.waitUntil(cache.put(cacheKey, res.clone()));
       return res;
     } catch (e) {
       if (e instanceof NotFound) return notFound();

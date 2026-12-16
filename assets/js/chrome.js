@@ -1,9 +1,4 @@
 (function(){
-  // Google Analytics — one loader here means no page has to include it directly.
-  var gaLoader = document.createElement('script');
-  gaLoader.src = '/assets/js/analytics.js';
-  document.head.appendChild(gaLoader);
-
   // AdSense — only pushes into ad slots that actually have a rendered width,
   // avoiding "No slot size for availableWidth=0" when .ad-rail is display:none
   // (below the 1100px breakpoint where the sidebar rail is hidden).
