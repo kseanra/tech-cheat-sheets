@@ -14,8 +14,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Go error: imported and not used — fix it | Kaden's DevPrep Hub</title>
-<meta name="description" content="Fix Go's '\"fmt\" imported and not used' compile error. Understand why Go treats this as a hard error, and the blank-identifier workaround for side-effect imports.">
+<meta name="description" content="Fix Go&#x27;s &quot;fmt&quot; imported and not used compile error. Why Go treats an unused import as a hard error, and the blank-identifier fix for side-effect imports.">
 <link rel="canonical" href="https://www.kaden.co.nz/errors/go/imported-and-not-used/">
+<!-- SEO:START -->
+<meta property="og:site_name" content="Kaden&#x27;s DevPrep Hub">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Go error: imported and not used — fix it">
+<meta property="og:description" content="Fix Go&#x27;s &quot;fmt&quot; imported and not used compile error. Why Go treats an unused import as a hard error, and the blank-identifier fix for side-effect imports.">
+<meta property="og:url" content="https://www.kaden.co.nz/errors/go/imported-and-not-used/">
+<meta property="og:image" content="https://www.kaden.co.nz/assets/img/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_NZ">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.kaden.co.nz/"},{"@type":"ListItem","position":2,"name":"Errors","item":"https://www.kaden.co.nz/errors/"},{"@type":"ListItem","position":3,"name":"Go","item":"https://www.kaden.co.nz/errors/go/"},{"@type":"ListItem","position":4,"name":"Go: imported and not used","item":"https://www.kaden.co.nz/errors/go/imported-and-not-used/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Go: imported and not used","description":"Fix Go's \"fmt\" imported and not used compile error. Why Go treats an unused import as a hard error, and the blank-identifier fix for side-effect imports.","url":"https://www.kaden.co.nz/errors/go/imported-and-not-used/","mainEntityOfPage":"https://www.kaden.co.nz/errors/go/imported-and-not-used/","image":"https://www.kaden.co.nz/assets/img/og-default.jpg","inLanguage":"en","author":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/"},"publisher":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/","logo":{"@type":"ImageObject","url":"https://www.kaden.co.nz/apple-touch-icon.png"}}}</script>
+<!-- SEO:END -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

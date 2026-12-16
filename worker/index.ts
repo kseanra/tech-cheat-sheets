@@ -63,7 +63,7 @@ function notFound(): Response {
   }), 404);
 }
 
-const CACHE_VERSION = '2026-12-16-ga';
+const CACHE_VERSION = '2026-12-16-seo';
 
 export default {
   async fetch(request: Request, env: WorkerEnv, ctx: ExecutionContext): Promise<Response> {

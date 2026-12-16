@@ -12,7 +12,7 @@
  * ids and point total, so knowledge.js can count progress over the whole topic.
  */
 import { LEVELS, QUESTION_COLUMNS, QUESTION_FROM, allTopics, toQuestion, type Question, type QuestionRow, type Topic } from './data';
-import { NotFound, esc, htmlResponse, page, pagerNav, plain, rich } from './html';
+import { NotFound, brandTitle, clip, esc, htmlResponse, page, pagerNav, plain, rich } from './html';
 
 export const TOPIC_PAGE_SIZE = 10;
 
@@ -158,9 +158,11 @@ ${questionPager}${pager}
   </main>`;
 
   return htmlResponse(page({
-    title: `${t.title} Interview Knowledge Points — ${t.pointCount} Key Concepts${pageNo > 1 ? ` — Page ${pageNo}` : ''} | Kaden's DevPrep Hub`,
-    description: `${t.title} knowledge points for technical interviews${pageNo > 1 ? ` (page ${pageNo} of ${pages})` : ''}: ${t.pointCount} key concepts with model answers. ${t.summary}`,
+    title: brandTitle(`${t.title} Interview Knowledge Points${pageNo > 1 ? ` — Page ${pageNo}` : ''}`),
+    description: clip(`${t.title} knowledge points for technical interviews${pageNo > 1 ? ` (page ${pageNo} of ${pages})` : ''}: ${t.pointCount} key concepts with model answers. ${t.summary}`, 160),
     canonical: topicPath(t.slug, pageNo),
+    breadcrumbs: [['Home', '/'], ['Knowledge', '/knowledge/'], [t.title, topicPath(t.slug, 1)],
+      ...(pageNo > 1 ? [[`Page ${pageNo}`, topicPath(t.slug, pageNo)] as [string, string]] : [])],
     shellClass: 'shell',
     body,
     scripts: ['/assets/js/knowledge.js'],
@@ -198,10 +200,11 @@ ${cards.join('\n')}
   </main>`;
 
   return htmlResponse(page({
-    title: "Technical Interview Knowledge Points by Topic — C#, .NET, React, TypeScript | Kaden's DevPrep Hub",
-    description: `${total} technical interview knowledge points across ${topics.length} topics: C# / .NET 8, ASP.NET Core, React, ` +
-      'TypeScript, EF Core, SQL Server, Redis, SignalR, AWS, data structures and system design.',
+    title: brandTitle('Interview Knowledge Points by Topic: C#, .NET, React'),
+    description: clip(`${total} technical interview knowledge points across ${topics.length} topics: C# / .NET 8, ASP.NET Core, React, ` +
+      'TypeScript, EF Core, SQL Server, Redis, AWS, AI, data structures and system design.', 160),
     canonical: '/knowledge/',
+    breadcrumbs: [['Home', '/'], ['Knowledge', '/knowledge/']],
     shellClass: 'shell',
     body,
     scripts: ['/assets/js/knowledge.js'],

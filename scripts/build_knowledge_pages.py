@@ -18,6 +18,8 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from seo_meta import apply as apply_seo
+
 ROOT = Path(__file__).resolve().parent.parent
 TOPICS = json.loads((ROOT / "assets/data/knowledge-topics.json").read_text(encoding="utf-8"))
 QUESTIONS = json.loads((ROOT / "assets/data/interview-questions.json").read_text(encoding="utf-8"))
@@ -57,6 +59,22 @@ def rich(text: str) -> str:
 
 def plain(text: str) -> str:
     return text.replace("`", "").replace("**", "")
+
+
+SITE_NAME = "Kaden's DevPrep Hub"
+
+
+def brand_title(core: str) -> str:
+    """Adds the site name when it still fits in about 70 characters (same rule as worker/html.ts)."""
+    full = f"{core} | {SITE_NAME}"
+    return full if len(full) <= 70 else core
+
+
+def clip(text: str, max_len: int = 155) -> str:
+    """Cuts text at a word boundary for meta descriptions (same as clip() in worker/html.ts)."""
+    if len(text) <= max_len:
+        return text
+    return re.sub(r"[,;:.\s]+$", "", text[: text.rfind(" ", 0, max_len)]) + "…"
 
 
 def page(title: str, description: str, canonical: str, shell_class: str, body: str, scripts: list[str]) -> str:
@@ -233,8 +251,8 @@ def topic_page(index: int, t: dict) -> str:
   </main>"""
 
     return page(
-        title=f"{t['title']} Interview Knowledge Points — {total} Key Concepts | Kaden's DevPrep Hub",
-        description=f"{t['title']} knowledge points for technical interviews: {total} key concepts with model answers. {t['summary']}",
+        title=brand_title(f"{t['title']} Interview Knowledge Points"),
+        description=clip(f"{t['title']} knowledge points for technical interviews: {total} key concepts with model answers. {t['summary']}", 160),
         canonical=f"/knowledge/{t['slug']}/",
         shell_class="shell",
         body=body,
@@ -276,9 +294,9 @@ def index_page() -> str:
   </main>"""
 
     return page(
-        title="Technical Interview Knowledge Points by Topic — C#, .NET, React, TypeScript | Kaden's DevPrep Hub",
-        description=(f"{total} technical interview knowledge points across {len(TOPICS)} topics: C# / .NET 8, ASP.NET Core, React, "
-                     "TypeScript, EF Core, SQL Server, Redis, SignalR, AWS, data structures and system design."),
+        title=brand_title("Interview Knowledge Points by Topic: C#, .NET, React"),
+        description=clip(f"{total} technical interview knowledge points across {len(TOPICS)} topics: C# / .NET 8, ASP.NET Core, React, "
+                         "TypeScript, EF Core, SQL Server, Redis, AWS, AI, data structures and system design.", 160),
         canonical="/knowledge/",
         shell_class="shell",
         body=body,
@@ -293,11 +311,11 @@ def main() -> None:
         raise SystemExit(f"Topics without an entry in knowledge-topics.json: {sorted(missing)}")
 
     OUT.mkdir(exist_ok=True)
-    (OUT / "index.html").write_text(index_page(), encoding="utf-8", newline="\n")
+    (OUT / "index.html").write_text(apply_seo(index_page(), "knowledge"), encoding="utf-8", newline="\n")
     for i, t in enumerate(TOPICS):
         folder = OUT / t["slug"]
         folder.mkdir(exist_ok=True)
-        (folder / "index.html").write_text(topic_page(i, t), encoding="utf-8", newline="\n")
+        (folder / "index.html").write_text(apply_seo(topic_page(i, t), f"knowledge/{t['slug']}"), encoding="utf-8", newline="\n")
     print(f"Wrote knowledge/index.html and {len(TOPICS)} topic pages "
           f"({sum(point_count(t) for t in TOPICS)} knowledge points).")
 
