@@ -88,6 +88,9 @@ export default {
       if (e instanceof NotFound) return notFound();
       console.error('render failed, serving static fallback', url.pathname, e);
       if (url.pathname.startsWith('/interview/page/')) return Response.redirect(`${url.origin}/interview/`, 302);
+      // Question pages have no static copy; send people to the static bank instead of a blank 404.
+      const q = url.pathname.match(/^\/interview\/q\/(\d+)\/?$/);
+      if (url.pathname.startsWith('/interview/q/')) return Response.redirect(`${url.origin}/interview/${q ? `#q${q[1]}` : '#question-bank'}`, 302);
       const paged = url.pathname.match(/^(\/knowledge\/[a-z0-9-]+\/)page\/\d+\/$/);
       if (paged) return Response.redirect(`${url.origin}${paged[1]}`, 302);
       return env.ASSETS.fetch(request);
