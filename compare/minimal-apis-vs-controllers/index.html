@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HBXSY1GFYT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HBXSY1GFYT');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minimal APIs vs Controllers in ASP.NET Core: How to Choose</title>
+<meta name="description" content="Minimal APIs vs controllers in ASP.NET Core: features, route groups, endpoint filters, Native AOT, when to pick each, and a model interview answer.">
+<link rel="canonical" href="https://www.kaden.co.nz/compare/minimal-apis-vs-controllers/">
+<!-- SEO:START -->
+<meta property="og:site_name" content="Kaden&#x27;s DevPrep Hub">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Minimal APIs vs Controllers in ASP.NET Core: How to Choose">
+<meta property="og:description" content="Minimal APIs vs controllers in ASP.NET Core: features, route groups, endpoint filters, Native AOT, when to pick each, and a model interview answer.">
+<meta property="og:url" content="https://www.kaden.co.nz/compare/minimal-apis-vs-controllers/">
+<meta property="og:image" content="https://www.kaden.co.nz/assets/img/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_NZ">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.kaden.co.nz/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://www.kaden.co.nz/compare/"},{"@type":"ListItem","position":3,"name":"Minimal APIs vs Controllers","item":"https://www.kaden.co.nz/compare/minimal-apis-vs-controllers/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Minimal APIs vs Controllers","description":"Minimal APIs vs controllers in ASP.NET Core: features, route groups, endpoint filters, Native AOT, when to pick each, and a model interview answer.","url":"https://www.kaden.co.nz/compare/minimal-apis-vs-controllers/","mainEntityOfPage":"https://www.kaden.co.nz/compare/minimal-apis-vs-controllers/","image":"https://www.kaden.co.nz/assets/img/og-default.jpg","inLanguage":"en","author":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/"},"publisher":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/","logo":{"@type":"ImageObject","url":"https://www.kaden.co.nz/apple-touch-icon.png"}}}</script>
+<!-- SEO:END -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script>try{var t=localStorage.getItem('devprep.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="shell">
+  <nav class="sidebar" id="tabs">
+    <div class="eyebrow">Comparisons</div>
+    <a class="tab-btn" href="/compare/">all comparisons</a>
+    <a class="tab-btn" href="/compare/ienumerable-vs-iqueryable/">IEnumerable vs IQueryable</a>
+    <a class="tab-btn active" href="/compare/minimal-apis-vs-controllers/">Minimal APIs vs Controllers</a>
+    <a class="tab-btn" href="/compare/addsingleton-vs-addscoped-vs-addtransient/">AddSingleton vs AddScoped vs AddTransient</a>
+    <a class="tab-btn" href="/compare/task-vs-valuetask/">Task vs ValueTask</a>
+    <a class="tab-btn" href="/compare/usememo-vs-usecallback/">useMemo vs useCallback</a>
+    <a class="tab-btn" href="/compare/type-vs-interface-typescript/">type vs interface (TypeScript)</a>
+    <a class="tab-btn" href="/compare/abstract-class-vs-interface-csharp/">Abstract class vs interface (C#)</a>
+    <a class="tab-btn" href="/compare/rag-vs-fine-tuning/">RAG vs fine-tuning</a>
+  </nav>
+
+  <main>
+    <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/compare/">compare</a> / minimal-apis-vs-controllers</div>
+    <p class="section-sub"><span class="it-badge level-mid">Mid</span> <span class="it-q-meta">ASP.NET Core · interview comparison</span></p>
+    <h1 class="section-head">Minimal APIs vs Controllers</h1>
+    <p class="section-sub">Both run on the same routing, model binding and middleware pipeline. The choice is mostly about how you want to organise code, with a few real feature differences.</p>
+
+    <div class="prose compare-prose">
+<h2>The short answer</h2>
+<p>Use <b>minimal APIs</b> for new services unless you need something only MVC controllers give you; Microsoft's own documentation now points new projects that way. Keep <b>controllers</b> for existing apps, for teams that lean on MVC filters and conventions, or when you rely on MVC-only extension points such as custom <code>IModelBinder</code> implementations or application model conventions. Under the hood both are endpoints, so you can mix them in one app and migrate gradually.</p>
+
+<table class="ref-table">
+  <tr><th></th><th>Minimal APIs</th><th>Controllers</th></tr>
+  <tr><td>Shape</td><td>Lambdas or static methods mapped with <code>MapGet</code>, <code>MapPost</code></td><td>Classes deriving from <code>ControllerBase</code> with action methods</td></tr>
+  <tr><td>Grouping</td><td><code>MapGroup("/orders")</code> with shared filters, auth and metadata</td><td>One controller per resource, <code>[Route]</code> attributes</td></tr>
+  <tr><td>Cross-cutting logic</td><td>Endpoint filters (<code>IEndpointFilter</code>)</td><td>Action, result, exception and resource filters</td></tr>
+  <tr><td>Validation</td><td>Built in since .NET 10 with <code>AddValidation()</code>; earlier versions need a filter or library</td><td>Automatic 400 with <code>[ApiController]</code></td></tr>
+  <tr><td>Native AOT</td><td>Supported</td><td>Not supported</td></tr>
+  <tr><td>Startup and per-request overhead</td><td>Lower</td><td>Slightly higher (MVC infrastructure)</td></tr>
+</table>
+
+<h2>The same endpoint both ways</h2>
+<pre class="it-code" data-lang="csharp"><code>// Minimal API with a route group
+var orders = app.MapGroup("/api/orders").RequireAuthorization();
+
+orders.MapGet("/{id:int}", async Task&lt;Results&lt;Ok&lt;OrderDto&gt;, NotFound&gt;&gt; (int id, IOrderService svc) =&gt;
+    await svc.FindAsync(id) is { } o ? TypedResults.Ok(o) : TypedResults.NotFound());
+
+// Controller
+[ApiController, Route("api/orders"), Authorize]
+public class OrdersController(IOrderService svc) : ControllerBase
+{
+    [HttpGet("{id:int}")]
+    public async Task&lt;ActionResult&lt;OrderDto&gt;&gt; Get(int id)
+        =&gt; await svc.FindAsync(id) is { } o ? o : NotFound();
+}</code></pre>
+<p>Returning <code>Results&lt;Ok&lt;OrderDto&gt;, NotFound&gt;</code> with <code>TypedResults</code> lets the OpenAPI document describe both responses without extra attributes, which is one of the quiet wins of minimal APIs.</p>
+
+<h2>The "minimal APIs get messy" worry</h2>
+<p>The usual objection is a 2,000-line <code>Program.cs</code>. That is a structure problem, not a framework one. A layout that scales: one static class per feature with an extension method such as <code>MapOrderEndpoints(this IEndpointRouteBuilder app)</code>, handlers as named static methods (testable without a web host), and a route group per feature carrying its auth policy, rate limiter and tags. Done that way, a minimal API project reads much like a vertical-slice architecture, and each endpoint only injects what it uses, instead of a controller constructor collecting ten dependencies for eight actions.</p>
+
+<h2>When I would still pick controllers</h2>
+<ul>
+  <li>A large existing MVC codebase: consistency beats a half-migrated mix.</li>
+  <li>Heavy use of MVC filters, conventions (<code>IApplicationModelConvention</code>) or API versioning set up around controllers.</li>
+  <li>Features that are MVC-only, such as Razor views served from the same controllers or custom model binder providers.</li>
+</ul>
+<p>And when I would insist on minimal APIs: Native AOT (small containers, fast cold start for serverless), or a small service where MVC brings ceremony without benefit.</p>
+
+<h2>How to answer in an interview</h2>
+<p>Avoid "minimal APIs are for small demos"; that was the 2021 view. A stronger answer: <i>"They share routing, binding, DI and middleware. Minimal APIs are leaner, support Native AOT, and with route groups, endpoint filters and TypedResults they scale fine if you organise endpoints by feature. Controllers still make sense for existing MVC apps or when we depend on MVC-only features. I would not rewrite working controllers just to switch."</i> The follow-up is often "how do you add validation or logging to every endpoint?": answer with an endpoint filter on a route group.</p>
+
+<h2>Related questions</h2>
+<ul>
+  <li><a href="/interview/q/should-use-minimal-apis-controllers/">Should you use Minimal APIs or controllers?</a></li>
+  <li><a href="/knowledge/aspnet-core/">ASP.NET Core knowledge points</a></li>
+  <li><a href="/interview/?tag=api-design#question-bank">All API design questions</a></li>
+</ul>
+    </div>
+
+    <nav class="kp-pager" aria-label="Other comparisons"><a href="/compare/ienumerable-vs-iqueryable/">← IEnumerable vs IQueryable</a><a href="/compare/addsingleton-vs-addscoped-vs-addtransient/">AddSingleton vs AddScoped vs AddTransient →</a></nav>
+  </main>
+
+  <aside class="ad-rail">
+    <span class="ad-label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </aside>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+</body>
+</html>

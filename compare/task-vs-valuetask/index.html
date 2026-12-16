@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HBXSY1GFYT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HBXSY1GFYT');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task vs ValueTask in C#: When ValueTask Is Worth It</title>
+<meta name="description" content="Task vs ValueTask in C#: why ValueTask exists, when it saves allocations, the rules that make it risky, and a sensible default for async methods.">
+<link rel="canonical" href="https://www.kaden.co.nz/compare/task-vs-valuetask/">
+<!-- SEO:START -->
+<meta property="og:site_name" content="Kaden&#x27;s DevPrep Hub">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Task vs ValueTask in C#: When ValueTask Is Worth It">
+<meta property="og:description" content="Task vs ValueTask in C#: why ValueTask exists, when it saves allocations, the rules that make it risky, and a sensible default for async methods.">
+<meta property="og:url" content="https://www.kaden.co.nz/compare/task-vs-valuetask/">
+<meta property="og:image" content="https://www.kaden.co.nz/assets/img/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_NZ">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.kaden.co.nz/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://www.kaden.co.nz/compare/"},{"@type":"ListItem","position":3,"name":"Task vs ValueTask","item":"https://www.kaden.co.nz/compare/task-vs-valuetask/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Task vs ValueTask","description":"Task vs ValueTask in C#: why ValueTask exists, when it saves allocations, the rules that make it risky, and a sensible default for async methods.","url":"https://www.kaden.co.nz/compare/task-vs-valuetask/","mainEntityOfPage":"https://www.kaden.co.nz/compare/task-vs-valuetask/","image":"https://www.kaden.co.nz/assets/img/og-default.jpg","inLanguage":"en","author":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/"},"publisher":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/","logo":{"@type":"ImageObject","url":"https://www.kaden.co.nz/apple-touch-icon.png"}}}</script>
+<!-- SEO:END -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script>try{var t=localStorage.getItem('devprep.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="shell">
+  <nav class="sidebar" id="tabs">
+    <div class="eyebrow">Comparisons</div>
+    <a class="tab-btn" href="/compare/">all comparisons</a>
+    <a class="tab-btn" href="/compare/ienumerable-vs-iqueryable/">IEnumerable vs IQueryable</a>
+    <a class="tab-btn" href="/compare/minimal-apis-vs-controllers/">Minimal APIs vs Controllers</a>
+    <a class="tab-btn" href="/compare/addsingleton-vs-addscoped-vs-addtransient/">AddSingleton vs AddScoped vs AddTransient</a>
+    <a class="tab-btn active" href="/compare/task-vs-valuetask/">Task vs ValueTask</a>
+    <a class="tab-btn" href="/compare/usememo-vs-usecallback/">useMemo vs useCallback</a>
+    <a class="tab-btn" href="/compare/type-vs-interface-typescript/">type vs interface (TypeScript)</a>
+    <a class="tab-btn" href="/compare/abstract-class-vs-interface-csharp/">Abstract class vs interface (C#)</a>
+    <a class="tab-btn" href="/compare/rag-vs-fine-tuning/">RAG vs fine-tuning</a>
+  </nav>
+
+  <main>
+    <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/compare/">compare</a> / task-vs-valuetask</div>
+    <p class="section-sub"><span class="it-badge level-senior">Senior</span> <span class="it-q-meta">C# / .NET · interview comparison</span></p>
+    <h1 class="section-head">Task vs ValueTask</h1>
+    <p class="section-sub">ValueTask is a performance tool with sharp edges. The right default is still Task; the skill is knowing the few places where that changes.</p>
+
+    <div class="prose compare-prose">
+<h2>The short answer</h2>
+<p><code>Task&lt;T&gt;</code> is a class, so every async method that returns one allocates (apart from a few cached results such as completed <code>Task&lt;bool&gt;</code>). <code>ValueTask&lt;T&gt;</code> is a struct that holds <b>either</b> a result directly, <b>or</b> a <code>Task&lt;T&gt;</code>, <b>or</b> an <code>IValueTaskSource&lt;T&gt;</code>. When a method usually completes synchronously, for example a cache hit, <code>ValueTask&lt;T&gt;</code> returns the value with no heap allocation. Return <code>Task</code> by default; use <code>ValueTask</code> on hot paths where measurements show the allocations matter.</p>
+
+<table class="ref-table">
+  <tr><th></th><th>Task / Task&lt;T&gt;</th><th>ValueTask / ValueTask&lt;T&gt;</th></tr>
+  <tr><td>Type</td><td>Class (heap)</td><td>Struct wrapping a value, a Task or a pooled source</td></tr>
+  <tr><td>Await more than once</td><td>Fine</td><td>Not allowed</td></tr>
+  <tr><td>Await concurrently / <code>WhenAll</code></td><td>Fine</td><td>Call <code>.AsTask()</code> first</td></tr>
+  <tr><td><code>.Result</code> before completion</td><td>Blocks (still a bad idea)</td><td>Undefined behaviour</td></tr>
+  <tr><td>Best for</td><td>Almost everything</td><td>Hot paths that often finish synchronously; pooled I/O</td></tr>
+</table>
+
+<h2>Where ValueTask pays off</h2>
+<pre class="it-code" data-lang="csharp"><code>private readonly ConcurrentDictionary&lt;int, Product&gt; _cache = new();
+
+public ValueTask&lt;Product&gt; GetAsync(int id)
+{
+    if (_cache.TryGetValue(id, out var p))
+        return ValueTask.FromResult(p);          // no allocation on a hit
+    return new ValueTask&lt;Product&gt;(LoadAsync(id)); // falls back to a Task on a miss
+}
+
+private async Task&lt;Product&gt; LoadAsync(int id)
+{
+    var p = await _repo.FindAsync(id);
+    _cache[id] = p;
+    return p;
+}</code></pre>
+<p>If this method is called 50,000 times a second with a 95% hit rate, that is tens of thousands of <code>Task</code> allocations a second you no longer make, which shows up as fewer gen-0 garbage collections. If it is called ten times per request, the saving is noise and the API is just harder to use safely.</p>
+<p>The framework uses the same idea at a lower level: <code>Stream.ReadAsync(Memory&lt;byte&gt;)</code> and socket APIs return <code>ValueTask</code> backed by pooled <code>IValueTaskSource</code> objects, so steady-state reads allocate nothing. That pooling is exactly why the rules below exist: once awaited, the source may already be reused by another operation.</p>
+
+<h2>The rules (break them and you get heisenbugs)</h2>
+<ul>
+  <li>Await a <code>ValueTask</code> <b>exactly once</b>. Do not store it in a field and await it later from two places.</li>
+  <li>Do not pass it to <code>Task.WhenAll</code> or await it from two threads; convert with <code>.AsTask()</code> if you need Task behaviour.</li>
+  <li>Do not read <code>.Result</code> or call <code>GetAwaiter().GetResult()</code> unless <code>IsCompletedSuccessfully</code> is true.</li>
+</ul>
+<p>The safest consumption pattern is the obvious one: <code>var x = await GetAsync(id);</code>. Analyzer rule <b>CA2012</b> flags most misuse, so keep it switched on.</p>
+
+<h2>Public APIs and interfaces</h2>
+<p>For an interface with many implementations, such as a cache abstraction or a pipeline step, <code>ValueTask</code> can be the right choice because some implementations will complete synchronously and you cannot change the signature later without breaking callers. <code>IAsyncEnumerable&lt;T&gt;</code> and <code>IAsyncDisposable</code> use <code>ValueTask</code> for that reason. For ordinary application services (an <code>OrderService</code> that always hits the database) there is nothing to save: every call is truly asynchronous, so <code>Task</code> is simpler and just as fast.</p>
+
+<h2>How to answer in an interview</h2>
+<p><i>"Task is a reference type and allocates; ValueTask is a struct that can return a result synchronously without allocating, or wrap a Task or a pooled source. I default to Task and use ValueTask on measured hot paths that often complete synchronously, like cache hits. The catch is you can only await a ValueTask once and must not await it concurrently."</i> That last sentence is what separates a senior answer from a memorised definition.</p>
+
+<h2>Related questions</h2>
+<ul>
+  <li><a href="/interview/q/result-wait-cause-deadlocks-thread-pool-starvation-use/">Why can .Result or .Wait() cause deadlocks? When would you use ValueTask?</a></li>
+  <li><a href="/interview/q/async-await-work-use-them-web-api/">How do async and await work, and why use them in a web API?</a></li>
+  <li><a href="/interview/?tag=async#question-bank">All async questions</a></li>
+</ul>
+    </div>
+
+    <nav class="kp-pager" aria-label="Other comparisons"><a href="/compare/addsingleton-vs-addscoped-vs-addtransient/">← AddSingleton vs AddScoped vs AddTransient</a><a href="/compare/usememo-vs-usecallback/">useMemo vs useCallback →</a></nav>
+  </main>
+
+  <aside class="ad-rail">
+    <span class="ad-label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </aside>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+</body>
+</html>

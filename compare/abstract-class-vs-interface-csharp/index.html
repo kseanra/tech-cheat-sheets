@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HBXSY1GFYT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HBXSY1GFYT');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abstract Class vs Interface in C#: Modern Answer | Kaden's DevPrep Hub</title>
+<meta name="description" content="Abstract class vs interface in C#, updated for default interface methods: state, constructors, multiple inheritance, versioning and when to use each.">
+<link rel="canonical" href="https://www.kaden.co.nz/compare/abstract-class-vs-interface-csharp/">
+<!-- SEO:START -->
+<meta property="og:site_name" content="Kaden&#x27;s DevPrep Hub">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Abstract Class vs Interface in C#: Modern Answer">
+<meta property="og:description" content="Abstract class vs interface in C#, updated for default interface methods: state, constructors, multiple inheritance, versioning and when to use each.">
+<meta property="og:url" content="https://www.kaden.co.nz/compare/abstract-class-vs-interface-csharp/">
+<meta property="og:image" content="https://www.kaden.co.nz/assets/img/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_NZ">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.kaden.co.nz/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://www.kaden.co.nz/compare/"},{"@type":"ListItem","position":3,"name":"Abstract class vs interface in C#","item":"https://www.kaden.co.nz/compare/abstract-class-vs-interface-csharp/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Abstract class vs interface in C#","description":"Abstract class vs interface in C#, updated for default interface methods: state, constructors, multiple inheritance, versioning and when to use each.","url":"https://www.kaden.co.nz/compare/abstract-class-vs-interface-csharp/","mainEntityOfPage":"https://www.kaden.co.nz/compare/abstract-class-vs-interface-csharp/","image":"https://www.kaden.co.nz/assets/img/og-default.jpg","inLanguage":"en","author":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/"},"publisher":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/","logo":{"@type":"ImageObject","url":"https://www.kaden.co.nz/apple-touch-icon.png"}}}</script>
+<!-- SEO:END -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script>try{var t=localStorage.getItem('devprep.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="shell">
+  <nav class="sidebar" id="tabs">
+    <div class="eyebrow">Comparisons</div>
+    <a class="tab-btn" href="/compare/">all comparisons</a>
+    <a class="tab-btn" href="/compare/ienumerable-vs-iqueryable/">IEnumerable vs IQueryable</a>
+    <a class="tab-btn" href="/compare/minimal-apis-vs-controllers/">Minimal APIs vs Controllers</a>
+    <a class="tab-btn" href="/compare/addsingleton-vs-addscoped-vs-addtransient/">AddSingleton vs AddScoped vs AddTransient</a>
+    <a class="tab-btn" href="/compare/task-vs-valuetask/">Task vs ValueTask</a>
+    <a class="tab-btn" href="/compare/usememo-vs-usecallback/">useMemo vs useCallback</a>
+    <a class="tab-btn" href="/compare/type-vs-interface-typescript/">type vs interface (TypeScript)</a>
+    <a class="tab-btn active" href="/compare/abstract-class-vs-interface-csharp/">Abstract class vs interface (C#)</a>
+    <a class="tab-btn" href="/compare/rag-vs-fine-tuning/">RAG vs fine-tuning</a>
+  </nav>
+
+  <main>
+    <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/compare/">compare</a> / abstract-class-vs-interface-csharp</div>
+    <p class="section-sub"><span class="it-badge level-junior">Junior</span> <span class="it-q-meta">C# / .NET · interview comparison</span></p>
+    <h1 class="section-head">Abstract class vs interface in C#</h1>
+    <p class="section-sub">The textbook answer (&quot;interfaces have no implementation&quot;) stopped being true in C# 8. Here is the answer that still holds.</p>
+
+    <div class="prose compare-prose">
+<h2>The short answer</h2>
+<p>An <b>interface</b> is a contract a type promises to fulfil; a class can implement many. An <b>abstract class</b> is a partially built base class: it can hold state, constructors and protected helpers, but a class can inherit only one. Use an interface to describe a capability (<code>IOrderRepository</code>, <code>IComparable&lt;T&gt;</code>). Use an abstract class when several types genuinely share implementation and state, and an "is-a" relationship is real.</p>
+
+<table class="ref-table">
+  <tr><th></th><th>Interface</th><th>Abstract class</th></tr>
+  <tr><td>How many per class</td><td>Many</td><td>One</td></tr>
+  <tr><td>Instance fields / state</td><td>No</td><td>Yes</td></tr>
+  <tr><td>Constructors</td><td>No</td><td>Yes</td></tr>
+  <tr><td>Method bodies</td><td>Default implementations (C# 8+)</td><td>Yes, plus abstract and virtual members</td></tr>
+  <tr><td>Access modifiers</td><td>Public by default; private/protected members allowed since C# 8</td><td>Any</td></tr>
+  <tr><td>Static abstract members</td><td>Yes (C# 11), used by generic math</td><td>No</td></tr>
+  <tr><td>Works with structs</td><td>Yes</td><td>No</td></tr>
+</table>
+
+<h2>Example: when each fits</h2>
+<pre class="it-code" data-lang="csharp"><code>// Capability: many unrelated types can be exported
+public interface IExportable
+{
+    string FileName { get; }
+    byte[] Export();
+}
+
+// Shared state and a template method: every importer validates, then parses
+public abstract class FileImporter&lt;T&gt;(ILogger logger)
+{
+    protected ILogger Logger { get; } = logger;
+
+    public IReadOnlyList&lt;T&gt; Import(Stream file)
+    {
+        if (file.Length == 0) throw new InvalidDataException("Empty file");
+        var rows = Parse(file);
+        Logger.LogInformation("Imported {Count} rows", rows.Count);
+        return rows;
+    }
+
+    protected abstract IReadOnlyList&lt;T&gt; Parse(Stream file);
+}</code></pre>
+<p><code>FileImporter</code> is a good abstract class because every subclass needs the same logger, the same validation and the same flow, and only the parsing step differs (the template method pattern). <code>IExportable</code> is a good interface because an invoice, a report and a user list have nothing else in common.</p>
+
+<h2>What default interface methods changed</h2>
+<p>Since C# 8 an interface can ship a method body. The intended use is <b>versioning</b>: a library can add <code>ILogger.IsEnabled</code>-style members to an existing interface without breaking every implementer. It is not a replacement for abstract classes: interfaces still cannot have instance fields, so a default method can only work through other interface members. A quirk worth knowing: a default method is only callable through the interface type, not through a variable of the implementing class.</p>
+
+<h2>Prefer composition</h2>
+<p>In application code, deep abstract base hierarchies (<code>BaseController</code> → <code>BaseApiController</code> → <code>BaseCrudController&lt;T&gt;</code>) tend to become dumping grounds. Interfaces plus small injected services are easier to test with mocks and easier to change. I reach for an abstract class when the shared code is stable and genuinely part of what the type is, and otherwise favour interfaces and composition.</p>
+
+<h2>How to answer in an interview</h2>
+<p><i>"An interface is a contract and a class can implement several; an abstract class is a base class with shared state and implementation, and you only get one. Since C# 8 interfaces can have default methods, mainly to evolve APIs without breaking implementers, but they still can't hold state. I use interfaces for capabilities and DI boundaries, and abstract classes for template-method style shared behaviour."</i> Mentioning C# 8 and static abstract members shows your knowledge is current.</p>
+
+<h2>Related questions</h2>
+<ul>
+  <li><a href="/interview/q/use-interface-use-abstract-class/">When would you use an interface, and when would you use an abstract class?</a></li>
+  <li><a href="/knowledge/csharp-dotnet/">C# and .NET knowledge points</a></li>
+  <li><a href="/interview/?tag=language-features#question-bank">All language feature questions</a></li>
+</ul>
+    </div>
+
+    <nav class="kp-pager" aria-label="Other comparisons"><a href="/compare/type-vs-interface-typescript/">← type vs interface (TypeScript)</a><a href="/compare/rag-vs-fine-tuning/">RAG vs fine-tuning →</a></nav>
+  </main>
+
+  <aside class="ad-rail">
+    <span class="ad-label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </aside>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+</body>
+</html>

@@ -211,6 +211,19 @@ export async function bankPage(db: D1Database, assets: Fetcher, url: URL, pageNo
   return htmlResponse(html);
 }
 
+/** Questions with a longer side-by-side page under /compare/ (static pages in compare/). */
+const COMPARE: Record<number, [string, string]> = {
+  2: ['abstract-class-vs-interface-csharp', 'Abstract class vs interface'],
+  3: ['type-vs-interface-typescript', 'type vs interface'],
+  6: ['addsingleton-vs-addscoped-vs-addtransient', 'AddSingleton vs AddScoped vs AddTransient'],
+  16: ['ienumerable-vs-iqueryable', 'IEnumerable vs IQueryable'],
+  18: ['minimal-apis-vs-controllers', 'Minimal APIs vs controllers'],
+  22: ['usememo-vs-usecallback', 'useMemo vs useCallback'],
+  36: ['task-vs-valuetask', 'Task vs ValueTask'],
+  40: ['addsingleton-vs-addscoped-vs-addtransient', 'AddSingleton vs AddScoped vs AddTransient'],
+  53: ['rag-vs-fine-tuning', 'RAG vs fine-tuning'],
+};
+
 /** One question per page: /interview/q/<slug>/. Numeric ids redirect to the slug URL. */
 export async function questionPage(db: D1Database, url: URL, key: string): Promise<Response> {
   if (/^\d+$/.test(key)) {
@@ -243,6 +256,7 @@ export async function questionPage(db: D1Database, url: URL, key: string): Promi
     <article class="it-q-page" id="q${q.id}">
 ${answerBlock(q, 'h2')}
 ${deep}
+${COMPARE[q.id] ? `        <p class="it-compare-link">Read the full comparison: <a href="/compare/${COMPARE[q.id][0]}/">${esc(COMPARE[q.id][1])} →</a></p>` : ''}
     </article>
     <div class="kp-actions">
       <a class="btn primary" href="/interview/?topic=${esc(q.topicSlug)}">Practise ${esc(q.topic)} questions →</a>

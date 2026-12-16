@@ -7,7 +7,7 @@ Run from the repo root after adding or editing a page:
 For each */index.html it writes one block between <!-- SEO:START --> and <!-- SEO:END -->,
 right after the canonical link: Open Graph and Twitter tags built from the page's own <title>,
 meta description and canonical URL, plus JSON-LD (a BreadcrumbList on every page but the home
-page, WebSite + Organization on the home page, TechArticle on error and guide pages).
+page, WebSite + Organization on the home page, TechArticle on error, guide and comparison pages).
 Re-running it replaces the block, so it is safe to run any number of times.
 
 worker/html.ts (seoHead) writes the same block for the server-rendered pages; keep them in step.
@@ -36,6 +36,7 @@ SECTION_NAMES = {
     "knowledge": "Knowledge",
     "tools": "Tools",
     "guides": "Guides",
+    "compare": "Compare",
     "errors": "Errors",
     "about": "About",
     "contact": "Contact",
@@ -180,7 +181,7 @@ def apply(page: str, rel: str) -> str:
     if not parts:
         og_type, ld = "website", website_ld()
     else:
-        is_article = (parts[0] == "errors" and len(parts) == 3) or (parts[0] == "guides" and len(parts) == 2)
+        is_article = (parts[0] == "errors" and len(parts) == 3) or (parts[0] in ("guides", "compare") and len(parts) == 2)
         og_type = "article" if is_article else "website"
         ld = [breadcrumb_ld(crumbs_for(rel, h1))]
         if is_article:

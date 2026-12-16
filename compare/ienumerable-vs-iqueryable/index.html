@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HBXSY1GFYT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HBXSY1GFYT');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IEnumerable vs IQueryable in C#: Where Your LINQ Runs</title>
+<meta name="description" content="IEnumerable vs IQueryable in C#: where LINQ runs, how EF Core translates queries, the signature trap that loads whole tables, and a model interview answer.">
+<link rel="canonical" href="https://www.kaden.co.nz/compare/ienumerable-vs-iqueryable/">
+<!-- SEO:START -->
+<meta property="og:site_name" content="Kaden&#x27;s DevPrep Hub">
+<meta property="og:type" content="article">
+<meta property="og:title" content="IEnumerable vs IQueryable in C#: Where Your LINQ Runs">
+<meta property="og:description" content="IEnumerable vs IQueryable in C#: where LINQ runs, how EF Core translates queries, the signature trap that loads whole tables, and a model interview answer.">
+<meta property="og:url" content="https://www.kaden.co.nz/compare/ienumerable-vs-iqueryable/">
+<meta property="og:image" content="https://www.kaden.co.nz/assets/img/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_NZ">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.kaden.co.nz/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://www.kaden.co.nz/compare/"},{"@type":"ListItem","position":3,"name":"IEnumerable vs IQueryable","item":"https://www.kaden.co.nz/compare/ienumerable-vs-iqueryable/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"IEnumerable vs IQueryable","description":"IEnumerable vs IQueryable in C#: where LINQ runs, how EF Core translates queries, the signature trap that loads whole tables, and a model interview answer.","url":"https://www.kaden.co.nz/compare/ienumerable-vs-iqueryable/","mainEntityOfPage":"https://www.kaden.co.nz/compare/ienumerable-vs-iqueryable/","image":"https://www.kaden.co.nz/assets/img/og-default.jpg","inLanguage":"en","author":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/"},"publisher":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/","logo":{"@type":"ImageObject","url":"https://www.kaden.co.nz/apple-touch-icon.png"}}}</script>
+<!-- SEO:END -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script>try{var t=localStorage.getItem('devprep.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="shell">
+  <nav class="sidebar" id="tabs">
+    <div class="eyebrow">Comparisons</div>
+    <a class="tab-btn" href="/compare/">all comparisons</a>
+    <a class="tab-btn active" href="/compare/ienumerable-vs-iqueryable/">IEnumerable vs IQueryable</a>
+    <a class="tab-btn" href="/compare/minimal-apis-vs-controllers/">Minimal APIs vs Controllers</a>
+    <a class="tab-btn" href="/compare/addsingleton-vs-addscoped-vs-addtransient/">AddSingleton vs AddScoped vs AddTransient</a>
+    <a class="tab-btn" href="/compare/task-vs-valuetask/">Task vs ValueTask</a>
+    <a class="tab-btn" href="/compare/usememo-vs-usecallback/">useMemo vs useCallback</a>
+    <a class="tab-btn" href="/compare/type-vs-interface-typescript/">type vs interface (TypeScript)</a>
+    <a class="tab-btn" href="/compare/abstract-class-vs-interface-csharp/">Abstract class vs interface (C#)</a>
+    <a class="tab-btn" href="/compare/rag-vs-fine-tuning/">RAG vs fine-tuning</a>
+  </nav>
+
+  <main>
+    <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/compare/">compare</a> / ienumerable-vs-iqueryable</div>
+    <p class="section-sub"><span class="it-badge level-mid">Mid</span> <span class="it-q-meta">C# / .NET · interview comparison</span></p>
+    <h1 class="section-head">IEnumerable vs IQueryable</h1>
+    <p class="section-sub">Both let you write the same LINQ. The difference is where the query runs, and getting it wrong is one of the most common causes of a slow .NET API.</p>
+
+    <div class="prose compare-prose">
+<h2>The short answer</h2>
+<p><code>IEnumerable&lt;T&gt;</code> runs LINQ <b>in your process</b>: each <code>Where</code> or <code>Select</code> is a C# delegate that is called on objects already in memory. <code>IQueryable&lt;T&gt;</code> builds an <b>expression tree</b> that describes the query, and a provider (EF Core, for example) translates that tree into something else, usually SQL, and runs it <b>at the data source</b>. Same syntax, very different cost.</p>
+
+<table class="ref-table">
+  <tr><th></th><th>IEnumerable&lt;T&gt;</th><th>IQueryable&lt;T&gt;</th></tr>
+  <tr><td>Namespace</td><td><code>System.Collections.Generic</code></td><td><code>System.Linq</code> (inherits IEnumerable&lt;T&gt;)</td></tr>
+  <tr><td>Operators take</td><td><code>Func&lt;T, bool&gt;</code> (compiled code)</td><td><code>Expression&lt;Func&lt;T, bool&gt;&gt;</code> (data describing code)</td></tr>
+  <tr><td>Where filtering happens</td><td>In memory, row by row</td><td>In the provider, e.g. a SQL <code>WHERE</code></td></tr>
+  <tr><td>Can call any C# method</td><td>Yes</td><td>Only what the provider can translate</td></tr>
+  <tr><td>Typical source</td><td>Lists, arrays, <code>yield</code> iterators, results already loaded</td><td><code>DbSet&lt;T&gt;</code> and other remote providers</td></tr>
+</table>
+
+<h2>What it looks like in EF Core</h2>
+<p>Both of these return the same three orders. Only one of them is safe on a table with ten million rows.</p>
+<pre class="it-code" data-lang="csharp"><code>// IQueryable: EF Core sends one query with WHERE and TOP(3)
+var recent = await db.Orders
+    .Where(o =&gt; o.CustomerId == id)
+    .OrderByDescending(o =&gt; o.CreatedAt)
+    .Take(3)
+    .ToListAsync();
+
+// IEnumerable: AsEnumerable() switches to LINQ to Objects,
+// so every order is streamed into memory and filtered in C#
+var slow = db.Orders
+    .AsEnumerable()
+    .Where(o =&gt; o.CustomerId == id)
+    .OrderByDescending(o =&gt; o.CreatedAt)
+    .Take(3)
+    .ToList();</code></pre>
+<p>Nobody writes the second version on purpose. It sneaks in through a method signature, which is the trap below.</p>
+
+<h2>The trap: a helper that takes IEnumerable</h2>
+<pre class="it-code" data-lang="csharp"><code>public static IEnumerable&lt;Order&gt; OnlyActive(this IEnumerable&lt;Order&gt; orders)
+    =&gt; orders.Where(o =&gt; !o.IsCancelled);
+
+var page = db.Orders.OnlyActive().Take(20).ToList();   // loads the whole table</code></pre>
+<p>The extension method accepts <code>IEnumerable&lt;Order&gt;</code>, so the compiler picks <code>Enumerable.Where</code>, not <code>Queryable.Where</code>. From that point on, the query is in-memory and <code>Take(20)</code> runs after every row has been read. The fix is to type the helper as <code>IQueryable&lt;Order&gt;</code> (and keep the lambda translatable). On a large table that one-word change is the difference between a query that reads 20 rows and one that reads all of them. It is worth checking for whenever an EF Core query is slow but the SQL in the logs looks too simple, for example a <code>SELECT</code> with no <code>WHERE</code>.</p>
+
+<h2>Deferred execution applies to both</h2>
+<p>Neither interface runs anything until you enumerate it with <code>foreach</code>, <code>ToList()</code>, <code>Count()</code>, <code>First()</code> and so on. That has two practical effects:</p>
+<ul>
+  <li><b>Multiple enumeration.</b> Enumerate an <code>IQueryable</code> twice and you hit the database twice. Enumerate a <code>yield</code>-based <code>IEnumerable</code> twice and the work runs twice. Materialise once with <code>ToList()</code> if you need the results more than once.</li>
+  <li><b>Late failures.</b> A query that EF Core cannot translate (say, a <code>Where</code> calling your own C# method) throws when it is enumerated, not where it is written. Since EF Core 3.0 it throws instead of quietly evaluating on the client, except in the final <code>Select</code>.</li>
+</ul>
+
+<h2>When to return which</h2>
+<p>Inside a repository or query service, keep <code>IQueryable</code> while you are still composing filters, paging and projections. At the boundary (a controller, a service method other code calls) return a materialised <code>List&lt;T&gt;</code>, <code>IReadOnlyList&lt;T&gt;</code> or a DTO. Returning <code>IQueryable</code> from a public API leaks your data access: callers can add operators that fail to translate, or enumerate after the <code>DbContext</code> is disposed.</p>
+
+<h2>How to answer in an interview</h2>
+<p>A good 30-second answer: <i>"IEnumerable runs LINQ in memory with delegates; IQueryable builds an expression tree that a provider like EF Core translates to SQL, so filtering and paging happen in the database. Both are deferred. The classic bug is passing an IQueryable into something typed as IEnumerable, which silently pulls the whole table into memory."</i> Interviewers then often ask how you would spot that in production: mention EF Core's SQL logging, comparing the generated SQL with what you expected, and query tags (<code>TagWith</code>).</p>
+
+<h2>Related questions</h2>
+<ul>
+  <li><a href="/interview/q/difference-ienumerable-t-iqueryable-t-deferred-execution/">What is the difference between IEnumerable and IQueryable? What is deferred execution?</a></li>
+  <li><a href="/interview/q/n-1-query-problem-fix-it-use-asnotracking/">What is the N+1 query problem, and when do you use AsNoTracking()?</a></li>
+  <li><a href="/knowledge/ef-core/">Entity Framework Core knowledge points</a></li>
+</ul>
+    </div>
+
+    <nav class="kp-pager" aria-label="Other comparisons"><span></span><a href="/compare/minimal-apis-vs-controllers/">Minimal APIs vs Controllers →</a></nav>
+  </main>
+
+  <aside class="ad-rail">
+    <span class="ad-label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </aside>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+</body>
+</html>
