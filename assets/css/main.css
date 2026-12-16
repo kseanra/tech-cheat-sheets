@@ -1196,7 +1196,7 @@ footer.site-footer{font-family:var(--sans); font-size:13px;}
 .dash-section h2{font-size:20px; margin:0 0 14px;}
 .dash-section-head{display:flex; justify-content:space-between; align-items:baseline; gap:12px;}
 .dash-section-head a{font-size:14px; text-decoration:none;}
-.dash-modes{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px;}
+.dash-modes{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px;}
 .dash-mode, .dash-topic{background:var(--panel); border:1px solid var(--hairline); border-radius:16px; padding:20px; color:var(--paper); text-decoration:none; transition:border-color .12s ease, transform .12s ease;}
 .dash-mode:hover, .dash-topic:hover{border-color:var(--accent); color:var(--paper); transform:translateY(-2px);}
 .dash-mode b{display:block; font-size:17px;}
@@ -1241,3 +1241,54 @@ footer.site-footer{font-family:var(--sans); font-size:13px;}
 @media (prefers-color-scheme: dark){ :root:not([data-theme]) .theme-toggle .icon-sun{display:block;} :root:not([data-theme]) .theme-toggle .icon-moon{display:none;} }
 @media (max-width: 960px){ .theme-toggle{margin-top:12px;} }
 .it-compare-link{margin:18px 0 0; font-size:14.5px;}
+
+/* ---------- Flashcards (/interview/flashcards/, assets/js/interview/flashcards.js) ---------- */
+.fc-stats{display:flex; flex-wrap:wrap; gap:10px; margin:4px 0 12px;}
+.fc-stat{flex:1 1 90px; background:var(--panel-2); border:1px solid var(--hairline); border-radius:var(--radius); padding:10px 12px; display:flex; flex-direction:column; gap:2px;}
+.fc-stat b{font-family:var(--mono); font-size:20px; color:var(--paper); font-variant-numeric:tabular-nums;}
+.fc-stat span{font-size:12px; color:var(--fog);}
+.fc-stat.got b{color:var(--mint);}
+.fc-stat.miss b{color:var(--red);}
+.fc-meter{height:4px; background:var(--hairline); border-radius:999px; overflow:hidden; margin:0 0 16px;}
+.fc-meter div{height:100%; background:var(--mint);}
+.fc-actions{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:8px;}
+.fc-note{margin:0; flex-basis:100%;}
+.fc-reset{border-top:1px solid var(--hairline); font-size:13px;}
+.fc-card{perspective:1400px; outline:none; cursor:pointer;}
+.fc-card.is-flipped{cursor:default;}
+.fc-inner{display:grid; transition:transform .45s ease; transform-style:preserve-3d;}
+.fc-card.is-flipped .fc-inner{transform:rotateY(180deg);}
+.fc-face{
+  grid-area:1/1; min-height:240px; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  background:var(--panel-2); border:1px solid var(--hairline); border-radius:var(--radius); padding:20px 22px;
+  box-shadow:0 8px 24px var(--shadow);
+}
+.fc-front{display:flex; flex-direction:column;}
+.fc-front .it-question{font-size:21px; margin:auto 0; padding:18px 0;}
+.fc-card:not(.is-flipped):hover .fc-front{border-color:var(--amber);}
+.fc-card:focus-visible .fc-face{outline:2px solid var(--amber); outline-offset:2px;}
+.fc-hint{margin:0; text-align:center;}
+.fc-back{transform:rotateY(180deg);}
+.fc-back-q{margin:0 0 4px; color:var(--fog); font-size:13.5px;}
+.fc-back .it-keypoints li{font-size:15px; line-height:1.55;}
+.fc-more > summary{cursor:pointer; font-family:var(--mono); font-size:12.5px; color:var(--violet);}
+.fc-more > summary:hover{color:var(--amber);}
+.fc-more .it-answer{margin-top:10px;}
+.fc-controls{display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:16px;}
+.fc-controls .btn{min-width:170px; padding:11px 18px; font-size:14px;}
+.fc-miss{border-color:var(--red); color:var(--red); background:rgba(232,105,122,0.08);}
+.fc-miss:hover{border-color:var(--red); color:var(--red); background:rgba(232,105,122,0.16);}
+.fc-got{border-color:var(--mint); color:var(--mint); background:rgba(95,217,164,0.08);}
+.fc-got:hover{border-color:var(--mint); color:var(--mint); background:rgba(95,217,164,0.16);}
+.fc-missed{margin:0 0 14px; padding-left:20px; line-height:1.6;}
+.fc-missed code{font-family:var(--mono); font-size:0.88em;}
+@media (max-width:640px){
+  .fc-face{padding:16px; min-height:200px;}
+  .fc-front .it-question{font-size:18px;}
+  .fc-controls .btn{flex:1 1 0; min-width:0;}
+}
+@media (prefers-reduced-motion: reduce){
+  .fc-inner{transition:none;}
+}
+.fc-app{scroll-margin-top:84px;}
+.it-callout-actions{display:flex; flex-wrap:wrap; gap:10px;}
