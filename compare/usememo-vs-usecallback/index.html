@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HBXSY1GFYT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HBXSY1GFYT');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>useMemo vs useCallback in React: What Each Actually Caches</title>
+<meta name="description" content="useMemo vs useCallback in React: what each caches, why they only help with React.memo or hook dependencies, when to skip them, and React Compiler.">
+<link rel="canonical" href="https://www.kaden.co.nz/compare/usememo-vs-usecallback/">
+<!-- SEO:START -->
+<meta property="og:site_name" content="Kaden&#x27;s DevPrep Hub">
+<meta property="og:type" content="article">
+<meta property="og:title" content="useMemo vs useCallback in React: What Each Actually Caches">
+<meta property="og:description" content="useMemo vs useCallback in React: what each caches, why they only help with React.memo or hook dependencies, when to skip them, and React Compiler.">
+<meta property="og:url" content="https://www.kaden.co.nz/compare/usememo-vs-usecallback/">
+<meta property="og:image" content="https://www.kaden.co.nz/assets/img/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_NZ">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.kaden.co.nz/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://www.kaden.co.nz/compare/"},{"@type":"ListItem","position":3,"name":"useMemo vs useCallback","item":"https://www.kaden.co.nz/compare/usememo-vs-usecallback/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"useMemo vs useCallback","description":"useMemo vs useCallback in React: what each caches, why they only help with React.memo or hook dependencies, when to skip them, and React Compiler.","url":"https://www.kaden.co.nz/compare/usememo-vs-usecallback/","mainEntityOfPage":"https://www.kaden.co.nz/compare/usememo-vs-usecallback/","image":"https://www.kaden.co.nz/assets/img/og-default.jpg","inLanguage":"en","author":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/"},"publisher":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/","logo":{"@type":"ImageObject","url":"https://www.kaden.co.nz/apple-touch-icon.png"}}}</script>
+<!-- SEO:END -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script>try{var t=localStorage.getItem('devprep.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="shell">
+  <nav class="sidebar" id="tabs">
+    <div class="eyebrow">Comparisons</div>
+    <a class="tab-btn" href="/compare/">all comparisons</a>
+    <a class="tab-btn" href="/compare/ienumerable-vs-iqueryable/">IEnumerable vs IQueryable</a>
+    <a class="tab-btn" href="/compare/minimal-apis-vs-controllers/">Minimal APIs vs Controllers</a>
+    <a class="tab-btn" href="/compare/addsingleton-vs-addscoped-vs-addtransient/">AddSingleton vs AddScoped vs AddTransient</a>
+    <a class="tab-btn" href="/compare/task-vs-valuetask/">Task vs ValueTask</a>
+    <a class="tab-btn active" href="/compare/usememo-vs-usecallback/">useMemo vs useCallback</a>
+    <a class="tab-btn" href="/compare/type-vs-interface-typescript/">type vs interface (TypeScript)</a>
+    <a class="tab-btn" href="/compare/abstract-class-vs-interface-csharp/">Abstract class vs interface (C#)</a>
+    <a class="tab-btn" href="/compare/rag-vs-fine-tuning/">RAG vs fine-tuning</a>
+  </nav>
+
+  <main>
+    <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/compare/">compare</a> / usememo-vs-usecallback</div>
+    <p class="section-sub"><span class="it-badge level-mid">Mid</span> <span class="it-q-meta">React · interview comparison</span></p>
+    <h1 class="section-head">useMemo vs useCallback</h1>
+    <p class="section-sub">They are the same hook with a different return value. What matters is knowing when either one does anything useful at all.</p>
+
+    <div class="prose compare-prose">
+<h2>The short answer</h2>
+<p><code>useMemo(fn, deps)</code> calls <code>fn</code> and caches the <b>value it returns</b> until a dependency changes. <code>useCallback(fn, deps)</code> caches <b>the function itself</b>. In fact <code>useCallback(fn, deps)</code> is equivalent to <code>useMemo(() =&gt; fn, deps)</code>. Use <code>useMemo</code> to avoid repeating expensive work or to keep an object reference stable; use <code>useCallback</code> to keep a function reference stable.</p>
+
+<table class="ref-table">
+  <tr><th></th><th>useMemo</th><th>useCallback</th></tr>
+  <tr><td>Caches</td><td>The result of calling a function</td><td>The function</td></tr>
+  <tr><td>Typical use</td><td>Filtering or sorting a large list, building a derived object passed to a child</td><td>Event handlers passed to a memoised child or used in an effect</td></tr>
+  <tr><td>Helps when</td><td>The calculation is slow, or the result is a prop or dependency compared by reference</td><td>The function is a prop of a <code>React.memo</code> child or a dependency of a hook</td></tr>
+  <tr><td>Does nothing when</td><td>The calculation is cheap and nobody compares the reference</td><td>The child is not memoised and no hook depends on it</td></tr>
+</table>
+
+<h2>Why reference stability matters</h2>
+<p>Every render creates new functions and objects. For most components that is fine. It only becomes a problem when something compares them by reference: a child wrapped in <code>React.memo</code>, or a <code>useEffect</code>/<code>useMemo</code> dependency array.</p>
+<pre class="it-code" data-lang="typescript"><code>const Row = React.memo(function Row({ item, onSelect }: RowProps) { /* ... */ });
+
+function OrderList({ orders, status }: Props) {
+  const visible = useMemo(
+    () =&gt; orders.filter(o =&gt; o.status === status),   // re-runs only when inputs change
+    [orders, status]);
+
+  const handleSelect = useCallback((id: string) =&gt; {
+    setSelected(id);
+  }, []);                                            // same function every render
+
+  return visible.map(o =&gt; &lt;Row key={o.id} item={o} onSelect={handleSelect} /&gt;);
+}</code></pre>
+<p>Remove <code>useCallback</code> here and every <code>Row</code> re-renders whenever <code>OrderList</code> does, because <code>onSelect</code> is a new function each time and <code>React.memo</code>'s shallow comparison fails. Remove <code>React.memo</code> instead and <code>useCallback</code> is pointless: the rows re-render anyway.</p>
+
+<h2>When not to bother</h2>
+<p>Wrapping everything "just in case" costs memory, adds dependency arrays that can go stale, and makes code harder to read, for no measurable win. Before reaching for either hook, check the React DevTools Profiler. Often the better fix is structural: move state down so fewer components re-render, or pass children as props so they are not recreated. A stale dependency array is also a real bug source: a <code>useCallback</code> with <code>[]</code> that reads a prop will keep reading the first value forever.</p>
+
+<h2>What React Compiler changes</h2>
+<p>React Compiler (stable since late 2025) analyses components at build time and inserts memoisation automatically, so in a project that uses it you rarely write <code>useMemo</code> or <code>useCallback</code> by hand. The concepts still matter: you need them to read existing code, to understand why the compiler bails out of a component that breaks the rules of React, and to answer this question in interviews, where it is still asked constantly.</p>
+
+<h2>How to answer in an interview</h2>
+<p><i>"useMemo caches a computed value and useCallback caches a function; useCallback is really useMemo returning the function. They only help when something compares by reference, like a React.memo child or an effect dependency, or when a calculation is genuinely expensive. I profile first rather than wrapping everything, and with React Compiler most of this is automatic."</i></p>
+
+<h2>Related questions</h2>
+<ul>
+  <li><a href="/interview/q/use-usememo-usecallback-react-memo/">When do you use useMemo, useCallback and React.memo?</a></li>
+  <li><a href="/interview/q/useeffect-its-dependency-array-work/">What does useEffect do, and how does its dependency array work?</a></li>
+  <li><a href="/interview/?tag=react-hooks#question-bank">All React hooks questions</a></li>
+</ul>
+    </div>
+
+    <nav class="kp-pager" aria-label="Other comparisons"><a href="/compare/task-vs-valuetask/">← Task vs ValueTask</a><a href="/compare/type-vs-interface-typescript/">type vs interface (TypeScript) →</a></nav>
+  </main>
+
+  <aside class="ad-rail">
+    <span class="ad-label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </aside>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+</body>
+</html>

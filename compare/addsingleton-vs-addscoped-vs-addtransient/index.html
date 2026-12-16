@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HBXSY1GFYT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HBXSY1GFYT');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AddSingleton vs AddScoped vs AddTransient in .NET</title>
+<meta name="description" content="AddSingleton vs AddScoped vs AddTransient in .NET: what each lifetime means, what to use for DbContext and HttpClient, and the captive dependency bug.">
+<link rel="canonical" href="https://www.kaden.co.nz/compare/addsingleton-vs-addscoped-vs-addtransient/">
+<!-- SEO:START -->
+<meta property="og:site_name" content="Kaden&#x27;s DevPrep Hub">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AddSingleton vs AddScoped vs AddTransient in .NET">
+<meta property="og:description" content="AddSingleton vs AddScoped vs AddTransient in .NET: what each lifetime means, what to use for DbContext and HttpClient, and the captive dependency bug.">
+<meta property="og:url" content="https://www.kaden.co.nz/compare/addsingleton-vs-addscoped-vs-addtransient/">
+<meta property="og:image" content="https://www.kaden.co.nz/assets/img/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_NZ">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.kaden.co.nz/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://www.kaden.co.nz/compare/"},{"@type":"ListItem","position":3,"name":"AddSingleton vs AddScoped vs AddTransient","item":"https://www.kaden.co.nz/compare/addsingleton-vs-addscoped-vs-addtransient/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"AddSingleton vs AddScoped vs AddTransient","description":"AddSingleton vs AddScoped vs AddTransient in .NET: what each lifetime means, what to use for DbContext and HttpClient, and the captive dependency bug.","url":"https://www.kaden.co.nz/compare/addsingleton-vs-addscoped-vs-addtransient/","mainEntityOfPage":"https://www.kaden.co.nz/compare/addsingleton-vs-addscoped-vs-addtransient/","image":"https://www.kaden.co.nz/assets/img/og-default.jpg","inLanguage":"en","author":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/"},"publisher":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/","logo":{"@type":"ImageObject","url":"https://www.kaden.co.nz/apple-touch-icon.png"}}}</script>
+<!-- SEO:END -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script>try{var t=localStorage.getItem('devprep.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="shell">
+  <nav class="sidebar" id="tabs">
+    <div class="eyebrow">Comparisons</div>
+    <a class="tab-btn" href="/compare/">all comparisons</a>
+    <a class="tab-btn" href="/compare/ienumerable-vs-iqueryable/">IEnumerable vs IQueryable</a>
+    <a class="tab-btn" href="/compare/minimal-apis-vs-controllers/">Minimal APIs vs Controllers</a>
+    <a class="tab-btn active" href="/compare/addsingleton-vs-addscoped-vs-addtransient/">AddSingleton vs AddScoped vs AddTransient</a>
+    <a class="tab-btn" href="/compare/task-vs-valuetask/">Task vs ValueTask</a>
+    <a class="tab-btn" href="/compare/usememo-vs-usecallback/">useMemo vs useCallback</a>
+    <a class="tab-btn" href="/compare/type-vs-interface-typescript/">type vs interface (TypeScript)</a>
+    <a class="tab-btn" href="/compare/abstract-class-vs-interface-csharp/">Abstract class vs interface (C#)</a>
+    <a class="tab-btn" href="/compare/rag-vs-fine-tuning/">RAG vs fine-tuning</a>
+  </nav>
+
+  <main>
+    <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/compare/">compare</a> / addsingleton-vs-addscoped-vs-addtransient</div>
+    <p class="section-sub"><span class="it-badge level-junior">Junior</span> <span class="it-q-meta">ASP.NET Core · interview comparison</span></p>
+    <h1 class="section-head">AddSingleton vs AddScoped vs AddTransient</h1>
+    <p class="section-sub">Every .NET interview asks about service lifetimes. Knowing the definitions is the easy part; knowing what breaks when you pick the wrong one is what gets you the job.</p>
+
+    <div class="prose compare-prose">
+<h2>The short answer</h2>
+<ul>
+  <li><b>Singleton</b>: one instance for the whole application, created the first time it is needed and shared by every request and thread.</li>
+  <li><b>Scoped</b>: one instance per scope. In ASP.NET Core a scope is one HTTP request, so everything in that request shares it.</li>
+  <li><b>Transient</b>: a new instance every time it is resolved, even twice in the same request.</li>
+</ul>
+
+<table class="ref-table">
+  <tr><th>Lifetime</th><th>Good for</th><th>Watch out for</th></tr>
+  <tr><td><code>AddSingleton</code></td><td>Stateless services, in-memory caches, configuration wrappers, <code>IHttpClientFactory</code>-based clients you build once</td><td>Must be thread-safe; must not hold scoped services</td></tr>
+  <tr><td><code>AddScoped</code></td><td><code>DbContext</code>, unit of work, the "current user" or tenant for a request</td><td>Not available outside a scope (background services must create one)</td></tr>
+  <tr><td><code>AddTransient</code></td><td>Lightweight, stateless helpers; things that must not be shared</td><td>Disposable transients resolved from the root live until the app stops</td></tr>
+</table>
+
+<h2>See the difference in one request</h2>
+<pre class="it-code" data-lang="csharp"><code>builder.Services.AddSingleton&lt;Counter&gt;();   // try AddScoped / AddTransient
+builder.Services.AddScoped&lt;A&gt;();
+builder.Services.AddScoped&lt;B&gt;();
+
+public class A(Counter c) { public Guid Id = c.Id; }
+public class B(Counter c) { public Guid Id = c.Id; }
+
+app.MapGet("/ids", (A a, B b) =&gt; new { a = a.Id, b = b.Id });</code></pre>
+<p>With <b>Singleton</b>, <code>a</code> and <code>b</code> match and never change between requests. With <b>Scoped</b>, they match within a request but change on the next one. With <b>Transient</b>, they differ even inside one request. Running this little test once is the fastest way to make the three lifetimes stick.</p>
+
+<h2>The bug interviewers are really asking about: captive dependencies</h2>
+<p>A service can only safely depend on services that live <b>at least as long</b> as it does. Inject a scoped <code>DbContext</code> into a singleton and the singleton keeps the first request's context forever: it is shared across threads (EF Core's <code>DbContext</code> is not thread-safe), its change tracker grows without limit, and it may hold a disposed connection. ASP.NET Core catches this at startup in the Development environment (scope validation) and throws "Cannot consume scoped service from singleton". In Production that check is off by default, so the bug ships quietly unless you turn on <code>ValidateScopes</code> and <code>ValidateOnBuild</code>.</p>
+<p>The fix in a singleton or <code>BackgroundService</code> is to inject <code>IServiceScopeFactory</code> and create a scope per unit of work:</p>
+<pre class="it-code" data-lang="csharp"><code>using var scope = scopeFactory.CreateScope();
+var db = scope.ServiceProvider.GetRequiredService&lt;AppDbContext&gt;();</code></pre>
+
+<h2>Rules of thumb that hold up</h2>
+<ul>
+  <li>Default to <b>scoped</b> for anything touching request data or a database; <b>singleton</b> only for thread-safe, stateless or deliberately shared services.</li>
+  <li>Do not <code>new HttpClient()</code> per call and do not hold one forever: register typed clients with <code>AddHttpClient&lt;T&gt;()</code>, which manages handler lifetimes for you.</li>
+  <li>Keep transients light. A transient that opens a connection in its constructor and is resolved five times per request is a performance bug.</li>
+  <li>Since .NET 8 you can register several implementations under keys (<code>AddKeyedScoped</code>) instead of building your own factory.</li>
+</ul>
+
+<h2>How to answer in an interview</h2>
+<p>Give the three definitions in one breath, then show you have been burned: <i>"The rule is a service should not depend on anything shorter-lived than itself. The classic case is a DbContext captured by a singleton or a hosted service; you fix it by creating a scope with IServiceScopeFactory."</i> Bonus points for mentioning that scope validation only runs in Development by default.</p>
+
+<h2>Related questions</h2>
+<ul>
+  <li><a href="/interview/q/explain-three-dependency-injection-lifetimes-singleton-scoped-transient/">Explain the three dependency injection lifetimes</a></li>
+  <li><a href="/interview/q/captive-dependency-use-scoped-service-such-as-dbcontext/">What is a captive dependency? How do you use DbContext inside a BackgroundService?</a></li>
+  <li><a href="/interview/?tag=dependency-injection#question-bank">All dependency injection questions</a></li>
+</ul>
+    </div>
+
+    <nav class="kp-pager" aria-label="Other comparisons"><a href="/compare/minimal-apis-vs-controllers/">← Minimal APIs vs Controllers</a><a href="/compare/task-vs-valuetask/">Task vs ValueTask →</a></nav>
+  </main>
+
+  <aside class="ad-rail">
+    <span class="ad-label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </aside>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+</body>
+</html>

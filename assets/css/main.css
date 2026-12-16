@@ -1240,3 +1240,4 @@ footer.site-footer{font-family:var(--sans); font-size:13px;}
 :root[data-theme="light"] .theme-toggle .icon-moon{display:block;}
 @media (prefers-color-scheme: dark){ :root:not([data-theme]) .theme-toggle .icon-sun{display:block;} :root:not([data-theme]) .theme-toggle .icon-moon{display:none;} }
 @media (max-width: 960px){ .theme-toggle{margin-top:12px;} }
+.it-compare-link{margin:18px 0 0; font-size:14.5px;}

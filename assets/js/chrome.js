@@ -13,6 +13,7 @@
     interview:'<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
     knowledge:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/>',
     practical:'<path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 5-2 14"/>',
+    compare:'<path d="M12 3v18"/><path d="M4 7h5v10H4z"/><path d="M15 7h5v10h-5z"/>',
     tools:'<path d="M14 6a4 4 0 0 0 5 5l-8 8a2 2 0 0 1-3-3z"/>',
     guides:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',
     errors:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>'
@@ -21,7 +22,8 @@
     {label:'Home',            href:'/',                    icon:'home'},
     {label:'Interview',       href:'/interview/',          icon:'interview'},
     {label:'Knowledge',       href:'/knowledge/',          icon:'knowledge'},
-    {label:'Practical tests', href:'/interview/practical/', icon:'practical'}
+    {label:'Practical tests', href:'/interview/practical/', icon:'practical'},
+    {label:'Comparisons',     href:'/compare/',            icon:'compare'}
   ];
   var MORE = [
     {label:'Tools',  href:'/tools/',  icon:'tools'},

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HBXSY1GFYT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HBXSY1GFYT');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>type vs interface in TypeScript: Differences and a Simple Rule</title>
+<meta name="description" content="type vs interface in TypeScript: declaration merging, extends vs intersections, what only type aliases can express, and a simple rule for choosing.">
+<link rel="canonical" href="https://www.kaden.co.nz/compare/type-vs-interface-typescript/">
+<!-- SEO:START -->
+<meta property="og:site_name" content="Kaden&#x27;s DevPrep Hub">
+<meta property="og:type" content="article">
+<meta property="og:title" content="type vs interface in TypeScript: Differences and a Simple Rule">
+<meta property="og:description" content="type vs interface in TypeScript: declaration merging, extends vs intersections, what only type aliases can express, and a simple rule for choosing.">
+<meta property="og:url" content="https://www.kaden.co.nz/compare/type-vs-interface-typescript/">
+<meta property="og:image" content="https://www.kaden.co.nz/assets/img/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_NZ">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.kaden.co.nz/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://www.kaden.co.nz/compare/"},{"@type":"ListItem","position":3,"name":"type vs interface in TypeScript","item":"https://www.kaden.co.nz/compare/type-vs-interface-typescript/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"type vs interface in TypeScript","description":"type vs interface in TypeScript: declaration merging, extends vs intersections, what only type aliases can express, and a simple rule for choosing.","url":"https://www.kaden.co.nz/compare/type-vs-interface-typescript/","mainEntityOfPage":"https://www.kaden.co.nz/compare/type-vs-interface-typescript/","image":"https://www.kaden.co.nz/assets/img/og-default.jpg","inLanguage":"en","author":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/"},"publisher":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/","logo":{"@type":"ImageObject","url":"https://www.kaden.co.nz/apple-touch-icon.png"}}}</script>
+<!-- SEO:END -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script>try{var t=localStorage.getItem('devprep.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="shell">
+  <nav class="sidebar" id="tabs">
+    <div class="eyebrow">Comparisons</div>
+    <a class="tab-btn" href="/compare/">all comparisons</a>
+    <a class="tab-btn" href="/compare/ienumerable-vs-iqueryable/">IEnumerable vs IQueryable</a>
+    <a class="tab-btn" href="/compare/minimal-apis-vs-controllers/">Minimal APIs vs Controllers</a>
+    <a class="tab-btn" href="/compare/addsingleton-vs-addscoped-vs-addtransient/">AddSingleton vs AddScoped vs AddTransient</a>
+    <a class="tab-btn" href="/compare/task-vs-valuetask/">Task vs ValueTask</a>
+    <a class="tab-btn" href="/compare/usememo-vs-usecallback/">useMemo vs useCallback</a>
+    <a class="tab-btn active" href="/compare/type-vs-interface-typescript/">type vs interface (TypeScript)</a>
+    <a class="tab-btn" href="/compare/abstract-class-vs-interface-csharp/">Abstract class vs interface (C#)</a>
+    <a class="tab-btn" href="/compare/rag-vs-fine-tuning/">RAG vs fine-tuning</a>
+  </nav>
+
+  <main>
+    <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/compare/">compare</a> / type-vs-interface-typescript</div>
+    <p class="section-sub"><span class="it-badge level-junior">Junior</span> <span class="it-q-meta">TypeScript · interview comparison</span></p>
+    <h1 class="section-head">type vs interface in TypeScript</h1>
+    <p class="section-sub">For plain object shapes they are nearly interchangeable. The differences show up at the edges, and those edges are what interviewers probe.</p>
+
+    <div class="prose compare-prose">
+<h2>The short answer</h2>
+<p>An <code>interface</code> names an <b>object shape</b> and can be extended and re-opened (declaration merging). A <code>type</code> alias can name <b>any type</b>: objects, but also unions, tuples, primitives, function types, and mapped or conditional types. A common team rule, and the one the TypeScript handbook leans towards: use <code>interface</code> for object shapes, and <code>type</code> when you need something an interface cannot express.</p>
+
+<table class="ref-table">
+  <tr><th></th><th>interface</th><th>type</th></tr>
+  <tr><td>Object shapes</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Unions, tuples, primitives</td><td>No</td><td>Yes: <code>type Id = string | number</code></td></tr>
+  <tr><td>Mapped / conditional types</td><td>No</td><td>Yes</td></tr>
+  <tr><td>Extending</td><td><code>extends</code>, conflicts are errors</td><td>Intersections <code>&amp;</code>, conflicts can become <code>never</code></td></tr>
+  <tr><td>Declaration merging</td><td>Yes: two declarations combine</td><td>No: duplicate name is an error</td></tr>
+  <tr><td>Class <code>implements</code></td><td>Yes</td><td>Yes, if it is an object type</td></tr>
+</table>
+
+<h2>Things only a type alias can do</h2>
+<pre class="it-code" data-lang="typescript"><code>type Status = 'draft' | 'published' | 'archived';         // union of literals
+
+type ApiResult&lt;T&gt; =
+  | { ok: true; data: T }
+  | { ok: false; error: string };                         // discriminated union
+
+type ReadonlyDeep&lt;T&gt; = { readonly [K in keyof T]: ReadonlyDeep&lt;T[K]&gt; };  // mapped type
+
+type ElementOf&lt;T&gt; = T extends (infer U)[] ? U : never;  // conditional type</code></pre>
+<p>Most real-world TypeScript at the edges of an app (API responses, Redux actions, component variants) is unions, so a codebase will always have plenty of <code>type</code> aliases whatever its rule for objects.</p>
+
+<h2>Declaration merging: feature and footgun</h2>
+<pre class="it-code" data-lang="typescript"><code>interface Window { analytics: Analytics }   // adds to the built-in Window type
+declare module 'express-serve-static-core' {
+  interface Request { user?: User }        // augment a library's type
+}</code></pre>
+<p>This is how you extend global and library types, and it only works with interfaces. The flip side: if two files in your own code declare <code>interface Order</code> by accident, TypeScript silently merges them instead of warning you. With <code>type Order</code> you would get a "duplicate identifier" error.</p>
+
+<h2>extends vs intersections</h2>
+<p><code>interface B extends A</code> checks compatibility up front: if <code>B</code> redeclares a property with an incompatible type, you get an error on that line. <code>type B = A &amp; {...}</code> just intersects, so <code>{ id: string } &amp; { id: number }</code> gives <code>id: never</code> and the error appears later, somewhere less obvious. The TypeScript team also notes that interface hierarchies are cached and tend to type-check faster than large intersections in big projects.</p>
+
+<h2>How to answer in an interview</h2>
+<p><i>"Both can describe object shapes. Interfaces can be extended and merged, which is how you augment library types; type aliases can express unions, tuples, mapped and conditional types. I use interface for objects and classes, and type for unions and type-level logic, and I mostly care that the team is consistent."</i> If asked which is "better", saying "it depends on the shape, and here is the rule we follow" lands better than picking a side.</p>
+
+<h2>Related questions</h2>
+<ul>
+  <li><a href="/interview/q/difference-type-interface-typescript/">What is the difference between type and interface in TypeScript?</a></li>
+  <li><a href="/interview/q/discriminated-union-it-useful/">What is a discriminated union, and why is it useful?</a></li>
+  <li><a href="/interview/?tag=type-system#question-bank">All type system questions</a></li>
+</ul>
+    </div>
+
+    <nav class="kp-pager" aria-label="Other comparisons"><a href="/compare/usememo-vs-usecallback/">← useMemo vs useCallback</a><a href="/compare/abstract-class-vs-interface-csharp/">Abstract class vs interface (C#) →</a></nav>
+  </main>
+
+  <aside class="ad-rail">
+    <span class="ad-label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </aside>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+</body>
+</html>

@@ -5,6 +5,18 @@ Tool or Guide" task. Newest entries first. Never re-implement anything listed
 as `SHIPPED`; when starting a run, prefer the highest-priority `PLANNED` item
 over searching for a brand-new idea.
 
+## 2026-12-17 — New /compare/ section: interview comparison pages (SHIPPED)
+
+Eight static "X vs Y" pages (500–700 words each: short answer, comparison table,
+code example, the common trap, a 30-second interview answer, related questions):
+IEnumerable vs IQueryable, Minimal APIs vs controllers, AddSingleton vs AddScoped
+vs AddTransient, Task vs ValueTask, useMemo vs useCallback, type vs interface,
+abstract class vs interface, RAG vs fine-tuning. Linked from the nav, sitemap,
+site search, About page, and the matching /interview/q/ pages (COMPARE map in
+worker/interview.ts). Ideas for more: record vs class, async void vs async Task,
+REST vs gRPC, SQL vs NoSQL, Redux Toolkit vs Zustand, clustered vs non-clustered
+index.
+
 ## 2026-12-15 — New AI topic in /knowledge/ and /interview/
 
 New topic `ai` ("AI") covering LLMs, RAG, AI Agents, Prompt Engineering,

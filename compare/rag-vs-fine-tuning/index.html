@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HBXSY1GFYT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HBXSY1GFYT');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAG vs Fine-Tuning: Which One Your LLM App Needs | Kaden's DevPrep Hub</title>
+<meta name="description" content="RAG vs fine-tuning for LLM apps: what each changes, freshness, permissions and citations, when to combine them, and a model interview answer.">
+<link rel="canonical" href="https://www.kaden.co.nz/compare/rag-vs-fine-tuning/">
+<!-- SEO:START -->
+<meta property="og:site_name" content="Kaden&#x27;s DevPrep Hub">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RAG vs Fine-Tuning: Which One Your LLM App Needs">
+<meta property="og:description" content="RAG vs fine-tuning for LLM apps: what each changes, freshness, permissions and citations, when to combine them, and a model interview answer.">
+<meta property="og:url" content="https://www.kaden.co.nz/compare/rag-vs-fine-tuning/">
+<meta property="og:image" content="https://www.kaden.co.nz/assets/img/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_NZ">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.kaden.co.nz/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://www.kaden.co.nz/compare/"},{"@type":"ListItem","position":3,"name":"RAG vs fine-tuning","item":"https://www.kaden.co.nz/compare/rag-vs-fine-tuning/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"RAG vs fine-tuning","description":"RAG vs fine-tuning for LLM apps: what each changes, freshness, permissions and citations, when to combine them, and a model interview answer.","url":"https://www.kaden.co.nz/compare/rag-vs-fine-tuning/","mainEntityOfPage":"https://www.kaden.co.nz/compare/rag-vs-fine-tuning/","image":"https://www.kaden.co.nz/assets/img/og-default.jpg","inLanguage":"en","author":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/"},"publisher":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/","logo":{"@type":"ImageObject","url":"https://www.kaden.co.nz/apple-touch-icon.png"}}}</script>
+<!-- SEO:END -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script>try{var t=localStorage.getItem('devprep.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="shell">
+  <nav class="sidebar" id="tabs">
+    <div class="eyebrow">Comparisons</div>
+    <a class="tab-btn" href="/compare/">all comparisons</a>
+    <a class="tab-btn" href="/compare/ienumerable-vs-iqueryable/">IEnumerable vs IQueryable</a>
+    <a class="tab-btn" href="/compare/minimal-apis-vs-controllers/">Minimal APIs vs Controllers</a>
+    <a class="tab-btn" href="/compare/addsingleton-vs-addscoped-vs-addtransient/">AddSingleton vs AddScoped vs AddTransient</a>
+    <a class="tab-btn" href="/compare/task-vs-valuetask/">Task vs ValueTask</a>
+    <a class="tab-btn" href="/compare/usememo-vs-usecallback/">useMemo vs useCallback</a>
+    <a class="tab-btn" href="/compare/type-vs-interface-typescript/">type vs interface (TypeScript)</a>
+    <a class="tab-btn" href="/compare/abstract-class-vs-interface-csharp/">Abstract class vs interface (C#)</a>
+    <a class="tab-btn active" href="/compare/rag-vs-fine-tuning/">RAG vs fine-tuning</a>
+  </nav>
+
+  <main>
+    <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/compare/">compare</a> / rag-vs-fine-tuning</div>
+    <p class="section-sub"><span class="it-badge level-mid">Mid</span> <span class="it-q-meta">AI · interview comparison</span></p>
+    <h1 class="section-head">RAG vs fine-tuning</h1>
+    <p class="section-sub">Teams often reach for fine-tuning when the model &quot;doesn&#x27;t know our data&quot;. That is usually a retrieval problem. Here is how to tell which one you have.</p>
+
+    <div class="prose compare-prose">
+<h2>The short answer</h2>
+<p><b>RAG</b> (retrieval-augmented generation) gives the model <b>knowledge</b> at request time: you search your documents, put the relevant passages in the prompt, and the model answers from them. <b>Fine-tuning</b> changes the model's <b>behaviour</b> by training it further on examples: its tone, output format, or skill at a narrow task. If the problem is "it doesn't know our facts", start with RAG. If the problem is "it knows enough but answers in the wrong way", consider fine-tuning, after you have tried better prompts.</p>
+
+<table class="ref-table">
+  <tr><th></th><th>RAG</th><th>Fine-tuning</th></tr>
+  <tr><td>Changes</td><td>What the model sees per request</td><td>The model's weights</td></tr>
+  <tr><td>Fresh data</td><td>Re-index the document; live in minutes</td><td>Retrain and redeploy</td></tr>
+  <tr><td>Citations</td><td>Natural: you know which passages were used</td><td>Not possible; knowledge is baked in</td></tr>
+  <tr><td>Per-user permissions</td><td>Filter retrieval by what the user may see</td><td>Cannot "unlearn" per user</td></tr>
+  <tr><td>Good at teaching</td><td>Facts, policies, product data, documents</td><td>Format, style, tone, classification, domain phrasing</td></tr>
+  <tr><td>Main cost</td><td>Embedding, a vector index, longer prompts</td><td>Training data preparation, training runs, hosting a custom model</td></tr>
+</table>
+
+<h2>A worked example</h2>
+<p>An internal helpdesk assistant must answer HR policy questions. Policies change every quarter, some are visible only to managers, and staff want to see the source. Every one of those requirements points to RAG: chunk the policy documents, embed them into a vector index (Azure AI Search, pgvector, and so on) with a field recording who may read each chunk, retrieve the top matches filtered by the user's groups, and instruct the model to answer only from those passages and cite them.</p>
+<p>Now a different case: a claims system needs the model to read an email and output a strict JSON object with 14 fields using the company's own category codes. Prompting with examples gets 90% accuracy; the rest are formatting slips and code confusions. That is a behaviour problem. Fine-tuning a small model on a few thousand labelled emails can lift accuracy and cut cost per call, because a smaller tuned model may replace a larger general one. Structured-output features (JSON schema mode) should be tried first, though, because they fix format errors without any training.</p>
+
+<h2>Combining them</h2>
+<p>They are not exclusive. A mature system might fine-tune a model to follow the company's answer style and citation format, and still use RAG for the facts. The order matters: build RAG and an evaluation set first, measure, and only fine-tune once you can show the remaining errors are behavioural. Otherwise you spend weeks training a model that still does not know last week's policy change.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li>Fine-tuning on documents to "teach facts". The model learns the style of the documents more reliably than their content, and it will still hallucinate details.</li>
+  <li>Blaming the model when retrieval is the problem. Check whether the right chunk was retrieved before changing anything else; bad chunking or missing keyword search (hybrid search) explains most "wrong answers".</li>
+  <li>Skipping evaluation. Without a fixed set of questions and expected answers you cannot tell whether a change helped.</li>
+</ul>
+
+<h2>How to answer in an interview</h2>
+<p><i>"RAG supplies knowledge at query time; fine-tuning changes behaviour. For company data that changes, needs permissions or needs citations, RAG is the default. I'd fine-tune for format, tone or a narrow classification task once prompting and structured output aren't enough, and I'd measure both with an evaluation set. Often the answer is both: RAG for facts, a tuned model for style."</i></p>
+
+<h2>Related questions</h2>
+<ul>
+  <li><a href="/interview/q/retrieval-augmented-generation-rag-use-it-instead-fine/">What is RAG, and why use it instead of fine-tuning?</a></li>
+  <li><a href="/interview/q/embeddings-vector-databases-similarity-measured/">What are embeddings and vector databases?</a></li>
+  <li><a href="/interview/?tag=rag#question-bank">All RAG and embeddings questions</a></li>
+</ul>
+    </div>
+
+    <nav class="kp-pager" aria-label="Other comparisons"><a href="/compare/abstract-class-vs-interface-csharp/">← Abstract class vs interface (C#)</a><span></span></nav>
+  </main>
+
+  <aside class="ad-rail">
+    <span class="ad-label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </aside>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+</body>
+</html>
