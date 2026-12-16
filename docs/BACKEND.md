@@ -88,6 +88,8 @@ npm run dev                               # http://localhost:8787/api/v1/topics
 
 Edit the JSON, run the two existing build scripts as before (they keep the static fallback current), then `npm run db:seed:remote`. The seed is idempotent: it upserts every row from the JSON and never deletes anything.
 
+Each question can carry a `deepDive` object (why interviewers ask it, a worked example, common mistakes, a follow-up question). It is stored in `questions.deep_dive` (migration `0004`) and shown only on the question's own page, `/interview/q/<slug>/`, so the bank and topic pages stay short. Run `npm run db:migrate:remote` once before the first seed that includes it; pages keep working without the migration, just without the deep dive.
+
 ## Practical tests
 
 One-hour coding tasks on branches of [kseanra/user-manager](https://github.com/kseanra/user-manager). Everything is public for now, model answers included.

@@ -36,7 +36,7 @@
   <main>
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/guides/">guides</a> / api ref</div>
     <h1 class="section-head">API reference</h1>
-    <p class="section-sub">Status codes and REST verbs, the vocabulary of every HTTP API.</p>
+    <p class="section-sub">Status codes, REST verbs, error bodies, pagination, auth headers, idempotency and versioning: the vocabulary of every HTTP API.</p>
 
     <div class="grepbar" style="max-width:420px; margin:0 0 20px;">
       <span class="prompt">grep -i</span>
@@ -85,7 +85,102 @@
         </table>
       </article>
 
-    </div>
+    
+<article class="card" data-cat="api" data-search="choosing status codes 400 401 403 404 409 422 when to use">
+  <div class="card-bar">
+    <div class="dots"><span></span><span></span><span></span></div>
+    <span class="card-title"><b>status-codes-explained.md</b></span>
+    <span class="tag">api</span>
+    <button class="copy-btn">copy</button>
+  </div>
+  <p class="desc">The table above is the short version. In practice, most debate is about a handful of codes. Use <code>400 Bad Request</code> when the request is malformed and <code>422 Unprocessable Content</code> when it is well formed but fails validation, if your team distinguishes the two; many APIs, including ASP.NET Core by default, use 400 for both. <code>401 Unauthorized</code> really means "not authenticated": no token, or an expired one, and the client should sign in again. <code>403 Forbidden</code> means the caller is known but not allowed, so signing in again will not help. <code>409 Conflict</code> fits a duplicate key or a concurrency check that failed because someone else changed the record first. Return <code>404</code> rather than 403 when you do not want to reveal that a resource exists.</p>
+</article>
+
+<article class="card" data-cat="api" data-search="problem details rfc 9457 error response json format">
+  <div class="card-bar">
+    <div class="dots"><span></span><span></span><span></span></div>
+    <span class="card-title"><b>problem-details.json</b></span>
+    <span class="tag">api</span>
+    <button class="copy-btn">copy</button>
+  </div>
+  <pre>{
+  <span class="str">"type"</span>: <span class="str">"https://example.com/errors/out-of-stock"</span>,
+  <span class="str">"title"</span>: <span class="str">"Item is out of stock"</span>,
+  <span class="str">"status"</span>: 409,
+  <span class="str">"detail"</span>: <span class="str">"Only 2 units of SKU-123 are left; 5 were requested."</span>,
+  <span class="str">"instance"</span>: <span class="str">"/orders/8812"</span>,
+  <span class="str">"traceId"</span>: <span class="str">"00-4bf92f3577b34da6-01"</span>
+}</pre>
+  <p class="desc">Problem Details (RFC 9457, which replaced RFC 7807) is the standard shape for HTTP error bodies, served with the content type <code>application/problem+json</code>. Clients can rely on <code>status</code>, <code>title</code> and <code>type</code> everywhere and read extra fields, such as a trace id or a list of validation errors, when they are present. In ASP.NET Core, <code>AddProblemDetails()</code> plus <code>UseExceptionHandler()</code> makes unhandled exceptions and error status codes come back in this format.</p>
+</article>
+
+<article class="card" data-cat="api" data-search="pagination offset cursor page size next link api">
+  <div class="card-bar">
+    <div class="dots"><span></span><span></span><span></span></div>
+    <span class="card-title"><b>pagination.http</b></span>
+    <span class="tag">api</span>
+    <button class="copy-btn">copy</button>
+  </div>
+  <pre><span class="cm"># offset pagination: simple, lets users jump to page N</span>
+GET /orders?page=3&amp;pageSize=20
+
+<span class="cm"># cursor pagination: stable under inserts, fast on big tables</span>
+GET /orders?limit=20&amp;after=eyJpZCI6ODgxMn0
+
+<span class="cm"># tell the client where the next page is</span>
+Link: &lt;/orders?limit=20&amp;after=eyJpZCI6ODgzMn0&gt;; rel="next"</pre>
+  <p class="desc">Offset pagination is easy to build and lets a UI show page numbers, but the database still has to skip every earlier row, and items shift between pages when new rows are inserted. Cursor (keyset) pagination remembers the last item seen, usually its id or sort key encoded as an opaque string, and asks for rows after it. That stays fast on large tables and never shows the same item twice. Always cap the page size on the server so a client cannot ask for a million rows.</p>
+</article>
+
+<article class="card" data-cat="api" data-search="authorization bearer token api key header basic auth">
+  <div class="card-bar">
+    <div class="dots"><span></span><span></span><span></span></div>
+    <span class="card-title"><b>auth-headers.http</b></span>
+    <span class="tag">api</span>
+    <button class="copy-btn">copy</button>
+  </div>
+  <pre><span class="cm"># OAuth 2.0 / OpenID Connect access token (often a JWT)</span>
+Authorization: Bearer eyJhbGciOiJSUzI1NiIs...
+
+<span class="cm"># API key for server-to-server calls</span>
+X-Api-Key: 3f9c1a...
+
+<span class="cm"># Basic auth: base64 of user:password, only ever over HTTPS</span>
+Authorization: Basic dXNlcjpwYXNzd29yZA==</pre>
+  <p class="desc">Bearer tokens are the norm for user-facing APIs: the client gets a short-lived access token from an identity provider and sends it on every request, and the API checks the signature, issuer, audience and expiry. API keys are simpler and suit server-to-server calls, but they identify an application rather than a user and should be rotated and kept out of source control. Basic auth sends a reusable password on every call, so keep it to internal tools behind HTTPS. Never put any of these in a query string, where they end up in logs and browser history.</p>
+</article>
+
+<article class="card" data-cat="api" data-search="idempotency key retry post duplicate payment">
+  <div class="card-bar">
+    <div class="dots"><span></span><span></span><span></span></div>
+    <span class="card-title"><b>idempotency.http</b></span>
+    <span class="tag">api</span>
+    <button class="copy-btn">copy</button>
+  </div>
+  <pre>POST /payments
+Idempotency-Key: 7c4a8d09-ca37-4b6e-9a0e-2f1d5b6c3e21
+Content-Type: application/json
+
+{ <span class="str">"orderId"</span>: 8812, <span class="str">"amount"</span>: 49.95 }</pre>
+  <p class="desc">Networks fail after the server has done the work but before the client sees the response, so clients retry. That is safe for <code>GET</code>, <code>PUT</code> and <code>DELETE</code>, which are idempotent, but a retried <code>POST</code> can charge a card twice. The fix is an idempotency key: the client generates a unique id per logical operation and sends it in a header; the server stores the key with the first result and returns that same result for any repeat. Keep keys for at least as long as clients might retry, typically 24 hours.</p>
+</article>
+
+<article class="card" data-cat="api" data-search="api versioning url header breaking change">
+  <div class="card-bar">
+    <div class="dots"><span></span><span></span><span></span></div>
+    <span class="card-title"><b>versioning.http</b></span>
+    <span class="tag">api</span>
+    <button class="copy-btn">copy</button>
+  </div>
+  <pre><span class="cm"># version in the URL: visible, easy to route and cache</span>
+GET /api/v2/orders/8812
+
+<span class="cm"># version in a header: clean URLs, harder to test in a browser</span>
+GET /api/orders/8812
+Api-Version: 2.0</pre>
+  <p class="desc">Version an API when you have to make a breaking change, such as removing or renaming a field or changing what a field means. Adding a new optional field is not breaking, so it does not need a new version. URL versioning is the most common choice because it is obvious in logs and works with every tool. Whatever you pick, publish a deprecation date for the old version and tell clients through a <code>Deprecation</code> or <code>Sunset</code> response header before you turn it off.</p>
+</article>
+</div>
 
     <div class="empty-state hidden" id="emptyState">
       <span class="prompt">$</span> grep: no matches found for your query

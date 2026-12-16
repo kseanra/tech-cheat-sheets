@@ -82,7 +82,7 @@ for (const q of QUESTIONS) {
     question: q.question, answer: q.answer,
     answer_steps: q.answerSteps ?? [], answer_steps_ordered: Boolean(q.answerStepsOrdered),
     code: q.code ?? null, code_language: q.codeLanguage ?? null,
-    key_points: q.keyPoints ?? [], status: q.status ?? 'published',
+    key_points: q.keyPoints ?? [], deep_dive: q.deepDive ?? {}, status: q.status ?? 'published',
   }, 'id'));
 }
 // Nothing is ever deleted: questions removed from the JSON stay in D1, and practice
