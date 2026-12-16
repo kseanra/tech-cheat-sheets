@@ -31,6 +31,65 @@ export function clip(text: string, max = 155): string {
   return text.slice(0, text.lastIndexOf(' ', max - 1)).replace(/[,;:.\s]+$/, '') + '…';
 }
 
+export const SITE_NAME = "Kaden's DevPrep Hub";
+const OG_IMAGE = `${SITE}/assets/img/og-default.jpg`;
+const TITLE_MAX = 70;
+
+/** Adds the site name to a title when it still fits in what Google shows (about 70 characters). */
+export function brandTitle(core: string): string {
+  const full = `${core} | ${SITE_NAME}`;
+  return full.length <= TITLE_MAX ? full : core;
+}
+
+/**
+ * Title for a page about one item: the item's name plus the first suffix that keeps the whole
+ * title within 70 characters (else the last, shortest one, with the name clipped to fit), then
+ * the site name if it fits.
+ */
+export function fitTitle(main: string, suffixes: string[]): string {
+  const last = suffixes[suffixes.length - 1] ?? '';
+  if ((main + last).length > TITLE_MAX) main = clip(main, TITLE_MAX - last.length);
+  const suffix = suffixes.find((s) => (main + s).length <= TITLE_MAX) ?? suffixes[suffixes.length - 1] ?? '';
+  return brandTitle(main + suffix);
+}
+
+/** JSON-LD script element; <, > and & are escaped so page text can never close the tag. */
+export function jsonLd(data: object): string {
+  const text = JSON.stringify(data).replace(/[<>&]/g, (c) => `\\u00${c.charCodeAt(0).toString(16)}`);
+  return `<script type="application/ld+json">${text}</script>`;
+}
+
+/** BreadcrumbList from the home page down; each crumb is [name, path]. */
+export function breadcrumbLd(crumbs: [string, string][]): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}${path}` })),
+  };
+}
+
+/**
+ * Open Graph / Twitter tags and JSON-LD between SEO markers. Same output as
+ * scripts/seo_meta.py writes into the static pages; keep the two in step.
+ */
+export function seoHead(title: string, description: string, url: string, ogType: 'website' | 'article', ld: object[]): string {
+  return [
+    '<!-- SEO:START -->',
+    '<meta property="og:site_name" content="Kaden&#x27;s DevPrep Hub">',
+    `<meta property="og:type" content="${ogType}">`,
+    `<meta property="og:title" content="${esc(title.replace(/\s*\|\s*Kaden's DevPrep Hub\s*$/, ''))}">`,
+    `<meta property="og:description" content="${esc(description)}">`,
+    `<meta property="og:url" content="${esc(url)}">`,
+    `<meta property="og:image" content="${OG_IMAGE}">`,
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    '<meta property="og:locale" content="en_NZ">',
+    '<meta name="twitter:card" content="summary_large_image">',
+    ...ld.map(jsonLd),
+    '<!-- SEO:END -->',
+  ].join('\n');
+}
+
 export const AD_RAIL = `  <aside class="ad-rail">
     <span class="ad-label">Advertisement</span>
     <ins class="adsbygoogle"
@@ -49,10 +108,17 @@ export interface PageOptions {
   body: string;
   scripts: string[];
   head?: string;
+  /** Home → this page, as [name, path]; becomes a BreadcrumbList. */
+  breadcrumbs?: [string, string][];
+  /** Extra JSON-LD objects (FAQPage, TechArticle, …). */
+  jsonLd?: object[];
+  ogType?: 'website' | 'article';
 }
 
 export function page(o: PageOptions): string {
   const scripts = o.scripts.map((s) => `<script src="${s}"></script>`).join('\n');
+  const ld = [...(o.breadcrumbs ? [breadcrumbLd(o.breadcrumbs)] : []), ...(o.jsonLd ?? [])];
+  const seo = seoHead(o.title, o.description, `${SITE}${o.canonical}`, o.ogType ?? 'website', ld);
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -71,6 +137,7 @@ export function page(o: PageOptions): string {
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.description)}">
 <link rel="canonical" href="${SITE}${o.canonical}">
+${seo}
 ${o.head ?? ''}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

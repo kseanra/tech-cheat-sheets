@@ -2,7 +2,7 @@
  * /interview/practical/ (task list) and /interview/practical/<slug>/ (one task), from D1.
  * The rows, and the HTML in them, come from scripts/practical-to-sql.mjs.
  */
-import { NotFound, SITE, clip, esc, htmlResponse, page } from './html';
+import { NotFound, SITE, clip, fitTitle, esc, htmlResponse, page } from './html';
 
 const REPO = 'kseanra/user-manager';
 const CATEGORY_LABEL: Record<string, string> = { react: 'React', api: 'ASP.NET Core Web API' };
@@ -85,9 +85,10 @@ ${cards || '      <p class="it-muted">No tasks match.</p>'}
 
   const filtered = Boolean(f.category || f.level);
   return htmlResponse(page({
-    title: "Practical Tests: React and ASP.NET Core Web API Coding Tasks | Kaden's DevPrep Hub",
-    description: 'One-hour practical coding tests for intermediate and senior developers: React TypeScript pages and ASP.NET Core Web API endpoints, each with a requirement, tests and a model answer.',
+    title: "React & ASP.NET Core Practical Coding Tests | Kaden's DevPrep Hub",
+    description: 'One-hour practical coding tests: build React TypeScript pages and ASP.NET Core Web API endpoints, each with a requirement, tests and a model answer.',
     canonical: '/interview/practical/',
+    breadcrumbs: [['Home', '/'], ['Interview', '/interview/'], ['Practical Tests', '/interview/practical/']],
     shellClass: 'shell no-sidebar',
     head: filtered ? '<meta name="robots" content="noindex, follow">\n' : '',
     body,
@@ -147,9 +148,11 @@ ${answer}
   </main>`;
 
   return htmlResponse(page({
-    title: `${t.code} ${t.title} — ${CATEGORY_LABEL[t.category] ?? t.category} Practical Test | Kaden's DevPrep Hub`,
+    title: fitTitle(t.title, [` — ${CATEGORY_LABEL[t.category] ?? t.category} Practical Test`, ' — Practical Coding Test', ' — Practical Test']),
     description: clip(`${t.level} ${CATEGORY_LABEL[t.category] ?? t.category} practical test (${t.minutes} minutes): ${t.summary}`),
     canonical: `/interview/practical/${t.slug}/`,
+    ogType: 'article',
+    breadcrumbs: [['Home', '/'], ['Interview', '/interview/'], ['Practical Tests', '/interview/practical/'], [t.title, `/interview/practical/${t.slug}/`]],
     shellClass: 'shell no-sidebar',
     body,
     scripts: ['/assets/js/practical.js'],

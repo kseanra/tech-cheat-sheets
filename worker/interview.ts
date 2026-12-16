@@ -11,7 +11,7 @@
  * copy, ad slots and scripts are edited in one place.
  */
 import { LEVELS, QUESTION_COLUMNS, QUESTION_FROM, allTopics, toQuestion, type Question, type QuestionRow } from './data';
-import { NotFound, SITE, clip, esc, htmlResponse, page, pagerNav, plain, rich } from './html';
+import { NotFound, SITE, SITE_NAME, clip, fitTitle, esc, htmlResponse, page, pagerNav, plain, rich } from './html';
 
 export const BANK_PAGE_SIZE = 10;
 
@@ -183,7 +183,15 @@ export async function bankPage(db: D1Database, assets: Fetcher, url: URL, pageNo
   if (filtered) head += '\n<meta name="robots" content="noindex, follow">';
   html = html.replace(/<link rel="canonical"[^>]*>/, head);
   if (pageNo > 1) {
-    html = html.replace(/<title>([^<]*)<\/title>/, (_m, t: string) => `<title>${t.replace(/ \| Kaden's DevPrep Hub$/, '')} — Page ${pageNo} | Kaden's DevPrep Hub</title>`);
+    html = html.replace(/<title>([^<]*)<\/title>/, (_m, t: string) => `<title>${t.replace(/ \| Kaden's DevPrep Hub$/, '')} — Page ${pageNo}</title>`);
+    // A distinct description per page, so Google does not treat the pages as duplicates.
+    html = html.replace(/(<meta (?:name="description"|property="og:description") content=")([^"]*)/g, (_m, open: string, d: string) =>
+      `${open}${esc(clip(`Questions ${offset + 1}–${Math.min(offset + BANK_PAGE_SIZE, total)} of ${total}. ${d.replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&quot;/g, '"')}`, 160))}`);
+    // The template's SEO block describes page 1; point its URL and title at this page.
+    html = html.replace(/(<meta property="og:url" content=")[^"]*/, `$1${canonical}`);
+    html = html.replace(/(<meta property="og:title" content=")([^"]*)/, (_m, open: string, t: string) => `${open}${t} — Page ${pageNo}`);
+    html = html.replace(/("name":"Interview","item":"[^"]*"\})\]/, (_m, last: string) =>
+      `${last},{"@type":"ListItem","position":3,"name":"Page ${pageNo}","item":"${canonical}"}]`);
   }
   return htmlResponse(html);
 }
@@ -229,10 +237,31 @@ ${deep}
     <nav class="kp-pager" aria-label="Other questions">${p ? link(p, '← previous question') : '<span></span>'}${n ? link(n, 'next question →') : '<span></span>'}</nav>
   </main>`;
 
+  const questionText = plain(q.question);
+  const pageUrl = `${SITE}/interview/q/${q.slug}/`;
+  // Site-authored Q&A: FAQPage (not QAPage, which Google reserves for pages where users post answers).
+  const faq = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    url: pageUrl,
+    mainEntity: [{
+      '@type': 'Question',
+      name: questionText,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: [plain(q.answer), ...q.answerSteps.map(plain)].join(' '),
+        url: pageUrl,
+      },
+    }],
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` } },
+  };
   return htmlResponse(page({
-    title: `${clip(plain(q.question), 90)} — ${q.topic} Interview Question | Kaden's DevPrep Hub`,
+    title: fitTitle(questionText, [` — ${q.topic} Interview Question`, ` — ${q.topic} Interview`, ' — Interview Question', '']),
     description: clip(`${q.level} ${q.topic} interview question with a model answer: ${plain(q.answer)}`),
     canonical: `/interview/q/${q.slug}/`,
+    ogType: 'article',
+    breadcrumbs: [['Home', '/'], ['Interview', '/interview/'], [clip(questionText, 60), `/interview/q/${q.slug}/`]],
+    jsonLd: [faq],
     shellClass: 'shell no-sidebar',
     body,
     scripts: [],
