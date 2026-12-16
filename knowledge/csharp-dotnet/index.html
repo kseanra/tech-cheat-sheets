@@ -69,7 +69,7 @@
     <p class="kp-intro">Interviewers use C# questions to check that you understand what the runtime is doing, not just the syntax: where data lives, when work actually runs, and what blocks a thread. These are the points to have ready for C# 12 and .NET 8.</p>
 
     <div class="kp-toolbar">
-      <span class="kp-stats">38 knowledge points · 8 interview questions (3 beginner · 3 intermediate · 2 advanced)</span>
+      <span class="kp-stats">38 knowledge points · 8 interview questions (3 junior · 3 mid · 2 senior)</span>
       <span class="kp-known" id="kpKnown" aria-live="polite"></span>
     </div>
     <div class="kp-actions">
@@ -79,6 +79,10 @@
         <input type="text" id="kpSearch" placeholder="filter this topic…" autocomplete="off">
         <span class="cursor"></span>
       </div>
+      <label for="kpLevel" class="sr-only">Filter by level</label>
+      <select id="kpLevel" class="it-select"><option value="">All levels</option><option>Junior</option><option>Mid</option><option>Senior</option></select>
+      <label for="kpTag" class="sr-only">Filter by tag</label>
+      <select id="kpTag" class="it-select"><option value="">All tags</option><option value="async">Async</option><option value="ef-core">EF Core</option><option value="linq">LINQ</option><option value="language-features">Language features</option><option value="memory">Memory</option><option value="performance">Performance</option><option value="api-design">API design</option><option value="architecture">Architecture</option></select>
       <a class="btn primary" href="/interview/?topic=csharp-dotnet">Practise C# and .NET 8 questions →</a>
       <button class="btn" type="button" id="kpHideKnown" aria-pressed="false">Hide known</button>
       <button class="btn" type="button" id="kpReset">Reset ticks</button>
@@ -108,21 +112,22 @@
     </article>
 
     <h2 class="kp-section-head">From the interview questions</h2>
-    <h2 class="kp-level-head"><span class="it-badge level-beginner">Beginner</span></h2>
-      <article class="card kp-card" id="q1" data-search="what is the difference between a value type and a reference type in c#? beginner a value type (int, bool, datetime, any struct) holds its data directly. assigning it to another variable copies the data. a reference type (class, string, arrays) holds a reference to an object on the heap. assigning it means both variables point to the same object, so a change through one is seen through the other.">
+    <h2 class="kp-level-head"><span class="it-badge level-junior">Junior</span></h2>
+      <article class="card kp-card" id="q1" data-level="Junior" data-tags="language-features memory" data-search="what is the difference between a value type and a reference type in c#? junior language features memory a value type (int, bool, datetime, any struct) holds its data directly. assigning it to another variable copies the data. a reference type (class, string, arrays) holds a reference to an object on the heap. assigning it means both variables point to the same object, so a change through one is seen through the other.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q1</b> · beginner</span>
+          <span class="card-title"><b>Q1</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q1"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is the difference between a value type and a reference type in C#?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=language-features#question-bank">Language features</a><a class="it-tag" href="/interview/?tag=memory#question-bank">Memory</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="value types copy the data; reference types copy the reference. what is the difference between a value type and a reference type in c#? beginner"><label class="kp-check"><input type="checkbox" data-kp="q1:0"><span>Value types copy the data; reference types copy the reference.</span></label></li>
-          <li class="kp-item" data-search="value types can&#x27;t be null unless nullable (int?). what is the difference between a value type and a reference type in c#? beginner"><label class="kp-check"><input type="checkbox" data-kp="q1:1"><span>Value types can&#x27;t be null unless nullable (<code>int?</code>).</span></label></li>
-          <li class="kp-item" data-search="boxing turns a value type into an object and costs an allocation. what is the difference between a value type and a reference type in c#? beginner"><label class="kp-check"><input type="checkbox" data-kp="q1:2"><span>Boxing turns a value type into an <code>object</code> and costs an allocation.</span></label></li>
-          <li class="kp-item" data-search="string is a reference type but immutable, so it behaves like a value. what is the difference between a value type and a reference type in c#? beginner"><label class="kp-check"><input type="checkbox" data-kp="q1:3"><span><code>string</code> is a reference type but immutable, so it behaves like a value.</span></label></li>
+          <li class="kp-item" data-search="value types copy the data; reference types copy the reference. what is the difference between a value type and a reference type in c#? junior language features memory"><label class="kp-check"><input type="checkbox" data-kp="q1:0"><span>Value types copy the data; reference types copy the reference.</span></label></li>
+          <li class="kp-item" data-search="value types can&#x27;t be null unless nullable (int?). what is the difference between a value type and a reference type in c#? junior language features memory"><label class="kp-check"><input type="checkbox" data-kp="q1:1"><span>Value types can&#x27;t be null unless nullable (<code>int?</code>).</span></label></li>
+          <li class="kp-item" data-search="boxing turns a value type into an object and costs an allocation. what is the difference between a value type and a reference type in c#? junior language features memory"><label class="kp-check"><input type="checkbox" data-kp="q1:2"><span>Boxing turns a value type into an <code>object</code> and costs an allocation.</span></label></li>
+          <li class="kp-item" data-search="string is a reference type but immutable, so it behaves like a value. what is the difference between a value type and a reference type in c#? junior language features memory"><label class="kp-check"><input type="checkbox" data-kp="q1:3"><span><code>string</code> is a reference type but immutable, so it behaves like a value.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -131,20 +136,21 @@
           <a class="kp-link" href="/interview/#q1">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q2" data-search="when would you use an interface, and when would you use an abstract class? beginner use an interface to define a contract (&quot;what it can do&quot;) that unrelated classes can share, such as ipaymentprovider. a class can implement many interfaces. use an abstract class when related classes share state or common code (&quot;what it is&quot;). a class can inherit from only one class.">
+      <article class="card kp-card" id="q2" data-level="Junior" data-tags="language-features architecture" data-search="when would you use an interface, and when would you use an abstract class? junior language features architecture use an interface to define a contract (&quot;what it can do&quot;) that unrelated classes can share, such as ipaymentprovider. a class can implement many interfaces. use an abstract class when related classes share state or common code (&quot;what it is&quot;). a class can inherit from only one class.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q2</b> · beginner</span>
+          <span class="card-title"><b>Q2</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q2"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">When would you use an interface, and when would you use an abstract class?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=language-features#question-bank">Language features</a><a class="it-tag" href="/interview/?tag=architecture#question-bank">Architecture</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="many interfaces, but only one base class. when would you use an interface, and when would you use an abstract class? beginner"><label class="kp-check"><input type="checkbox" data-kp="q2:0"><span>Many interfaces, but only one base class.</span></label></li>
-          <li class="kp-item" data-search="abstract classes can have fields, constructors and shared logic. when would you use an interface, and when would you use an abstract class? beginner"><label class="kp-check"><input type="checkbox" data-kp="q2:1"><span>Abstract classes can have fields, constructors and shared logic.</span></label></li>
-          <li class="kp-item" data-search="interfaces can have default method implementations (c# 8+) but hold no instance state. when would you use an interface, and when would you use an abstract class? beginner"><label class="kp-check"><input type="checkbox" data-kp="q2:2"><span>Interfaces can have default method implementations (C# 8+) but hold no instance state.</span></label></li>
-          <li class="kp-item" data-search="interfaces are what dependency injection and mocking are built on. when would you use an interface, and when would you use an abstract class? beginner"><label class="kp-check"><input type="checkbox" data-kp="q2:3"><span>Interfaces are what dependency injection and mocking are built on.</span></label></li>
+          <li class="kp-item" data-search="many interfaces, but only one base class. when would you use an interface, and when would you use an abstract class? junior language features architecture"><label class="kp-check"><input type="checkbox" data-kp="q2:0"><span>Many interfaces, but only one base class.</span></label></li>
+          <li class="kp-item" data-search="abstract classes can have fields, constructors and shared logic. when would you use an interface, and when would you use an abstract class? junior language features architecture"><label class="kp-check"><input type="checkbox" data-kp="q2:1"><span>Abstract classes can have fields, constructors and shared logic.</span></label></li>
+          <li class="kp-item" data-search="interfaces can have default method implementations (c# 8+) but hold no instance state. when would you use an interface, and when would you use an abstract class? junior language features architecture"><label class="kp-check"><input type="checkbox" data-kp="q2:2"><span>Interfaces can have default method implementations (C# 8+) but hold no instance state.</span></label></li>
+          <li class="kp-item" data-search="interfaces are what dependency injection and mocking are built on. when would you use an interface, and when would you use an abstract class? junior language features architecture"><label class="kp-check"><input type="checkbox" data-kp="q2:3"><span>Interfaces are what dependency injection and mocking are built on.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -153,20 +159,21 @@
           <a class="kp-link" href="/interview/#q2">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q13" data-search="how do async and await work, and why use them in a web api? beginner async/await lets a method wait for i/o (a database call, an http request) without blocking a thread. at an await the thread returns to the thread pool to serve other requests, and the method continues when the i/o finishes. the api can then handle far more concurrent requests with the same threads.">
+      <article class="card kp-card" id="q13" data-level="Junior" data-tags="async api-design" data-search="how do async and await work, and why use them in a web api? junior async api design async/await lets a method wait for i/o (a database call, an http request) without blocking a thread. at an await the thread returns to the thread pool to serve other requests, and the method continues when the i/o finishes. the api can then handle far more concurrent requests with the same threads.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q13</b> · beginner</span>
+          <span class="card-title"><b>Q13</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q13"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">How do <code>async</code> and <code>await</code> work, and why use them in a web API?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=async#question-bank">Async</a><a class="it-tag" href="/interview/?tag=api-design#question-bank">API design</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="use it for i/o-bound work; cpu-bound work doesn&#x27;t benefit. how do async and await work, and why use them in a web api? beginner"><label class="kp-check"><input type="checkbox" data-kp="q13:0"><span>Use it for I/O-bound work; CPU-bound work doesn&#x27;t benefit.</span></label></li>
-          <li class="kp-item" data-search="async all the way down; avoid .result and .wait(). how do async and await work, and why use them in a web api? beginner"><label class="kp-check"><input type="checkbox" data-kp="q13:1"><span>Async all the way down; avoid <code>.Result</code> and <code>.Wait()</code>.</span></label></li>
-          <li class="kp-item" data-search="return task/task&lt;t&gt;; avoid async void except event handlers. how do async and await work, and why use them in a web api? beginner"><label class="kp-check"><input type="checkbox" data-kp="q13:2"><span>Return <code>Task</code>/<code>Task&lt;T&gt;</code>; avoid <code>async void</code> except event handlers.</span></label></li>
-          <li class="kp-item" data-search="pass a cancellationtoken through to i/o calls. how do async and await work, and why use them in a web api? beginner"><label class="kp-check"><input type="checkbox" data-kp="q13:3"><span>Pass a <code>CancellationToken</code> through to I/O calls.</span></label></li>
+          <li class="kp-item" data-search="use it for i/o-bound work; cpu-bound work doesn&#x27;t benefit. how do async and await work, and why use them in a web api? junior async api design"><label class="kp-check"><input type="checkbox" data-kp="q13:0"><span>Use it for I/O-bound work; CPU-bound work doesn&#x27;t benefit.</span></label></li>
+          <li class="kp-item" data-search="async all the way down; avoid .result and .wait(). how do async and await work, and why use them in a web api? junior async api design"><label class="kp-check"><input type="checkbox" data-kp="q13:1"><span>Async all the way down; avoid <code>.Result</code> and <code>.Wait()</code>.</span></label></li>
+          <li class="kp-item" data-search="return task/task&lt;t&gt;; avoid async void except event handlers. how do async and await work, and why use them in a web api? junior async api design"><label class="kp-check"><input type="checkbox" data-kp="q13:2"><span>Return <code>Task</code>/<code>Task&lt;T&gt;</code>; avoid <code>async void</code> except event handlers.</span></label></li>
+          <li class="kp-item" data-search="pass a cancellationtoken through to i/o calls. how do async and await work, and why use them in a web api? junior async api design"><label class="kp-check"><input type="checkbox" data-kp="q13:3"><span>Pass a <code>CancellationToken</code> through to I/O calls.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -175,20 +182,21 @@
           <a class="kp-link" href="/interview/#q13">open in the interview question bank →</a>
         </div>
       </article>
-    <h2 class="kp-level-head"><span class="it-badge level-intermediate">Intermediate</span></h2>
-      <article class="card kp-card" id="q16" data-search="what is the difference between ienumerable&lt;t&gt; and iqueryable&lt;t&gt;? what is deferred execution? intermediate a linq query doesn&#x27;t run when you write it; it runs when you iterate it (tolist(), first(), count(), foreach). that is deferred execution. iqueryable&lt;t&gt; builds an expression tree that a provider such as ef core turns into sql. ienumerable&lt;t&gt; runs in memory, so calling .tolist() or .asenumerable() too early loads the whole table and filters it in c#.">
+    <h2 class="kp-level-head"><span class="it-badge level-mid">Mid</span></h2>
+      <article class="card kp-card" id="q16" data-level="Mid" data-tags="linq ef-core performance" data-search="what is the difference between ienumerable&lt;t&gt; and iqueryable&lt;t&gt;? what is deferred execution? mid linq ef core performance a linq query doesn&#x27;t run when you write it; it runs when you iterate it (tolist(), first(), count(), foreach). that is deferred execution. iqueryable&lt;t&gt; builds an expression tree that a provider such as ef core turns into sql. ienumerable&lt;t&gt; runs in memory, so calling .tolist() or .asenumerable() too early loads the whole table and filters it in c#.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q16</b> · intermediate</span>
+          <span class="card-title"><b>Q16</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q16"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is the difference between <code>IEnumerable&lt;T&gt;</code> and <code>IQueryable&lt;T&gt;</code>? What is deferred execution?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=linq#question-bank">LINQ</a><a class="it-tag" href="/interview/?tag=ef-core#question-bank">EF Core</a><a class="it-tag" href="/interview/?tag=performance#question-bank">Performance</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="iterating a query twice runs it twice; materialise once if reused. what is the difference between ienumerable&lt;t&gt; and iqueryable&lt;t&gt;? what is deferred execution? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q16:0"><span>Iterating a query twice runs it twice; materialise once if reused.</span></label></li>
-          <li class="kp-item" data-search="keep filtering, paging and projection on iqueryable so they run on the server. what is the difference between ienumerable&lt;t&gt; and iqueryable&lt;t&gt;? what is deferred execution? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q16:1"><span>Keep filtering, paging and projection on <code>IQueryable</code> so they run on the server.</span></label></li>
-          <li class="kp-item" data-search="this mistake is a common cause of slow apis. what is the difference between ienumerable&lt;t&gt; and iqueryable&lt;t&gt;? what is deferred execution? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q16:2"><span>This mistake is a common cause of slow APIs.</span></label></li>
+          <li class="kp-item" data-search="iterating a query twice runs it twice; materialise once if reused. what is the difference between ienumerable&lt;t&gt; and iqueryable&lt;t&gt;? what is deferred execution? mid linq ef core performance"><label class="kp-check"><input type="checkbox" data-kp="q16:0"><span>Iterating a query twice runs it twice; materialise once if reused.</span></label></li>
+          <li class="kp-item" data-search="keep filtering, paging and projection on iqueryable so they run on the server. what is the difference between ienumerable&lt;t&gt; and iqueryable&lt;t&gt;? what is deferred execution? mid linq ef core performance"><label class="kp-check"><input type="checkbox" data-kp="q16:1"><span>Keep filtering, paging and projection on <code>IQueryable</code> so they run on the server.</span></label></li>
+          <li class="kp-item" data-search="this mistake is a common cause of slow apis. what is the difference between ienumerable&lt;t&gt; and iqueryable&lt;t&gt;? what is deferred execution? mid linq ef core performance"><label class="kp-check"><input type="checkbox" data-kp="q16:2"><span>This mistake is a common cause of slow APIs.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -201,19 +209,20 @@ var active2 = db.Users.ToList().Where(u =&gt; u.IsActive);</code></pre></div>
           <a class="kp-link" href="/interview/#q16">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q17" data-search="which modern c# features do you use, such as records and primary constructors (c# 12 / .net 8)? intermediate record types are immutable data classes with value equality and with expressions, ideal for dtos and events. c# 12 primary constructors declare constructor parameters in the class header, removing di boilerplate. other useful features: collection expressions ([1, 2, 3]), required members, pattern matching, file-scoped namespaces and nullable reference types.">
+      <article class="card kp-card" id="q17" data-level="Mid" data-tags="language-features" data-search="which modern c# features do you use, such as records and primary constructors (c# 12 / .net 8)? mid language features record types are immutable data classes with value equality and with expressions, ideal for dtos and events. c# 12 primary constructors declare constructor parameters in the class header, removing di boilerplate. other useful features: collection expressions ([1, 2, 3]), required members, pattern matching, file-scoped namespaces and nullable reference types.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q17</b> · intermediate</span>
+          <span class="card-title"><b>Q17</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q17"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">Which modern C# features do you use, such as records and primary constructors (C# 12 / .NET 8)?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=language-features#question-bank">Language features</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="records compare by value; classes by reference. which modern c# features do you use, such as records and primary constructors (c# 12 / .net 8)? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q17:0"><span>Records compare by value; classes by reference.</span></label></li>
-          <li class="kp-item" data-search="primary constructor parameters are captured, not readonly fields. which modern c# features do you use, such as records and primary constructors (c# 12 / .net 8)? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q17:1"><span>Primary constructor parameters are captured, not readonly fields.</span></label></li>
-          <li class="kp-item" data-search="enable &lt;nullable&gt;enable&lt;/nullable&gt; to catch null bugs at compile time. which modern c# features do you use, such as records and primary constructors (c# 12 / .net 8)? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q17:2"><span>Enable <code>&lt;Nullable&gt;enable&lt;/Nullable&gt;</code> to catch null bugs at compile time.</span></label></li>
+          <li class="kp-item" data-search="records compare by value; classes by reference. which modern c# features do you use, such as records and primary constructors (c# 12 / .net 8)? mid language features"><label class="kp-check"><input type="checkbox" data-kp="q17:0"><span>Records compare by value; classes by reference.</span></label></li>
+          <li class="kp-item" data-search="primary constructor parameters are captured, not readonly fields. which modern c# features do you use, such as records and primary constructors (c# 12 / .net 8)? mid language features"><label class="kp-check"><input type="checkbox" data-kp="q17:1"><span>Primary constructor parameters are captured, not readonly fields.</span></label></li>
+          <li class="kp-item" data-search="enable &lt;nullable&gt;enable&lt;/nullable&gt; to catch null bugs at compile time. which modern c# features do you use, such as records and primary constructors (c# 12 / .net 8)? mid language features"><label class="kp-check"><input type="checkbox" data-kp="q17:2"><span>Enable <code>&lt;Nullable&gt;enable&lt;/Nullable&gt;</code> to catch null bugs at compile time.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -227,19 +236,20 @@ public class TaskService(ITaskRepository repo, ILogger&lt;TaskService&gt; log)
           <a class="kp-link" href="/interview/#q17">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q35" data-search="how does garbage collection work, and what are idisposable and using for? intermediate the gc frees managed memory automatically, using generations (0, 1, 2) because most objects die young; objects over 85 kb go on the large object heap. it doesn&#x27;t release unmanaged resources (file handles, db connections, sockets). classes holding them implement idisposable, and using guarantees dispose() is called even when an exception is thrown.">
+      <article class="card kp-card" id="q35" data-level="Mid" data-tags="memory" data-search="how does garbage collection work, and what are idisposable and using for? mid memory the gc frees managed memory automatically, using generations (0, 1, 2) because most objects die young; objects over 85 kb go on the large object heap. it doesn&#x27;t release unmanaged resources (file handles, db connections, sockets). classes holding them implement idisposable, and using guarantees dispose() is called even when an exception is thrown.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q35</b> · intermediate</span>
+          <span class="card-title"><b>Q35</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q35"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">How does garbage collection work, and what are <code>IDisposable</code> and <code>using</code> for?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=memory#question-bank">Memory</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="use await using with iasyncdisposable. how does garbage collection work, and what are idisposable and using for? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q35:0"><span>Use <code>await using</code> with <code>IAsyncDisposable</code>.</span></label></li>
-          <li class="kp-item" data-search="don&#x27;t create/dispose httpclient per request; use ihttpclientfactory. how does garbage collection work, and what are idisposable and using for? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q35:1"><span>Don&#x27;t create/dispose <code>HttpClient</code> per request; use <code>IHttpClientFactory</code>.</span></label></li>
-          <li class="kp-item" data-search="leaks usually come from static references, unsubscribed events, or unbounded caches. how does garbage collection work, and what are idisposable and using for? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q35:2"><span>Leaks usually come from static references, unsubscribed events, or unbounded caches.</span></label></li>
+          <li class="kp-item" data-search="use await using with iasyncdisposable. how does garbage collection work, and what are idisposable and using for? mid memory"><label class="kp-check"><input type="checkbox" data-kp="q35:0"><span>Use <code>await using</code> with <code>IAsyncDisposable</code>.</span></label></li>
+          <li class="kp-item" data-search="don&#x27;t create/dispose httpclient per request; use ihttpclientfactory. how does garbage collection work, and what are idisposable and using for? mid memory"><label class="kp-check"><input type="checkbox" data-kp="q35:1"><span>Don&#x27;t create/dispose <code>HttpClient</code> per request; use <code>IHttpClientFactory</code>.</span></label></li>
+          <li class="kp-item" data-search="leaks usually come from static references, unsubscribed events, or unbounded caches. how does garbage collection work, and what are idisposable and using for? mid memory"><label class="kp-check"><input type="checkbox" data-kp="q35:2"><span>Leaks usually come from static references, unsubscribed events, or unbounded caches.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -248,21 +258,22 @@ public class TaskService(ITaskRepository repo, ILogger&lt;TaskService&gt; log)
           <a class="kp-link" href="/interview/#q35">open in the interview question bank →</a>
         </div>
       </article>
-    <h2 class="kp-level-head"><span class="it-badge level-advanced">Advanced</span></h2>
-      <article class="card kp-card" id="q36" data-search="why can .result or .wait() cause deadlocks or thread-pool starvation? when would you use valuetask? advanced .result blocks the thread while waiting. with a synchronization context (winforms, wpf, old asp.net) the continuation needs that same blocked thread, so it deadlocks. asp.net core has no sync context, but blocking still holds thread-pool threads; under load the pool runs dry and requests queue (starvation). valuetask&lt;t&gt; avoids allocating a task when the result is often already available, such as a cache hit — hot paths only.">
+    <h2 class="kp-level-head"><span class="it-badge level-senior">Senior</span></h2>
+      <article class="card kp-card" id="q36" data-level="Senior" data-tags="async performance" data-search="why can .result or .wait() cause deadlocks or thread-pool starvation? when would you use valuetask? senior async performance .result blocks the thread while waiting. with a synchronization context (winforms, wpf, old asp.net) the continuation needs that same blocked thread, so it deadlocks. asp.net core has no sync context, but blocking still holds thread-pool threads; under load the pool runs dry and requests queue (starvation). valuetask&lt;t&gt; avoids allocating a task when the result is often already available, such as a cache hit — hot paths only.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q36</b> · advanced</span>
+          <span class="card-title"><b>Q36</b> · senior</span>
           
           <span class="kp-progress" data-progress-for="q36"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">Why can <code>.Result</code> or <code>.Wait()</code> cause deadlocks or thread-pool starvation? When would you use <code>ValueTask</code>?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=async#question-bank">Async</a><a class="it-tag" href="/interview/?tag=performance#question-bank">Performance</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="never block on async code; async all the way down. why can .result or .wait() cause deadlocks or thread-pool starvation? when would you use valuetask? advanced"><label class="kp-check"><input type="checkbox" data-kp="q36:0"><span>Never block on async code; async all the way down.</span></label></li>
-          <li class="kp-item" data-search="configureawait(false) matters in libraries, not in asp.net core app code. why can .result or .wait() cause deadlocks or thread-pool starvation? when would you use valuetask? advanced"><label class="kp-check"><input type="checkbox" data-kp="q36:1"><span><code>ConfigureAwait(false)</code> matters in libraries, not in ASP.NET Core app code.</span></label></li>
-          <li class="kp-item" data-search="await a valuetask only once; don&#x27;t store it. why can .result or .wait() cause deadlocks or thread-pool starvation? when would you use valuetask? advanced"><label class="kp-check"><input type="checkbox" data-kp="q36:2"><span>Await a <code>ValueTask</code> only once; don&#x27;t store it.</span></label></li>
-          <li class="kp-item" data-search="use task.whenall for independent i/o in parallel. why can .result or .wait() cause deadlocks or thread-pool starvation? when would you use valuetask? advanced"><label class="kp-check"><input type="checkbox" data-kp="q36:3"><span>Use <code>Task.WhenAll</code> for independent I/O in parallel.</span></label></li>
+          <li class="kp-item" data-search="never block on async code; async all the way down. why can .result or .wait() cause deadlocks or thread-pool starvation? when would you use valuetask? senior async performance"><label class="kp-check"><input type="checkbox" data-kp="q36:0"><span>Never block on async code; async all the way down.</span></label></li>
+          <li class="kp-item" data-search="configureawait(false) matters in libraries, not in asp.net core app code. why can .result or .wait() cause deadlocks or thread-pool starvation? when would you use valuetask? senior async performance"><label class="kp-check"><input type="checkbox" data-kp="q36:1"><span><code>ConfigureAwait(false)</code> matters in libraries, not in ASP.NET Core app code.</span></label></li>
+          <li class="kp-item" data-search="await a valuetask only once; don&#x27;t store it. why can .result or .wait() cause deadlocks or thread-pool starvation? when would you use valuetask? senior async performance"><label class="kp-check"><input type="checkbox" data-kp="q36:2"><span>Await a <code>ValueTask</code> only once; don&#x27;t store it.</span></label></li>
+          <li class="kp-item" data-search="use task.whenall for independent i/o in parallel. why can .result or .wait() cause deadlocks or thread-pool starvation? when would you use valuetask? senior async performance"><label class="kp-check"><input type="checkbox" data-kp="q36:3"><span>Use <code>Task.WhenAll</code> for independent I/O in parallel.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -271,19 +282,20 @@ public class TaskService(ITaskRepository repo, ILogger&lt;TaskService&gt; log)
           <a class="kp-link" href="/interview/#q36">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q37" data-search="how do you reduce memory allocations on a hot path? what are span&lt;t&gt; and arraypool&lt;t&gt;? advanced span&lt;t&gt; and readonlyspan&lt;t&gt; are views over existing memory (arrays, strings, stack) that let you slice and parse without copying. arraypool&lt;t&gt;.shared rents and returns buffers instead of allocating. also: stringbuilder, stackalloc for small buffers, system.text.json source generators, and frozendictionary (.net 8) for read-heavy lookups.">
+      <article class="card kp-card" id="q37" data-level="Senior" data-tags="memory performance" data-search="how do you reduce memory allocations on a hot path? what are span&lt;t&gt; and arraypool&lt;t&gt;? senior memory performance span&lt;t&gt; and readonlyspan&lt;t&gt; are views over existing memory (arrays, strings, stack) that let you slice and parse without copying. arraypool&lt;t&gt;.shared rents and returns buffers instead of allocating. also: stringbuilder, stackalloc for small buffers, system.text.json source generators, and frozendictionary (.net 8) for read-heavy lookups.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q37</b> · advanced</span>
+          <span class="card-title"><b>Q37</b> · senior</span>
           
           <span class="kp-progress" data-progress-for="q37"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">How do you reduce memory allocations on a hot path? What are <code>Span&lt;T&gt;</code> and <code>ArrayPool&lt;T&gt;</code>?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=memory#question-bank">Memory</a><a class="it-tag" href="/interview/?tag=performance#question-bank">Performance</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="span&lt;t&gt; is a ref struct: no class fields, not across await (use memory&lt;t&gt;). how do you reduce memory allocations on a hot path? what are span&lt;t&gt; and arraypool&lt;t&gt;? advanced"><label class="kp-check"><input type="checkbox" data-kp="q37:0"><span><code>Span&lt;T&gt;</code> is a ref struct: no class fields, not across <code>await</code> (use <code>Memory&lt;T&gt;</code>).</span></label></li>
-          <li class="kp-item" data-search="measure with benchmarkdotnet and [memorydiagnoser] first. how do you reduce memory allocations on a hot path? what are span&lt;t&gt; and arraypool&lt;t&gt;? advanced"><label class="kp-check"><input type="checkbox" data-kp="q37:1"><span>Measure with BenchmarkDotNet and <code>[MemoryDiagnoser]</code> first.</span></label></li>
-          <li class="kp-item" data-search="fewer allocations mean fewer gcs and lower tail latency. how do you reduce memory allocations on a hot path? what are span&lt;t&gt; and arraypool&lt;t&gt;? advanced"><label class="kp-check"><input type="checkbox" data-kp="q37:2"><span>Fewer allocations mean fewer GCs and lower tail latency.</span></label></li>
+          <li class="kp-item" data-search="span&lt;t&gt; is a ref struct: no class fields, not across await (use memory&lt;t&gt;). how do you reduce memory allocations on a hot path? what are span&lt;t&gt; and arraypool&lt;t&gt;? senior memory performance"><label class="kp-check"><input type="checkbox" data-kp="q37:0"><span><code>Span&lt;T&gt;</code> is a ref struct: no class fields, not across <code>await</code> (use <code>Memory&lt;T&gt;</code>).</span></label></li>
+          <li class="kp-item" data-search="measure with benchmarkdotnet and [memorydiagnoser] first. how do you reduce memory allocations on a hot path? what are span&lt;t&gt; and arraypool&lt;t&gt;? senior memory performance"><label class="kp-check"><input type="checkbox" data-kp="q37:1"><span>Measure with BenchmarkDotNet and <code>[MemoryDiagnoser]</code> first.</span></label></li>
+          <li class="kp-item" data-search="fewer allocations mean fewer gcs and lower tail latency. how do you reduce memory allocations on a hot path? what are span&lt;t&gt; and arraypool&lt;t&gt;? senior memory performance"><label class="kp-check"><input type="checkbox" data-kp="q37:2"><span>Fewer allocations mean fewer GCs and lower tail latency.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>

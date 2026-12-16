@@ -866,9 +866,17 @@ kbd{font-family:var(--mono); font-size:10.5px; border:1px solid var(--hairline);
   font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em;
   border:1px solid var(--hairline); border-radius:3px; padding:1px 6px; color:var(--fog); white-space:nowrap;
 }
-.it-badge.level-beginner{color:var(--mint); border-color:rgba(95,217,164,0.5);}
-.it-badge.level-intermediate{color:var(--violet); border-color:rgba(157,140,255,0.5);}
-.it-badge.level-advanced{color:var(--amber); border-color:rgba(242,166,90,0.5);}
+.it-badge.level-junior, .it-badge.level-beginner{color:var(--mint); border-color:rgba(95,217,164,0.5);}
+.it-badge.level-mid, .it-badge.level-intermediate{color:var(--violet); border-color:rgba(157,140,255,0.5);}
+.it-badge.level-senior, .it-badge.level-advanced{color:var(--amber); border-color:rgba(242,166,90,0.5);}
+/* topic tags: link to the question bank filtered by that tag */
+.it-tag-row{display:inline-flex; flex-wrap:wrap; gap:4px; vertical-align:middle;}
+p.it-tag-row{display:flex; margin:0 0 10px;}
+.it-tag{
+  font-family:var(--mono); font-size:10.5px; line-height:1.5; padding:0 6px; border-radius:999px;
+  border:1px solid var(--hairline); color:var(--fog); text-decoration:none; white-space:nowrap;
+}
+a.it-tag:hover, a.it-tag:focus-visible{color:var(--paper); border-color:var(--violet);}
 .it-badge.it-scenario{color:var(--paper);}
 .it-badge.score-2{color:var(--mint); border-color:var(--mint);}
 .it-badge.score-1{color:var(--amber); border-color:var(--amber);}

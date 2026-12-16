@@ -1,7 +1,11 @@
 [
   {
     "id": 1,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "language-features",
+      "memory"
+    ],
     "isImportantTopic": true,
     "topic": "C# / .NET",
     "topicSlug": "csharp-dotnet",
@@ -36,7 +40,11 @@
   },
   {
     "id": 2,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "language-features",
+      "architecture"
+    ],
     "isImportantTopic": true,
     "topic": "C# / .NET",
     "topicSlug": "csharp-dotnet",
@@ -71,7 +79,10 @@
   },
   {
     "id": 3,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "type-system"
+    ],
     "isImportantTopic": true,
     "topic": "TypeScript",
     "topicSlug": "typescript",
@@ -106,7 +117,10 @@
   },
   {
     "id": 4,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "state-management"
+    ],
     "isImportantTopic": true,
     "topic": "React",
     "topicSlug": "react",
@@ -140,7 +154,10 @@
   },
   {
     "id": 5,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "api-design"
+    ],
     "isImportantTopic": true,
     "topic": "ASP.NET Core",
     "topicSlug": "aspnet-core",
@@ -174,7 +191,10 @@
   },
   {
     "id": 6,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "dependency-injection"
+    ],
     "isImportantTopic": true,
     "topic": "ASP.NET Core",
     "topicSlug": "aspnet-core",
@@ -213,7 +233,10 @@
   },
   {
     "id": 7,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "type-system"
+    ],
     "isImportantTopic": true,
     "topic": "TypeScript",
     "topicSlug": "typescript",
@@ -247,7 +270,10 @@
   },
   {
     "id": 8,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "react-hooks"
+    ],
     "isImportantTopic": true,
     "topic": "React",
     "topicSlug": "react",
@@ -282,7 +308,11 @@
   },
   {
     "id": 9,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "databases",
+      "performance"
+    ],
     "isImportantTopic": false,
     "topic": "SQL Server",
     "topicSlug": "sql-server",
@@ -317,7 +347,11 @@
   },
   {
     "id": 10,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "ef-core",
+      "databases"
+    ],
     "isImportantTopic": false,
     "topic": "Entity Framework Core",
     "topicSlug": "ef-core",
@@ -351,7 +385,11 @@
   },
   {
     "id": 11,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "data-structures",
+      "performance"
+    ],
     "isImportantTopic": false,
     "topic": "Data Structures & Algorithms",
     "topicSlug": "data-structures-algorithms",
@@ -386,7 +424,10 @@
   },
   {
     "id": 12,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "data-structures"
+    ],
     "isImportantTopic": false,
     "topic": "Data Structures & Algorithms",
     "topicSlug": "data-structures-algorithms",
@@ -419,7 +460,11 @@
   },
   {
     "id": 13,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "async",
+      "api-design"
+    ],
     "isImportantTopic": true,
     "topic": "C# / .NET",
     "topicSlug": "csharp-dotnet",
@@ -455,7 +500,10 @@
   },
   {
     "id": 14,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "performance"
+    ],
     "isImportantTopic": true,
     "topic": "React",
     "topicSlug": "react",
@@ -489,7 +537,10 @@
   },
   {
     "id": 15,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "tooling"
+    ],
     "isImportantTopic": false,
     "topic": "Webpack",
     "topicSlug": "webpack",
@@ -524,7 +575,12 @@
   },
   {
     "id": 16,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "linq",
+      "ef-core",
+      "performance"
+    ],
     "isImportantTopic": true,
     "topic": "C# / .NET",
     "topicSlug": "csharp-dotnet",
@@ -558,7 +614,10 @@
   },
   {
     "id": 17,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "language-features"
+    ],
     "isImportantTopic": true,
     "topic": "C# / .NET",
     "topicSlug": "csharp-dotnet",
@@ -592,7 +651,11 @@
   },
   {
     "id": 18,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "api-design",
+      "architecture"
+    ],
     "isImportantTopic": true,
     "topic": "ASP.NET Core",
     "topicSlug": "aspnet-core",
@@ -626,7 +689,11 @@
   },
   {
     "id": 19,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "security",
+      "api-design"
+    ],
     "isImportantTopic": true,
     "topic": "ASP.NET Core",
     "topicSlug": "aspnet-core",
@@ -661,7 +728,11 @@
   },
   {
     "id": 20,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "error-handling",
+      "api-design"
+    ],
     "isImportantTopic": true,
     "topic": "ASP.NET Core",
     "topicSlug": "aspnet-core",
@@ -695,7 +766,11 @@
   },
   {
     "id": 21,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "configuration",
+      "dependency-injection"
+    ],
     "isImportantTopic": true,
     "topic": "ASP.NET Core",
     "topicSlug": "aspnet-core",
@@ -729,7 +804,11 @@
   },
   {
     "id": 22,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "react-hooks",
+      "performance"
+    ],
     "isImportantTopic": true,
     "topic": "React",
     "topicSlug": "react",
@@ -763,7 +842,10 @@
   },
   {
     "id": 23,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "state-management"
+    ],
     "isImportantTopic": true,
     "topic": "React",
     "topicSlug": "react",
@@ -797,7 +879,11 @@
   },
   {
     "id": 24,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "react-hooks",
+      "architecture"
+    ],
     "isImportantTopic": true,
     "topic": "React",
     "topicSlug": "react",
@@ -831,7 +917,11 @@
   },
   {
     "id": 25,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "type-system",
+      "api-design"
+    ],
     "isImportantTopic": true,
     "topic": "TypeScript",
     "topicSlug": "typescript",
@@ -865,7 +955,10 @@
   },
   {
     "id": 26,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "type-system"
+    ],
     "isImportantTopic": true,
     "topic": "TypeScript",
     "topicSlug": "typescript",
@@ -903,7 +996,10 @@
   },
   {
     "id": 27,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "type-system"
+    ],
     "isImportantTopic": true,
     "topic": "TypeScript",
     "topicSlug": "typescript",
@@ -937,7 +1033,12 @@
   },
   {
     "id": 28,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "ef-core",
+      "databases",
+      "performance"
+    ],
     "isImportantTopic": false,
     "topic": "Entity Framework Core",
     "topicSlug": "ef-core",
@@ -971,7 +1072,12 @@
   },
   {
     "id": 29,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "databases",
+      "performance",
+      "debugging"
+    ],
     "isImportantTopic": false,
     "topic": "SQL Server",
     "topicSlug": "sql-server",
@@ -1012,7 +1118,11 @@
   },
   {
     "id": 30,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "caching",
+      "performance"
+    ],
     "isImportantTopic": false,
     "topic": "Redis",
     "topicSlug": "redis",
@@ -1048,7 +1158,10 @@
   },
   {
     "id": 31,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "real-time"
+    ],
     "isImportantTopic": false,
     "topic": "SignalR",
     "topicSlug": "signalr",
@@ -1083,7 +1196,11 @@
   },
   {
     "id": 32,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "performance",
+      "api-design"
+    ],
     "isImportantTopic": false,
     "topic": "Kendo UI",
     "topicSlug": "kendo-ui",
@@ -1118,7 +1235,10 @@
   },
   {
     "id": 33,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "data-structures"
+    ],
     "isImportantTopic": false,
     "topic": "Data Structures & Algorithms",
     "topicSlug": "data-structures-algorithms",
@@ -1153,7 +1273,10 @@
   },
   {
     "id": 34,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "scaling"
+    ],
     "isImportantTopic": false,
     "topic": "AWS",
     "topicSlug": "aws",
@@ -1192,7 +1315,10 @@
   },
   {
     "id": 35,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "memory"
+    ],
     "isImportantTopic": true,
     "topic": "C# / .NET",
     "topicSlug": "csharp-dotnet",
@@ -1226,7 +1352,11 @@
   },
   {
     "id": 36,
-    "level": "Advanced",
+    "level": "Senior",
+    "tags": [
+      "async",
+      "performance"
+    ],
     "isImportantTopic": true,
     "topic": "C# / .NET",
     "topicSlug": "csharp-dotnet",
@@ -1261,7 +1391,11 @@
   },
   {
     "id": 37,
-    "level": "Advanced",
+    "level": "Senior",
+    "tags": [
+      "memory",
+      "performance"
+    ],
     "isImportantTopic": true,
     "topic": "C# / .NET",
     "topicSlug": "csharp-dotnet",
@@ -1295,7 +1429,12 @@
   },
   {
     "id": 38,
-    "level": "Advanced",
+    "level": "Senior",
+    "tags": [
+      "security",
+      "performance",
+      "caching"
+    ],
     "isImportantTopic": true,
     "topic": "ASP.NET Core",
     "topicSlug": "aspnet-core",
@@ -1329,7 +1468,12 @@
   },
   {
     "id": 39,
-    "level": "Advanced",
+    "level": "Senior",
+    "tags": [
+      "performance",
+      "debugging",
+      "scaling"
+    ],
     "isImportantTopic": true,
     "topic": "ASP.NET Core",
     "topicSlug": "aspnet-core",
@@ -1369,7 +1513,11 @@
   },
   {
     "id": 40,
-    "level": "Advanced",
+    "level": "Senior",
+    "tags": [
+      "dependency-injection",
+      "ef-core"
+    ],
     "isImportantTopic": true,
     "topic": "ASP.NET Core",
     "topicSlug": "aspnet-core",
@@ -1403,7 +1551,11 @@
   },
   {
     "id": 41,
-    "level": "Advanced",
+    "level": "Senior",
+    "tags": [
+      "state-management",
+      "architecture"
+    ],
     "isImportantTopic": true,
     "topic": "React",
     "topicSlug": "react",
@@ -1442,7 +1594,10 @@
   },
   {
     "id": 42,
-    "level": "Advanced",
+    "level": "Senior",
+    "tags": [
+      "performance"
+    ],
     "isImportantTopic": true,
     "topic": "React",
     "topicSlug": "react",
@@ -1481,7 +1636,11 @@
   },
   {
     "id": 43,
-    "level": "Advanced",
+    "level": "Senior",
+    "tags": [
+      "async",
+      "react-hooks"
+    ],
     "isImportantTopic": true,
     "topic": "React",
     "topicSlug": "react",
@@ -1515,7 +1674,11 @@
   },
   {
     "id": 44,
-    "level": "Advanced",
+    "level": "Senior",
+    "tags": [
+      "type-system",
+      "api-design"
+    ],
     "isImportantTopic": true,
     "topic": "TypeScript",
     "topicSlug": "typescript",
@@ -1549,7 +1712,11 @@
   },
   {
     "id": 45,
-    "level": "Advanced",
+    "level": "Senior",
+    "tags": [
+      "ef-core",
+      "concurrency"
+    ],
     "isImportantTopic": false,
     "topic": "Entity Framework Core",
     "topicSlug": "ef-core",
@@ -1583,7 +1750,11 @@
   },
   {
     "id": 46,
-    "level": "Advanced",
+    "level": "Senior",
+    "tags": [
+      "databases",
+      "concurrency"
+    ],
     "isImportantTopic": false,
     "topic": "SQL Server",
     "topicSlug": "sql-server",
@@ -1619,7 +1790,12 @@
   },
   {
     "id": 47,
-    "level": "Advanced",
+    "level": "Senior",
+    "tags": [
+      "real-time",
+      "scaling",
+      "debugging"
+    ],
     "isImportantTopic": false,
     "topic": "SignalR",
     "topicSlug": "signalr",
@@ -1653,7 +1829,11 @@
   },
   {
     "id": 48,
-    "level": "Advanced",
+    "level": "Senior",
+    "tags": [
+      "messaging",
+      "architecture"
+    ],
     "isImportantTopic": false,
     "topic": "AWS",
     "topicSlug": "aws",
@@ -1688,7 +1868,10 @@
   },
   {
     "id": 49,
-    "level": "Advanced",
+    "level": "Senior",
+    "tags": [
+      "data-structures"
+    ],
     "isImportantTopic": false,
     "topic": "Data Structures & Algorithms",
     "topicSlug": "data-structures-algorithms",
@@ -1722,7 +1905,12 @@
   },
   {
     "id": 50,
-    "level": "Advanced",
+    "level": "Senior",
+    "tags": [
+      "architecture",
+      "real-time",
+      "scaling"
+    ],
     "isImportantTopic": false,
     "topic": "System Design",
     "topicSlug": "system-design",
@@ -1765,7 +1953,10 @@
   },
   {
     "id": 51,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "llm"
+    ],
     "isImportantTopic": false,
     "topic": "AI",
     "topicSlug": "ai",
@@ -1800,7 +1991,10 @@
   },
   {
     "id": 52,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "llm"
+    ],
     "isImportantTopic": false,
     "topic": "AI",
     "topicSlug": "ai",
@@ -1840,7 +2034,11 @@
   },
   {
     "id": 53,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "rag",
+      "llm"
+    ],
     "isImportantTopic": false,
     "topic": "AI",
     "topicSlug": "ai",
@@ -1875,7 +2073,11 @@
   },
   {
     "id": 54,
-    "level": "Advanced",
+    "level": "Senior",
+    "tags": [
+      "rag",
+      "debugging"
+    ],
     "isImportantTopic": false,
     "topic": "AI",
     "topicSlug": "ai",
@@ -1917,7 +2119,10 @@
   },
   {
     "id": 55,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "agents"
+    ],
     "isImportantTopic": false,
     "topic": "AI",
     "topicSlug": "ai",
@@ -1952,7 +2157,11 @@
   },
   {
     "id": 56,
-    "level": "Advanced",
+    "level": "Senior",
+    "tags": [
+      "agents",
+      "security"
+    ],
     "isImportantTopic": false,
     "topic": "AI",
     "topicSlug": "ai",
@@ -1995,7 +2204,11 @@
   },
   {
     "id": 57,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "prompting",
+      "llm"
+    ],
     "isImportantTopic": false,
     "topic": "AI",
     "topicSlug": "ai",
@@ -2036,7 +2249,11 @@
   },
   {
     "id": 58,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "llm",
+      "api-design"
+    ],
     "isImportantTopic": false,
     "topic": "AI",
     "topicSlug": "ai",
@@ -2071,7 +2288,10 @@
   },
   {
     "id": 59,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "rag"
+    ],
     "isImportantTopic": false,
     "topic": "AI",
     "topicSlug": "ai",
@@ -2106,7 +2326,11 @@
   },
   {
     "id": 60,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "rag",
+      "data-structures"
+    ],
     "isImportantTopic": false,
     "topic": "AI",
     "topicSlug": "ai",
@@ -2141,7 +2365,10 @@
   },
   {
     "id": 61,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "agents"
+    ],
     "isImportantTopic": false,
     "topic": "AI",
     "topicSlug": "ai",
@@ -2176,7 +2403,11 @@
   },
   {
     "id": 62,
-    "level": "Advanced",
+    "level": "Senior",
+    "tags": [
+      "agents",
+      "security"
+    ],
     "isImportantTopic": false,
     "topic": "AI",
     "topicSlug": "ai",
@@ -2217,7 +2448,11 @@
   },
   {
     "id": 63,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "agents",
+      "llm"
+    ],
     "isImportantTopic": false,
     "topic": "AI",
     "topicSlug": "ai",
@@ -2252,7 +2487,11 @@
   },
   {
     "id": 64,
-    "level": "Advanced",
+    "level": "Senior",
+    "tags": [
+      "agents",
+      "architecture"
+    ],
     "isImportantTopic": false,
     "topic": "AI",
     "topicSlug": "ai",
@@ -2292,7 +2531,11 @@
   },
   {
     "id": 65,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "llm",
+      "scaling"
+    ],
     "isImportantTopic": false,
     "topic": "AI",
     "topicSlug": "ai",
@@ -2327,7 +2570,12 @@
   },
   {
     "id": 66,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "llm",
+      "scaling",
+      "error-handling"
+    ],
     "isImportantTopic": false,
     "topic": "AI",
     "topicSlug": "ai",
@@ -2368,7 +2616,11 @@
   },
   {
     "id": 67,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "llm",
+      "testing"
+    ],
     "isImportantTopic": false,
     "topic": "AI",
     "topicSlug": "ai",
@@ -2409,7 +2661,11 @@
   },
   {
     "id": 68,
-    "level": "Advanced",
+    "level": "Senior",
+    "tags": [
+      "rag",
+      "architecture"
+    ],
     "isImportantTopic": false,
     "topic": "AI",
     "topicSlug": "ai",
@@ -2451,7 +2707,11 @@
   },
   {
     "id": 69,
-    "level": "Beginner",
+    "level": "Junior",
+    "tags": [
+      "llm",
+      "security"
+    ],
     "isImportantTopic": false,
     "topic": "AI",
     "topicSlug": "ai",
@@ -2486,7 +2746,11 @@
   },
   {
     "id": 70,
-    "level": "Intermediate",
+    "level": "Mid",
+    "tags": [
+      "security",
+      "prompting"
+    ],
     "isImportantTopic": false,
     "topic": "AI",
     "topicSlug": "ai",

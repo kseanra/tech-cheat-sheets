@@ -18,15 +18,16 @@
   var useApi = true;           // false once we fall back to the static JSON
   var STORAGE_KEY = 'devfixtools.interview.session.v1';
   var HISTORY_KEY = 'devprep.practised.v1';     // every question ever scored, read by the home page
-  var LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
-  var SUGGESTED_SECONDS = {Beginner:120, Intermediate:240, Advanced:360};
+  var LEVELS = ['Junior', 'Mid', 'Senior'];
+  var OLD_LEVELS = {Beginner:'Junior', Intermediate:'Mid', Advanced:'Senior'};   // names used before Dec 2026
+  var SUGGESTED_SECONDS = {Junior:120, Mid:240, Senior:360};
   var SCORE_LABELS = {2:'Strong', 1:'Partial', 0:'Missed'};
 
   var app = document.getElementById('itApp');
   if (!app) return;
 
   var questions = [];          // questions loaded so far (the whole bank only in fallback mode)
-  var topics = [];             // [{topic, slug, important, count, levels:{Beginner:{count, scenarios}, ...}}]
+  var topics = [];             // [{topic, slug, important, count, levels:{Junior:{count, scenarios}, ...}}]
   var view = 'setup';          // setup | session | summary
   var state = null;            // active session (see newSession)
   var timerId = null;
@@ -56,7 +57,10 @@
     for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
-  function remember(q){ if (!byId(q.id)) questions.push(q); }
+  function remember(q){
+    if (OLD_LEVELS[q.level]) q.level = OLD_LEVELS[q.level];
+    if (!byId(q.id)) questions.push(q);
+  }
   function byId(id){ for (var i = 0; i < questions.length; i++) if (questions[i].id === id) return questions[i]; return null; }
 
   function save(){
@@ -288,7 +292,9 @@
     h += '<div class="it-session-grid"><div class="it-session-main">';
     h += '<article class="it-card">';
     h += '<div class="it-tags"><span class="it-pill">' + esc(q.topic) + '</span><span class="it-badge level-' + q.level.toLowerCase() + '">' + q.level + '</span>' +
-         (q.isScenario ? '<span class="it-badge it-scenario">Scenario</span>' : '') + '<span class="muted-inline it-qid">Q' + q.id + '</span></div>';
+         (q.isScenario ? '<span class="it-badge it-scenario">Scenario</span>' : '') +
+         (q.tags || []).map(function(t){ return '<span class="it-tag">' + esc(t.replace(/-/g, ' ')) + '</span>'; }).join('') +
+         '<span class="muted-inline it-qid">Q' + q.id + '</span></div>';
     h += '<h2 class="it-question">' + rich(q.question) + '</h2>';
     if (!revealed) h += '<p class="it-hint">Answer out loud first, then reveal the model answer and score yourself.</p>';
 
@@ -507,6 +513,7 @@
     var search = document.getElementById('itBankSearch');
     var topicSel = document.getElementById('itBankTopic');
     var levelSel = document.getElementById('itBankLevel');
+    var tagSel = document.getElementById('itBankTag');
     var count = document.getElementById('itBankCount');
     var empty = document.getElementById('itBankEmpty');
 
@@ -528,9 +535,10 @@
     }
 
     function apply(){
-      var term = search.value.trim().toLowerCase(), t = topicSel.value, l = levelSel.value, shown = 0;
+      var term = search.value.trim().toLowerCase(), t = topicSel.value, l = levelSel.value, g = tagSel ? tagSel.value : '', shown = 0;
       items.forEach(function(el){
         var ok = (!t || el.getAttribute('data-topic-slug') === t) && (!l || el.getAttribute('data-level') === l) &&
+                 (!g || (' ' + (el.getAttribute('data-tags') || '') + ' ').indexOf(' ' + g + ' ') !== -1) &&
                  (!term || el.getAttribute('data-search').indexOf(term) !== -1);
         el.hidden = !ok;
         if (ok) shown++;
@@ -548,7 +556,16 @@
     search.addEventListener('input', apply);
     topicSel.addEventListener('change', paged ? submitFilters : apply);
     levelSel.addEventListener('change', paged ? submitFilters : apply);
-    if (paged) apply();
+    if (tagSel) tagSel.addEventListener('change', paged ? submitFilters : apply);
+    // Static fallback page: honour ?topic=&level=&tag= links (tag chips link to /interview/?tag=async).
+    if (!paged){
+      var params = new URLSearchParams(location.search);
+      [[topicSel, 'topic'], [levelSel, 'level'], [tagSel, 'tag']].forEach(function(p){
+        var v = params.get(p[1]);
+        if (p[0] && v) p[0].value = OLD_LEVELS[v] || v;
+      });
+    }
+    apply();
 
     // Open a question linked directly, e.g. /interview/#q27
     function openFromHash(){

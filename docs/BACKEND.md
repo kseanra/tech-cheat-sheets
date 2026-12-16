@@ -6,11 +6,11 @@ Interview questions and knowledge topics are stored in a Cloudflare D1 database.
 
 | Path | Served by |
 | --- | --- |
-| `/interview/` | Runner + page 1 of the bank (10 a page, numbered pager). `?topic=<slug>&level=<Level>&q=<text>` filters; filtered views are `noindex`. |
+| `/interview/` | Runner + page 1 of the bank (10 a page, numbered pager). `?topic=<slug>&level=<Junior|Mid|Senior>&tag=<tag>&q=<text>` filters (old `level=Beginner` links still work); filtered views are `noindex`. |
 | `/interview/page/N/` | Later bank pages, canonical to themselves |
 | `/interview/q/<slug>/` | One question per page. `/interview/q/<id>/` redirects here, and old `/interview/#q12` links are redirected by `interview.js`. |
 | `/interview/practical/`, `/interview/practical/<slug>/` | Practical tests (below). Filters: `?category=` (react or api) and `?level=` (Intermediate or Senior), both `noindex` |
-| `/knowledge/`, `/knowledge/<slug>/`, `/knowledge/<slug>/page/N/` | Topic index and topic pages, 10 questions per page (beginner → advanced; essentials on page 1) |
+| `/knowledge/`, `/knowledge/<slug>/`, `/knowledge/<slug>/page/N/` | Topic index and topic pages, 10 questions per page (junior → senior; essentials on page 1), with level and tag menus that filter the page in place |
 | `/sitemap.xml` | The static `sitemap.xml` plus every question page, bank page and later topic page |
 | `/api/v1/*` | JSON API, below |
 | everything else | Static files |
@@ -42,6 +42,14 @@ Interview questions and knowledge topics are stored in a Cloudflare D1 database.
 
 Questions are never deleted. The JSON files own ids 1 to 99999; imported practice questions start at 100000. Publish one with `npx wrangler d1 execute devfix-content --remote --command "UPDATE questions SET status = 'published' WHERE id = 100123"`.
 
+## Levels and tags
+
+Every question has a `level` (`Junior`, `Mid` or `Senior`, the seniority it targets) and `tags`, a list of tag slugs from
+`assets/data/question-tags.json` (for example `["async", "performance"]`). To add a tag, add it to that file first;
+`json-to-sql.mjs`, `practice-to-sql.mjs` and `build_interview_bank.py` reject unknown tags. Migration 0005 renamed the
+old levels (Beginner → Junior, Intermediate → Mid, Advanced → Senior) and added the `tags` column. Practice files may still
+use the old level names; the import maps them. Tag chips link to `/interview/?tag=<slug>`.
+
 ## Adding practice questions
 
 There is no automatic generator. To add practice-only questions (runner only, never on a page):
@@ -60,9 +68,10 @@ Files may also use the D1 column names (`topic_slug`, `key_points`, ...). Each r
 | --- | --- |
 | `GET /api/v1/topics` | All topics with `questionCount` |
 | `GET /api/v1/topics/:slug` | One topic with its essentials |
-| `GET /api/v1/questions?topic=react,redis&level=Advanced&scenario=1&limit=20&cursor=40` | `{ items, nextCursor, total }`, keyset pagination by id (limit 1 to 50) |
+| `GET /api/v1/questions?topic=react,redis&level=Senior&tag=async,performance&scenario=1&limit=20&cursor=40` | `{ items, nextCursor, total }`, keyset pagination by id (limit 1 to 50) |
 | `GET /api/v1/questions/practice?topic=&level=&scenario=1&count=10` | A random set from published and practice questions, not cached (`order=id` for bank order) |
 | `GET /api/v1/practice/stats` | Practice question counts per topic and level |
+| `GET /api/v1/tags` | The tag list (`slug`, `label`) from `assets/data/question-tags.json` |
 | `GET /api/v1/questions/:id` or `/:slug` | One question |
 
 Question objects use the same field names as `interview-questions.json`, plus `slug`. Errors look like `{ "error": { "code", "message" } }`.

@@ -69,7 +69,7 @@
     <p class="kp-intro">SQL Server questions check that you can keep a database fast and consistent as data grows. Expect to read an execution plan, choose an index, explain isolation levels and talk through a real slow-query investigation.</p>
 
     <div class="kp-toolbar">
-      <span class="kp-stats">22 knowledge points · 3 interview questions (1 beginner · 1 intermediate · 1 advanced)</span>
+      <span class="kp-stats">22 knowledge points · 3 interview questions (1 junior · 1 mid · 1 senior)</span>
       <span class="kp-known" id="kpKnown" aria-live="polite"></span>
     </div>
     <div class="kp-actions">
@@ -79,6 +79,10 @@
         <input type="text" id="kpSearch" placeholder="filter this topic…" autocomplete="off">
         <span class="cursor"></span>
       </div>
+      <label for="kpLevel" class="sr-only">Filter by level</label>
+      <select id="kpLevel" class="it-select"><option value="">All levels</option><option>Junior</option><option>Mid</option><option>Senior</option></select>
+      <label for="kpTag" class="sr-only">Filter by tag</label>
+      <select id="kpTag" class="it-select"><option value="">All tags</option><option value="concurrency">Concurrency</option><option value="performance">Performance</option><option value="databases">SQL &amp; databases</option><option value="debugging">Troubleshooting</option></select>
       <a class="btn primary" href="/interview/?topic=sql-server">Practise SQL Server questions →</a>
       <button class="btn" type="button" id="kpHideKnown" aria-pressed="false">Hide known</button>
       <button class="btn" type="button" id="kpReset">Reset ticks</button>
@@ -108,21 +112,22 @@
     </article>
 
     <h2 class="kp-section-head">From the interview questions</h2>
-    <h2 class="kp-level-head"><span class="it-badge level-beginner">Beginner</span></h2>
-      <article class="card kp-card" id="q9" data-search="what is the difference between a clustered and a non-clustered index? beginner a clustered index sets the physical order of the rows in the table, so a table can have only one; by default it is the primary key. a non-clustered index is a separate structure holding the key columns plus a pointer back to the row, and a table can have many.">
+    <h2 class="kp-level-head"><span class="it-badge level-junior">Junior</span></h2>
+      <article class="card kp-card" id="q9" data-level="Junior" data-tags="databases performance" data-search="what is the difference between a clustered and a non-clustered index? junior sql &amp; databases performance a clustered index sets the physical order of the rows in the table, so a table can have only one; by default it is the primary key. a non-clustered index is a separate structure holding the key columns plus a pointer back to the row, and a table can have many.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q9</b> · beginner</span>
+          <span class="card-title"><b>Q9</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q9"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is the difference between a clustered and a non-clustered index?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=databases#question-bank">SQL &amp; databases</a><a class="it-tag" href="/interview/?tag=performance#question-bank">Performance</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="one clustered index per table, many non-clustered. what is the difference between a clustered and a non-clustered index? beginner"><label class="kp-check"><input type="checkbox" data-kp="q9:0"><span>One clustered index per table, many non-clustered.</span></label></li>
-          <li class="kp-item" data-search="include columns make a covering index that avoids key lookups. what is the difference between a clustered and a non-clustered index? beginner"><label class="kp-check"><input type="checkbox" data-kp="q9:1"><span><code>INCLUDE</code> columns make a covering index that avoids key lookups.</span></label></li>
-          <li class="kp-item" data-search="indexes speed up reads but slow down inserts and updates. what is the difference between a clustered and a non-clustered index? beginner"><label class="kp-check"><input type="checkbox" data-kp="q9:2"><span>Indexes speed up reads but slow down inserts and updates.</span></label></li>
-          <li class="kp-item" data-search="pick a narrow, ever-increasing clustered key (e.g. int identity) to avoid page splits. what is the difference between a clustered and a non-clustered index? beginner"><label class="kp-check"><input type="checkbox" data-kp="q9:3"><span>Pick a narrow, ever-increasing clustered key (e.g. <code>INT IDENTITY</code>) to avoid page splits.</span></label></li>
+          <li class="kp-item" data-search="one clustered index per table, many non-clustered. what is the difference between a clustered and a non-clustered index? junior sql &amp; databases performance"><label class="kp-check"><input type="checkbox" data-kp="q9:0"><span>One clustered index per table, many non-clustered.</span></label></li>
+          <li class="kp-item" data-search="include columns make a covering index that avoids key lookups. what is the difference between a clustered and a non-clustered index? junior sql &amp; databases performance"><label class="kp-check"><input type="checkbox" data-kp="q9:1"><span><code>INCLUDE</code> columns make a covering index that avoids key lookups.</span></label></li>
+          <li class="kp-item" data-search="indexes speed up reads but slow down inserts and updates. what is the difference between a clustered and a non-clustered index? junior sql &amp; databases performance"><label class="kp-check"><input type="checkbox" data-kp="q9:2"><span>Indexes speed up reads but slow down inserts and updates.</span></label></li>
+          <li class="kp-item" data-search="pick a narrow, ever-increasing clustered key (e.g. int identity) to avoid page splits. what is the difference between a clustered and a non-clustered index? junior sql &amp; databases performance"><label class="kp-check"><input type="checkbox" data-kp="q9:3"><span>Pick a narrow, ever-increasing clustered key (e.g. <code>INT IDENTITY</code>) to avoid page splits.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -131,20 +136,21 @@
           <a class="kp-link" href="/interview/#q9">open in the interview question bank →</a>
         </div>
       </article>
-    <h2 class="kp-level-head"><span class="it-badge level-intermediate">Intermediate</span></h2>
-      <article class="card kp-card" id="q29" data-search="a report query that took 1 second now takes 30 seconds. how do you investigate? intermediate work from evidence to fix: reproduce it and capture the actual execution plan. look for scans on large tables, key lookups, and big estimated-vs-actual row gaps. check missing/unused indexes and out-of-date statistics; update statistics. check for parameter sniffing (a plan cached for one value is bad for another). check blocking (sys.dm_exec_requests) and query store regressions. fix the cause: covering index, rewrite non-sargable predicates, or force a known good plan.">
+    <h2 class="kp-level-head"><span class="it-badge level-mid">Mid</span></h2>
+      <article class="card kp-card" id="q29" data-level="Mid" data-tags="databases performance debugging" data-search="a report query that took 1 second now takes 30 seconds. how do you investigate? mid sql &amp; databases performance troubleshooting work from evidence to fix: reproduce it and capture the actual execution plan. look for scans on large tables, key lookups, and big estimated-vs-actual row gaps. check missing/unused indexes and out-of-date statistics; update statistics. check for parameter sniffing (a plan cached for one value is bad for another). check blocking (sys.dm_exec_requests) and query store regressions. fix the cause: covering index, rewrite non-sargable predicates, or force a known good plan.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q29</b> · intermediate</span>
+          <span class="card-title"><b>Q29</b> · mid</span>
           <span class="tag">scenario</span>
           <span class="kp-progress" data-progress-for="q29"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">A report query that took 1 second now takes 30 seconds. How do you investigate?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=databases#question-bank">SQL &amp; databases</a><a class="it-tag" href="/interview/?tag=performance#question-bank">Performance</a><a class="it-tag" href="/interview/?tag=debugging#question-bank">Troubleshooting</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="measure before changing anything. a report query that took 1 second now takes 30 seconds. how do you investigate? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q29:0"><span>Measure before changing anything.</span></label></li>
-          <li class="kp-item" data-search="query store is the best tool for spotting plan regressions. a report query that took 1 second now takes 30 seconds. how do you investigate? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q29:1"><span>Query Store is the best tool for spotting plan regressions.</span></label></li>
-          <li class="kp-item" data-search="where year(createdat) = 2026 can&#x27;t use an index; use a date range. a report query that took 1 second now takes 30 seconds. how do you investigate? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q29:2"><span><code>WHERE YEAR(CreatedAt) = 2026</code> can&#x27;t use an index; use a date range.</span></label></li>
+          <li class="kp-item" data-search="measure before changing anything. a report query that took 1 second now takes 30 seconds. how do you investigate? mid sql &amp; databases performance troubleshooting"><label class="kp-check"><input type="checkbox" data-kp="q29:0"><span>Measure before changing anything.</span></label></li>
+          <li class="kp-item" data-search="query store is the best tool for spotting plan regressions. a report query that took 1 second now takes 30 seconds. how do you investigate? mid sql &amp; databases performance troubleshooting"><label class="kp-check"><input type="checkbox" data-kp="q29:1"><span>Query Store is the best tool for spotting plan regressions.</span></label></li>
+          <li class="kp-item" data-search="where year(createdat) = 2026 can&#x27;t use an index; use a date range. a report query that took 1 second now takes 30 seconds. how do you investigate? mid sql &amp; databases performance troubleshooting"><label class="kp-check"><input type="checkbox" data-kp="q29:2"><span><code>WHERE YEAR(CreatedAt) = 2026</code> can&#x27;t use an index; use a date range.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -153,22 +159,23 @@
           <a class="kp-link" href="/interview/#q29">open in the interview question bank →</a>
         </div>
       </article>
-    <h2 class="kp-level-head"><span class="it-badge level-advanced">Advanced</span></h2>
-      <article class="card kp-card" id="q46" data-search="explain transaction isolation levels. what causes deadlocks, and how do you reduce them? advanced isolation levels trade consistency for concurrency: read uncommitted (dirty reads), read committed (default), repeatable read, serializable, and snapshot (row versions, so readers don&#x27;t block writers). a deadlock is two transactions each holding a lock the other needs; sql server kills one with error 1205.">
+    <h2 class="kp-level-head"><span class="it-badge level-senior">Senior</span></h2>
+      <article class="card kp-card" id="q46" data-level="Senior" data-tags="databases concurrency" data-search="explain transaction isolation levels. what causes deadlocks, and how do you reduce them? senior sql &amp; databases concurrency isolation levels trade consistency for concurrency: read uncommitted (dirty reads), read committed (default), repeatable read, serializable, and snapshot (row versions, so readers don&#x27;t block writers). a deadlock is two transactions each holding a lock the other needs; sql server kills one with error 1205.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q46</b> · advanced</span>
+          <span class="card-title"><b>Q46</b> · senior</span>
           
           <span class="kp-progress" data-progress-for="q46"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">Explain transaction isolation levels. What causes deadlocks, and how do you reduce them?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=databases#question-bank">SQL &amp; databases</a><a class="it-tag" href="/interview/?tag=concurrency#question-bank">Concurrency</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="enable read_committed_snapshot to cut reader/writer blocking. explain transaction isolation levels. what causes deadlocks, and how do you reduce them? advanced"><label class="kp-check"><input type="checkbox" data-kp="q46:0"><span>Enable <code>READ_COMMITTED_SNAPSHOT</code> to cut reader/writer blocking.</span></label></li>
-          <li class="kp-item" data-search="access tables in the same order; keep transactions short. explain transaction isolation levels. what causes deadlocks, and how do you reduce them? advanced"><label class="kp-check"><input type="checkbox" data-kp="q46:1"><span>Access tables in the same order; keep transactions short.</span></label></li>
-          <li class="kp-item" data-search="index so updates lock fewer rows. explain transaction isolation levels. what causes deadlocks, and how do you reduce them? advanced"><label class="kp-check"><input type="checkbox" data-kp="q46:2"><span>Index so updates lock fewer rows.</span></label></li>
-          <li class="kp-item" data-search="retry on 1205 (ef core enableretryonfailure). explain transaction isolation levels. what causes deadlocks, and how do you reduce them? advanced"><label class="kp-check"><input type="checkbox" data-kp="q46:3"><span>Retry on 1205 (EF Core <code>EnableRetryOnFailure</code>).</span></label></li>
-          <li class="kp-item" data-search="avoid nolock: it can return wrong or duplicate data. explain transaction isolation levels. what causes deadlocks, and how do you reduce them? advanced"><label class="kp-check"><input type="checkbox" data-kp="q46:4"><span>Avoid <code>NOLOCK</code>: it can return wrong or duplicate data.</span></label></li>
+          <li class="kp-item" data-search="enable read_committed_snapshot to cut reader/writer blocking. explain transaction isolation levels. what causes deadlocks, and how do you reduce them? senior sql &amp; databases concurrency"><label class="kp-check"><input type="checkbox" data-kp="q46:0"><span>Enable <code>READ_COMMITTED_SNAPSHOT</code> to cut reader/writer blocking.</span></label></li>
+          <li class="kp-item" data-search="access tables in the same order; keep transactions short. explain transaction isolation levels. what causes deadlocks, and how do you reduce them? senior sql &amp; databases concurrency"><label class="kp-check"><input type="checkbox" data-kp="q46:1"><span>Access tables in the same order; keep transactions short.</span></label></li>
+          <li class="kp-item" data-search="index so updates lock fewer rows. explain transaction isolation levels. what causes deadlocks, and how do you reduce them? senior sql &amp; databases concurrency"><label class="kp-check"><input type="checkbox" data-kp="q46:2"><span>Index so updates lock fewer rows.</span></label></li>
+          <li class="kp-item" data-search="retry on 1205 (ef core enableretryonfailure). explain transaction isolation levels. what causes deadlocks, and how do you reduce them? senior sql &amp; databases concurrency"><label class="kp-check"><input type="checkbox" data-kp="q46:3"><span>Retry on 1205 (EF Core <code>EnableRetryOnFailure</code>).</span></label></li>
+          <li class="kp-item" data-search="avoid nolock: it can return wrong or duplicate data. explain transaction isolation levels. what causes deadlocks, and how do you reduce them? senior sql &amp; databases concurrency"><label class="kp-check"><input type="checkbox" data-kp="q46:4"><span>Avoid <code>NOLOCK</code>: it can return wrong or duplicate data.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>

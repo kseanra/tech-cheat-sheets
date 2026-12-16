@@ -2,7 +2,7 @@
  * Server-rendered /interview/ routes, read from D1.
  *
  *   /interview/                    runner + page 1 of the question bank
- *   /interview/page/2/             later bank pages (?topic=&level=&q= filter any page)
+ *   /interview/page/2/             later bank pages (?topic=&level=&tag=&q= filter any page)
  *   /interview/q/<slug>/           one question per page
  *   /interview/q/<id>/             301 to the slug URL
  *
@@ -10,7 +10,10 @@
  * assets binding) and swaps in the D1 data between the QUESTION-BANK markers, so its
  * copy, ad slots and scripts are edited in one place.
  */
-import { LEVELS, QUESTION_COLUMNS, QUESTION_FROM, allTopics, toQuestion, type Question, type QuestionRow } from './data';
+import {
+  LEVELS, QUESTION_COLUMNS, QUESTION_FROM, TAGS, allTopics, isTag, normalLevel, tagLabel, toQuestion,
+  type Question, type QuestionRow,
+} from './data';
 import { NotFound, SITE, SITE_NAME, clip, fitTitle, esc, htmlResponse, page, pagerNav, plain, rich } from './html';
 
 export const BANK_PAGE_SIZE = 10;
@@ -18,17 +21,22 @@ export const BANK_PAGE_SIZE = 10;
 const START = /<!-- QUESTION-BANK:START[^>]*-->/;
 const END = '<!-- QUESTION-BANK:END -->';
 
+/** Tag chips; each links to the question bank filtered by that tag. */
+export function tagChips(tags: string[]): string {
+  return tags.map((t) => `<a class="it-tag" href="/interview/?tag=${esc(t)}#question-bank">${esc(tagLabel(t))}</a>`).join('');
+}
+
 /** Same markup as scripts/build_interview_bank.py, so interview.js and the CSS work unchanged. */
 export function bankItem(q: Question): string {
   const level = q.level;
   const meta =
     `<a href="/knowledge/${esc(q.topicSlug)}/">${esc(q.topic)}</a>` + (q.isScenario ? ' · Scenario' : '') +
-    ` · <a href="/interview/q/${esc(q.slug)}/">own page</a>`;
-  const search = [q.topic, level, plain(q.question), plain(q.answer), ...q.answerSteps.map(plain), ...q.keyPoints.map(plain)]
+    ` · <a href="/interview/q/${esc(q.slug)}/">own page</a>` + (q.tags.length ? ` <span class="it-tag-row">${tagChips(q.tags)}</span>` : '');
+  const search = [q.topic, level, ...q.tags.map(tagLabel), plain(q.question), plain(q.answer), ...q.answerSteps.map(plain), ...q.keyPoints.map(plain)]
     .join(' ')
     .toLowerCase();
   const lines = [
-    `      <details class="it-q" id="q${q.id}" data-topic="${esc(q.topic)}" data-topic-slug="${esc(q.topicSlug)}" data-level="${level}" data-search="${esc(search)}">`,
+    `      <details class="it-q" id="q${q.id}" data-topic="${esc(q.topic)}" data-topic-slug="${esc(q.topicSlug)}" data-level="${level}" data-tags="${esc(q.tags.join(' '))}" data-search="${esc(search)}">`,
     '        <summary>',
     `          <span class="it-badge level-${level.toLowerCase()}">${level}</span>`,
     `          <span class="it-q-title"><span class="it-q-num">Q${q.id}.</span> ${rich(q.question)}</span>`,
@@ -101,15 +109,17 @@ export function deepDiveBlock(d: DeepDive): string {
 interface BankFilter {
   topic: string;
   level: string;
+  tag: string;
   q: string;
 }
 
 function readFilter(url: URL, topicSlugs: Set<string>): BankFilter {
   const topic = url.searchParams.get('topic') ?? '';
-  const level = url.searchParams.get('level') ?? '';
+  const tag = url.searchParams.get('tag') ?? '';
   return {
     topic: topicSlugs.has(topic) ? topic : '',
-    level: (LEVELS as readonly string[]).includes(level) ? level : '',
+    level: normalLevel(url.searchParams.get('level')),
+    tag: isTag(tag) ? tag : '',
     q: (url.searchParams.get('q') ?? '').trim().slice(0, 100),
   };
 }
@@ -118,6 +128,7 @@ function filterQuery(f: BankFilter, pageNo = 1): string {
   const p = new URLSearchParams();
   if (f.topic) p.set('topic', f.topic);
   if (f.level) p.set('level', f.level);
+  if (f.tag) p.set('tag', f.tag);
   if (f.q) p.set('q', f.q);
   const qs = p.toString();
   return (pageNo > 1 ? `/interview/page/${pageNo}/` : '/interview/') + (qs ? `?${qs}` : '');
@@ -127,12 +138,13 @@ function filterQuery(f: BankFilter, pageNo = 1): string {
 export async function bankPage(db: D1Database, assets: Fetcher, url: URL, pageNo: number): Promise<Response> {
   const topics = await allTopics(db);
   const f = readFilter(url, new Set(topics.map((t) => t.slug)));
-  const filtered = Boolean(f.topic || f.level || f.q);
+  const filtered = Boolean(f.topic || f.level || f.tag || f.q);
 
   const clauses = ["q.status = 'published'"];
   const binds: unknown[] = [];
   if (f.topic) { clauses.push('q.topic_slug = ?'); binds.push(f.topic); }
   if (f.level) { clauses.push('q.level = ?'); binds.push(f.level); }
+  if (f.tag) { clauses.push('EXISTS (SELECT 1 FROM json_each(q.tags) WHERE json_each.value = ?)'); binds.push(f.tag); }
   if (f.q) {
     const like = `%${f.q.replace(/[\\%_]/g, (c) => '\\' + c)}%`;
     clauses.push("(q.question LIKE ? ESCAPE '\\' OR q.answer LIKE ? ESCAPE '\\' OR q.key_points LIKE ? ESCAPE '\\')");
@@ -175,6 +187,9 @@ export async function bankPage(db: D1Database, assets: Fetcher, url: URL, pageNo
   html = html.replace(/(<select id="itBankLevel"[^>]*>)[\s\S]*?(<\/select>)/, (_m, open: string, close: string) =>
     open + '<option value="">All levels</option>' +
     LEVELS.map((l) => `<option${l === f.level ? ' selected' : ''}>${l}</option>`).join('') + close);
+  html = html.replace(/(<select id="itBankTag"[^>]*>)[\s\S]*?(<\/select>)/, (_m, open: string, close: string) =>
+    open + '<option value="">All tags</option>' +
+    TAGS.map((t) => `<option value="${esc(t.slug)}"${t.slug === f.tag ? ' selected' : ''}>${esc(t.label)}</option>`).join('') + close);
   html = html.replace('id="itBankSearch"', `id="itBankSearch" value="${esc(f.q)}"`);
 
   // Filtered views are for people, not the index; numbered pages are canonical to themselves.
@@ -222,7 +237,7 @@ export async function questionPage(db: D1Database, url: URL, key: string): Promi
   const body = `  <main class="wide">
     <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/interview/">interview</a> / q${q.id}</div>
     <div class="tool-head">
-      <p class="section-sub"><span class="it-badge level-${q.level.toLowerCase()}">${q.level}</span> <span class="it-q-meta"><a href="/knowledge/${esc(q.topicSlug)}/">${esc(q.topic)}</a>${q.isScenario ? ' · Scenario' : ''}</span></p>
+      <p class="section-sub"><span class="it-badge level-${q.level.toLowerCase()}">${q.level}</span> <span class="it-q-meta"><a href="/knowledge/${esc(q.topicSlug)}/">${esc(q.topic)}</a>${q.isScenario ? ' · Scenario' : ''}</span>${q.tags.length ? ` <span class="it-tag-row">${tagChips(q.tags)}</span>` : ''}</p>
       <h1 class="section-head">${rich(q.question)}</h1>
     </div>
     <article class="it-q-page" id="q${q.id}">
@@ -257,7 +272,7 @@ ${deep}
   };
   return htmlResponse(page({
     title: fitTitle(questionText, [` — ${q.topic} Interview Question`, ` — ${q.topic} Interview`, ' — Interview Question', '']),
-    description: clip(`${q.level} ${q.topic} interview question with a model answer: ${plain(q.answer)}`),
+    description: clip(`${q.level}-level ${q.topic} interview question with a model answer: ${plain(q.answer)}`),
     canonical: `/interview/q/${q.slug}/`,
     ogType: 'article',
     breadcrumbs: [['Home', '/'], ['Interview', '/interview/'], [clip(questionText, 60), `/interview/q/${q.slug}/`]],

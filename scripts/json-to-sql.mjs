@@ -22,7 +22,8 @@ const read = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 const TOPICS = read('assets/data/knowledge-topics.json');
 const QUESTIONS = read('assets/data/interview-questions.json');
 const OUT = process.argv[2] ?? join(ROOT, '.wrangler', 'seed.sql');
-const LEVELS = new Set(['Beginner', 'Intermediate', 'Advanced']);
+const TAGS = new Set(read('assets/data/question-tags.json').map((t) => t.slug));
+const LEVELS = new Set(['Junior', 'Mid', 'Senior']);
 const STOP = new Set(['a', 'an', 'the', 'is', 'are', 'what', 'how', 'do', 'does', 'you', 'your', 'in', 'of',
   'to', 'and', 'or', 'for', 'on', 'with', 'between', 'would', 'can', 'why', 'when']);
 
@@ -56,7 +57,10 @@ for (const q of QUESTIONS) {
   if (!Number.isInteger(q.id) || q.id < 1 || q.id >= 100000) errors.push(`question ${q.id}: JSON ids must be 1 to 99999 (100000+ is for imported practice questions)`);
   seenIds.add(q.id);
   if (!topicSlugs.has(q.topicSlug)) errors.push(`question ${q.id}: unknown topicSlug '${q.topicSlug}'`);
-  if (!LEVELS.has(q.level)) errors.push(`question ${q.id}: unknown level '${q.level}'`);
+  if (!LEVELS.has(q.level)) errors.push(`question ${q.id}: level must be Junior, Mid or Senior, not '${q.level}'`);
+  for (const t of q.tags ?? []) {
+    if (!TAGS.has(t)) errors.push(`question ${q.id}: unknown tag '${t}' (add it to assets/data/question-tags.json)`);
+  }
   let slug = q.slug || slugify(q.question);
   if (seenSlugs.has(slug)) slug = `${slug}-${q.id}`;
   seenSlugs.add(slug);
@@ -82,7 +86,7 @@ for (const q of QUESTIONS) {
     question: q.question, answer: q.answer,
     answer_steps: q.answerSteps ?? [], answer_steps_ordered: Boolean(q.answerStepsOrdered),
     code: q.code ?? null, code_language: q.codeLanguage ?? null,
-    key_points: q.keyPoints ?? [], deep_dive: q.deepDive ?? {}, status: q.status ?? 'published',
+    key_points: q.keyPoints ?? [], deep_dive: q.deepDive ?? {}, tags: q.tags ?? [], status: q.status ?? 'published',
   }, 'id'));
 }
 // Nothing is ever deleted: questions removed from the JSON stay in D1, and practice

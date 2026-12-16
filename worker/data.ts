@@ -4,7 +4,27 @@ export interface Env {
   DB: D1Database;
 }
 
-export const LEVELS = ['Beginner', 'Intermediate', 'Advanced'] as const;
+import TAG_LIST from '../assets/data/question-tags.json';
+
+/** Seniority levels, easiest first. Migration 0005 renamed Beginner/Intermediate/Advanced to these. */
+export const LEVELS = ['Junior', 'Mid', 'Senior'] as const;
+
+const OLD_LEVELS: Record<string, string> = { Beginner: 'Junior', Intermediate: 'Mid', Advanced: 'Senior' };
+
+/** Maps a level from a URL or old bookmark (any case, old names too) to Junior/Mid/Senior, or ''. */
+export function normalLevel(raw: string | null | undefined): string {
+  const v = (raw ?? '').trim();
+  if (!v) return '';
+  const cap = v.charAt(0).toUpperCase() + v.slice(1).toLowerCase();
+  if ((LEVELS as readonly string[]).includes(cap)) return cap;
+  return OLD_LEVELS[cap] ?? '';
+}
+
+/** Topic tags (slug + label) from assets/data/question-tags.json, in display order. */
+export const TAGS: { slug: string; label: string }[] = TAG_LIST;
+const TAG_LABELS = new Map(TAGS.map((t) => [t.slug, t.label]));
+export const tagLabel = (slug: string): string => TAG_LABELS.get(slug) ?? slug;
+export const isTag = (slug: string): boolean => TAG_LABELS.has(slug);
 
 export interface QuestionRow {
   id: number;
@@ -21,6 +41,7 @@ export interface QuestionRow {
   code: string | null;
   code_language: string | null;
   key_points: string;
+  tags: string;
 }
 
 export interface TopicRow {
@@ -37,7 +58,7 @@ export interface TopicRow {
 
 export const QUESTION_COLUMNS = `q.id, q.slug, q.topic_slug, t.name AS topic_name, q.level, q.is_important,
   q.is_scenario, q.question, q.answer, q.answer_steps, q.answer_steps_ordered, q.code,
-  q.code_language, q.key_points`;
+  q.code_language, q.key_points, q.tags`;
 
 export const QUESTION_FROM = 'FROM questions q JOIN topics t ON t.slug = q.topic_slug';
 
@@ -63,6 +84,7 @@ export interface Question {
   codeLanguage: string | null;
   keyPoints: string[];
   isScenario: boolean;
+  tags: string[];
 }
 
 export interface Topic {
@@ -82,7 +104,7 @@ export function toQuestion(r: QuestionRow): Question {
   return {
     id: r.id,
     slug: r.slug,
-    level: r.level,
+    level: normalLevel(r.level) || r.level,
     isImportantTopic: r.is_important === 1,
     topic: r.topic_name,
     topicSlug: r.topic_slug,
@@ -94,6 +116,7 @@ export function toQuestion(r: QuestionRow): Question {
     codeLanguage: r.code_language,
     keyPoints: JSON.parse(r.key_points),
     isScenario: r.is_scenario === 1,
+    tags: JSON.parse(r.tags || '[]'),
   };
 }
 

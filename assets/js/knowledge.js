@@ -1,6 +1,6 @@
 /* Knowledge points — /knowledge/ and /knowledge/<topic>/
  *
- * Topic pages: filter box, "I know this" checklist with per-card and overall
+ * Topic pages: filter box, level and tag menus, "I know this" checklist with per-card and overall
  * progress, hide-known toggle and reset. Index page: shows progress per topic.
  * Ticks are kept in localStorage only; the pages work without JS.
  */
@@ -44,6 +44,8 @@
   var resetBtn = document.getElementById('kpReset');
   var knownLabel = document.getElementById('kpKnown');
   var empty = document.getElementById('kpEmpty');
+  var levelSel = document.getElementById('kpLevel');
+  var tagSel = document.getElementById('kpTag');
   var hideKnown = false;
 
   // Paginated topic pages only hold some of the topic's checkboxes, so topic-wide progress
@@ -96,8 +98,15 @@
 
   function filter(){
     var term = search.value.trim().toLowerCase();
+    var level = levelSel ? levelSel.value : '', tag = tagSel ? tagSel.value : '';
     var anyVisible = false;
     cards.forEach(function(card){
+      // Level and tag menus apply to question cards; the essentials card has neither, so it hides.
+      if ((level && card.getAttribute('data-level') !== level) ||
+          (tag && (' ' + (card.getAttribute('data-tags') || '') + ' ').indexOf(' ' + tag + ' ') === -1)){
+        card.hidden = true;
+        return;
+      }
       var cardMatch = term && (card.getAttribute('data-search') || '').indexOf(term) !== -1;
       var visible = 0;
       card.querySelectorAll('.kp-item').forEach(function(li){
@@ -119,6 +128,8 @@
   }
 
   search.addEventListener('input', filter);
+  if (levelSel) levelSel.addEventListener('change', filter);
+  if (tagSel) tagSel.addEventListener('change', filter);
 
   hideBtn.addEventListener('click', function(){
     hideKnown = !hideKnown;

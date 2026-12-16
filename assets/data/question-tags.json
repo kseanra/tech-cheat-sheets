@@ -1,0 +1,118 @@
+[
+  {
+    "slug": "async",
+    "label": "Async"
+  },
+  {
+    "slug": "concurrency",
+    "label": "Concurrency"
+  },
+  {
+    "slug": "dependency-injection",
+    "label": "Dependency injection"
+  },
+  {
+    "slug": "ef-core",
+    "label": "EF Core"
+  },
+  {
+    "slug": "linq",
+    "label": "LINQ"
+  },
+  {
+    "slug": "language-features",
+    "label": "Language features"
+  },
+  {
+    "slug": "memory",
+    "label": "Memory"
+  },
+  {
+    "slug": "type-system",
+    "label": "Type system"
+  },
+  {
+    "slug": "react-hooks",
+    "label": "React hooks"
+  },
+  {
+    "slug": "state-management",
+    "label": "State management"
+  },
+  {
+    "slug": "performance",
+    "label": "Performance"
+  },
+  {
+    "slug": "caching",
+    "label": "Caching"
+  },
+  {
+    "slug": "databases",
+    "label": "SQL & databases"
+  },
+  {
+    "slug": "data-structures",
+    "label": "Data structures"
+  },
+  {
+    "slug": "api-design",
+    "label": "API design"
+  },
+  {
+    "slug": "error-handling",
+    "label": "Error handling"
+  },
+  {
+    "slug": "configuration",
+    "label": "Configuration"
+  },
+  {
+    "slug": "security",
+    "label": "Security & auth"
+  },
+  {
+    "slug": "architecture",
+    "label": "Architecture"
+  },
+  {
+    "slug": "messaging",
+    "label": "Messaging"
+  },
+  {
+    "slug": "real-time",
+    "label": "Real-time"
+  },
+  {
+    "slug": "scaling",
+    "label": "Scaling & cloud"
+  },
+  {
+    "slug": "debugging",
+    "label": "Troubleshooting"
+  },
+  {
+    "slug": "testing",
+    "label": "Testing & evaluation"
+  },
+  {
+    "slug": "tooling",
+    "label": "Build tooling"
+  },
+  {
+    "slug": "llm",
+    "label": "LLMs"
+  },
+  {
+    "slug": "prompting",
+    "label": "Prompting"
+  },
+  {
+    "slug": "rag",
+    "label": "RAG & embeddings"
+  },
+  {
+    "slug": "agents",
+    "label": "AI agents"
+  }
+]

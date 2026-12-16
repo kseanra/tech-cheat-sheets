@@ -24,6 +24,8 @@ DATA = ROOT / "assets" / "data" / "interview-questions.json"
 PAGE = ROOT / "interview" / "index.html"
 START = re.compile(r"<!-- QUESTION-BANK:START[^>]*-->")
 END = "<!-- QUESTION-BANK:END -->"
+TAGS = ROOT / "assets" / "data" / "question-tags.json"
+LEVELS = ["Junior", "Mid", "Senior"]
 HOME = ROOT / "index.html"
 TOPICS = ROOT / "assets" / "data" / "knowledge-topics.json"
 HOME_START = re.compile(r"<!-- HOME-TOPICS:START[^>]*-->")
@@ -54,14 +56,25 @@ def plain(text: str) -> str:
     return text.replace("`", "").replace("**", "")
 
 
-def render(q: dict) -> str:
+def tag_labels() -> dict:
+    return {t["slug"]: t["label"] for t in json.loads(TAGS.read_text(encoding="utf-8"))}
+
+
+def tag_chips(tags: list, labels: dict) -> str:
+    """Same markup as tagChips() in worker/interview.ts."""
+    return "".join(f'<a class="it-tag" href="/interview/?tag={t}#question-bank">{html.escape(labels[t])}</a>' for t in tags)
+
+
+def render(q: dict, labels: dict) -> str:
     level = q["level"]
+    tags = q.get("tags", [])
     meta = (f'<a href="/knowledge/{q["topicSlug"]}/">{html.escape(q["topic"])}</a>'
-            + (" · Scenario" if q["isScenario"] else ""))
-    search = " ".join([q["topic"], level, plain(q["question"]), plain(q["answer"]),
+            + (" · Scenario" if q["isScenario"] else "")
+            + (f' <span class="it-tag-row">{tag_chips(tags, labels)}</span>' if tags else ""))
+    search = " ".join([q["topic"], level, *(labels[t] for t in tags), plain(q["question"]), plain(q["answer"]),
                        *map(plain, q["answerSteps"]), *map(plain, q["keyPoints"])]).lower()
     lines = [
-        f'      <details class="it-q" id="q{q["id"]}" data-topic="{html.escape(q["topic"])}" data-topic-slug="{q["topicSlug"]}" data-level="{level}" data-search="{html.escape(search)}">',
+        f'      <details class="it-q" id="q{q["id"]}" data-topic="{html.escape(q["topic"])}" data-topic-slug="{q["topicSlug"]}" data-level="{level}" data-tags="{" ".join(tags)}" data-search="{html.escape(search)}">',
         "        <summary>",
         f'          <span class="it-badge level-{level.lower()}">{level}</span>',
         f'          <span class="it-q-title"><span class="it-q-num">Q{q["id"]}.</span> {rich(q["question"])}</span>',
@@ -88,6 +101,13 @@ def render(q: dict) -> str:
 
 def main() -> None:
     questions = json.loads(DATA.read_text(encoding="utf-8"))
+    labels = tag_labels()
+    for q in questions:
+        if q["level"] not in LEVELS:
+            raise SystemExit(f"question {q['id']}: level must be one of {LEVELS}")
+        unknown = [t for t in q.get("tags", []) if t not in labels]
+        if unknown:
+            raise SystemExit(f"question {q['id']}: unknown tags {unknown} (add them to {TAGS.relative_to(ROOT)})")
     page = PAGE.read_text(encoding="utf-8")
     start = START.search(page)
     end = page.index(END)
@@ -95,11 +115,14 @@ def main() -> None:
         raise SystemExit("QUESTION-BANK markers not found in interview/index.html")
 
     bank = '\n      <div class="it-bank-list" id="itBankList">\n' + \
-           "\n".join(render(q) for q in questions) + \
+           "\n".join(render(q, labels) for q in questions) + \
            '\n      </div>\n      <p class="it-muted it-bank-empty" id="itBankEmpty" hidden>No questions match.</p>\n'
     page = page[: start.end()] + bank + page[end:]
     page = re.sub(r'(<span class="muted-inline" id="itBankCount">)\(\d+ questions\)',
                   rf"\1({len(questions)} questions)", page)
+    tag_options = '<option value="">All tags</option>' + "".join(
+        f'<option value="{slug}">{html.escape(label)}</option>' for slug, label in labels.items())
+    page = re.sub(r'(<select id="itBankTag"[^>]*>)[\s\S]*?(</select>)', lambda m: m.group(1) + tag_options + m.group(2), page)
     PAGE.write_text(page, encoding="utf-8", newline="\n")
     print(f"Wrote {len(questions)} questions into {PAGE.relative_to(ROOT)}")
 

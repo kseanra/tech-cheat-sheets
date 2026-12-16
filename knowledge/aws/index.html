@@ -69,7 +69,7 @@
     <p class="kp-intro">AWS questions are about choosing and wiring managed services sensibly. Interviewers look for secure defaults, a clear reason for each service, and an understanding of cost and failure modes.</p>
 
     <div class="kp-toolbar">
-      <span class="kp-stats">17 knowledge points · 2 interview questions (1 intermediate · 1 advanced)</span>
+      <span class="kp-stats">17 knowledge points · 2 interview questions (1 mid · 1 senior)</span>
       <span class="kp-known" id="kpKnown" aria-live="polite"></span>
     </div>
     <div class="kp-actions">
@@ -79,6 +79,10 @@
         <input type="text" id="kpSearch" placeholder="filter this topic…" autocomplete="off">
         <span class="cursor"></span>
       </div>
+      <label for="kpLevel" class="sr-only">Filter by level</label>
+      <select id="kpLevel" class="it-select"><option value="">All levels</option><option>Mid</option><option>Senior</option></select>
+      <label for="kpTag" class="sr-only">Filter by tag</label>
+      <select id="kpTag" class="it-select"><option value="">All tags</option><option value="architecture">Architecture</option><option value="messaging">Messaging</option><option value="scaling">Scaling &amp; cloud</option></select>
       <a class="btn primary" href="/interview/?topic=aws">Practise AWS questions →</a>
       <button class="btn" type="button" id="kpHideKnown" aria-pressed="false">Hide known</button>
       <button class="btn" type="button" id="kpReset">Reset ticks</button>
@@ -108,20 +112,21 @@
     </article>
 
     <h2 class="kp-section-head">From the interview questions</h2>
-    <h2 class="kp-level-head"><span class="it-badge level-intermediate">Intermediate</span></h2>
-      <article class="card kp-card" id="q34" data-search="what are the options for hosting a .net 8 api on aws, and how do you choose? intermediate choose by traffic pattern, team skills, cost and operational effort. supporting services are usually rds for sql server, elasticache for redis, an alb or api gateway, and cloudwatch. ecs on fargate: containers without managing servers — a good default for microservices. lambda: pay per request, auto-scaling; watch cold starts (native aot, snapstart). elastic beanstalk / app runner: simplest path for a single web app. eks: kubernetes, when the team already runs it.">
+    <h2 class="kp-level-head"><span class="it-badge level-mid">Mid</span></h2>
+      <article class="card kp-card" id="q34" data-level="Mid" data-tags="scaling" data-search="what are the options for hosting a .net 8 api on aws, and how do you choose? mid scaling &amp; cloud choose by traffic pattern, team skills, cost and operational effort. supporting services are usually rds for sql server, elasticache for redis, an alb or api gateway, and cloudwatch. ecs on fargate: containers without managing servers — a good default for microservices. lambda: pay per request, auto-scaling; watch cold starts (native aot, snapstart). elastic beanstalk / app runner: simplest path for a single web app. eks: kubernetes, when the team already runs it.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q34</b> · intermediate</span>
+          <span class="card-title"><b>Q34</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q34"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What are the options for hosting a .NET 8 API on AWS, and how do you choose?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=scaling#question-bank">Scaling &amp; cloud</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="use iam roles for services, not access keys. what are the options for hosting a .net 8 api on aws, and how do you choose? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q34:0"><span>Use IAM roles for services, not access keys.</span></label></li>
-          <li class="kp-item" data-search="put the database in private subnets behind security groups. what are the options for hosting a .net 8 api on aws, and how do you choose? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q34:1"><span>Put the database in private subnets behind security groups.</span></label></li>
-          <li class="kp-item" data-search="know the trade-offs of each option, not just the names. what are the options for hosting a .net 8 api on aws, and how do you choose? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q34:2"><span>Know the trade-offs of each option, not just the names.</span></label></li>
+          <li class="kp-item" data-search="use iam roles for services, not access keys. what are the options for hosting a .net 8 api on aws, and how do you choose? mid scaling &amp; cloud"><label class="kp-check"><input type="checkbox" data-kp="q34:0"><span>Use IAM roles for services, not access keys.</span></label></li>
+          <li class="kp-item" data-search="put the database in private subnets behind security groups. what are the options for hosting a .net 8 api on aws, and how do you choose? mid scaling &amp; cloud"><label class="kp-check"><input type="checkbox" data-kp="q34:1"><span>Put the database in private subnets behind security groups.</span></label></li>
+          <li class="kp-item" data-search="know the trade-offs of each option, not just the names. what are the options for hosting a .net 8 api on aws, and how do you choose? mid scaling &amp; cloud"><label class="kp-check"><input type="checkbox" data-kp="q34:2"><span>Know the trade-offs of each option, not just the names.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -130,21 +135,22 @@
           <a class="kp-link" href="/interview/#q34">open in the interview question bank →</a>
         </div>
       </article>
-    <h2 class="kp-level-head"><span class="it-badge level-advanced">Advanced</span></h2>
-      <article class="card kp-card" id="q48" data-search="an order service must notify inventory, email and analytics without depending on them directly. how do you design this on aws, and how do you handle secrets? advanced publish an orderplaced event to sns or eventbridge with one sqs queue per consumer (fan-out). consumers work at their own pace, retries are automatic, and poison messages go to a dead-letter queue. make consumers idempotent (at-least-once delivery) and use the transactional outbox so the db save and the publish can&#x27;t diverge. keep secrets in secrets manager or parameter store, accessed via iam task roles.">
+    <h2 class="kp-level-head"><span class="it-badge level-senior">Senior</span></h2>
+      <article class="card kp-card" id="q48" data-level="Senior" data-tags="messaging architecture" data-search="an order service must notify inventory, email and analytics without depending on them directly. how do you design this on aws, and how do you handle secrets? senior messaging architecture publish an orderplaced event to sns or eventbridge with one sqs queue per consumer (fan-out). consumers work at their own pace, retries are automatic, and poison messages go to a dead-letter queue. make consumers idempotent (at-least-once delivery) and use the transactional outbox so the db save and the publish can&#x27;t diverge. keep secrets in secrets manager or parameter store, accessed via iam task roles.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q48</b> · advanced</span>
+          <span class="card-title"><b>Q48</b> · senior</span>
           <span class="tag">scenario</span>
           <span class="kp-progress" data-progress-for="q48"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">An order service must notify inventory, email and analytics without depending on them directly. How do you design this on AWS, and how do you handle secrets?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=messaging#question-bank">Messaging</a><a class="it-tag" href="/interview/?tag=architecture#question-bank">Architecture</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="sqs fifo when ordering matters. an order service must notify inventory, email and analytics without depending on them directly. how do you design this on aws, and how do you handle secrets? advanced"><label class="kp-check"><input type="checkbox" data-kp="q48:0"><span>SQS FIFO when ordering matters.</span></label></li>
-          <li class="kp-item" data-search="dlq plus alarms for poison messages. an order service must notify inventory, email and analytics without depending on them directly. how do you design this on aws, and how do you handle secrets? advanced"><label class="kp-check"><input type="checkbox" data-kp="q48:1"><span>DLQ plus alarms for poison messages.</span></label></li>
-          <li class="kp-item" data-search="least-privilege iam. an order service must notify inventory, email and analytics without depending on them directly. how do you design this on aws, and how do you handle secrets? advanced"><label class="kp-check"><input type="checkbox" data-kp="q48:2"><span>Least-privilege IAM.</span></label></li>
-          <li class="kp-item" data-search="cloudwatch and x-ray to trace across services. an order service must notify inventory, email and analytics without depending on them directly. how do you design this on aws, and how do you handle secrets? advanced"><label class="kp-check"><input type="checkbox" data-kp="q48:3"><span>CloudWatch and X-Ray to trace across services.</span></label></li>
+          <li class="kp-item" data-search="sqs fifo when ordering matters. an order service must notify inventory, email and analytics without depending on them directly. how do you design this on aws, and how do you handle secrets? senior messaging architecture"><label class="kp-check"><input type="checkbox" data-kp="q48:0"><span>SQS FIFO when ordering matters.</span></label></li>
+          <li class="kp-item" data-search="dlq plus alarms for poison messages. an order service must notify inventory, email and analytics without depending on them directly. how do you design this on aws, and how do you handle secrets? senior messaging architecture"><label class="kp-check"><input type="checkbox" data-kp="q48:1"><span>DLQ plus alarms for poison messages.</span></label></li>
+          <li class="kp-item" data-search="least-privilege iam. an order service must notify inventory, email and analytics without depending on them directly. how do you design this on aws, and how do you handle secrets? senior messaging architecture"><label class="kp-check"><input type="checkbox" data-kp="q48:2"><span>Least-privilege IAM.</span></label></li>
+          <li class="kp-item" data-search="cloudwatch and x-ray to trace across services. an order service must notify inventory, email and analytics without depending on them directly. how do you design this on aws, and how do you handle secrets? senior messaging architecture"><label class="kp-check"><input type="checkbox" data-kp="q48:3"><span>CloudWatch and X-Ray to trace across services.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>

@@ -69,7 +69,7 @@
     <p class="kp-intro">ASP.NET Core questions test whether you can design and run a production web API: how a request flows through the pipeline, how services are wired and scoped, how callers are authenticated, and how the app behaves under load.</p>
 
     <div class="kp-toolbar">
-      <span class="kp-stats">38 knowledge points · 9 interview questions (2 beginner · 4 intermediate · 3 advanced)</span>
+      <span class="kp-stats">38 knowledge points · 9 interview questions (2 junior · 4 mid · 3 senior)</span>
       <span class="kp-known" id="kpKnown" aria-live="polite"></span>
     </div>
     <div class="kp-actions">
@@ -79,6 +79,10 @@
         <input type="text" id="kpSearch" placeholder="filter this topic…" autocomplete="off">
         <span class="cursor"></span>
       </div>
+      <label for="kpLevel" class="sr-only">Filter by level</label>
+      <select id="kpLevel" class="it-select"><option value="">All levels</option><option>Junior</option><option>Mid</option><option>Senior</option></select>
+      <label for="kpTag" class="sr-only">Filter by tag</label>
+      <select id="kpTag" class="it-select"><option value="">All tags</option><option value="dependency-injection">Dependency injection</option><option value="ef-core">EF Core</option><option value="performance">Performance</option><option value="caching">Caching</option><option value="api-design">API design</option><option value="error-handling">Error handling</option><option value="configuration">Configuration</option><option value="security">Security &amp; auth</option><option value="architecture">Architecture</option><option value="scaling">Scaling &amp; cloud</option><option value="debugging">Troubleshooting</option></select>
       <a class="btn primary" href="/interview/?topic=aspnet-core">Practise ASP.NET Core questions →</a>
       <button class="btn" type="button" id="kpHideKnown" aria-pressed="false">Hide known</button>
       <button class="btn" type="button" id="kpReset">Reset ticks</button>
@@ -108,20 +112,21 @@
     </article>
 
     <h2 class="kp-section-head">From the interview questions</h2>
-    <h2 class="kp-level-head"><span class="it-badge level-beginner">Beginner</span></h2>
-      <article class="card kp-card" id="q5" data-search="what is middleware in asp.net core? beginner middleware are components that form a pipeline. every http request passes through them in order. each one can handle the request, change it, or call next() to pass it on, and the response travels back through the pipeline in reverse. examples are exception handling, https redirection, authentication, authorization, cors and routing.">
+    <h2 class="kp-level-head"><span class="it-badge level-junior">Junior</span></h2>
+      <article class="card kp-card" id="q5" data-level="Junior" data-tags="api-design" data-search="what is middleware in asp.net core? junior api design middleware are components that form a pipeline. every http request passes through them in order. each one can handle the request, change it, or call next() to pass it on, and the response travels back through the pipeline in reverse. examples are exception handling, https redirection, authentication, authorization, cors and routing.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q5</b> · beginner</span>
+          <span class="card-title"><b>Q5</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q5"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is middleware in ASP.NET Core?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=api-design#question-bank">API design</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="order matters: useauthentication() before useauthorization(), exception handling first. what is middleware in asp.net core? beginner"><label class="kp-check"><input type="checkbox" data-kp="q5:0"><span>Order matters: <code>UseAuthentication()</code> before <code>UseAuthorization()</code>, exception handling first.</span></label></li>
-          <li class="kp-item" data-search="middleware can short-circuit the pipeline, for example returning 401 without calling next(). what is middleware in asp.net core? beginner"><label class="kp-check"><input type="checkbox" data-kp="q5:1"><span>Middleware can short-circuit the pipeline, for example returning 401 without calling <code>next()</code>.</span></label></li>
-          <li class="kp-item" data-search="you can write custom middleware for logging or correlation ids. what is middleware in asp.net core? beginner"><label class="kp-check"><input type="checkbox" data-kp="q5:2"><span>You can write custom middleware for logging or correlation IDs.</span></label></li>
+          <li class="kp-item" data-search="order matters: useauthentication() before useauthorization(), exception handling first. what is middleware in asp.net core? junior api design"><label class="kp-check"><input type="checkbox" data-kp="q5:0"><span>Order matters: <code>UseAuthentication()</code> before <code>UseAuthorization()</code>, exception handling first.</span></label></li>
+          <li class="kp-item" data-search="middleware can short-circuit the pipeline, for example returning 401 without calling next(). what is middleware in asp.net core? junior api design"><label class="kp-check"><input type="checkbox" data-kp="q5:1"><span>Middleware can short-circuit the pipeline, for example returning 401 without calling <code>next()</code>.</span></label></li>
+          <li class="kp-item" data-search="you can write custom middleware for logging or correlation ids. what is middleware in asp.net core? junior api design"><label class="kp-check"><input type="checkbox" data-kp="q5:2"><span>You can write custom middleware for logging or correlation IDs.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -130,19 +135,20 @@
           <a class="kp-link" href="/interview/#q5">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q6" data-search="explain the three dependency injection lifetimes: singleton, scoped and transient. beginner each lifetime controls how long a registered service instance lives: transient: a new instance every time it is requested. use for lightweight, stateless services. scoped: one instance per http request. dbcontext is scoped by default. singleton: one instance for the whole application lifetime. use for caches, configuration and httpclient factories.">
+      <article class="card kp-card" id="q6" data-level="Junior" data-tags="dependency-injection" data-search="explain the three dependency injection lifetimes: singleton, scoped and transient. junior dependency injection each lifetime controls how long a registered service instance lives: transient: a new instance every time it is requested. use for lightweight, stateless services. scoped: one instance per http request. dbcontext is scoped by default. singleton: one instance for the whole application lifetime. use for caches, configuration and httpclient factories.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q6</b> · beginner</span>
+          <span class="card-title"><b>Q6</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q6"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">Explain the three dependency injection lifetimes: Singleton, Scoped and Transient.</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=dependency-injection#question-bank">Dependency injection</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="singletons must be thread-safe. explain the three dependency injection lifetimes: singleton, scoped and transient. beginner"><label class="kp-check"><input type="checkbox" data-kp="q6:0"><span>Singletons must be thread-safe.</span></label></li>
-          <li class="kp-item" data-search="never inject a scoped service into a singleton (a &quot;captive dependency&quot;). explain the three dependency injection lifetimes: singleton, scoped and transient. beginner"><label class="kp-check"><input type="checkbox" data-kp="q6:1"><span>Never inject a scoped service into a singleton (a &quot;captive dependency&quot;).</span></label></li>
-          <li class="kp-item" data-search="dbcontext is not thread-safe, which is why it is scoped. explain the three dependency injection lifetimes: singleton, scoped and transient. beginner"><label class="kp-check"><input type="checkbox" data-kp="q6:2"><span><code>DbContext</code> is not thread-safe, which is why it is scoped.</span></label></li>
+          <li class="kp-item" data-search="singletons must be thread-safe. explain the three dependency injection lifetimes: singleton, scoped and transient. junior dependency injection"><label class="kp-check"><input type="checkbox" data-kp="q6:0"><span>Singletons must be thread-safe.</span></label></li>
+          <li class="kp-item" data-search="never inject a scoped service into a singleton (a &quot;captive dependency&quot;). explain the three dependency injection lifetimes: singleton, scoped and transient. junior dependency injection"><label class="kp-check"><input type="checkbox" data-kp="q6:1"><span>Never inject a scoped service into a singleton (a &quot;captive dependency&quot;).</span></label></li>
+          <li class="kp-item" data-search="dbcontext is not thread-safe, which is why it is scoped. explain the three dependency injection lifetimes: singleton, scoped and transient. junior dependency injection"><label class="kp-check"><input type="checkbox" data-kp="q6:2"><span><code>DbContext</code> is not thread-safe, which is why it is scoped.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -151,20 +157,21 @@
           <a class="kp-link" href="/interview/#q6">open in the interview question bank →</a>
         </div>
       </article>
-    <h2 class="kp-level-head"><span class="it-badge level-intermediate">Intermediate</span></h2>
-      <article class="card kp-card" id="q18" data-search="should you use minimal apis or controllers? intermediate minimal apis map endpoints straight to lambdas with app.mapget(...): less ceremony, slightly better performance, a good fit for microservices. controllers group actions into classes with filters, model binding conventions and a familiar mvc structure, which suits large apis. in .net 8, minimal apis support route groups, endpoint filters, typedresults and native aot.">
+    <h2 class="kp-level-head"><span class="it-badge level-mid">Mid</span></h2>
+      <article class="card kp-card" id="q18" data-level="Mid" data-tags="api-design architecture" data-search="should you use minimal apis or controllers? mid api design architecture minimal apis map endpoints straight to lambdas with app.mapget(...): less ceremony, slightly better performance, a good fit for microservices. controllers group actions into classes with filters, model binding conventions and a familiar mvc structure, which suits large apis. in .net 8, minimal apis support route groups, endpoint filters, typedresults and native aot.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q18</b> · intermediate</span>
+          <span class="card-title"><b>Q18</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q18"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">Should you use Minimal APIs or controllers?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=api-design#question-bank">API design</a><a class="it-tag" href="/interview/?tag=architecture#question-bank">Architecture</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="both use the same routing, di and middleware. should you use minimal apis or controllers? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q18:0"><span>Both use the same routing, DI and middleware.</span></label></li>
-          <li class="kp-item" data-search="use mapgroup(&quot;/api/tasks&quot;) to organise minimal api endpoints. should you use minimal apis or controllers? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q18:1"><span>Use <code>MapGroup(&quot;/api/tasks&quot;)</code> to organise Minimal API endpoints.</span></label></li>
-          <li class="kp-item" data-search="pick one style per service and stay consistent. should you use minimal apis or controllers? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q18:2"><span>Pick one style per service and stay consistent.</span></label></li>
+          <li class="kp-item" data-search="both use the same routing, di and middleware. should you use minimal apis or controllers? mid api design architecture"><label class="kp-check"><input type="checkbox" data-kp="q18:0"><span>Both use the same routing, DI and middleware.</span></label></li>
+          <li class="kp-item" data-search="use mapgroup(&quot;/api/tasks&quot;) to organise minimal api endpoints. should you use minimal apis or controllers? mid api design architecture"><label class="kp-check"><input type="checkbox" data-kp="q18:1"><span>Use <code>MapGroup(&quot;/api/tasks&quot;)</code> to organise Minimal API endpoints.</span></label></li>
+          <li class="kp-item" data-search="pick one style per service and stay consistent. should you use minimal apis or controllers? mid api design architecture"><label class="kp-check"><input type="checkbox" data-kp="q18:2"><span>Pick one style per service and stay consistent.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -173,20 +180,21 @@
           <a class="kp-link" href="/interview/#q18">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q19" data-search="what is the difference between authentication and authorization? how does jwt bearer authentication work? intermediate authentication answers &quot;who are you?&quot;; authorization answers &quot;what are you allowed to do?&quot;. with jwt, the user signs in through an identity provider (cognito, entra id, identityserver) and receives a signed token holding claims. the client sends authorization: bearer &lt;token&gt;. the api validates signature, issuer, audience and expiry, builds a claimsprincipal, then checks roles or policies such as [authorize(policy = &quot;canapprove&quot;)].">
+      <article class="card kp-card" id="q19" data-level="Mid" data-tags="security api-design" data-search="what is the difference between authentication and authorization? how does jwt bearer authentication work? mid security &amp; auth api design authentication answers &quot;who are you?&quot;; authorization answers &quot;what are you allowed to do?&quot;. with jwt, the user signs in through an identity provider (cognito, entra id, identityserver) and receives a signed token holding claims. the client sends authorization: bearer &lt;token&gt;. the api validates signature, issuer, audience and expiry, builds a claimsprincipal, then checks roles or policies such as [authorize(policy = &quot;canapprove&quot;)].">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q19</b> · intermediate</span>
+          <span class="card-title"><b>Q19</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q19"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is the difference between authentication and authorization? How does JWT bearer authentication work?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=security#question-bank">Security &amp; auth</a><a class="it-tag" href="/interview/?tag=api-design#question-bank">API design</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="401 = not authenticated; 403 = authenticated but not allowed. what is the difference between authentication and authorization? how does jwt bearer authentication work? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q19:0"><span>401 = not authenticated; 403 = authenticated but not allowed.</span></label></li>
-          <li class="kp-item" data-search="prefer policy-based authorization over hard-coded role strings. what is the difference between authentication and authorization? how does jwt bearer authentication work? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q19:1"><span>Prefer policy-based authorization over hard-coded role strings.</span></label></li>
-          <li class="kp-item" data-search="keep access tokens short-lived; use refresh tokens. what is the difference between authentication and authorization? how does jwt bearer authentication work? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q19:2"><span>Keep access tokens short-lived; use refresh tokens.</span></label></li>
-          <li class="kp-item" data-search="never put secrets in a jwt: the payload is encoded, not encrypted. what is the difference between authentication and authorization? how does jwt bearer authentication work? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q19:3"><span>Never put secrets in a JWT: the payload is encoded, not encrypted.</span></label></li>
+          <li class="kp-item" data-search="401 = not authenticated; 403 = authenticated but not allowed. what is the difference between authentication and authorization? how does jwt bearer authentication work? mid security &amp; auth api design"><label class="kp-check"><input type="checkbox" data-kp="q19:0"><span>401 = not authenticated; 403 = authenticated but not allowed.</span></label></li>
+          <li class="kp-item" data-search="prefer policy-based authorization over hard-coded role strings. what is the difference between authentication and authorization? how does jwt bearer authentication work? mid security &amp; auth api design"><label class="kp-check"><input type="checkbox" data-kp="q19:1"><span>Prefer policy-based authorization over hard-coded role strings.</span></label></li>
+          <li class="kp-item" data-search="keep access tokens short-lived; use refresh tokens. what is the difference between authentication and authorization? how does jwt bearer authentication work? mid security &amp; auth api design"><label class="kp-check"><input type="checkbox" data-kp="q19:2"><span>Keep access tokens short-lived; use refresh tokens.</span></label></li>
+          <li class="kp-item" data-search="never put secrets in a jwt: the payload is encoded, not encrypted. what is the difference between authentication and authorization? how does jwt bearer authentication work? mid security &amp; auth api design"><label class="kp-check"><input type="checkbox" data-kp="q19:3"><span>Never put secrets in a JWT: the payload is encoded, not encrypted.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -195,19 +203,20 @@
           <a class="kp-link" href="/interview/#q19">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q20" data-search="how do you handle exceptions globally and return consistent error responses? intermediate use the exception handling middleware with an iexceptionhandler implementation (.net 8) and return rfc 7807 problemdetails. map known exceptions to status codes (notfoundexception → 404, validationexception → 400), log the error, and return a safe message without the stack trace.">
+      <article class="card kp-card" id="q20" data-level="Mid" data-tags="error-handling api-design" data-search="how do you handle exceptions globally and return consistent error responses? mid error handling api design use the exception handling middleware with an iexceptionhandler implementation (.net 8) and return rfc 7807 problemdetails. map known exceptions to status codes (notfoundexception → 404, validationexception → 400), log the error, and return a safe message without the stack trace.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q20</b> · intermediate</span>
+          <span class="card-title"><b>Q20</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q20"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">How do you handle exceptions globally and return consistent error responses?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=error-handling#question-bank">Error handling</a><a class="it-tag" href="/interview/?tag=api-design#question-bank">API design</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="don&#x27;t wrap every action in try/catch. how do you handle exceptions globally and return consistent error responses? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q20:0"><span>Don&#x27;t wrap every action in try/catch.</span></label></li>
-          <li class="kp-item" data-search="include a traceid so responses can be matched to logs. how do you handle exceptions globally and return consistent error responses? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q20:1"><span>Include a <code>traceId</code> so responses can be matched to logs.</span></label></li>
-          <li class="kp-item" data-search="never leak stack traces or sql errors in production. how do you handle exceptions globally and return consistent error responses? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q20:2"><span>Never leak stack traces or SQL errors in production.</span></label></li>
+          <li class="kp-item" data-search="don&#x27;t wrap every action in try/catch. how do you handle exceptions globally and return consistent error responses? mid error handling api design"><label class="kp-check"><input type="checkbox" data-kp="q20:0"><span>Don&#x27;t wrap every action in try/catch.</span></label></li>
+          <li class="kp-item" data-search="include a traceid so responses can be matched to logs. how do you handle exceptions globally and return consistent error responses? mid error handling api design"><label class="kp-check"><input type="checkbox" data-kp="q20:1"><span>Include a <code>traceId</code> so responses can be matched to logs.</span></label></li>
+          <li class="kp-item" data-search="never leak stack traces or sql errors in production. how do you handle exceptions globally and return consistent error responses? mid error handling api design"><label class="kp-check"><input type="checkbox" data-kp="q20:2"><span>Never leak stack traces or SQL errors in production.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -218,19 +227,20 @@ app.UseExceptionHandler();</code></pre></div>
           <a class="kp-link" href="/interview/#q20">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q21" data-search="how does configuration work, and what is the options pattern? intermediate configuration is layered from sources: appsettings.json, appsettings.{environment}.json, user secrets, environment variables and command-line arguments, with later sources winning. the options pattern binds a section to a strongly typed class that you inject.">
+      <article class="card kp-card" id="q21" data-level="Mid" data-tags="configuration dependency-injection" data-search="how does configuration work, and what is the options pattern? mid configuration dependency injection configuration is layered from sources: appsettings.json, appsettings.{environment}.json, user secrets, environment variables and command-line arguments, with later sources winning. the options pattern binds a section to a strongly typed class that you inject.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q21</b> · intermediate</span>
+          <span class="card-title"><b>Q21</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q21"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">How does configuration work, and what is the Options pattern?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=configuration#question-bank">Configuration</a><a class="it-tag" href="/interview/?tag=dependency-injection#question-bank">Dependency injection</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="ioptions&lt;t&gt; is read once; ioptionssnapshot&lt;t&gt; per request; ioptionsmonitor&lt;t&gt; sees live changes. how does configuration work, and what is the options pattern? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q21:0"><span><code>IOptions&lt;T&gt;</code> is read once; <code>IOptionsSnapshot&lt;T&gt;</code> per request; <code>IOptionsMonitor&lt;T&gt;</code> sees live changes.</span></label></li>
-          <li class="kp-item" data-search="validate on start so bad configuration fails fast. how does configuration work, and what is the options pattern? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q21:1"><span>Validate on start so bad configuration fails fast.</span></label></li>
-          <li class="kp-item" data-search="keep secrets in secrets manager, parameter store or user secrets, never in appsettings.json. how does configuration work, and what is the options pattern? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q21:2"><span>Keep secrets in Secrets Manager, Parameter Store or user secrets, never in <code>appsettings.json</code>.</span></label></li>
+          <li class="kp-item" data-search="ioptions&lt;t&gt; is read once; ioptionssnapshot&lt;t&gt; per request; ioptionsmonitor&lt;t&gt; sees live changes. how does configuration work, and what is the options pattern? mid configuration dependency injection"><label class="kp-check"><input type="checkbox" data-kp="q21:0"><span><code>IOptions&lt;T&gt;</code> is read once; <code>IOptionsSnapshot&lt;T&gt;</code> per request; <code>IOptionsMonitor&lt;T&gt;</code> sees live changes.</span></label></li>
+          <li class="kp-item" data-search="validate on start so bad configuration fails fast. how does configuration work, and what is the options pattern? mid configuration dependency injection"><label class="kp-check"><input type="checkbox" data-kp="q21:1"><span>Validate on start so bad configuration fails fast.</span></label></li>
+          <li class="kp-item" data-search="keep secrets in secrets manager, parameter store or user secrets, never in appsettings.json. how does configuration work, and what is the options pattern? mid configuration dependency injection"><label class="kp-check"><input type="checkbox" data-kp="q21:2"><span>Keep secrets in Secrets Manager, Parameter Store or user secrets, never in <code>appsettings.json</code>.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -242,20 +252,21 @@ app.UseExceptionHandler();</code></pre></div>
           <a class="kp-link" href="/interview/#q21">open in the interview question bank →</a>
         </div>
       </article>
-    <h2 class="kp-level-head"><span class="it-badge level-advanced">Advanced</span></h2>
-      <article class="card kp-card" id="q38" data-search="how do you protect an api from abuse and reduce load with built-in .net 8 features? advanced use the rate limiting middleware (addratelimiter) with fixed window, sliding window, token bucket or concurrency limiters, partitioned by user or ip, returning 429 with retry-after. use output caching (addoutputcache) for shared responses, backed by redis across instances. add response compression and request size limits.">
+    <h2 class="kp-level-head"><span class="it-badge level-senior">Senior</span></h2>
+      <article class="card kp-card" id="q38" data-level="Senior" data-tags="security performance caching" data-search="how do you protect an api from abuse and reduce load with built-in .net 8 features? senior security &amp; auth performance caching use the rate limiting middleware (addratelimiter) with fixed window, sliding window, token bucket or concurrency limiters, partitioned by user or ip, returning 429 with retry-after. use output caching (addoutputcache) for shared responses, backed by redis across instances. add response compression and request size limits.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q38</b> · advanced</span>
+          <span class="card-title"><b>Q38</b> · senior</span>
           
           <span class="kp-progress" data-progress-for="q38"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">How do you protect an API from abuse and reduce load with built-in .NET 8 features?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=security#question-bank">Security &amp; auth</a><a class="it-tag" href="/interview/?tag=performance#question-bank">Performance</a><a class="it-tag" href="/interview/?tag=caching#question-bank">Caching</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="with many instances, rate limits need a shared store or the gateway (api gateway/waf). how do you protect an api from abuse and reduce load with built-in .net 8 features? advanced"><label class="kp-check"><input type="checkbox" data-kp="q38:0"><span>With many instances, rate limits need a shared store or the gateway (API Gateway/WAF).</span></label></li>
-          <li class="kp-item" data-search="output caching is server-controlled; response caching follows http headers. how do you protect an api from abuse and reduce load with built-in .net 8 features? advanced"><label class="kp-check"><input type="checkbox" data-kp="q38:1"><span>Output caching is server-controlled; response caching follows HTTP headers.</span></label></li>
-          <li class="kp-item" data-search="plan cache invalidation, e.g. with tags. how do you protect an api from abuse and reduce load with built-in .net 8 features? advanced"><label class="kp-check"><input type="checkbox" data-kp="q38:2"><span>Plan cache invalidation, e.g. with tags.</span></label></li>
+          <li class="kp-item" data-search="with many instances, rate limits need a shared store or the gateway (api gateway/waf). how do you protect an api from abuse and reduce load with built-in .net 8 features? senior security &amp; auth performance caching"><label class="kp-check"><input type="checkbox" data-kp="q38:0"><span>With many instances, rate limits need a shared store or the gateway (API Gateway/WAF).</span></label></li>
+          <li class="kp-item" data-search="output caching is server-controlled; response caching follows http headers. how do you protect an api from abuse and reduce load with built-in .net 8 features? senior security &amp; auth performance caching"><label class="kp-check"><input type="checkbox" data-kp="q38:1"><span>Output caching is server-controlled; response caching follows HTTP headers.</span></label></li>
+          <li class="kp-item" data-search="plan cache invalidation, e.g. with tags. how do you protect an api from abuse and reduce load with built-in .net 8 features? senior security &amp; auth performance caching"><label class="kp-check"><input type="checkbox" data-kp="q38:2"><span>Plan cache invalidation, e.g. with tags.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -270,19 +281,20 @@ app.MapGet(&quot;/api/tasks&quot;, GetTasks).RequireRateLimiting(&quot;api&quot;
           <a class="kp-link" href="/interview/#q38">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q39" data-search="your api is fast in testing but p95 latency jumps to 4 seconds at peak traffic. walk through your approach. advanced lead with measurement, then fix and prevent: observe: metrics and distributed tracing (opentelemetry → cloudwatch/x-ray) to find where time goes. check common causes: blocking async, n+1 queries, missing indexes, small connection pool, httpclient misuse, chatty calls, large payloads. fix: indexes, dto projection, redis caching, pagination, background queues (sqs + worker), timeouts and circuit breakers (polly / http.resilience). scale: autoscaling on cpu or request count; confirm the database can keep up. prevent: load tests (k6/jmeter) in ci and alerts on p95/p99.">
+      <article class="card kp-card" id="q39" data-level="Senior" data-tags="performance debugging scaling" data-search="your api is fast in testing but p95 latency jumps to 4 seconds at peak traffic. walk through your approach. senior performance troubleshooting scaling &amp; cloud lead with measurement, then fix and prevent: observe: metrics and distributed tracing (opentelemetry → cloudwatch/x-ray) to find where time goes. check common causes: blocking async, n+1 queries, missing indexes, small connection pool, httpclient misuse, chatty calls, large payloads. fix: indexes, dto projection, redis caching, pagination, background queues (sqs + worker), timeouts and circuit breakers (polly / http.resilience). scale: autoscaling on cpu or request count; confirm the database can keep up. prevent: load tests (k6/jmeter) in ci and alerts on p95/p99.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q39</b> · advanced</span>
+          <span class="card-title"><b>Q39</b> · senior</span>
           <span class="tag">scenario</span>
           <span class="kp-progress" data-progress-for="q39"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">Your API is fast in testing but p95 latency jumps to 4 seconds at peak traffic. Walk through your approach.</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=performance#question-bank">Performance</a><a class="it-tag" href="/interview/?tag=debugging#question-bank">Troubleshooting</a><a class="it-tag" href="/interview/?tag=scaling#question-bank">Scaling &amp; cloud</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="measure first, don&#x27;t guess. your api is fast in testing but p95 latency jumps to 4 seconds at peak traffic. walk through your approach. advanced"><label class="kp-check"><input type="checkbox" data-kp="q39:0"><span>Measure first, don&#x27;t guess.</span></label></li>
-          <li class="kp-item" data-search="look at p95 and p99, not the average. your api is fast in testing but p95 latency jumps to 4 seconds at peak traffic. walk through your approach. advanced"><label class="kp-check"><input type="checkbox" data-kp="q39:1"><span>Look at p95 and p99, not the average.</span></label></li>
-          <li class="kp-item" data-search="senior candidates mention rollback plans and how the fix is verified. your api is fast in testing but p95 latency jumps to 4 seconds at peak traffic. walk through your approach. advanced"><label class="kp-check"><input type="checkbox" data-kp="q39:2"><span>Senior candidates mention rollback plans and how the fix is verified.</span></label></li>
+          <li class="kp-item" data-search="measure first, don&#x27;t guess. your api is fast in testing but p95 latency jumps to 4 seconds at peak traffic. walk through your approach. senior performance troubleshooting scaling &amp; cloud"><label class="kp-check"><input type="checkbox" data-kp="q39:0"><span>Measure first, don&#x27;t guess.</span></label></li>
+          <li class="kp-item" data-search="look at p95 and p99, not the average. your api is fast in testing but p95 latency jumps to 4 seconds at peak traffic. walk through your approach. senior performance troubleshooting scaling &amp; cloud"><label class="kp-check"><input type="checkbox" data-kp="q39:1"><span>Look at p95 and p99, not the average.</span></label></li>
+          <li class="kp-item" data-search="senior candidates mention rollback plans and how the fix is verified. your api is fast in testing but p95 latency jumps to 4 seconds at peak traffic. walk through your approach. senior performance troubleshooting scaling &amp; cloud"><label class="kp-check"><input type="checkbox" data-kp="q39:2"><span>Senior candidates mention rollback plans and how the fix is verified.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -291,19 +303,20 @@ app.MapGet(&quot;/api/tasks&quot;, GetTasks).RequireRateLimiting(&quot;api&quot;
           <a class="kp-link" href="/interview/#q39">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q40" data-search="what is a captive dependency? how do you use a scoped service, such as dbcontext, inside a backgroundservice? advanced a captive dependency is a longer-lived service holding a shorter-lived one, e.g. a singleton holding a scoped dbcontext: it then lives forever, is shared across threads, goes stale, and its change tracker leaks memory. a backgroundservice is a singleton, so create a scope per unit of work.">
+      <article class="card kp-card" id="q40" data-level="Senior" data-tags="dependency-injection ef-core" data-search="what is a captive dependency? how do you use a scoped service, such as dbcontext, inside a backgroundservice? senior dependency injection ef core a captive dependency is a longer-lived service holding a shorter-lived one, e.g. a singleton holding a scoped dbcontext: it then lives forever, is shared across threads, goes stale, and its change tracker leaks memory. a backgroundservice is a singleton, so create a scope per unit of work.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q40</b> · advanced</span>
+          <span class="card-title"><b>Q40</b> · senior</span>
           
           <span class="kp-progress" data-progress-for="q40"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is a captive dependency? How do you use a scoped service, such as <code>DbContext</code>, inside a <code>BackgroundService</code>?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=dependency-injection#question-bank">Dependency injection</a><a class="it-tag" href="/interview/?tag=ef-core#question-bank">EF Core</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="validatescopes (on in development) catches this at startup. what is a captive dependency? how do you use a scoped service, such as dbcontext, inside a backgroundservice? advanced"><label class="kp-check"><input type="checkbox" data-kp="q40:0"><span><code>ValidateScopes</code> (on in Development) catches this at startup.</span></label></li>
-          <li class="kp-item" data-search="use idbcontextfactory&lt;t&gt; when you need several contexts. what is a captive dependency? how do you use a scoped service, such as dbcontext, inside a backgroundservice? advanced"><label class="kp-check"><input type="checkbox" data-kp="q40:1"><span>Use <code>IDbContextFactory&lt;T&gt;</code> when you need several contexts.</span></label></li>
-          <li class="kp-item" data-search="handle exceptions inside the loop so one failure doesn&#x27;t stop the worker. what is a captive dependency? how do you use a scoped service, such as dbcontext, inside a backgroundservice? advanced"><label class="kp-check"><input type="checkbox" data-kp="q40:2"><span>Handle exceptions inside the loop so one failure doesn&#x27;t stop the worker.</span></label></li>
+          <li class="kp-item" data-search="validatescopes (on in development) catches this at startup. what is a captive dependency? how do you use a scoped service, such as dbcontext, inside a backgroundservice? senior dependency injection ef core"><label class="kp-check"><input type="checkbox" data-kp="q40:0"><span><code>ValidateScopes</code> (on in Development) catches this at startup.</span></label></li>
+          <li class="kp-item" data-search="use idbcontextfactory&lt;t&gt; when you need several contexts. what is a captive dependency? how do you use a scoped service, such as dbcontext, inside a backgroundservice? senior dependency injection ef core"><label class="kp-check"><input type="checkbox" data-kp="q40:1"><span>Use <code>IDbContextFactory&lt;T&gt;</code> when you need several contexts.</span></label></li>
+          <li class="kp-item" data-search="handle exceptions inside the loop so one failure doesn&#x27;t stop the worker. what is a captive dependency? how do you use a scoped service, such as dbcontext, inside a backgroundservice? senior dependency injection ef core"><label class="kp-check"><input type="checkbox" data-kp="q40:2"><span>Handle exceptions inside the loop so one failure doesn&#x27;t stop the worker.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>

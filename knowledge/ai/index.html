@@ -69,7 +69,7 @@
     <p class="kp-intro">AI interviews for application developers are less about training models and more about building reliable products on top of them. Expect questions on how LLMs behave, how to ground them in your own data with RAG, how agents call tools, and how to ship it on Azure safely. The points below are grouped by subtopic: LLMs, RAG, AI Agents, Prompt Engineering, Vector Databases, MCP, Semantic Kernel, Azure OpenAI, AI System Design and Responsible AI.</p>
 
     <div class="kp-toolbar">
-      <span class="kp-stats">109 knowledge points · 20 interview questions (7 beginner · 8 intermediate · 5 advanced)</span>
+      <span class="kp-stats">109 knowledge points · 20 interview questions (7 junior · 8 mid · 5 senior)</span>
       <span class="kp-known" id="kpKnown" aria-live="polite"></span>
     </div>
     <div class="kp-actions">
@@ -79,6 +79,10 @@
         <input type="text" id="kpSearch" placeholder="filter this topic…" autocomplete="off">
         <span class="cursor"></span>
       </div>
+      <label for="kpLevel" class="sr-only">Filter by level</label>
+      <select id="kpLevel" class="it-select"><option value="">All levels</option><option>Junior</option><option>Mid</option><option>Senior</option></select>
+      <label for="kpTag" class="sr-only">Filter by tag</label>
+      <select id="kpTag" class="it-select"><option value="">All tags</option><option value="data-structures">Data structures</option><option value="api-design">API design</option><option value="error-handling">Error handling</option><option value="security">Security &amp; auth</option><option value="architecture">Architecture</option><option value="scaling">Scaling &amp; cloud</option><option value="debugging">Troubleshooting</option><option value="testing">Testing &amp; evaluation</option><option value="llm">LLMs</option><option value="prompting">Prompting</option><option value="rag">RAG &amp; embeddings</option><option value="agents">AI agents</option></select>
       <a class="btn primary" href="/interview/?topic=ai">Practise AI questions →</a>
       <button class="btn" type="button" id="kpHideKnown" aria-pressed="false">Hide known</button>
       <button class="btn" type="button" id="kpReset">Reset ticks</button>
@@ -128,21 +132,22 @@
     </article>
 
     <h2 class="kp-section-head">From the interview questions</h2>
-    <h2 class="kp-level-head"><span class="it-badge level-beginner">Beginner</span></h2>
-      <article class="card kp-card" id="q51" data-search="what is a large language model (llm), and what are tokens and the context window? beginner an llm is a neural network (a transformer) trained on large amounts of text to predict the next token. a token is a chunk of text, roughly three quarters of an english word on average. the context window is the maximum number of tokens the model can handle in one request, counting both the prompt and the generated output. the model keeps no state between requests, so a chat app resends the conversation history each time.">
+    <h2 class="kp-level-head"><span class="it-badge level-junior">Junior</span></h2>
+      <article class="card kp-card" id="q51" data-level="Junior" data-tags="llm" data-search="what is a large language model (llm), and what are tokens and the context window? junior llms an llm is a neural network (a transformer) trained on large amounts of text to predict the next token. a token is a chunk of text, roughly three quarters of an english word on average. the context window is the maximum number of tokens the model can handle in one request, counting both the prompt and the generated output. the model keeps no state between requests, so a chat app resends the conversation history each time.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q51</b> · beginner</span>
+          <span class="card-title"><b>Q51</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q51"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is a large language model (LLM), and what are tokens and the context window?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=llm#question-bank">LLMs</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="pricing and rate limits are per token, usually with output tokens costing more than input. what is a large language model (llm), and what are tokens and the context window? beginner"><label class="kp-check"><input type="checkbox" data-kp="q51:0"><span>Pricing and rate limits are per token, usually with output tokens costing more than input.</span></label></li>
-          <li class="kp-item" data-search="long histories must be trimmed or summarised to stay inside the context window. what is a large language model (llm), and what are tokens and the context window? beginner"><label class="kp-check"><input type="checkbox" data-kp="q51:1"><span>Long histories must be trimmed or summarised to stay inside the context window.</span></label></li>
-          <li class="kp-item" data-search="the model knows nothing after its training cut-off unless you give it the information in the prompt. what is a large language model (llm), and what are tokens and the context window? beginner"><label class="kp-check"><input type="checkbox" data-kp="q51:2"><span>The model knows nothing after its training cut-off unless you give it the information in the prompt.</span></label></li>
-          <li class="kp-item" data-search="code and non-english text often use more tokens per word. what is a large language model (llm), and what are tokens and the context window? beginner"><label class="kp-check"><input type="checkbox" data-kp="q51:3"><span>Code and non-English text often use more tokens per word.</span></label></li>
+          <li class="kp-item" data-search="pricing and rate limits are per token, usually with output tokens costing more than input. what is a large language model (llm), and what are tokens and the context window? junior llms"><label class="kp-check"><input type="checkbox" data-kp="q51:0"><span>Pricing and rate limits are per token, usually with output tokens costing more than input.</span></label></li>
+          <li class="kp-item" data-search="long histories must be trimmed or summarised to stay inside the context window. what is a large language model (llm), and what are tokens and the context window? junior llms"><label class="kp-check"><input type="checkbox" data-kp="q51:1"><span>Long histories must be trimmed or summarised to stay inside the context window.</span></label></li>
+          <li class="kp-item" data-search="the model knows nothing after its training cut-off unless you give it the information in the prompt. what is a large language model (llm), and what are tokens and the context window? junior llms"><label class="kp-check"><input type="checkbox" data-kp="q51:2"><span>The model knows nothing after its training cut-off unless you give it the information in the prompt.</span></label></li>
+          <li class="kp-item" data-search="code and non-english text often use more tokens per word. what is a large language model (llm), and what are tokens and the context window? junior llms"><label class="kp-check"><input type="checkbox" data-kp="q51:3"><span>Code and non-English text often use more tokens per word.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -151,20 +156,21 @@
           <a class="kp-link" href="/interview/#q51">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q53" data-search="what is retrieval-augmented generation (rag), and why use it instead of fine-tuning? beginner rag retrieves the passages most relevant to the user&#x27;s question from your own content (usually by vector or hybrid search) and adds them to the prompt, so the model answers from that context. it is preferred over fine-tuning for knowledge because the data can change without retraining, answers can cite their sources, access control can be applied at retrieval time, and it is much cheaper. fine-tuning is better for teaching a style, format or narrow task than for adding facts.">
+      <article class="card kp-card" id="q53" data-level="Junior" data-tags="rag llm" data-search="what is retrieval-augmented generation (rag), and why use it instead of fine-tuning? junior rag &amp; embeddings llms rag retrieves the passages most relevant to the user&#x27;s question from your own content (usually by vector or hybrid search) and adds them to the prompt, so the model answers from that context. it is preferred over fine-tuning for knowledge because the data can change without retraining, answers can cite their sources, access control can be applied at retrieval time, and it is much cheaper. fine-tuning is better for teaching a style, format or narrow task than for adding facts.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q53</b> · beginner</span>
+          <span class="card-title"><b>Q53</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q53"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is Retrieval-Augmented Generation (RAG), and why use it instead of fine-tuning?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=rag#question-bank">RAG &amp; embeddings</a><a class="it-tag" href="/interview/?tag=llm#question-bank">LLMs</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="rag = retrieve, augment the prompt, generate. what is retrieval-augmented generation (rag), and why use it instead of fine-tuning? beginner"><label class="kp-check"><input type="checkbox" data-kp="q53:0"><span>RAG = retrieve, augment the prompt, generate.</span></label></li>
-          <li class="kp-item" data-search="fresh data is just re-indexed; no model training is needed. what is retrieval-augmented generation (rag), and why use it instead of fine-tuning? beginner"><label class="kp-check"><input type="checkbox" data-kp="q53:1"><span>Fresh data is just re-indexed; no model training is needed.</span></label></li>
-          <li class="kp-item" data-search="security trimming: only retrieve documents the user may see. what is retrieval-augmented generation (rag), and why use it instead of fine-tuning? beginner"><label class="kp-check"><input type="checkbox" data-kp="q53:2"><span>Security trimming: only retrieve documents the user may see.</span></label></li>
-          <li class="kp-item" data-search="fine-tuning changes behaviour; rag supplies knowledge. what is retrieval-augmented generation (rag), and why use it instead of fine-tuning? beginner"><label class="kp-check"><input type="checkbox" data-kp="q53:3"><span>Fine-tuning changes behaviour; RAG supplies knowledge.</span></label></li>
+          <li class="kp-item" data-search="rag = retrieve, augment the prompt, generate. what is retrieval-augmented generation (rag), and why use it instead of fine-tuning? junior rag &amp; embeddings llms"><label class="kp-check"><input type="checkbox" data-kp="q53:0"><span>RAG = retrieve, augment the prompt, generate.</span></label></li>
+          <li class="kp-item" data-search="fresh data is just re-indexed; no model training is needed. what is retrieval-augmented generation (rag), and why use it instead of fine-tuning? junior rag &amp; embeddings llms"><label class="kp-check"><input type="checkbox" data-kp="q53:1"><span>Fresh data is just re-indexed; no model training is needed.</span></label></li>
+          <li class="kp-item" data-search="security trimming: only retrieve documents the user may see. what is retrieval-augmented generation (rag), and why use it instead of fine-tuning? junior rag &amp; embeddings llms"><label class="kp-check"><input type="checkbox" data-kp="q53:2"><span>Security trimming: only retrieve documents the user may see.</span></label></li>
+          <li class="kp-item" data-search="fine-tuning changes behaviour; rag supplies knowledge. what is retrieval-augmented generation (rag), and why use it instead of fine-tuning? junior rag &amp; embeddings llms"><label class="kp-check"><input type="checkbox" data-kp="q53:3"><span>Fine-tuning changes behaviour; RAG supplies knowledge.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -173,20 +179,21 @@
           <a class="kp-link" href="/interview/#q53">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q57" data-search="what makes a good prompt? name some prompt engineering techniques. beginner a good prompt is clear and specific: it gives the model a role, the task, the context it needs, the constraints, and the exact output format. common techniques: system message: role, rules and tone that apply to every request. zero-shot vs few-shot: add a few input/output examples to show the format. step-by-step reasoning: ask the model to reason before answering for multi-step problems, or use a reasoning model. prompt chaining: split a big task into smaller calls (extract, then summarise, then format). structured output: ask for json that matches a schema when code reads the result.">
+      <article class="card kp-card" id="q57" data-level="Junior" data-tags="prompting llm" data-search="what makes a good prompt? name some prompt engineering techniques. junior prompting llms a good prompt is clear and specific: it gives the model a role, the task, the context it needs, the constraints, and the exact output format. common techniques: system message: role, rules and tone that apply to every request. zero-shot vs few-shot: add a few input/output examples to show the format. step-by-step reasoning: ask the model to reason before answering for multi-step problems, or use a reasoning model. prompt chaining: split a big task into smaller calls (extract, then summarise, then format). structured output: ask for json that matches a schema when code reads the result.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q57</b> · beginner</span>
+          <span class="card-title"><b>Q57</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q57"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What makes a good prompt? Name some prompt engineering techniques.</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=prompting#question-bank">Prompting</a><a class="it-tag" href="/interview/?tag=llm#question-bank">LLMs</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="put stable rules in the system message and user data in the user message. what makes a good prompt? name some prompt engineering techniques. beginner"><label class="kp-check"><input type="checkbox" data-kp="q57:0"><span>Put stable rules in the system message and user data in the user message.</span></label></li>
-          <li class="kp-item" data-search="use delimiters (xml tags, triple quotes) to separate instructions from content. what makes a good prompt? name some prompt engineering techniques. beginner"><label class="kp-check"><input type="checkbox" data-kp="q57:1"><span>Use delimiters (XML tags, triple quotes) to separate instructions from content.</span></label></li>
-          <li class="kp-item" data-search="show examples of the edge cases, not only the happy path. what makes a good prompt? name some prompt engineering techniques. beginner"><label class="kp-check"><input type="checkbox" data-kp="q57:2"><span>Show examples of the edge cases, not only the happy path.</span></label></li>
-          <li class="kp-item" data-search="iterate against a small test set, not a single example. what makes a good prompt? name some prompt engineering techniques. beginner"><label class="kp-check"><input type="checkbox" data-kp="q57:3"><span>Iterate against a small test set, not a single example.</span></label></li>
+          <li class="kp-item" data-search="put stable rules in the system message and user data in the user message. what makes a good prompt? name some prompt engineering techniques. junior prompting llms"><label class="kp-check"><input type="checkbox" data-kp="q57:0"><span>Put stable rules in the system message and user data in the user message.</span></label></li>
+          <li class="kp-item" data-search="use delimiters (xml tags, triple quotes) to separate instructions from content. what makes a good prompt? name some prompt engineering techniques. junior prompting llms"><label class="kp-check"><input type="checkbox" data-kp="q57:1"><span>Use delimiters (XML tags, triple quotes) to separate instructions from content.</span></label></li>
+          <li class="kp-item" data-search="show examples of the edge cases, not only the happy path. what makes a good prompt? name some prompt engineering techniques. junior prompting llms"><label class="kp-check"><input type="checkbox" data-kp="q57:2"><span>Show examples of the edge cases, not only the happy path.</span></label></li>
+          <li class="kp-item" data-search="iterate against a small test set, not a single example. what makes a good prompt? name some prompt engineering techniques. junior prompting llms"><label class="kp-check"><input type="checkbox" data-kp="q57:3"><span>Iterate against a small test set, not a single example.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -195,20 +202,21 @@
           <a class="kp-link" href="/interview/#q57">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q59" data-search="what are embeddings and vector databases, and how is similarity measured? beginner an embedding model turns a piece of text (or an image) into a list of numbers, a vector, so that items with similar meaning end up close together. a vector database stores these vectors and finds the nearest ones to a query vector. closeness is usually measured by cosine similarity (the angle between vectors) or dot product; euclidean distance is also used.">
+      <article class="card kp-card" id="q59" data-level="Junior" data-tags="rag" data-search="what are embeddings and vector databases, and how is similarity measured? junior rag &amp; embeddings an embedding model turns a piece of text (or an image) into a list of numbers, a vector, so that items with similar meaning end up close together. a vector database stores these vectors and finds the nearest ones to a query vector. closeness is usually measured by cosine similarity (the angle between vectors) or dot product; euclidean distance is also used.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q59</b> · beginner</span>
+          <span class="card-title"><b>Q59</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q59"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What are embeddings and vector databases, and how is similarity measured?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=rag#question-bank">RAG &amp; embeddings</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="embed the query with the same model used for the documents. what are embeddings and vector databases, and how is similarity measured? beginner"><label class="kp-check"><input type="checkbox" data-kp="q59:0"><span>Embed the query with the same model used for the documents.</span></label></li>
-          <li class="kp-item" data-search="vectors from different embedding models cannot be mixed. what are embeddings and vector databases, and how is similarity measured? beginner"><label class="kp-check"><input type="checkbox" data-kp="q59:1"><span>Vectors from different embedding models cannot be mixed.</span></label></li>
-          <li class="kp-item" data-search="store metadata (source, permissions, date) with each vector for filtering. what are embeddings and vector databases, and how is similarity measured? beginner"><label class="kp-check"><input type="checkbox" data-kp="q59:2"><span>Store metadata (source, permissions, date) with each vector for filtering.</span></label></li>
-          <li class="kp-item" data-search="semantic search finds meaning, keyword search finds exact terms; combine them. what are embeddings and vector databases, and how is similarity measured? beginner"><label class="kp-check"><input type="checkbox" data-kp="q59:3"><span>Semantic search finds meaning, keyword search finds exact terms; combine them.</span></label></li>
+          <li class="kp-item" data-search="embed the query with the same model used for the documents. what are embeddings and vector databases, and how is similarity measured? junior rag &amp; embeddings"><label class="kp-check"><input type="checkbox" data-kp="q59:0"><span>Embed the query with the same model used for the documents.</span></label></li>
+          <li class="kp-item" data-search="vectors from different embedding models cannot be mixed. what are embeddings and vector databases, and how is similarity measured? junior rag &amp; embeddings"><label class="kp-check"><input type="checkbox" data-kp="q59:1"><span>Vectors from different embedding models cannot be mixed.</span></label></li>
+          <li class="kp-item" data-search="store metadata (source, permissions, date) with each vector for filtering. what are embeddings and vector databases, and how is similarity measured? junior rag &amp; embeddings"><label class="kp-check"><input type="checkbox" data-kp="q59:2"><span>Store metadata (source, permissions, date) with each vector for filtering.</span></label></li>
+          <li class="kp-item" data-search="semantic search finds meaning, keyword search finds exact terms; combine them. what are embeddings and vector databases, and how is similarity measured? junior rag &amp; embeddings"><label class="kp-check"><input type="checkbox" data-kp="q59:3"><span>Semantic search finds meaning, keyword search finds exact terms; combine them.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -217,20 +225,21 @@
           <a class="kp-link" href="/interview/#q59">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q61" data-search="what is the model context protocol (mcp), and what problem does it solve? beginner mcp is an open protocol, started by anthropic and now widely adopted, that standardises how ai applications connect to tools and data. before it, every app needed custom integrations for every service (an n×m problem). with mcp a service is wrapped once as an mcp server and any mcp-capable host (claude, vs code, copilot, custom agents) can use it. the host runs an mcp client per server; they exchange json-rpc 2.0 messages.">
+      <article class="card kp-card" id="q61" data-level="Junior" data-tags="agents" data-search="what is the model context protocol (mcp), and what problem does it solve? junior ai agents mcp is an open protocol, started by anthropic and now widely adopted, that standardises how ai applications connect to tools and data. before it, every app needed custom integrations for every service (an n×m problem). with mcp a service is wrapped once as an mcp server and any mcp-capable host (claude, vs code, copilot, custom agents) can use it. the host runs an mcp client per server; they exchange json-rpc 2.0 messages.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q61</b> · beginner</span>
+          <span class="card-title"><b>Q61</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q61"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is the Model Context Protocol (MCP), and what problem does it solve?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=agents#question-bank">AI agents</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="roles: host (the ai app), client (one connection), server (exposes capabilities). what is the model context protocol (mcp), and what problem does it solve? beginner"><label class="kp-check"><input type="checkbox" data-kp="q61:0"><span>Roles: host (the AI app), client (one connection), server (exposes capabilities).</span></label></li>
-          <li class="kp-item" data-search="server primitives: tools, resources and prompts. what is the model context protocol (mcp), and what problem does it solve? beginner"><label class="kp-check"><input type="checkbox" data-kp="q61:1"><span>Server primitives: tools, resources and prompts.</span></label></li>
-          <li class="kp-item" data-search="transports: stdio for local servers, streamable http for remote ones. what is the model context protocol (mcp), and what problem does it solve? beginner"><label class="kp-check"><input type="checkbox" data-kp="q61:2"><span>Transports: stdio for local servers, Streamable HTTP for remote ones.</span></label></li>
-          <li class="kp-item" data-search="it is to ai tools roughly what usb or lsp is to devices and editors. what is the model context protocol (mcp), and what problem does it solve? beginner"><label class="kp-check"><input type="checkbox" data-kp="q61:3"><span>It is to AI tools roughly what USB or LSP is to devices and editors.</span></label></li>
+          <li class="kp-item" data-search="roles: host (the ai app), client (one connection), server (exposes capabilities). what is the model context protocol (mcp), and what problem does it solve? junior ai agents"><label class="kp-check"><input type="checkbox" data-kp="q61:0"><span>Roles: host (the AI app), client (one connection), server (exposes capabilities).</span></label></li>
+          <li class="kp-item" data-search="server primitives: tools, resources and prompts. what is the model context protocol (mcp), and what problem does it solve? junior ai agents"><label class="kp-check"><input type="checkbox" data-kp="q61:1"><span>Server primitives: tools, resources and prompts.</span></label></li>
+          <li class="kp-item" data-search="transports: stdio for local servers, streamable http for remote ones. what is the model context protocol (mcp), and what problem does it solve? junior ai agents"><label class="kp-check"><input type="checkbox" data-kp="q61:2"><span>Transports: stdio for local servers, Streamable HTTP for remote ones.</span></label></li>
+          <li class="kp-item" data-search="it is to ai tools roughly what usb or lsp is to devices and editors. what is the model context protocol (mcp), and what problem does it solve? junior ai agents"><label class="kp-check"><input type="checkbox" data-kp="q61:3"><span>It is to AI tools roughly what USB or LSP is to devices and editors.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -239,20 +248,21 @@
           <a class="kp-link" href="/interview/#q61">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q65" data-search="what is azure openai, and how does it differ from calling openai directly? beginner azure openai hosts openai&#x27;s models inside azure, now as part of microsoft foundry. you create a resource, deploy a model under a deployment name, and call that deployment. compared with openai&#x27;s own api it adds enterprise features: entra id and managed identity authentication, private networking (vnet, private endpoints), regional and data-zone processing for data residency, azure&#x27;s compliance commitments, built-in content filters, and billing and quotas in your azure subscription. your data is not used to train the models.">
+      <article class="card kp-card" id="q65" data-level="Junior" data-tags="llm scaling" data-search="what is azure openai, and how does it differ from calling openai directly? junior llms scaling &amp; cloud azure openai hosts openai&#x27;s models inside azure, now as part of microsoft foundry. you create a resource, deploy a model under a deployment name, and call that deployment. compared with openai&#x27;s own api it adds enterprise features: entra id and managed identity authentication, private networking (vnet, private endpoints), regional and data-zone processing for data residency, azure&#x27;s compliance commitments, built-in content filters, and billing and quotas in your azure subscription. your data is not used to train the models.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q65</b> · beginner</span>
+          <span class="card-title"><b>Q65</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q65"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is Azure OpenAI, and how does it differ from calling OpenAI directly?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=llm#question-bank">LLMs</a><a class="it-tag" href="/interview/?tag=scaling#question-bank">Scaling &amp; cloud</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="you call a deployment name, which maps to a model and version. what is azure openai, and how does it differ from calling openai directly? beginner"><label class="kp-check"><input type="checkbox" data-kp="q65:0"><span>You call a deployment name, which maps to a model and version.</span></label></li>
-          <li class="kp-item" data-search="use managed identity instead of api keys where possible. what is azure openai, and how does it differ from calling openai directly? beginner"><label class="kp-check"><input type="checkbox" data-kp="q65:1"><span>Use managed identity instead of API keys where possible.</span></label></li>
-          <li class="kp-item" data-search="quotas are in tokens per minute per region and deployment type. what is azure openai, and how does it differ from calling openai directly? beginner"><label class="kp-check"><input type="checkbox" data-kp="q65:2"><span>Quotas are in tokens per minute per region and deployment type.</span></label></li>
-          <li class="kp-item" data-search="new models can arrive on azure a little later than on openai. what is azure openai, and how does it differ from calling openai directly? beginner"><label class="kp-check"><input type="checkbox" data-kp="q65:3"><span>New models can arrive on Azure a little later than on OpenAI.</span></label></li>
+          <li class="kp-item" data-search="you call a deployment name, which maps to a model and version. what is azure openai, and how does it differ from calling openai directly? junior llms scaling &amp; cloud"><label class="kp-check"><input type="checkbox" data-kp="q65:0"><span>You call a deployment name, which maps to a model and version.</span></label></li>
+          <li class="kp-item" data-search="use managed identity instead of api keys where possible. what is azure openai, and how does it differ from calling openai directly? junior llms scaling &amp; cloud"><label class="kp-check"><input type="checkbox" data-kp="q65:1"><span>Use managed identity instead of API keys where possible.</span></label></li>
+          <li class="kp-item" data-search="quotas are in tokens per minute per region and deployment type. what is azure openai, and how does it differ from calling openai directly? junior llms scaling &amp; cloud"><label class="kp-check"><input type="checkbox" data-kp="q65:2"><span>Quotas are in tokens per minute per region and deployment type.</span></label></li>
+          <li class="kp-item" data-search="new models can arrive on azure a little later than on openai. what is azure openai, and how does it differ from calling openai directly? junior llms scaling &amp; cloud"><label class="kp-check"><input type="checkbox" data-kp="q65:3"><span>New models can arrive on Azure a little later than on OpenAI.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -275,20 +285,21 @@ Console.WriteLine(reply.Content[0].Text);</code></pre></div>
           <a class="kp-link" href="/interview/#q65">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q69" data-search="what is responsible ai? name the principles microsoft uses. beginner responsible ai means designing, building and running ai systems so they are safe, fair and trustworthy, and someone is accountable for them. microsoft&#x27;s six principles are fairness, reliability and safety, privacy and security, inclusiveness, transparency, and accountability. in practice this becomes concrete work: impact assessments, content filtering, testing for bias and harmful output, telling users they are using ai, and keeping humans in control of important decisions.">
+      <article class="card kp-card" id="q69" data-level="Junior" data-tags="llm security" data-search="what is responsible ai? name the principles microsoft uses. junior llms security &amp; auth responsible ai means designing, building and running ai systems so they are safe, fair and trustworthy, and someone is accountable for them. microsoft&#x27;s six principles are fairness, reliability and safety, privacy and security, inclusiveness, transparency, and accountability. in practice this becomes concrete work: impact assessments, content filtering, testing for bias and harmful output, telling users they are using ai, and keeping humans in control of important decisions.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q69</b> · beginner</span>
+          <span class="card-title"><b>Q69</b> · junior</span>
           
           <span class="kp-progress" data-progress-for="q69"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is Responsible AI? Name the principles Microsoft uses.</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=llm#question-bank">LLMs</a><a class="it-tag" href="/interview/?tag=security#question-bank">Security &amp; auth</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="principles only matter when turned into checks in the development process. what is responsible ai? name the principles microsoft uses. beginner"><label class="kp-check"><input type="checkbox" data-kp="q69:0"><span>Principles only matter when turned into checks in the development process.</span></label></li>
-          <li class="kp-item" data-search="transparency: disclose ai use and its limits, show sources. what is responsible ai? name the principles microsoft uses. beginner"><label class="kp-check"><input type="checkbox" data-kp="q69:1"><span>Transparency: disclose AI use and its limits, show sources.</span></label></li>
-          <li class="kp-item" data-search="accountability: a named owner and a way for users to report problems. what is responsible ai? name the principles microsoft uses. beginner"><label class="kp-check"><input type="checkbox" data-kp="q69:2"><span>Accountability: a named owner and a way for users to report problems.</span></label></li>
-          <li class="kp-item" data-search="regulations such as the eu ai act add legal requirements for high-risk uses. what is responsible ai? name the principles microsoft uses. beginner"><label class="kp-check"><input type="checkbox" data-kp="q69:3"><span>Regulations such as the EU AI Act add legal requirements for high-risk uses.</span></label></li>
+          <li class="kp-item" data-search="principles only matter when turned into checks in the development process. what is responsible ai? name the principles microsoft uses. junior llms security &amp; auth"><label class="kp-check"><input type="checkbox" data-kp="q69:0"><span>Principles only matter when turned into checks in the development process.</span></label></li>
+          <li class="kp-item" data-search="transparency: disclose ai use and its limits, show sources. what is responsible ai? name the principles microsoft uses. junior llms security &amp; auth"><label class="kp-check"><input type="checkbox" data-kp="q69:1"><span>Transparency: disclose AI use and its limits, show sources.</span></label></li>
+          <li class="kp-item" data-search="accountability: a named owner and a way for users to report problems. what is responsible ai? name the principles microsoft uses. junior llms security &amp; auth"><label class="kp-check"><input type="checkbox" data-kp="q69:2"><span>Accountability: a named owner and a way for users to report problems.</span></label></li>
+          <li class="kp-item" data-search="regulations such as the eu ai act add legal requirements for high-risk uses. what is responsible ai? name the principles microsoft uses. junior llms security &amp; auth"><label class="kp-check"><input type="checkbox" data-kp="q69:3"><span>Regulations such as the EU AI Act add legal requirements for high-risk uses.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -297,20 +308,21 @@ Console.WriteLine(reply.Content[0].Text);</code></pre></div>
           <a class="kp-link" href="/interview/#q69">open in the interview question bank →</a>
         </div>
       </article>
-    <h2 class="kp-level-head"><span class="it-badge level-intermediate">Intermediate</span></h2>
-      <article class="card kp-card" id="q52" data-search="why do llms hallucinate, and how do you reduce it in an application? intermediate the model generates the most plausible continuation of the text, not a checked fact, so when it lacks the information it can produce a confident, wrong answer. you reduce it by changing the system around the model: ground the answer in retrieved sources (rag) and tell the model to answer only from them. allow &quot;i don&#x27;t know&quot; when the sources do not contain the answer. lower the temperature for factual tasks. ask for citations and check them, or run a separate groundedness check. use tools for exact data (database lookups, calculations) instead of the model&#x27;s memory.">
+    <h2 class="kp-level-head"><span class="it-badge level-mid">Mid</span></h2>
+      <article class="card kp-card" id="q52" data-level="Mid" data-tags="llm" data-search="why do llms hallucinate, and how do you reduce it in an application? mid llms the model generates the most plausible continuation of the text, not a checked fact, so when it lacks the information it can produce a confident, wrong answer. you reduce it by changing the system around the model: ground the answer in retrieved sources (rag) and tell the model to answer only from them. allow &quot;i don&#x27;t know&quot; when the sources do not contain the answer. lower the temperature for factual tasks. ask for citations and check them, or run a separate groundedness check. use tools for exact data (database lookups, calculations) instead of the model&#x27;s memory.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q52</b> · intermediate</span>
+          <span class="card-title"><b>Q52</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q52"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">Why do LLMs hallucinate, and how do you reduce it in an application?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=llm#question-bank">LLMs</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="hallucination cannot be removed completely; design the ux so users can verify answers. why do llms hallucinate, and how do you reduce it in an application? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q52:0"><span>Hallucination cannot be removed completely; design the UX so users can verify answers.</span></label></li>
-          <li class="kp-item" data-search="measure it with an evaluation set rather than by spot checks. why do llms hallucinate, and how do you reduce it in an application? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q52:1"><span>Measure it with an evaluation set rather than by spot checks.</span></label></li>
-          <li class="kp-item" data-search="a bigger model helps less than better retrieval and clearer instructions. why do llms hallucinate, and how do you reduce it in an application? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q52:2"><span>A bigger model helps less than better retrieval and clearer instructions.</span></label></li>
+          <li class="kp-item" data-search="hallucination cannot be removed completely; design the ux so users can verify answers. why do llms hallucinate, and how do you reduce it in an application? mid llms"><label class="kp-check"><input type="checkbox" data-kp="q52:0"><span>Hallucination cannot be removed completely; design the UX so users can verify answers.</span></label></li>
+          <li class="kp-item" data-search="measure it with an evaluation set rather than by spot checks. why do llms hallucinate, and how do you reduce it in an application? mid llms"><label class="kp-check"><input type="checkbox" data-kp="q52:1"><span>Measure it with an evaluation set rather than by spot checks.</span></label></li>
+          <li class="kp-item" data-search="a bigger model helps less than better retrieval and clearer instructions. why do llms hallucinate, and how do you reduce it in an application? mid llms"><label class="kp-check"><input type="checkbox" data-kp="q52:2"><span>A bigger model helps less than better retrieval and clearer instructions.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -319,20 +331,21 @@ Console.WriteLine(reply.Content[0].Text);</code></pre></div>
           <a class="kp-link" href="/interview/#q52">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q55" data-search="what is an ai agent, and how does it differ from a single llm call or a fixed workflow? intermediate a single llm call takes a prompt and returns text. a workflow chains calls in an order the developer fixed. an agent lets the model decide the next step: it runs in a loop where the model picks a tool, your code executes it, the result is fed back, and the loop continues until the task is done or a limit is reached. agents handle open-ended tasks better but are less predictable, slower and more expensive.">
+      <article class="card kp-card" id="q55" data-level="Mid" data-tags="agents" data-search="what is an ai agent, and how does it differ from a single llm call or a fixed workflow? mid ai agents a single llm call takes a prompt and returns text. a workflow chains calls in an order the developer fixed. an agent lets the model decide the next step: it runs in a loop where the model picks a tool, your code executes it, the result is fed back, and the loop continues until the task is done or a limit is reached. agents handle open-ended tasks better but are less predictable, slower and more expensive.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q55</b> · intermediate</span>
+          <span class="card-title"><b>Q55</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q55"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is an AI agent, and how does it differ from a single LLM call or a fixed workflow?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=agents#question-bank">AI agents</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="prefer a fixed workflow when the steps are known; use an agent only when they are not. what is an ai agent, and how does it differ from a single llm call or a fixed workflow? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q55:0"><span>Prefer a fixed workflow when the steps are known; use an agent only when they are not.</span></label></li>
-          <li class="kp-item" data-search="tool calling (function calling) is the mechanism agents use to act. what is an ai agent, and how does it differ from a single llm call or a fixed workflow? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q55:1"><span>Tool calling (function calling) is the mechanism agents use to act.</span></label></li>
-          <li class="kp-item" data-search="always set limits on iterations, tokens and time. what is an ai agent, and how does it differ from a single llm call or a fixed workflow? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q55:2"><span>Always set limits on iterations, tokens and time.</span></label></li>
-          <li class="kp-item" data-search="multi-agent setups split work across specialised agents with an orchestrator. what is an ai agent, and how does it differ from a single llm call or a fixed workflow? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q55:3"><span>Multi-agent setups split work across specialised agents with an orchestrator.</span></label></li>
+          <li class="kp-item" data-search="prefer a fixed workflow when the steps are known; use an agent only when they are not. what is an ai agent, and how does it differ from a single llm call or a fixed workflow? mid ai agents"><label class="kp-check"><input type="checkbox" data-kp="q55:0"><span>Prefer a fixed workflow when the steps are known; use an agent only when they are not.</span></label></li>
+          <li class="kp-item" data-search="tool calling (function calling) is the mechanism agents use to act. what is an ai agent, and how does it differ from a single llm call or a fixed workflow? mid ai agents"><label class="kp-check"><input type="checkbox" data-kp="q55:1"><span>Tool calling (function calling) is the mechanism agents use to act.</span></label></li>
+          <li class="kp-item" data-search="always set limits on iterations, tokens and time. what is an ai agent, and how does it differ from a single llm call or a fixed workflow? mid ai agents"><label class="kp-check"><input type="checkbox" data-kp="q55:2"><span>Always set limits on iterations, tokens and time.</span></label></li>
+          <li class="kp-item" data-search="multi-agent setups split work across specialised agents with an orchestrator. what is an ai agent, and how does it differ from a single llm call or a fixed workflow? mid ai agents"><label class="kp-check"><input type="checkbox" data-kp="q55:3"><span>Multi-agent setups split work across specialised agents with an orchestrator.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -341,20 +354,21 @@ Console.WriteLine(reply.Content[0].Text);</code></pre></div>
           <a class="kp-link" href="/interview/#q55">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q58" data-search="how do you get reliable structured output (for example json) from an llm in a .net application? intermediate use the model&#x27;s structured output feature with a json schema instead of only asking for json in the prompt. with azure openai or openai, set the response format to a json schema (strict mode) generated from a c# type, then deserialise the reply into that type. keep validation in code: check required fields and business rules, and retry or fall back if the result is invalid. keep the temperature low for extraction tasks.">
+      <article class="card kp-card" id="q58" data-level="Mid" data-tags="llm api-design" data-search="how do you get reliable structured output (for example json) from an llm in a .net application? mid llms api design use the model&#x27;s structured output feature with a json schema instead of only asking for json in the prompt. with azure openai or openai, set the response format to a json schema (strict mode) generated from a c# type, then deserialise the reply into that type. keep validation in code: check required fields and business rules, and retry or fall back if the result is invalid. keep the temperature low for extraction tasks.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q58</b> · intermediate</span>
+          <span class="card-title"><b>Q58</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q58"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">How do you get reliable structured output (for example JSON) from an LLM in a .NET application?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=llm#question-bank">LLMs</a><a class="it-tag" href="/interview/?tag=api-design#question-bank">API design</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="strict json schema mode guarantees the shape, not that the values are correct. how do you get reliable structured output (for example json) from an llm in a .net application? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q58:0"><span>Strict JSON schema mode guarantees the shape, not that the values are correct.</span></label></li>
-          <li class="kp-item" data-search="generate the schema from your c# record so code and prompt stay in sync. how do you get reliable structured output (for example json) from an llm in a .net application? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q58:1"><span>Generate the schema from your C# record so code and prompt stay in sync.</span></label></li>
-          <li class="kp-item" data-search="always validate after deserialising; treat model output as user input. how do you get reliable structured output (for example json) from an llm in a .net application? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q58:2"><span>Always validate after deserialising; treat model output as user input.</span></label></li>
-          <li class="kp-item" data-search="function calling is another way to get structured arguments. how do you get reliable structured output (for example json) from an llm in a .net application? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q58:3"><span>Function calling is another way to get structured arguments.</span></label></li>
+          <li class="kp-item" data-search="strict json schema mode guarantees the shape, not that the values are correct. how do you get reliable structured output (for example json) from an llm in a .net application? mid llms api design"><label class="kp-check"><input type="checkbox" data-kp="q58:0"><span>Strict JSON schema mode guarantees the shape, not that the values are correct.</span></label></li>
+          <li class="kp-item" data-search="generate the schema from your c# record so code and prompt stay in sync. how do you get reliable structured output (for example json) from an llm in a .net application? mid llms api design"><label class="kp-check"><input type="checkbox" data-kp="q58:1"><span>Generate the schema from your C# record so code and prompt stay in sync.</span></label></li>
+          <li class="kp-item" data-search="always validate after deserialising; treat model output as user input. how do you get reliable structured output (for example json) from an llm in a .net application? mid llms api design"><label class="kp-check"><input type="checkbox" data-kp="q58:2"><span>Always validate after deserialising; treat model output as user input.</span></label></li>
+          <li class="kp-item" data-search="function calling is another way to get structured arguments. how do you get reliable structured output (for example json) from an llm in a .net application? mid llms api design"><label class="kp-check"><input type="checkbox" data-kp="q58:3"><span>Function calling is another way to get structured arguments.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -373,20 +387,21 @@ var invoice = JsonSerializer.Deserialize&lt;Invoice&gt;(reply.Content[0].Text);<
           <a class="kp-link" href="/interview/#q58">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q60" data-search="how do vector indexes like hnsw work at a high level, and how would you choose a vector store? intermediate exact nearest-neighbour search compares the query with every vector, which is too slow at scale. approximate nearest-neighbour (ann) indexes trade a little accuracy for speed. hnsw (hierarchical navigable small world) builds a layered graph: the search starts on a sparse top layer, jumps close to the target, then refines on denser layers. choose a store by what you already run and what you need: azure ai search for hybrid search, filters and semantic ranking in azure; postgresql with pgvector or sql server&#x27;s vector support to keep vectors next to relational data; qdrant, pinecone or redis for dedicated or very low-latency use.">
+      <article class="card kp-card" id="q60" data-level="Mid" data-tags="rag data-structures" data-search="how do vector indexes like hnsw work at a high level, and how would you choose a vector store? mid rag &amp; embeddings data structures exact nearest-neighbour search compares the query with every vector, which is too slow at scale. approximate nearest-neighbour (ann) indexes trade a little accuracy for speed. hnsw (hierarchical navigable small world) builds a layered graph: the search starts on a sparse top layer, jumps close to the target, then refines on denser layers. choose a store by what you already run and what you need: azure ai search for hybrid search, filters and semantic ranking in azure; postgresql with pgvector or sql server&#x27;s vector support to keep vectors next to relational data; qdrant, pinecone or redis for dedicated or very low-latency use.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q60</b> · intermediate</span>
+          <span class="card-title"><b>Q60</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q60"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">How do vector indexes like HNSW work at a high level, and how would you choose a vector store?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=rag#question-bank">RAG &amp; embeddings</a><a class="it-tag" href="/interview/?tag=data-structures#question-bank">Data structures</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="ann means approximate: tune index parameters to balance recall and latency. how do vector indexes like hnsw work at a high level, and how would you choose a vector store? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q60:0"><span>ANN means approximate: tune index parameters to balance recall and latency.</span></label></li>
-          <li class="kp-item" data-search="metadata filtering and hybrid search are often more important than raw speed. how do vector indexes like hnsw work at a high level, and how would you choose a vector store? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q60:1"><span>Metadata filtering and hybrid search are often more important than raw speed.</span></label></li>
-          <li class="kp-item" data-search="consider cost, scale, hosting, security and backup, not just benchmarks. how do vector indexes like hnsw work at a high level, and how would you choose a vector store? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q60:2"><span>Consider cost, scale, hosting, security and backup, not just benchmarks.</span></label></li>
-          <li class="kp-item" data-search="plan for re-indexing when content or the embedding model changes. how do vector indexes like hnsw work at a high level, and how would you choose a vector store? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q60:3"><span>Plan for re-indexing when content or the embedding model changes.</span></label></li>
+          <li class="kp-item" data-search="ann means approximate: tune index parameters to balance recall and latency. how do vector indexes like hnsw work at a high level, and how would you choose a vector store? mid rag &amp; embeddings data structures"><label class="kp-check"><input type="checkbox" data-kp="q60:0"><span>ANN means approximate: tune index parameters to balance recall and latency.</span></label></li>
+          <li class="kp-item" data-search="metadata filtering and hybrid search are often more important than raw speed. how do vector indexes like hnsw work at a high level, and how would you choose a vector store? mid rag &amp; embeddings data structures"><label class="kp-check"><input type="checkbox" data-kp="q60:1"><span>Metadata filtering and hybrid search are often more important than raw speed.</span></label></li>
+          <li class="kp-item" data-search="consider cost, scale, hosting, security and backup, not just benchmarks. how do vector indexes like hnsw work at a high level, and how would you choose a vector store? mid rag &amp; embeddings data structures"><label class="kp-check"><input type="checkbox" data-kp="q60:2"><span>Consider cost, scale, hosting, security and backup, not just benchmarks.</span></label></li>
+          <li class="kp-item" data-search="plan for re-indexing when content or the embedding model changes. how do vector indexes like hnsw work at a high level, and how would you choose a vector store? mid rag &amp; embeddings data structures"><label class="kp-check"><input type="checkbox" data-kp="q60:3"><span>Plan for re-indexing when content or the embedding model changes.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -395,20 +410,21 @@ var invoice = JsonSerializer.Deserialize&lt;Invoice&gt;(reply.Content[0].Text);<
           <a class="kp-link" href="/interview/#q60">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q63" data-search="what is semantic kernel, and what are its main building blocks? intermediate semantic kernel (sk) is microsoft&#x27;s open-source sdk for adding llms to .net, python and java applications. the kernel is a container for ai services (chat completion, embeddings) and plugins. a plugin is a class whose methods are marked [kernelfunction] with descriptions, so the model can call them through automatic function calling. sk also provides prompt templates, filters that run around function calls and prompts, vector store connectors for rag, and agent abstractions. it plugs into .net dependency injection and logging.">
+      <article class="card kp-card" id="q63" data-level="Mid" data-tags="agents llm" data-search="what is semantic kernel, and what are its main building blocks? mid ai agents llms semantic kernel (sk) is microsoft&#x27;s open-source sdk for adding llms to .net, python and java applications. the kernel is a container for ai services (chat completion, embeddings) and plugins. a plugin is a class whose methods are marked [kernelfunction] with descriptions, so the model can call them through automatic function calling. sk also provides prompt templates, filters that run around function calls and prompts, vector store connectors for rag, and agent abstractions. it plugs into .net dependency injection and logging.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q63</b> · intermediate</span>
+          <span class="card-title"><b>Q63</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q63"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is Semantic Kernel, and what are its main building blocks?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=agents#question-bank">AI agents</a><a class="it-tag" href="/interview/?tag=llm#question-bank">LLMs</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="plugins wrap your existing code as tools the model can call. what is semantic kernel, and what are its main building blocks? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q63:0"><span>Plugins wrap your existing code as tools the model can call.</span></label></li>
-          <li class="kp-item" data-search="functionchoicebehavior.auto() lets the model decide which functions to call. what is semantic kernel, and what are its main building blocks? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q63:1"><span><code>FunctionChoiceBehavior.Auto()</code> lets the model decide which functions to call.</span></label></li>
-          <li class="kp-item" data-search="filters are the place for logging, approval and safety checks. what is semantic kernel, and what are its main building blocks? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q63:2"><span>Filters are the place for logging, approval and safety checks.</span></label></li>
-          <li class="kp-item" data-search="microsoft agent framework (1.0, april 2026) is the successor for new agent projects. what is semantic kernel, and what are its main building blocks? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q63:3"><span>Microsoft Agent Framework (1.0, April 2026) is the successor for new agent projects.</span></label></li>
+          <li class="kp-item" data-search="plugins wrap your existing code as tools the model can call. what is semantic kernel, and what are its main building blocks? mid ai agents llms"><label class="kp-check"><input type="checkbox" data-kp="q63:0"><span>Plugins wrap your existing code as tools the model can call.</span></label></li>
+          <li class="kp-item" data-search="functionchoicebehavior.auto() lets the model decide which functions to call. what is semantic kernel, and what are its main building blocks? mid ai agents llms"><label class="kp-check"><input type="checkbox" data-kp="q63:1"><span><code>FunctionChoiceBehavior.Auto()</code> lets the model decide which functions to call.</span></label></li>
+          <li class="kp-item" data-search="filters are the place for logging, approval and safety checks. what is semantic kernel, and what are its main building blocks? mid ai agents llms"><label class="kp-check"><input type="checkbox" data-kp="q63:2"><span>Filters are the place for logging, approval and safety checks.</span></label></li>
+          <li class="kp-item" data-search="microsoft agent framework (1.0, april 2026) is the successor for new agent projects. what is semantic kernel, and what are its main building blocks? mid ai agents llms"><label class="kp-check"><input type="checkbox" data-kp="q63:3"><span>Microsoft Agent Framework (1.0, April 2026) is the successor for new agent projects.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -432,20 +448,21 @@ public class OrderPlugin
           <a class="kp-link" href="/interview/#q63">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q66" data-search="your azure openai app gets http 429 errors at peak times. what do you do? intermediate a 429 means you exceeded the deployment&#x27;s tokens-per-minute or requests-per-minute quota. handle it in code and in capacity planning: retry correctly: exponential backoff with jitter, honouring the retry-after header (the azure sdk does this by default). reduce tokens: shorter prompts, fewer rag chunks, max_tokens limits, caching of repeated answers. spread load: queue non-interactive work, and use global or data zone deployments, or several regions behind azure api management with load balancing. buy capacity: raise the quota, or use provisioned throughput (ptu) for steady high volume, with standard as overflow. monitor: track token usage and throttling in azure monitor and alert before limits are hit.">
+      <article class="card kp-card" id="q66" data-level="Mid" data-tags="llm scaling error-handling" data-search="your azure openai app gets http 429 errors at peak times. what do you do? mid llms scaling &amp; cloud error handling a 429 means you exceeded the deployment&#x27;s tokens-per-minute or requests-per-minute quota. handle it in code and in capacity planning: retry correctly: exponential backoff with jitter, honouring the retry-after header (the azure sdk does this by default). reduce tokens: shorter prompts, fewer rag chunks, max_tokens limits, caching of repeated answers. spread load: queue non-interactive work, and use global or data zone deployments, or several regions behind azure api management with load balancing. buy capacity: raise the quota, or use provisioned throughput (ptu) for steady high volume, with standard as overflow. monitor: track token usage and throttling in azure monitor and alert before limits are hit.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q66</b> · intermediate</span>
+          <span class="card-title"><b>Q66</b> · mid</span>
           <span class="tag">scenario</span>
           <span class="kp-progress" data-progress-for="q66"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">Your Azure OpenAI app gets HTTP 429 errors at peak times. What do you do?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=llm#question-bank">LLMs</a><a class="it-tag" href="/interview/?tag=scaling#question-bank">Scaling &amp; cloud</a><a class="it-tag" href="/interview/?tag=error-handling#question-bank">Error handling</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="429 is expected under load; design for it rather than hoping it never happens. your azure openai app gets http 429 errors at peak times. what do you do? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q66:0"><span>429 is expected under load; design for it rather than hoping it never happens.</span></label></li>
-          <li class="kp-item" data-search="the sdk retry policy can be tuned instead of writing retries by hand. your azure openai app gets http 429 errors at peak times. what do you do? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q66:1"><span>The SDK retry policy can be tuned instead of writing retries by hand.</span></label></li>
-          <li class="kp-item" data-search="measure tokens per request; trimming prompts often frees the most capacity. your azure openai app gets http 429 errors at peak times. what do you do? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q66:2"><span>Measure tokens per request; trimming prompts often frees the most capacity.</span></label></li>
-          <li class="kp-item" data-search="ptu gives predictable throughput and latency at a fixed cost. your azure openai app gets http 429 errors at peak times. what do you do? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q66:3"><span>PTU gives predictable throughput and latency at a fixed cost.</span></label></li>
+          <li class="kp-item" data-search="429 is expected under load; design for it rather than hoping it never happens. your azure openai app gets http 429 errors at peak times. what do you do? mid llms scaling &amp; cloud error handling"><label class="kp-check"><input type="checkbox" data-kp="q66:0"><span>429 is expected under load; design for it rather than hoping it never happens.</span></label></li>
+          <li class="kp-item" data-search="the sdk retry policy can be tuned instead of writing retries by hand. your azure openai app gets http 429 errors at peak times. what do you do? mid llms scaling &amp; cloud error handling"><label class="kp-check"><input type="checkbox" data-kp="q66:1"><span>The SDK retry policy can be tuned instead of writing retries by hand.</span></label></li>
+          <li class="kp-item" data-search="measure tokens per request; trimming prompts often frees the most capacity. your azure openai app gets http 429 errors at peak times. what do you do? mid llms scaling &amp; cloud error handling"><label class="kp-check"><input type="checkbox" data-kp="q66:2"><span>Measure tokens per request; trimming prompts often frees the most capacity.</span></label></li>
+          <li class="kp-item" data-search="ptu gives predictable throughput and latency at a fixed cost. your azure openai app gets http 429 errors at peak times. what do you do? mid llms scaling &amp; cloud error handling"><label class="kp-check"><input type="checkbox" data-kp="q66:3"><span>PTU gives predictable throughput and latency at a fixed cost.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -454,20 +471,21 @@ public class OrderPlugin
           <a class="kp-link" href="/interview/#q66">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q67" data-search="how do you evaluate and monitor an llm feature before and after release? intermediate llm output is non-deterministic, so you need data-driven evaluation instead of a few manual tries. build a test set of realistic inputs with expected answers or criteria, score each version automatically, and keep monitoring in production: offline: a golden dataset from real user questions, including edge cases and attacks. metrics: exact checks (format, json validity), groundedness and relevance (often scored by an llm judge), and safety. gate releases: compare new prompts or models against the baseline before deploying. online: log inputs, outputs, tokens and latency; collect user feedback (thumbs up/down); sample conversations for review. alert: on spikes in errors, cost, latency, or drops in feedback scores.">
+      <article class="card kp-card" id="q67" data-level="Mid" data-tags="llm testing" data-search="how do you evaluate and monitor an llm feature before and after release? mid llms testing &amp; evaluation llm output is non-deterministic, so you need data-driven evaluation instead of a few manual tries. build a test set of realistic inputs with expected answers or criteria, score each version automatically, and keep monitoring in production: offline: a golden dataset from real user questions, including edge cases and attacks. metrics: exact checks (format, json validity), groundedness and relevance (often scored by an llm judge), and safety. gate releases: compare new prompts or models against the baseline before deploying. online: log inputs, outputs, tokens and latency; collect user feedback (thumbs up/down); sample conversations for review. alert: on spikes in errors, cost, latency, or drops in feedback scores.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q67</b> · intermediate</span>
+          <span class="card-title"><b>Q67</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q67"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">How do you evaluate and monitor an LLM feature before and after release?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=llm#question-bank">LLMs</a><a class="it-tag" href="/interview/?tag=testing#question-bank">Testing &amp; evaluation</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="no evaluation set means every prompt change is a guess. how do you evaluate and monitor an llm feature before and after release? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q67:0"><span>No evaluation set means every prompt change is a guess.</span></label></li>
-          <li class="kp-item" data-search="llm-as-judge is useful but must itself be checked against human ratings. how do you evaluate and monitor an llm feature before and after release? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q67:1"><span>LLM-as-judge is useful but must itself be checked against human ratings.</span></label></li>
-          <li class="kp-item" data-search="track cost and latency as quality metrics too. how do you evaluate and monitor an llm feature before and after release? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q67:2"><span>Track cost and latency as quality metrics too.</span></label></li>
-          <li class="kp-item" data-search="run the evaluation in ci when prompts, models or retrieval change. how do you evaluate and monitor an llm feature before and after release? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q67:3"><span>Run the evaluation in CI when prompts, models or retrieval change.</span></label></li>
+          <li class="kp-item" data-search="no evaluation set means every prompt change is a guess. how do you evaluate and monitor an llm feature before and after release? mid llms testing &amp; evaluation"><label class="kp-check"><input type="checkbox" data-kp="q67:0"><span>No evaluation set means every prompt change is a guess.</span></label></li>
+          <li class="kp-item" data-search="llm-as-judge is useful but must itself be checked against human ratings. how do you evaluate and monitor an llm feature before and after release? mid llms testing &amp; evaluation"><label class="kp-check"><input type="checkbox" data-kp="q67:1"><span>LLM-as-judge is useful but must itself be checked against human ratings.</span></label></li>
+          <li class="kp-item" data-search="track cost and latency as quality metrics too. how do you evaluate and monitor an llm feature before and after release? mid llms testing &amp; evaluation"><label class="kp-check"><input type="checkbox" data-kp="q67:2"><span>Track cost and latency as quality metrics too.</span></label></li>
+          <li class="kp-item" data-search="run the evaluation in ci when prompts, models or retrieval change. how do you evaluate and monitor an llm feature before and after release? mid llms testing &amp; evaluation"><label class="kp-check"><input type="checkbox" data-kp="q67:3"><span>Run the evaluation in CI when prompts, models or retrieval change.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -476,20 +494,21 @@ public class OrderPlugin
           <a class="kp-link" href="/interview/#q67">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q70" data-search="what is prompt injection, and how do you protect an llm application against it? intermediate prompt injection is when text controlled by an attacker makes the model ignore its instructions. direct injection comes from the user (&quot;ignore previous instructions...&quot;); indirect injection hides instructions in content the model reads, such as a web page, email, document or tool result. there is no complete fix, so you limit what a successful attack can do: keep instructions in the system message and wrap untrusted content in clear delimiters, telling the model it is data. use input and output filters such as azure ai content safety prompt shields. give tools least privilege, enforce authorisation in code, and require confirmation for risky actions. never put secrets or other users&#x27; data in the prompt. check outputs before acting on them, e.g. block unexpected links or data exfiltration in rendered markdown.">
+      <article class="card kp-card" id="q70" data-level="Mid" data-tags="security prompting" data-search="what is prompt injection, and how do you protect an llm application against it? mid security &amp; auth prompting prompt injection is when text controlled by an attacker makes the model ignore its instructions. direct injection comes from the user (&quot;ignore previous instructions...&quot;); indirect injection hides instructions in content the model reads, such as a web page, email, document or tool result. there is no complete fix, so you limit what a successful attack can do: keep instructions in the system message and wrap untrusted content in clear delimiters, telling the model it is data. use input and output filters such as azure ai content safety prompt shields. give tools least privilege, enforce authorisation in code, and require confirmation for risky actions. never put secrets or other users&#x27; data in the prompt. check outputs before acting on them, e.g. block unexpected links or data exfiltration in rendered markdown.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q70</b> · intermediate</span>
+          <span class="card-title"><b>Q70</b> · mid</span>
           
           <span class="kp-progress" data-progress-for="q70"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">What is prompt injection, and how do you protect an LLM application against it?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=security#question-bank">Security &amp; auth</a><a class="it-tag" href="/interview/?tag=prompting#question-bank">Prompting</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="assume injection will sometimes succeed and limit the blast radius. what is prompt injection, and how do you protect an llm application against it? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q70:0"><span>Assume injection will sometimes succeed and limit the blast radius.</span></label></li>
-          <li class="kp-item" data-search="the model must never have more permissions than the current user. what is prompt injection, and how do you protect an llm application against it? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q70:1"><span>The model must never have more permissions than the current user.</span></label></li>
-          <li class="kp-item" data-search="indirect injection through rag documents and tool results is the bigger risk for agents. what is prompt injection, and how do you protect an llm application against it? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q70:2"><span>Indirect injection through RAG documents and tool results is the bigger risk for agents.</span></label></li>
-          <li class="kp-item" data-search="red-team the app with injection attempts before release. what is prompt injection, and how do you protect an llm application against it? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q70:3"><span>Red-team the app with injection attempts before release.</span></label></li>
+          <li class="kp-item" data-search="assume injection will sometimes succeed and limit the blast radius. what is prompt injection, and how do you protect an llm application against it? mid security &amp; auth prompting"><label class="kp-check"><input type="checkbox" data-kp="q70:0"><span>Assume injection will sometimes succeed and limit the blast radius.</span></label></li>
+          <li class="kp-item" data-search="the model must never have more permissions than the current user. what is prompt injection, and how do you protect an llm application against it? mid security &amp; auth prompting"><label class="kp-check"><input type="checkbox" data-kp="q70:1"><span>The model must never have more permissions than the current user.</span></label></li>
+          <li class="kp-item" data-search="indirect injection through rag documents and tool results is the bigger risk for agents. what is prompt injection, and how do you protect an llm application against it? mid security &amp; auth prompting"><label class="kp-check"><input type="checkbox" data-kp="q70:2"><span>Indirect injection through RAG documents and tool results is the bigger risk for agents.</span></label></li>
+          <li class="kp-item" data-search="red-team the app with injection attempts before release. what is prompt injection, and how do you protect an llm application against it? mid security &amp; auth prompting"><label class="kp-check"><input type="checkbox" data-kp="q70:3"><span>Red-team the app with injection attempts before release.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -498,21 +517,22 @@ public class OrderPlugin
           <a class="kp-link" href="/interview/#q70">open in the interview question bank →</a>
         </div>
       </article>
-    <h2 class="kp-level-head"><span class="it-badge level-advanced">Advanced</span></h2>
-      <article class="card kp-card" id="q54" data-search="users say your rag chatbot gives wrong or incomplete answers. how do you diagnose and improve it? advanced separate retrieval problems from generation problems, then fix the weaker stage: collect failures: log the question, the retrieved chunks and the answer for each bad case. check retrieval: was the right passage in the top results? if not, the problem is retrieval. fix retrieval: better chunking (by heading, with overlap), hybrid keyword + vector search, metadata filters, a semantic re-ranker, query rewriting for vague or multi-part questions. fix ingestion: clean extracted text, handle tables and pdfs properly, and keep the index up to date. fix generation: if the right context was there, tighten the prompt, ask for citations, and allow &quot;i don&#x27;t know&quot;. evaluate: build a test set and score retrieval recall and answer groundedness before and after each change.">
+    <h2 class="kp-level-head"><span class="it-badge level-senior">Senior</span></h2>
+      <article class="card kp-card" id="q54" data-level="Senior" data-tags="rag debugging" data-search="users say your rag chatbot gives wrong or incomplete answers. how do you diagnose and improve it? senior rag &amp; embeddings troubleshooting separate retrieval problems from generation problems, then fix the weaker stage: collect failures: log the question, the retrieved chunks and the answer for each bad case. check retrieval: was the right passage in the top results? if not, the problem is retrieval. fix retrieval: better chunking (by heading, with overlap), hybrid keyword + vector search, metadata filters, a semantic re-ranker, query rewriting for vague or multi-part questions. fix ingestion: clean extracted text, handle tables and pdfs properly, and keep the index up to date. fix generation: if the right context was there, tighten the prompt, ask for citations, and allow &quot;i don&#x27;t know&quot;. evaluate: build a test set and score retrieval recall and answer groundedness before and after each change.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q54</b> · advanced</span>
+          <span class="card-title"><b>Q54</b> · senior</span>
           <span class="tag">scenario</span>
           <span class="kp-progress" data-progress-for="q54"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">Users say your RAG chatbot gives wrong or incomplete answers. How do you diagnose and improve it?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=rag#question-bank">RAG &amp; embeddings</a><a class="it-tag" href="/interview/?tag=debugging#question-bank">Troubleshooting</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="start from failing real questions, not guesses, and keep them as a regression test set. users say your rag chatbot gives wrong or incomplete answers. how do you diagnose and improve it? advanced"><label class="kp-check"><input type="checkbox" data-kp="q54:0"><span>Start from failing real questions, not guesses, and keep them as a regression test set.</span></label></li>
-          <li class="kp-item" data-search="most problems are retrieval problems: wrong chunks or no chunks. users say your rag chatbot gives wrong or incomplete answers. how do you diagnose and improve it? advanced"><label class="kp-check"><input type="checkbox" data-kp="q54:1"><span>Most problems are retrieval problems: wrong chunks or no chunks.</span></label></li>
-          <li class="kp-item" data-search="measure with retrieval metrics (recall@k) and answer metrics (groundedness, relevance). users say your rag chatbot gives wrong or incomplete answers. how do you diagnose and improve it? advanced"><label class="kp-check"><input type="checkbox" data-kp="q54:2"><span>Measure with retrieval metrics (recall@k) and answer metrics (groundedness, relevance).</span></label></li>
-          <li class="kp-item" data-search="change one thing at a time and re-run the evaluation. users say your rag chatbot gives wrong or incomplete answers. how do you diagnose and improve it? advanced"><label class="kp-check"><input type="checkbox" data-kp="q54:3"><span>Change one thing at a time and re-run the evaluation.</span></label></li>
+          <li class="kp-item" data-search="start from failing real questions, not guesses, and keep them as a regression test set. users say your rag chatbot gives wrong or incomplete answers. how do you diagnose and improve it? senior rag &amp; embeddings troubleshooting"><label class="kp-check"><input type="checkbox" data-kp="q54:0"><span>Start from failing real questions, not guesses, and keep them as a regression test set.</span></label></li>
+          <li class="kp-item" data-search="most problems are retrieval problems: wrong chunks or no chunks. users say your rag chatbot gives wrong or incomplete answers. how do you diagnose and improve it? senior rag &amp; embeddings troubleshooting"><label class="kp-check"><input type="checkbox" data-kp="q54:1"><span>Most problems are retrieval problems: wrong chunks or no chunks.</span></label></li>
+          <li class="kp-item" data-search="measure with retrieval metrics (recall@k) and answer metrics (groundedness, relevance). users say your rag chatbot gives wrong or incomplete answers. how do you diagnose and improve it? senior rag &amp; embeddings troubleshooting"><label class="kp-check"><input type="checkbox" data-kp="q54:2"><span>Measure with retrieval metrics (recall@k) and answer metrics (groundedness, relevance).</span></label></li>
+          <li class="kp-item" data-search="change one thing at a time and re-run the evaluation. users say your rag chatbot gives wrong or incomplete answers. how do you diagnose and improve it? senior rag &amp; embeddings troubleshooting"><label class="kp-check"><input type="checkbox" data-kp="q54:3"><span>Change one thing at a time and re-run the evaluation.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -521,20 +541,21 @@ public class OrderPlugin
           <a class="kp-link" href="/interview/#q54">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q56" data-search="design an agent that can update customer orders. how do you keep it safe and reliable? advanced treat the model as an untrusted planner and put the guarantees in code: narrow tools: expose specific functions (getorder, changedeliverydate) with strict json schemas, not a generic sql or http tool. authorisation in code: run each tool as the signed-in user and check they own the order; never trust ids the model invents. validation: validate every argument and business rule server-side before acting. human in the loop: show a confirmation for refunds, cancellations and anything that cannot be undone. limits: cap loop iterations, tokens, time and cost; make tool calls idempotent so retries are safe. observability: log prompts, tool calls, results and decisions with a correlation id (opentelemetry). fallback: hand over to a human agent when confidence is low or the loop limit is hit.">
+      <article class="card kp-card" id="q56" data-level="Senior" data-tags="agents security" data-search="design an agent that can update customer orders. how do you keep it safe and reliable? senior ai agents security &amp; auth treat the model as an untrusted planner and put the guarantees in code: narrow tools: expose specific functions (getorder, changedeliverydate) with strict json schemas, not a generic sql or http tool. authorisation in code: run each tool as the signed-in user and check they own the order; never trust ids the model invents. validation: validate every argument and business rule server-side before acting. human in the loop: show a confirmation for refunds, cancellations and anything that cannot be undone. limits: cap loop iterations, tokens, time and cost; make tool calls idempotent so retries are safe. observability: log prompts, tool calls, results and decisions with a correlation id (opentelemetry). fallback: hand over to a human agent when confidence is low or the loop limit is hit.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q56</b> · advanced</span>
+          <span class="card-title"><b>Q56</b> · senior</span>
           <span class="tag">scenario</span>
           <span class="kp-progress" data-progress-for="q56"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">Design an agent that can update customer orders. How do you keep it safe and reliable?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=agents#question-bank">AI agents</a><a class="it-tag" href="/interview/?tag=security#question-bank">Security &amp; auth</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="the model can be tricked by prompt injection, so permissions must be enforced outside it. design an agent that can update customer orders. how do you keep it safe and reliable? advanced"><label class="kp-check"><input type="checkbox" data-kp="q56:0"><span>The model can be tricked by prompt injection, so permissions must be enforced outside it.</span></label></li>
-          <li class="kp-item" data-search="irreversible actions need human approval. design an agent that can update customer orders. how do you keep it safe and reliable? advanced"><label class="kp-check"><input type="checkbox" data-kp="q56:1"><span>Irreversible actions need human approval.</span></label></li>
-          <li class="kp-item" data-search="every step should be traceable for debugging and audit. design an agent that can update customer orders. how do you keep it safe and reliable? advanced"><label class="kp-check"><input type="checkbox" data-kp="q56:2"><span>Every step should be traceable for debugging and audit.</span></label></li>
-          <li class="kp-item" data-search="evaluate the agent on recorded scenarios before each release. design an agent that can update customer orders. how do you keep it safe and reliable? advanced"><label class="kp-check"><input type="checkbox" data-kp="q56:3"><span>Evaluate the agent on recorded scenarios before each release.</span></label></li>
+          <li class="kp-item" data-search="the model can be tricked by prompt injection, so permissions must be enforced outside it. design an agent that can update customer orders. how do you keep it safe and reliable? senior ai agents security &amp; auth"><label class="kp-check"><input type="checkbox" data-kp="q56:0"><span>The model can be tricked by prompt injection, so permissions must be enforced outside it.</span></label></li>
+          <li class="kp-item" data-search="irreversible actions need human approval. design an agent that can update customer orders. how do you keep it safe and reliable? senior ai agents security &amp; auth"><label class="kp-check"><input type="checkbox" data-kp="q56:1"><span>Irreversible actions need human approval.</span></label></li>
+          <li class="kp-item" data-search="every step should be traceable for debugging and audit. design an agent that can update customer orders. how do you keep it safe and reliable? senior ai agents security &amp; auth"><label class="kp-check"><input type="checkbox" data-kp="q56:2"><span>Every step should be traceable for debugging and audit.</span></label></li>
+          <li class="kp-item" data-search="evaluate the agent on recorded scenarios before each release. design an agent that can update customer orders. how do you keep it safe and reliable? senior ai agents security &amp; auth"><label class="kp-check"><input type="checkbox" data-kp="q56:3"><span>Evaluate the agent on recorded scenarios before each release.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -543,20 +564,21 @@ public class OrderPlugin
           <a class="kp-link" href="/interview/#q56">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q62" data-search="you are building an mcp server that exposes your company&#x27;s internal apis. what do you need to think about? advanced design it as a public api with an extra threat, the model itself: primitives: expose actions as tools with clear names, descriptions and input schemas; read-only data as resources; common workflows as prompts. transport: stdio if it runs on the user&#x27;s machine; streamable http behind your gateway if it is remote. the latest spec (2026-07-28) is stateless, so any instance can serve any request behind a load balancer. auth: oauth 2.1 with the user&#x27;s identity so calls carry their permissions; validate tokens on every request. safety: validate inputs, mark destructive tools so hosts ask for confirmation, rate-limit, and sanitise data that comes back from internal systems. operations: log every tool call, monitor errors and latency, and keep tool descriptions short because they cost tokens in every request.">
+      <article class="card kp-card" id="q62" data-level="Senior" data-tags="agents security" data-search="you are building an mcp server that exposes your company&#x27;s internal apis. what do you need to think about? senior ai agents security &amp; auth design it as a public api with an extra threat, the model itself: primitives: expose actions as tools with clear names, descriptions and input schemas; read-only data as resources; common workflows as prompts. transport: stdio if it runs on the user&#x27;s machine; streamable http behind your gateway if it is remote. the latest spec (2026-07-28) is stateless, so any instance can serve any request behind a load balancer. auth: oauth 2.1 with the user&#x27;s identity so calls carry their permissions; validate tokens on every request. safety: validate inputs, mark destructive tools so hosts ask for confirmation, rate-limit, and sanitise data that comes back from internal systems. operations: log every tool call, monitor errors and latency, and keep tool descriptions short because they cost tokens in every request.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q62</b> · advanced</span>
+          <span class="card-title"><b>Q62</b> · senior</span>
           <span class="tag">scenario</span>
           <span class="kp-progress" data-progress-for="q62"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">You are building an MCP server that exposes your company&#x27;s internal APIs. What do you need to think about?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=agents#question-bank">AI agents</a><a class="it-tag" href="/interview/?tag=security#question-bank">Security &amp; auth</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="tool results are untrusted input to the model and can carry prompt injection. you are building an mcp server that exposes your company&#x27;s internal apis. what do you need to think about? advanced"><label class="kp-check"><input type="checkbox" data-kp="q62:0"><span>Tool results are untrusted input to the model and can carry prompt injection.</span></label></li>
-          <li class="kp-item" data-search="least privilege: a server should only reach what its users may reach. you are building an mcp server that exposes your company&#x27;s internal apis. what do you need to think about? advanced"><label class="kp-check"><input type="checkbox" data-kp="q62:1"><span>Least privilege: a server should only reach what its users may reach.</span></label></li>
-          <li class="kp-item" data-search="remote mcp servers should use oauth, not shared api keys. you are building an mcp server that exposes your company&#x27;s internal apis. what do you need to think about? advanced"><label class="kp-check"><input type="checkbox" data-kp="q62:2"><span>Remote MCP servers should use OAuth, not shared API keys.</span></label></li>
-          <li class="kp-item" data-search="version and test the server like any other api. you are building an mcp server that exposes your company&#x27;s internal apis. what do you need to think about? advanced"><label class="kp-check"><input type="checkbox" data-kp="q62:3"><span>Version and test the server like any other API.</span></label></li>
+          <li class="kp-item" data-search="tool results are untrusted input to the model and can carry prompt injection. you are building an mcp server that exposes your company&#x27;s internal apis. what do you need to think about? senior ai agents security &amp; auth"><label class="kp-check"><input type="checkbox" data-kp="q62:0"><span>Tool results are untrusted input to the model and can carry prompt injection.</span></label></li>
+          <li class="kp-item" data-search="least privilege: a server should only reach what its users may reach. you are building an mcp server that exposes your company&#x27;s internal apis. what do you need to think about? senior ai agents security &amp; auth"><label class="kp-check"><input type="checkbox" data-kp="q62:1"><span>Least privilege: a server should only reach what its users may reach.</span></label></li>
+          <li class="kp-item" data-search="remote mcp servers should use oauth, not shared api keys. you are building an mcp server that exposes your company&#x27;s internal apis. what do you need to think about? senior ai agents security &amp; auth"><label class="kp-check"><input type="checkbox" data-kp="q62:2"><span>Remote MCP servers should use OAuth, not shared API keys.</span></label></li>
+          <li class="kp-item" data-search="version and test the server like any other api. you are building an mcp server that exposes your company&#x27;s internal apis. what do you need to think about? senior ai agents security &amp; auth"><label class="kp-check"><input type="checkbox" data-kp="q62:3"><span>Version and test the server like any other API.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -565,20 +587,21 @@ public class OrderPlugin
           <a class="kp-link" href="/interview/#q62">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q64" data-search="your team has a semantic kernel app and is asked about microsoft agent framework. how do you decide whether and how to migrate? advanced microsoft agent framework brings semantic kernel&#x27;s enterprise features together with autogen&#x27;s multi-agent orchestration, and reached 1.0 in april 2026; microsoft now points new agent work to it and offers a migration guide. a sensible approach: assess: list what you use (plugins, function calling, agents, memory, filters) and whether you need new features such as multi-agent workflows. new work first: build new agents on agent framework; leave stable sk code in place. migrate incrementally: plugins map to tools, sk agents map to framework agents; move one feature at a time behind tests. verify: run the same evaluation set before and after to catch behaviour changes.">
+      <article class="card kp-card" id="q64" data-level="Senior" data-tags="agents architecture" data-search="your team has a semantic kernel app and is asked about microsoft agent framework. how do you decide whether and how to migrate? senior ai agents architecture microsoft agent framework brings semantic kernel&#x27;s enterprise features together with autogen&#x27;s multi-agent orchestration, and reached 1.0 in april 2026; microsoft now points new agent work to it and offers a migration guide. a sensible approach: assess: list what you use (plugins, function calling, agents, memory, filters) and whether you need new features such as multi-agent workflows. new work first: build new agents on agent framework; leave stable sk code in place. migrate incrementally: plugins map to tools, sk agents map to framework agents; move one feature at a time behind tests. verify: run the same evaluation set before and after to catch behaviour changes.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q64</b> · advanced</span>
+          <span class="card-title"><b>Q64</b> · senior</span>
           <span class="tag">scenario</span>
           <span class="kp-progress" data-progress-for="q64"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">Your team has a Semantic Kernel app and is asked about Microsoft Agent Framework. How do you decide whether and how to migrate?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=agents#question-bank">AI agents</a><a class="it-tag" href="/interview/?tag=architecture#question-bank">Architecture</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="do not rewrite a working app only because a new framework exists. your team has a semantic kernel app and is asked about microsoft agent framework. how do you decide whether and how to migrate? advanced"><label class="kp-check"><input type="checkbox" data-kp="q64:0"><span>Do not rewrite a working app only because a new framework exists.</span></label></li>
-          <li class="kp-item" data-search="keep business logic in plain services so plugins/tools are thin adapters. your team has a semantic kernel app and is asked about microsoft agent framework. how do you decide whether and how to migrate? advanced"><label class="kp-check"><input type="checkbox" data-kp="q64:1"><span>Keep business logic in plain services so plugins/tools are thin adapters.</span></label></li>
-          <li class="kp-item" data-search="use the official migration guide and keep an evaluation suite to compare behaviour. your team has a semantic kernel app and is asked about microsoft agent framework. how do you decide whether and how to migrate? advanced"><label class="kp-check"><input type="checkbox" data-kp="q64:2"><span>Use the official migration guide and keep an evaluation suite to compare behaviour.</span></label></li>
-          <li class="kp-item" data-search="abstractions like microsoft.extensions.ai reduce lock-in to one sdk. your team has a semantic kernel app and is asked about microsoft agent framework. how do you decide whether and how to migrate? advanced"><label class="kp-check"><input type="checkbox" data-kp="q64:3"><span>Abstractions like <code>Microsoft.Extensions.AI</code> reduce lock-in to one SDK.</span></label></li>
+          <li class="kp-item" data-search="do not rewrite a working app only because a new framework exists. your team has a semantic kernel app and is asked about microsoft agent framework. how do you decide whether and how to migrate? senior ai agents architecture"><label class="kp-check"><input type="checkbox" data-kp="q64:0"><span>Do not rewrite a working app only because a new framework exists.</span></label></li>
+          <li class="kp-item" data-search="keep business logic in plain services so plugins/tools are thin adapters. your team has a semantic kernel app and is asked about microsoft agent framework. how do you decide whether and how to migrate? senior ai agents architecture"><label class="kp-check"><input type="checkbox" data-kp="q64:1"><span>Keep business logic in plain services so plugins/tools are thin adapters.</span></label></li>
+          <li class="kp-item" data-search="use the official migration guide and keep an evaluation suite to compare behaviour. your team has a semantic kernel app and is asked about microsoft agent framework. how do you decide whether and how to migrate? senior ai agents architecture"><label class="kp-check"><input type="checkbox" data-kp="q64:2"><span>Use the official migration guide and keep an evaluation suite to compare behaviour.</span></label></li>
+          <li class="kp-item" data-search="abstractions like microsoft.extensions.ai reduce lock-in to one sdk. your team has a semantic kernel app and is asked about microsoft agent framework. how do you decide whether and how to migrate? senior ai agents architecture"><label class="kp-check"><input type="checkbox" data-kp="q64:3"><span>Abstractions like <code>Microsoft.Extensions.AI</code> reduce lock-in to one SDK.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
@@ -587,20 +610,21 @@ public class OrderPlugin
           <a class="kp-link" href="/interview/#q64">open in the interview question bank →</a>
         </div>
       </article>
-      <article class="card kp-card" id="q68" data-search="design an internal &quot;ask our documents&quot; assistant for 5,000 employees using azure. advanced a rag system on azure with security and cost built in: ingestion: connectors from sharepoint/blob storage; document intelligence to extract text and tables; chunk by section; embed with an azure openai embedding model; index in azure ai search with acl metadata. re-index on change events. query: an asp.net core api authenticates with entra id, rewrites the question, runs hybrid search + semantic ranking filtered by the user&#x27;s groups, and sends the top chunks to a chat model. answer: stream the response with citations linking to the source documents; say &quot;i don&#x27;t know&quot; when nothing relevant is found. scale and cost: a small model by default, larger only when needed; cache frequent answers; azure api management in front of azure openai for quotas, retries and multi-region failover. safety: content filters, prompt-injection protection for document text, no secrets in prompts, audit logs. quality: evaluation set, feedback buttons, dashboards for groundedness, latency and token cost.">
+      <article class="card kp-card" id="q68" data-level="Senior" data-tags="rag architecture" data-search="design an internal &quot;ask our documents&quot; assistant for 5,000 employees using azure. senior rag &amp; embeddings architecture a rag system on azure with security and cost built in: ingestion: connectors from sharepoint/blob storage; document intelligence to extract text and tables; chunk by section; embed with an azure openai embedding model; index in azure ai search with acl metadata. re-index on change events. query: an asp.net core api authenticates with entra id, rewrites the question, runs hybrid search + semantic ranking filtered by the user&#x27;s groups, and sends the top chunks to a chat model. answer: stream the response with citations linking to the source documents; say &quot;i don&#x27;t know&quot; when nothing relevant is found. scale and cost: a small model by default, larger only when needed; cache frequent answers; azure api management in front of azure openai for quotas, retries and multi-region failover. safety: content filters, prompt-injection protection for document text, no secrets in prompts, audit logs. quality: evaluation set, feedback buttons, dashboards for groundedness, latency and token cost.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q68</b> · advanced</span>
+          <span class="card-title"><b>Q68</b> · senior</span>
           <span class="tag">scenario</span>
           <span class="kp-progress" data-progress-for="q68"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">Design an internal &quot;ask our documents&quot; assistant for 5,000 employees using Azure.</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=rag#question-bank">RAG &amp; embeddings</a><a class="it-tag" href="/interview/?tag=architecture#question-bank">Architecture</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="clarify scope first: which documents, who may see what, expected traffic, languages. design an internal &quot;ask our documents&quot; assistant for 5,000 employees using azure. advanced"><label class="kp-check"><input type="checkbox" data-kp="q68:0"><span>Clarify scope first: which documents, who may see what, expected traffic, languages.</span></label></li>
-          <li class="kp-item" data-search="permissions must be enforced at retrieval time, not by the prompt. design an internal &quot;ask our documents&quot; assistant for 5,000 employees using azure. advanced"><label class="kp-check"><input type="checkbox" data-kp="q68:1"><span>Permissions must be enforced at retrieval time, not by the prompt.</span></label></li>
-          <li class="kp-item" data-search="start simple (rag with one model) and add agents only if needed. design an internal &quot;ask our documents&quot; assistant for 5,000 employees using azure. advanced"><label class="kp-check"><input type="checkbox" data-kp="q68:2"><span>Start simple (RAG with one model) and add agents only if needed.</span></label></li>
-          <li class="kp-item" data-search="explain trade-offs: chunk size, model size vs cost, freshness vs indexing cost. design an internal &quot;ask our documents&quot; assistant for 5,000 employees using azure. advanced"><label class="kp-check"><input type="checkbox" data-kp="q68:3"><span>Explain trade-offs: chunk size, model size vs cost, freshness vs indexing cost.</span></label></li>
+          <li class="kp-item" data-search="clarify scope first: which documents, who may see what, expected traffic, languages. design an internal &quot;ask our documents&quot; assistant for 5,000 employees using azure. senior rag &amp; embeddings architecture"><label class="kp-check"><input type="checkbox" data-kp="q68:0"><span>Clarify scope first: which documents, who may see what, expected traffic, languages.</span></label></li>
+          <li class="kp-item" data-search="permissions must be enforced at retrieval time, not by the prompt. design an internal &quot;ask our documents&quot; assistant for 5,000 employees using azure. senior rag &amp; embeddings architecture"><label class="kp-check"><input type="checkbox" data-kp="q68:1"><span>Permissions must be enforced at retrieval time, not by the prompt.</span></label></li>
+          <li class="kp-item" data-search="start simple (rag with one model) and add agents only if needed. design an internal &quot;ask our documents&quot; assistant for 5,000 employees using azure. senior rag &amp; embeddings architecture"><label class="kp-check"><input type="checkbox" data-kp="q68:2"><span>Start simple (RAG with one model) and add agents only if needed.</span></label></li>
+          <li class="kp-item" data-search="explain trade-offs: chunk size, model size vs cost, freshness vs indexing cost. design an internal &quot;ask our documents&quot; assistant for 5,000 employees using azure. senior rag &amp; embeddings architecture"><label class="kp-check"><input type="checkbox" data-kp="q68:3"><span>Explain trade-offs: chunk size, model size vs cost, freshness vs indexing cost.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>

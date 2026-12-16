@@ -9,7 +9,7 @@
  * Each file is an array of questions in the same shape as assets/data/interview-questions.json,
  * without "id" (ids are assigned from 100000 up):
  *
- *     [{ "topicSlug": "react", "level": "Intermediate", "isScenario": false,
+ *     [{ "topicSlug": "react", "level": "Mid", "tags": ["react-hooks"], "isScenario": false,
  *        "question": "...", "answer": "...", "answerSteps": [], "answerStepsOrdered": false,
  *        "code": null, "codeLanguage": null, "keyPoints": ["...", "..."] }]
  *
@@ -28,7 +28,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = join(ROOT, 'practice');
 const OUT = process.argv[2] ?? join(ROOT, '.wrangler', 'practice.sql');
 const TOPICS = new Set(JSON.parse(readFileSync(join(ROOT, 'assets/data/knowledge-topics.json'), 'utf8')).map((t) => t.slug));
-const LEVELS = new Set(['Beginner', 'Intermediate', 'Advanced']);
+const LEVELS = new Set(['Junior', 'Mid', 'Senior']);
+// Files written before the Dec 2026 rename use the old level names; map them.
+const OLD_LEVELS = { Beginner: 'Junior', Intermediate: 'Mid', Advanced: 'Senior' };
+const TAGS = new Set(JSON.parse(readFileSync(join(ROOT, 'assets/data/question-tags.json'), 'utf8')).map((t) => t.slug));
 const LANGS = new Set(['csharp', 'typescript', 'javascript', 'sql', 'json', 'bash', 'html', 'css', 'yaml']);
 const STATUSES = new Set(['practice', 'published', 'draft']);
 const STOP = new Set(['a', 'an', 'the', 'is', 'are', 'what', 'how', 'do', 'does', 'you', 'your', 'in', 'of',
@@ -59,7 +62,8 @@ function normalise(row) {
   const flag = (v) => v === true || v === 1 || v === '1';
   return {
     topicSlug: pick('topicSlug', 'topic_slug'),
-    level: row.level,
+    level: OLD_LEVELS[row.level] ?? row.level,
+    tags: list(row.tags) ?? [],
     isScenario: flag(pick('isScenario', 'is_scenario')),
     question: row.question,
     answer: row.answer,
@@ -98,7 +102,8 @@ for (const file of files) {
   list.forEach((q, i) => {
     const at = `${file} #${i + 1}`;
     if (!TOPICS.has(q.topicSlug)) errors.push(`${at}: unknown topicSlug '${q.topicSlug}'`);
-    if (!LEVELS.has(q.level)) errors.push(`${at}: level must be Beginner, Intermediate or Advanced`);
+    if (!LEVELS.has(q.level)) errors.push(`${at}: level must be Junior, Mid or Senior`);
+    if (!Array.isArray(q.tags) || q.tags.some((t) => !TAGS.has(t))) errors.push(`${at}: tags must be a list of slugs from assets/data/question-tags.json`);
     if (!q.question?.trim() || !q.answer?.trim()) errors.push(`${at}: question and answer are required`);
     if (!Array.isArray(q.keyPoints) || !q.keyPoints.length) errors.push(`${at}: keyPoints must be a non-empty list`);
     if (q.answerSteps != null && !Array.isArray(q.answerSteps)) errors.push(`${at}: answerSteps must be a list`);
@@ -122,12 +127,12 @@ for (const q of questions) {
   const code = q.code || null;
   out.push(
     `INSERT INTO questions (id, slug, topic_slug, level, is_important, is_scenario, question, answer, answer_steps, ` +
-    `answer_steps_ordered, code, code_language, key_points, status) ` +
+    `answer_steps_ordered, code, code_language, key_points, tags, status) ` +
     `SELECT n.id, ${sql(slugify(q.question))} || '-' || n.id, ${sql(q.topicSlug)}, ${sql(q.level)}, ` +
     `(SELECT COALESCE(MAX(is_important), 0) FROM questions WHERE topic_slug = ${sql(q.topicSlug)}), ` +
     `${sql(Boolean(q.isScenario))}, ${sql(q.question.trim())}, ${sql(q.answer.trim())}, ${sql(q.answerSteps ?? [])}, ` +
     `${sql(Boolean(q.answerStepsOrdered))}, ${sql(code)}, ${sql(code ? q.codeLanguage ?? null : null)}, ${sql(q.keyPoints)}, ` +
-    `${sql(q.status)} ` +
+    `${sql(q.tags)}, ${sql(q.status)} ` +
     `FROM (SELECT MAX(COALESCE(MAX(id), 0), 99999) + 1 AS id FROM questions) AS n ` +
     `WHERE NOT EXISTS (SELECT 1 FROM questions WHERE lower(question) = lower(${sql(q.question.trim())}));`,
   );

@@ -69,7 +69,7 @@
     <p class="kp-intro">Kendo UI questions usually centre on the Grid and on large data sets. Interviewers want to see that you let the server do the heavy lifting and that you can theme and extend components without fighting them.</p>
 
     <div class="kp-toolbar">
-      <span class="kp-stats">14 knowledge points · 1 interview question (1 intermediate)</span>
+      <span class="kp-stats">14 knowledge points · 1 interview question (1 mid)</span>
       <span class="kp-known" id="kpKnown" aria-live="polite"></span>
     </div>
     <div class="kp-actions">
@@ -79,6 +79,8 @@
         <input type="text" id="kpSearch" placeholder="filter this topic…" autocomplete="off">
         <span class="cursor"></span>
       </div>
+      <label for="kpTag" class="sr-only">Filter by tag</label>
+      <select id="kpTag" class="it-select"><option value="">All tags</option><option value="performance">Performance</option><option value="api-design">API design</option></select>
       <a class="btn primary" href="/interview/?topic=kendo-ui">Practise Kendo UI questions →</a>
       <button class="btn" type="button" id="kpHideKnown" aria-pressed="false">Hide known</button>
       <button class="btn" type="button" id="kpReset">Reset ticks</button>
@@ -108,21 +110,22 @@
     </article>
 
     <h2 class="kp-section-head">From the interview questions</h2>
-    <h2 class="kp-level-head"><span class="it-badge level-intermediate">Intermediate</span></h2>
-      <article class="card kp-card" id="q32" data-search="a kendo ui grid must show 500,000 orders with filtering, sorting and paging. how do you build it? intermediate use server-side operations. configure the grid for server paging, sorting and filtering (in kendoreact, handle ondatastatechange). send the grid state (skip, take, sort, filter) to the api, apply it to an iqueryable in ef core, and return one page plus the total count. todatasourceresult() can do the mapping. use virtual scrolling if users prefer scrolling.">
+    <h2 class="kp-level-head"><span class="it-badge level-mid">Mid</span></h2>
+      <article class="card kp-card" id="q32" data-level="Mid" data-tags="performance api-design" data-search="a kendo ui grid must show 500,000 orders with filtering, sorting and paging. how do you build it? mid performance api design use server-side operations. configure the grid for server paging, sorting and filtering (in kendoreact, handle ondatastatechange). send the grid state (skip, take, sort, filter) to the api, apply it to an iqueryable in ef core, and return one page plus the total count. todatasourceresult() can do the mapping. use virtual scrolling if users prefer scrolling.">
         <div class="card-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span class="card-title"><b>Q32</b> · intermediate</span>
+          <span class="card-title"><b>Q32</b> · mid</span>
           <span class="tag">scenario</span>
           <span class="kp-progress" data-progress-for="q32"></span>
         </div>
         <div class="kp-body">
           <h3 class="kp-question">A Kendo UI Grid must show 500,000 orders with filtering, sorting and paging. How do you build it?</h3>
+          <p class="it-tag-row"><a class="it-tag" href="/interview/?tag=performance#question-bank">Performance</a><a class="it-tag" href="/interview/?tag=api-design#question-bank">API design</a></p>
           <ul class="kp-list">
-          <li class="kp-item" data-search="never send all rows to the browser. a kendo ui grid must show 500,000 orders with filtering, sorting and paging. how do you build it? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q32:0"><span>Never send all rows to the browser.</span></label></li>
-          <li class="kp-item" data-search="add indexes matching the common filters and sorts. a kendo ui grid must show 500,000 orders with filtering, sorting and paging. how do you build it? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q32:1"><span>Add indexes matching the common filters and sorts.</span></label></li>
-          <li class="kp-item" data-search="debounce filter input. a kendo ui grid must show 500,000 orders with filtering, sorting and paging. how do you build it? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q32:2"><span>Debounce filter input.</span></label></li>
-          <li class="kp-item" data-search="know kendo theming, custom cell templates, and excel/pdf export. a kendo ui grid must show 500,000 orders with filtering, sorting and paging. how do you build it? intermediate"><label class="kp-check"><input type="checkbox" data-kp="q32:3"><span>Know Kendo theming, custom cell templates, and Excel/PDF export.</span></label></li>
+          <li class="kp-item" data-search="never send all rows to the browser. a kendo ui grid must show 500,000 orders with filtering, sorting and paging. how do you build it? mid performance api design"><label class="kp-check"><input type="checkbox" data-kp="q32:0"><span>Never send all rows to the browser.</span></label></li>
+          <li class="kp-item" data-search="add indexes matching the common filters and sorts. a kendo ui grid must show 500,000 orders with filtering, sorting and paging. how do you build it? mid performance api design"><label class="kp-check"><input type="checkbox" data-kp="q32:1"><span>Add indexes matching the common filters and sorts.</span></label></li>
+          <li class="kp-item" data-search="debounce filter input. a kendo ui grid must show 500,000 orders with filtering, sorting and paging. how do you build it? mid performance api design"><label class="kp-check"><input type="checkbox" data-kp="q32:2"><span>Debounce filter input.</span></label></li>
+          <li class="kp-item" data-search="know kendo theming, custom cell templates, and excel/pdf export. a kendo ui grid must show 500,000 orders with filtering, sorting and paging. how do you build it? mid performance api design"><label class="kp-check"><input type="checkbox" data-kp="q32:3"><span>Know Kendo theming, custom cell templates, and Excel/PDF export.</span></label></li>
           </ul>
           <details class="kp-answer">
             <summary>Model answer</summary>
