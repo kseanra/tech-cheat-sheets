@@ -15,6 +15,7 @@ import {
   type Question, type QuestionRow,
 } from './data';
 import { NotFound, SITE, SITE_NAME, clip, fitTitle, esc, htmlResponse, page, pagerNav, plain, rich } from './html';
+import { CHALLENGE_LINKS } from './challenge-links';
 
 export const BANK_PAGE_SIZE = 10;
 
@@ -212,6 +213,14 @@ export async function bankPage(db: D1Database, assets: Fetcher, url: URL, pageNo
 }
 
 /** Questions with a longer side-by-side page under /compare/ (static pages in compare/). */
+/** "Try the code challenge" links under a question, from worker/challenge-links.ts (generated). */
+function challengeLinks(id: number): string {
+  const list = CHALLENGE_LINKS[id];
+  if (!list?.length) return '';
+  const links = list.map(([slug, title]) => `<a href="/challenges/${esc(slug)}/">${esc(title)}</a>`).join(' · ');
+  return `        <p class="it-compare-link">${list.length > 1 ? 'Code challenges' : 'Code challenge'}: ${links} →</p>\n`;
+}
+
 const COMPARE: Record<number, [string, string]> = {
   2: ['abstract-class-vs-interface-csharp', 'Abstract class vs interface'],
   3: ['type-vs-interface-typescript', 'type vs interface'],
@@ -256,7 +265,7 @@ export async function questionPage(db: D1Database, url: URL, key: string): Promi
     <article class="it-q-page" id="q${q.id}">
 ${answerBlock(q, 'h2')}
 ${deep}
-${COMPARE[q.id] ? `        <p class="it-compare-link">Read the full comparison: <a href="/compare/${COMPARE[q.id][0]}/">${esc(COMPARE[q.id][1])} →</a></p>` : ''}
+${challengeLinks(q.id)}${COMPARE[q.id] ? `        <p class="it-compare-link">Read the full comparison: <a href="/compare/${COMPARE[q.id][0]}/">${esc(COMPARE[q.id][1])} →</a></p>` : ''}
     </article>
     <div class="kp-actions">
       <a class="btn primary" href="/interview/?topic=${esc(q.topicSlug)}">Practise ${esc(q.topic)} questions →</a>

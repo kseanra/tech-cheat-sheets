@@ -61,6 +61,28 @@
   <url><loc>https://www.kaden.co.nz/compare/type-vs-interface-typescript/</loc></url>
   <url><loc>https://www.kaden.co.nz/compare/abstract-class-vs-interface-csharp/</loc></url>
   <url><loc>https://www.kaden.co.nz/compare/rag-vs-fine-tuning/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/csharp-linq-deferred-execution/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/csharp-object-equality-strings/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/csharp-remove-from-list-in-foreach/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/csharp-closure-in-for-loop/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/csharp-async-execution-order/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/csharp-async-void-exception/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/csharp-readonly-struct-field-copy/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/aspnet-core-auth-middleware-order/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/aspnet-core-captive-dependency/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/aspnet-core-new-httpclient-per-request/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/ef-core-n-plus-one-in-loop/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/sql-not-in-with-null/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/javascript-var-in-loop-settimeout/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/javascript-event-loop-order/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/javascript-map-parseint/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/typescript-nullish-vs-or/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/typescript-as-cast-runtime/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/react-setstate-three-times/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/react-mutating-state-array/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/react-stale-closure-setinterval/</loc></url>
+  <url><loc>https://www.kaden.co.nz/challenges/react-fetch-race-condition/</loc></url>
   <url><loc>https://www.kaden.co.nz/knowledge/</loc></url>
   <url><loc>https://www.kaden.co.nz/knowledge/csharp-dotnet/</loc></url>
   <url><loc>https://www.kaden.co.nz/knowledge/aspnet-core/</loc></url>

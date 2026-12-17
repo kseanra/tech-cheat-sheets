@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HBXSY1GFYT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HBXSY1GFYT');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A type assertion on API data: TypeScript Code Challenge</title>
+<meta name="description" content="TypeScript code challenge: The compiler is happy and the type says number. What happens at run time?">
+<link rel="canonical" href="https://www.kaden.co.nz/challenges/typescript-as-cast-runtime/">
+<!-- SEO:START -->
+<meta property="og:site_name" content="Kaden&#x27;s DevPrep Hub">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A type assertion on API data: TypeScript Code Challenge">
+<meta property="og:description" content="TypeScript code challenge: The compiler is happy and the type says number. What happens at run time?">
+<meta property="og:url" content="https://www.kaden.co.nz/challenges/typescript-as-cast-runtime/">
+<meta property="og:image" content="https://www.kaden.co.nz/assets/img/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_NZ">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.kaden.co.nz/"},{"@type":"ListItem","position":2,"name":"Code challenges","item":"https://www.kaden.co.nz/challenges/"},{"@type":"ListItem","position":3,"name":"A type assertion on API data","item":"https://www.kaden.co.nz/challenges/typescript-as-cast-runtime/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"A type assertion on API data","description":"TypeScript code challenge: The compiler is happy and the type says number. What happens at run time?","url":"https://www.kaden.co.nz/challenges/typescript-as-cast-runtime/","mainEntityOfPage":"https://www.kaden.co.nz/challenges/typescript-as-cast-runtime/","image":"https://www.kaden.co.nz/assets/img/og-default.jpg","inLanguage":"en","author":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/"},"publisher":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/","logo":{"@type":"ImageObject","url":"https://www.kaden.co.nz/apple-touch-icon.png"}}}</script>
+<!-- SEO:END -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script>try{var t=localStorage.getItem('devprep.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="shell">
+  <nav class="sidebar" id="tabs">
+    <div class="eyebrow">Code challenges</div>
+    <a class="tab-btn" href="/challenges/">all challenges</a>
+    <div class="eyebrow cc-side-head">C# / .NET</div>
+    <a class="tab-btn" href="/challenges/csharp-linq-deferred-execution/" data-cc-slug="csharp-linq-deferred-execution">LINQ and a list that changes</a>
+    <a class="tab-btn" href="/challenges/csharp-object-equality-strings/" data-cc-slug="csharp-object-equality-strings">Comparing two strings typed as object</a>
+    <a class="tab-btn" href="/challenges/csharp-remove-from-list-in-foreach/" data-cc-slug="csharp-remove-from-list-in-foreach">Removing items inside foreach</a>
+    <a class="tab-btn" href="/challenges/csharp-closure-in-for-loop/" data-cc-slug="csharp-closure-in-for-loop">Lambdas created in a for loop</a>
+    <a class="tab-btn" href="/challenges/csharp-async-execution-order/" data-cc-slug="csharp-async-execution-order">The order of an async call</a>
+    <a class="tab-btn" href="/challenges/csharp-async-void-exception/" data-cc-slug="csharp-async-void-exception">The try/catch that never catches</a>
+    <a class="tab-btn" href="/challenges/csharp-readonly-struct-field-copy/" data-cc-slug="csharp-readonly-struct-field-copy">Calling a method on a readonly struct field</a>
+    <div class="eyebrow cc-side-head">ASP.NET Core</div>
+    <a class="tab-btn" href="/challenges/aspnet-core-auth-middleware-order/" data-cc-slug="aspnet-core-auth-middleware-order">Everyone gets 401</a>
+    <a class="tab-btn" href="/challenges/aspnet-core-captive-dependency/" data-cc-slug="aspnet-core-captive-dependency">A singleton that uses DbContext</a>
+    <a class="tab-btn" href="/challenges/aspnet-core-new-httpclient-per-request/" data-cc-slug="aspnet-core-new-httpclient-per-request">A new HttpClient on every call</a>
+    <div class="eyebrow cc-side-head">EF Core</div>
+    <a class="tab-btn" href="/challenges/ef-core-n-plus-one-in-loop/" data-cc-slug="ef-core-n-plus-one-in-loop">A report that gets slower every month</a>
+    <div class="eyebrow cc-side-head">SQL Server</div>
+    <a class="tab-btn" href="/challenges/sql-not-in-with-null/" data-cc-slug="sql-not-in-with-null">NOT IN and a single NULL</a>
+    <div class="eyebrow cc-side-head">JavaScript</div>
+    <a class="tab-btn" href="/challenges/javascript-var-in-loop-settimeout/" data-cc-slug="javascript-var-in-loop-settimeout">setTimeout inside a var loop</a>
+    <a class="tab-btn" href="/challenges/javascript-event-loop-order/" data-cc-slug="javascript-event-loop-order">Promises, timers and the event loop</a>
+    <a class="tab-btn" href="/challenges/javascript-map-parseint/" data-cc-slug="javascript-map-parseint">map with parseInt</a>
+    <div class="eyebrow cc-side-head">TypeScript</div>
+    <a class="tab-btn" href="/challenges/typescript-nullish-vs-or/" data-cc-slug="typescript-nullish-vs-or">?? vs || for default values</a>
+    <a class="tab-btn active" href="/challenges/typescript-as-cast-runtime/" data-cc-slug="typescript-as-cast-runtime">A type assertion on API data</a>
+    <div class="eyebrow cc-side-head">React</div>
+    <a class="tab-btn" href="/challenges/react-setstate-three-times/" data-cc-slug="react-setstate-three-times">Calling setCount three times</a>
+    <a class="tab-btn" href="/challenges/react-mutating-state-array/" data-cc-slug="react-mutating-state-array">The todo that never appears</a>
+    <a class="tab-btn" href="/challenges/react-stale-closure-setinterval/" data-cc-slug="react-stale-closure-setinterval">A timer that stops at 1</a>
+    <a class="tab-btn" href="/challenges/react-fetch-race-condition/" data-cc-slug="react-fetch-race-condition">The profile that shows the wrong user</a>
+  </nav>
+
+  <main>
+    <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/challenges/">challenges</a> / typescript-as-cast-runtime</div>
+    <p class="section-sub cc-meta"><span class="it-badge level-mid">Mid</span> <span class="cc-kind cc-kind-output">What does it print?</span> <span class="it-q-meta"><a href="/interview/?topic=typescript#question-bank">TypeScript</a></span> <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=type-system#question-bank">Type system</a><a class="it-tag" href="/interview/?tag=api-design#question-bank">API design</a></span></p>
+    <h1 class="section-head">A type assertion on API data</h1>
+    <p class="section-sub">The compiler is happy and the type says number. What happens at run time?</p>
+
+    <article class="cc-challenge" data-cc-slug="typescript-as-cast-runtime">
+      <p class="cc-prompt">The API returns the id as a string. What does this code log?</p>
+      <pre class="it-code cc-code" data-lang="TypeScript"><code>type User = { id: number; name: string };
+
+const json = &#x27;{&quot;id&quot;:&quot;42&quot;,&quot;name&quot;:&quot;Ana&quot;}&#x27;;   // what the API actually sends
+const user = JSON.parse(json) as User;
+
+console.log(user.id === 42);
+console.log(user.id + 1);</code></pre>
+      <p class="cc-hint it-muted">Decide on your answer before you open it. Saying it out loud, as you would in an interview, is good practice.</p>
+
+      <details class="cc-reveal" id="answer">
+        <summary><span class="cc-reveal-closed">Show the answer</span><span class="cc-reveal-open">Hide the answer</span></summary>
+        <div class="cc-answer-short"><span class="cc-answer-label">Answer</span> <code>false</code> then <code>421</code></div>
+        <div class="prose cc-explain">
+        <h2>Why</h2>
+<p>TypeScript types exist only at compile time. The compiler erases them, so the JavaScript that runs is just <code>const user = JSON.parse(json);</code>. An <code>as</code> assertion is not a conversion and not a check. It tells the compiler "trust me, this is a <code>User</code>", and the compiler does.</p>
+<p>At run time <code>user.id</code> is the string <code>"42"</code>. Strict equality with the number 42 is <code>false</code>. And <code>+</code> with a string operand means concatenation, so <code>"42" + 1</code> is <code>"421"</code>. Meanwhile your editor shows <code>id: number</code> everywhere, so the bug is very hard to see by reading code.</p>
+<p><code>JSON.parse</code> returns <code>any</code>, and <code>response.json()</code> in <code>fetch</code> returns <code>Promise&lt;any&gt;</code>, which is how unchecked data slips into typed code. The same thing happens with generic helpers like <code>get&lt;User&gt;(url)</code> that just cast the body.</p>
+<p>Data that crosses a boundary, such as an HTTP response, <code>localStorage</code>, a message or a URL parameter, should be <b>validated at the boundary</b>. A schema library such as Zod or Valibot parses the value and returns a properly typed result, or throws with a clear message saying which field was wrong. You can also derive the TypeScript type from the schema so the two never drift apart. Treat the raw value as <code>unknown</code> until it has been checked.</p>
+        <h2>How to get the result you might have expected</h2>
+        <pre class="it-code cc-code" data-lang="TypeScript"><code>import { z } from &#x27;zod&#x27;;
+
+const UserSchema = z.object({
+  id: z.coerce.number(),   // or z.number() to reject strings outright
+  name: z.string(),
+});
+type User = z.infer&lt;typeof UserSchema&gt;;
+
+const user: User = UserSchema.parse(JSON.parse(json));
+console.log(user.id === 42);  // true</code></pre>
+        <p class="cc-takeaway"><b>Remember:</b> &#x27;as&#x27; changes what the compiler believes, not the data. Validate external data at runtime, for example with a schema.</p>
+        </div>
+      </details>
+    </article>
+
+    <div class="prose cc-related">
+      <h2>Related reading</h2>
+      <ul><li><a href="/interview/q/44/">Keeping API data type-safe at runtime</a></li><li><a href="/interview/q/7/">any vs unknown</a></li></ul>
+    </div>
+    <div class="kp-actions">
+      <a class="btn primary" href="/challenges/react-setstate-three-times/">Next challenge →</a>
+      <a class="btn" href="/challenges/?topic=typescript">More TypeScript challenges</a>
+      <a class="btn" href="/interview/?topic=typescript#question-bank">Practise TypeScript questions</a>
+    </div>
+    <nav class="kp-pager" aria-label="Other challenges"><a href="/challenges/typescript-nullish-vs-or/">← ?? vs || for default values</a><a href="/challenges/react-setstate-three-times/">Calling setCount three times →</a></nav>
+  </main>
+
+  <aside class="ad-rail">
+    <span class="ad-label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </aside>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/challenges.js"></script>
+</body>
+</html>

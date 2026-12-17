@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HBXSY1GFYT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HBXSY1GFYT');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Challenges: What Does It Print? Find the Bug | Kaden&#x27;s DevPrep Hub</title>
+<meta name="description" content="Short C#, ASP.NET Core, EF Core, SQL, JavaScript, TypeScript and React code challenges: predict the output or find the bug, then reveal a full explanation.">
+<link rel="canonical" href="https://www.kaden.co.nz/challenges/">
+<!-- SEO:START -->
+<meta property="og:site_name" content="Kaden&#x27;s DevPrep Hub">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Code Challenges: What Does It Print? Find the Bug">
+<meta property="og:description" content="Short C#, ASP.NET Core, EF Core, SQL, JavaScript, TypeScript and React code challenges: predict the output or find the bug, then reveal a full explanation.">
+<meta property="og:url" content="https://www.kaden.co.nz/challenges/">
+<meta property="og:image" content="https://www.kaden.co.nz/assets/img/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_NZ">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.kaden.co.nz/"},{"@type":"ListItem","position":2,"name":"Code challenges","item":"https://www.kaden.co.nz/challenges/"}]}</script>
+<!-- SEO:END -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script>try{var t=localStorage.getItem('devprep.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="shell">
+  <nav class="sidebar" id="tabs">
+    <div class="eyebrow">Code challenges</div>
+    <a class="tab-btn active" href="/challenges/">all challenges</a>
+    <div class="eyebrow cc-side-head">C# / .NET</div>
+    <a class="tab-btn" href="/challenges/csharp-linq-deferred-execution/" data-cc-slug="csharp-linq-deferred-execution">LINQ and a list that changes</a>
+    <a class="tab-btn" href="/challenges/csharp-object-equality-strings/" data-cc-slug="csharp-object-equality-strings">Comparing two strings typed as object</a>
+    <a class="tab-btn" href="/challenges/csharp-remove-from-list-in-foreach/" data-cc-slug="csharp-remove-from-list-in-foreach">Removing items inside foreach</a>
+    <a class="tab-btn" href="/challenges/csharp-closure-in-for-loop/" data-cc-slug="csharp-closure-in-for-loop">Lambdas created in a for loop</a>
+    <a class="tab-btn" href="/challenges/csharp-async-execution-order/" data-cc-slug="csharp-async-execution-order">The order of an async call</a>
+    <a class="tab-btn" href="/challenges/csharp-async-void-exception/" data-cc-slug="csharp-async-void-exception">The try/catch that never catches</a>
+    <a class="tab-btn" href="/challenges/csharp-readonly-struct-field-copy/" data-cc-slug="csharp-readonly-struct-field-copy">Calling a method on a readonly struct field</a>
+    <div class="eyebrow cc-side-head">ASP.NET Core</div>
+    <a class="tab-btn" href="/challenges/aspnet-core-auth-middleware-order/" data-cc-slug="aspnet-core-auth-middleware-order">Everyone gets 401</a>
+    <a class="tab-btn" href="/challenges/aspnet-core-captive-dependency/" data-cc-slug="aspnet-core-captive-dependency">A singleton that uses DbContext</a>
+    <a class="tab-btn" href="/challenges/aspnet-core-new-httpclient-per-request/" data-cc-slug="aspnet-core-new-httpclient-per-request">A new HttpClient on every call</a>
+    <div class="eyebrow cc-side-head">EF Core</div>
+    <a class="tab-btn" href="/challenges/ef-core-n-plus-one-in-loop/" data-cc-slug="ef-core-n-plus-one-in-loop">A report that gets slower every month</a>
+    <div class="eyebrow cc-side-head">SQL Server</div>
+    <a class="tab-btn" href="/challenges/sql-not-in-with-null/" data-cc-slug="sql-not-in-with-null">NOT IN and a single NULL</a>
+    <div class="eyebrow cc-side-head">JavaScript</div>
+    <a class="tab-btn" href="/challenges/javascript-var-in-loop-settimeout/" data-cc-slug="javascript-var-in-loop-settimeout">setTimeout inside a var loop</a>
+    <a class="tab-btn" href="/challenges/javascript-event-loop-order/" data-cc-slug="javascript-event-loop-order">Promises, timers and the event loop</a>
+    <a class="tab-btn" href="/challenges/javascript-map-parseint/" data-cc-slug="javascript-map-parseint">map with parseInt</a>
+    <div class="eyebrow cc-side-head">TypeScript</div>
+    <a class="tab-btn" href="/challenges/typescript-nullish-vs-or/" data-cc-slug="typescript-nullish-vs-or">?? vs || for default values</a>
+    <a class="tab-btn" href="/challenges/typescript-as-cast-runtime/" data-cc-slug="typescript-as-cast-runtime">A type assertion on API data</a>
+    <div class="eyebrow cc-side-head">React</div>
+    <a class="tab-btn" href="/challenges/react-setstate-three-times/" data-cc-slug="react-setstate-three-times">Calling setCount three times</a>
+    <a class="tab-btn" href="/challenges/react-mutating-state-array/" data-cc-slug="react-mutating-state-array">The todo that never appears</a>
+    <a class="tab-btn" href="/challenges/react-stale-closure-setinterval/" data-cc-slug="react-stale-closure-setinterval">A timer that stops at 1</a>
+    <a class="tab-btn" href="/challenges/react-fetch-race-condition/" data-cc-slug="react-fetch-race-condition">The profile that shows the wrong user</a>
+  </nav>
+
+  <main>
+    <div class="eyebrow-crumb"><a href="/">home</a> / challenges</div>
+    <h1 class="section-head">Code challenges: what does it print? Find the bug.</h1>
+    <p class="section-sub">21 short snippets from real interviews and real production bugs: 12 where you predict the output and 9 where you spot what is wrong. Each answer is hidden until you click, with an explanation and a fix.</p>
+
+    <div class="prose kp-index-prose">
+      <p>Interviewers love small code snippets because they show quickly whether you understand how a language actually behaves, not just
+      what its keywords are called. A closure that captures the wrong variable, a LINQ query that runs later than you think, middleware in
+      the wrong order or a React state update that reads a stale value: each one fits in a dozen lines, and each one has caused real outages.</p>
+      <p>Read the code, decide on your answer, then open it. Every explanation walks through <b>why</b> the code behaves the way it does,
+      shows the corrected version, and links to the related questions in the <a href="/interview/">interview question bank</a> and the
+      <a href="/compare/">comparison pages</a>, so you can turn a puzzle into a full interview answer.</p>
+    </div>
+
+    <section class="cc-filters" aria-label="Filter challenges">
+      <div class="it-chips" role="group" aria-label="Challenge type"><button type="button" class="it-chip is-on" data-cc-kind="" aria-pressed="true">All <span class="it-chip-count">21</span></button><button type="button" class="it-chip" data-cc-kind="output" aria-pressed="false">What does it print? <span class="it-chip-count">12</span></button><button type="button" class="it-chip" data-cc-kind="bug" aria-pressed="false">Find the bug <span class="it-chip-count">9</span></button></div>
+      <div class="cc-selects">
+        <label for="ccTopic" class="sr-only">Filter by topic</label>
+        <select id="ccTopic" class="it-select"><option value="">All topics</option><option value="csharp-dotnet">C# / .NET</option><option value="aspnet-core">ASP.NET Core</option><option value="ef-core">EF Core</option><option value="sql-server">SQL Server</option><option value="javascript">JavaScript</option><option value="typescript">TypeScript</option><option value="react">React</option></select>
+        <label for="ccLevel" class="sr-only">Filter by level</label>
+        <select id="ccLevel" class="it-select"><option value="">All levels</option><option>Junior</option><option>Mid</option><option>Senior</option></select>
+        <label for="ccTag" class="sr-only">Filter by tag</label>
+        <select id="ccTag" class="it-select"><option value="">All tags</option><option value="async">Async</option><option value="dependency-injection">Dependency injection</option><option value="ef-core">EF Core</option><option value="linq">LINQ</option><option value="language-features">Language features</option><option value="memory">Memory</option><option value="type-system">Type system</option><option value="react-hooks">React hooks</option><option value="state-management">State management</option><option value="performance">Performance</option><option value="databases">SQL &amp; databases</option><option value="data-structures">Data structures</option><option value="api-design">API design</option><option value="error-handling">Error handling</option><option value="configuration">Configuration</option><option value="security">Security &amp; auth</option><option value="scaling">Scaling &amp; cloud</option><option value="debugging">Troubleshooting</option></select>
+      </div>
+      <p class="it-muted cc-status" id="ccStatus" aria-live="polite"></p>
+    </section>
+
+    <div class="grid kp-grid" id="ccGrid">
+      <a class="grid-card cc-card" href="/challenges/csharp-linq-deferred-execution/" data-cc-slug="csharp-linq-deferred-execution" data-kind="output" data-topic="csharp-dotnet" data-level="Junior" data-tags="linq">
+        <span class="g-badge live level-junior">junior</span>
+        <div class="g-title">LINQ and a list that changes</div>
+        <div class="g-desc">The filter is written before the list changes, and counted after. Which list does it see?</div>
+        <div class="kp-card-meta">C# / .NET · <span class="cc-kind-text cc-kind-output">What does it print?</span><span class="cc-seen" hidden> · answer seen ✓</span></div>
+      </a>
+      <a class="grid-card cc-card" href="/challenges/csharp-object-equality-strings/" data-cc-slug="csharp-object-equality-strings" data-kind="output" data-topic="csharp-dotnet" data-level="Junior" data-tags="type-system">
+        <span class="g-badge live level-junior">junior</span>
+        <div class="g-title">Comparing two strings typed as object</div>
+        <div class="g-desc">Same text, two comparisons, two different answers. Which one is which?</div>
+        <div class="kp-card-meta">C# / .NET · <span class="cc-kind-text cc-kind-output">What does it print?</span><span class="cc-seen" hidden> · answer seen ✓</span></div>
+      </a>
+      <a class="grid-card cc-card" href="/challenges/csharp-remove-from-list-in-foreach/" data-cc-slug="csharp-remove-from-list-in-foreach" data-kind="bug" data-topic="csharp-dotnet" data-level="Junior" data-tags="data-structures debugging">
+        <span class="g-badge live level-junior">junior</span>
+        <div class="g-title">Removing items inside foreach</div>
+        <div class="g-desc">A clean-up method that removes cancelled orders crashes the first time it finds one. Why?</div>
+        <div class="kp-card-meta">C# / .NET · <span class="cc-kind-text cc-kind-bug">Find the bug</span><span class="cc-seen" hidden> · answer seen ✓</span></div>
+      </a>
+      <a class="grid-card cc-card" href="/challenges/csharp-closure-in-for-loop/" data-cc-slug="csharp-closure-in-for-loop" data-kind="output" data-topic="csharp-dotnet" data-level="Mid" data-tags="language-features">
+        <span class="g-badge live level-mid">mid</span>
+        <div class="g-title">Lambdas created in a for loop</div>
+        <div class="g-desc">Three lambdas, one loop variable. What do they print when they finally run?</div>
+        <div class="kp-card-meta">C# / .NET · <span class="cc-kind-text cc-kind-output">What does it print?</span><span class="cc-seen" hidden> · answer seen ✓</span></div>
+      </a>
+      <a class="grid-card cc-card" href="/challenges/csharp-async-execution-order/" data-cc-slug="csharp-async-execution-order" data-kind="output" data-topic="csharp-dotnet" data-level="Mid" data-tags="async">
+        <span class="g-badge live level-mid">mid</span>
+        <div class="g-title">The order of an async call</div>
+        <div class="g-desc">An async method is started but not awaited straight away. In what order do the letters appear?</div>
+        <div class="kp-card-meta">C# / .NET · <span class="cc-kind-text cc-kind-output">What does it print?</span><span class="cc-seen" hidden> · answer seen ✓</span></div>
+      </a>
+      <a class="grid-card cc-card" href="/challenges/csharp-async-void-exception/" data-cc-slug="csharp-async-void-exception" data-kind="bug" data-topic="csharp-dotnet" data-level="Mid" data-tags="async error-handling">
+        <span class="g-badge live level-mid">mid</span>
+        <div class="g-title">The try/catch that never catches</div>
+        <div class="g-desc">The call is wrapped in try/catch, yet the exception takes the whole process down. Find the bug.</div>
+        <div class="kp-card-meta">C# / .NET · <span class="cc-kind-text cc-kind-bug">Find the bug</span><span class="cc-seen" hidden> · answer seen ✓</span></div>
+      </a>
+      <a class="grid-card cc-card" href="/challenges/csharp-readonly-struct-field-copy/" data-cc-slug="csharp-readonly-struct-field-copy" data-kind="output" data-topic="csharp-dotnet" data-level="Senior" data-tags="memory type-system">
+        <span class="g-badge live level-senior">senior</span>
+        <div class="g-title">Calling a method on a readonly struct field</div>
+        <div class="g-desc">Increment() runs twice without an error. So why does the counter still say what it says?</div>
+        <div class="kp-card-meta">C# / .NET · <span class="cc-kind-text cc-kind-output">What does it print?</span><span class="cc-seen" hidden> · answer seen ✓</span></div>
+      </a>
+      <a class="grid-card cc-card" href="/challenges/aspnet-core-auth-middleware-order/" data-cc-slug="aspnet-core-auth-middleware-order" data-kind="bug" data-topic="aspnet-core" data-level="Junior" data-tags="security configuration">
+        <span class="g-badge live level-junior">junior</span>
+        <div class="g-title">Everyone gets 401</div>
+        <div class="g-desc">JWT auth is configured and the token is valid, but every [Authorize] endpoint returns 401. Find the bug.</div>
+        <div class="kp-card-meta">ASP.NET Core · <span class="cc-kind-text cc-kind-bug">Find the bug</span><span class="cc-seen" hidden> · answer seen ✓</span></div>
+      </a>
+      <a class="grid-card cc-card" href="/challenges/aspnet-core-captive-dependency/" data-cc-slug="aspnet-core-captive-dependency" data-kind="bug" data-topic="aspnet-core" data-level="Mid" data-tags="dependency-injection ef-core">
+        <span class="g-badge live level-mid">mid</span>
+        <div class="g-title">A singleton that uses DbContext</div>
+        <div class="g-desc">A price cache works in a quick test but fails under load or refuses to start. Find the bug.</div>
+        <div class="kp-card-meta">ASP.NET Core · <span class="cc-kind-text cc-kind-bug">Find the bug</span><span class="cc-seen" hidden> · answer seen ✓</span></div>
+      </a>
+      <a class="grid-card cc-card" href="/challenges/aspnet-core-new-httpclient-per-request/" data-cc-slug="aspnet-core-new-httpclient-per-request" data-kind="bug" data-topic="aspnet-core" data-level="Mid" data-tags="performance scaling">
+        <span class="g-badge live level-mid">mid</span>
+        <div class="g-title">A new HttpClient on every call</div>
+        <div class="g-desc">This service passes every test, then starts failing with socket errors at peak traffic. Find the bug.</div>
+        <div class="kp-card-meta">ASP.NET Core · <span class="cc-kind-text cc-kind-bug">Find the bug</span><span class="cc-seen" hidden> · answer seen ✓</span></div>
+      </a>
+      <a class="grid-card cc-card" href="/challenges/ef-core-n-plus-one-in-loop/" data-cc-slug="ef-core-n-plus-one-in-loop" data-kind="bug" data-topic="ef-core" data-level="Mid" data-tags="ef-core performance databases">
+        <span class="g-badge live level-mid">mid</span>
+        <div class="g-title">A report that gets slower every month</div>
+        <div class="g-desc">Fast with ten customers, painfully slow with ten thousand. The code looks fine. Find the bug.</div>
+        <div class="kp-card-meta">EF Core · <span class="cc-kind-text cc-kind-bug">Find the bug</span><span class="cc-seen" hidden> · answer seen ✓</span></div>
+      </a>
+      <a class="grid-card cc-card" href="/challenges/sql-not-in-with-null/" data-cc-slug="sql-not-in-with-null" data-kind="output" data-topic="sql-server" data-level="Mid" data-tags="databases">
+        <span class="g-badge live level-mid">mid</span>
+        <div class="g-title">NOT IN and a single NULL</div>
+        <div class="g-desc">Three customers, one with no orders. How many does the query find?</div>
+        <div class="kp-card-meta">SQL Server · <span class="cc-kind-text cc-kind-output">What does it print?</span><span class="cc-seen" hidden> · answer seen ✓</span></div>
+      </a>
+      <a class="grid-card cc-card" href="/challenges/javascript-var-in-loop-settimeout/" data-cc-slug="javascript-var-in-loop-settimeout" data-kind="output" data-topic="javascript" data-level="Junior" data-tags="language-features async">
+        <span class="g-badge live level-junior">junior</span>
+        <div class="g-title">setTimeout inside a var loop</div>
+        <div class="g-desc">Three timers, zero delay, one loop variable. What gets logged?</div>
+        <div class="kp-card-meta">JavaScript · <span class="cc-kind-text cc-kind-output">What does it print?</span><span class="cc-seen" hidden> · answer seen ✓</span></div>
+      </a>
+      <a class="grid-card cc-card" href="/challenges/javascript-event-loop-order/" data-cc-slug="javascript-event-loop-order" data-kind="output" data-topic="javascript" data-level="Mid" data-tags="async">
+        <span class="g-badge live level-mid">mid</span>
+        <div class="g-title">Promises, timers and the event loop</div>
+        <div class="g-desc">A timeout of zero and an already-resolved promise. Which callback wins?</div>
+        <div class="kp-card-meta">JavaScript · <span class="cc-kind-text cc-kind-output">What does it print?</span><span class="cc-seen" hidden> · answer seen ✓</span></div>
+      </a>
+      <a class="grid-card cc-card" href="/challenges/javascript-map-parseint/" data-cc-slug="javascript-map-parseint" data-kind="output" data-topic="javascript" data-level="Mid" data-tags="language-features">
+        <span class="g-badge live level-mid">mid</span>
+        <div class="g-title">map with parseInt</div>
+        <div class="g-desc">Turning strings into numbers looks like a one-liner. What does this one return?</div>
+        <div class="kp-card-meta">JavaScript · <span class="cc-kind-text cc-kind-output">What does it print?</span><span class="cc-seen" hidden> · answer seen ✓</span></div>
+      </a>
+      <a class="grid-card cc-card" href="/challenges/typescript-nullish-vs-or/" data-cc-slug="typescript-nullish-vs-or" data-kind="output" data-topic="typescript" data-level="Junior" data-tags="language-features">
+        <span class="g-badge live level-junior">junior</span>
+        <div class="g-title">?? vs || for default values</div>
+        <div class="g-desc">Two ways to supply a default. They agree until the value is 0 or an empty string.</div>
+        <div class="kp-card-meta">TypeScript · <span class="cc-kind-text cc-kind-output">What does it print?</span><span class="cc-seen" hidden> · answer seen ✓</span></div>
+      </a>
+      <a class="grid-card cc-card" href="/challenges/typescript-as-cast-runtime/" data-cc-slug="typescript-as-cast-runtime" data-kind="output" data-topic="typescript" data-level="Mid" data-tags="type-system api-design">
+        <span class="g-badge live level-mid">mid</span>
+        <div class="g-title">A type assertion on API data</div>
+        <div class="g-desc">The compiler is happy and the type says number. What happens at run time?</div>
+        <div class="kp-card-meta">TypeScript · <span class="cc-kind-text cc-kind-output">What does it print?</span><span class="cc-seen" hidden> · answer seen ✓</span></div>
+      </a>
+      <a class="grid-card cc-card" href="/challenges/react-setstate-three-times/" data-cc-slug="react-setstate-three-times" data-kind="output" data-topic="react" data-level="Junior" data-tags="react-hooks state-management">
+        <span class="g-badge live level-junior">junior</span>
+        <div class="g-title">Calling setCount three times</div>
+        <div class="g-desc">One click, three calls to setCount(count + 1). What does the button show afterwards?</div>
+        <div class="kp-card-meta">React · <span class="cc-kind-text cc-kind-output">What does it print?</span><span class="cc-seen" hidden> · answer seen ✓</span></div>
+      </a>
+      <a class="grid-card cc-card" href="/challenges/react-mutating-state-array/" data-cc-slug="react-mutating-state-array" data-kind="bug" data-topic="react" data-level="Junior" data-tags="state-management">
+        <span class="g-badge live level-junior">junior</span>
+        <div class="g-title">The todo that never appears</div>
+        <div class="g-desc">Clicking Add changes the array, the console proves it, but the list on screen does not update. Find the bug.</div>
+        <div class="kp-card-meta">React · <span class="cc-kind-text cc-kind-bug">Find the bug</span><span class="cc-seen" hidden> · answer seen ✓</span></div>
+      </a>
+      <a class="grid-card cc-card" href="/challenges/react-stale-closure-setinterval/" data-cc-slug="react-stale-closure-setinterval" data-kind="bug" data-topic="react" data-level="Mid" data-tags="react-hooks">
+        <span class="g-badge live level-mid">mid</span>
+        <div class="g-title">A timer that stops at 1</div>
+        <div class="g-desc">The interval keeps firing, but the number on screen never goes past 1. Find the bug.</div>
+        <div class="kp-card-meta">React · <span class="cc-kind-text cc-kind-bug">Find the bug</span><span class="cc-seen" hidden> · answer seen ✓</span></div>
+      </a>
+      <a class="grid-card cc-card" href="/challenges/react-fetch-race-condition/" data-cc-slug="react-fetch-race-condition" data-kind="bug" data-topic="react" data-level="Senior" data-tags="react-hooks async">
+        <span class="g-badge live level-senior">senior</span>
+        <div class="g-title">The profile that shows the wrong user</div>
+        <div class="g-desc">Click through users quickly and the page sometimes shows a different user from the one selected. Find the bug.</div>
+        <div class="kp-card-meta">React · <span class="cc-kind-text cc-kind-bug">Find the bug</span><span class="cc-seen" hidden> · answer seen ✓</span></div>
+      </a>
+    </div>
+    <p class="it-muted" id="ccEmpty" hidden>No challenges match these filters yet. <button type="button" class="it-link" id="ccClear">Clear the filters</button></p>
+
+    <div class="prose">
+      <h2>How to practise with code challenges</h2>
+      <p>Treat each snippet like a whiteboard question. Before you open the answer, say what the code does line by line and commit to an
+      answer. In an interview, explaining your reasoning out loud matters more than getting the exact output right: "a lambda captures the
+      variable, not its value, so by the time it runs the loop has finished" earns credit even if you miscount.</p>
+      <p>For the <b>find the bug</b> challenges, describe the symptom a user or an on-call engineer would see, not only the line that is wrong.
+      "Under load the API throws socket errors" or "users sometimes see the previous profile" is how these bugs arrive in real life, and
+      interviewers often start from the symptom and ask you to work backwards.</p>
+      <p>Your browser remembers which answers you have opened, so you can see at a glance which challenges are left. Nothing is uploaded.
+      When you get one wrong, read the linked interview question and try the <a href="/interview/flashcards/">flashcards</a> for that topic.</p>
+    </div>
+  </main>
+
+  <aside class="ad-rail">
+    <span class="ad-label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </aside>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/challenges.js"></script>
+</body>
+</html>

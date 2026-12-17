@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HBXSY1GFYT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HBXSY1GFYT');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The try/catch that never catches: C# / .NET Code Challenge</title>
+<meta name="description" content="C# / .NET code challenge: The call is wrapped in try/catch, yet the exception takes the whole process down. Find the bug.">
+<link rel="canonical" href="https://www.kaden.co.nz/challenges/csharp-async-void-exception/">
+<!-- SEO:START -->
+<meta property="og:site_name" content="Kaden&#x27;s DevPrep Hub">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The try/catch that never catches: C# / .NET Code Challenge">
+<meta property="og:description" content="C# / .NET code challenge: The call is wrapped in try/catch, yet the exception takes the whole process down. Find the bug.">
+<meta property="og:url" content="https://www.kaden.co.nz/challenges/csharp-async-void-exception/">
+<meta property="og:image" content="https://www.kaden.co.nz/assets/img/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_NZ">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.kaden.co.nz/"},{"@type":"ListItem","position":2,"name":"Code challenges","item":"https://www.kaden.co.nz/challenges/"},{"@type":"ListItem","position":3,"name":"The try/catch that never catches","item":"https://www.kaden.co.nz/challenges/csharp-async-void-exception/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The try/catch that never catches","description":"C# / .NET code challenge: The call is wrapped in try/catch, yet the exception takes the whole process down. Find the bug.","url":"https://www.kaden.co.nz/challenges/csharp-async-void-exception/","mainEntityOfPage":"https://www.kaden.co.nz/challenges/csharp-async-void-exception/","image":"https://www.kaden.co.nz/assets/img/og-default.jpg","inLanguage":"en","author":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/"},"publisher":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/","logo":{"@type":"ImageObject","url":"https://www.kaden.co.nz/apple-touch-icon.png"}}}</script>
+<!-- SEO:END -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script>try{var t=localStorage.getItem('devprep.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="shell">
+  <nav class="sidebar" id="tabs">
+    <div class="eyebrow">Code challenges</div>
+    <a class="tab-btn" href="/challenges/">all challenges</a>
+    <div class="eyebrow cc-side-head">C# / .NET</div>
+    <a class="tab-btn" href="/challenges/csharp-linq-deferred-execution/" data-cc-slug="csharp-linq-deferred-execution">LINQ and a list that changes</a>
+    <a class="tab-btn" href="/challenges/csharp-object-equality-strings/" data-cc-slug="csharp-object-equality-strings">Comparing two strings typed as object</a>
+    <a class="tab-btn" href="/challenges/csharp-remove-from-list-in-foreach/" data-cc-slug="csharp-remove-from-list-in-foreach">Removing items inside foreach</a>
+    <a class="tab-btn" href="/challenges/csharp-closure-in-for-loop/" data-cc-slug="csharp-closure-in-for-loop">Lambdas created in a for loop</a>
+    <a class="tab-btn" href="/challenges/csharp-async-execution-order/" data-cc-slug="csharp-async-execution-order">The order of an async call</a>
+    <a class="tab-btn active" href="/challenges/csharp-async-void-exception/" data-cc-slug="csharp-async-void-exception">The try/catch that never catches</a>
+    <a class="tab-btn" href="/challenges/csharp-readonly-struct-field-copy/" data-cc-slug="csharp-readonly-struct-field-copy">Calling a method on a readonly struct field</a>
+    <div class="eyebrow cc-side-head">ASP.NET Core</div>
+    <a class="tab-btn" href="/challenges/aspnet-core-auth-middleware-order/" data-cc-slug="aspnet-core-auth-middleware-order">Everyone gets 401</a>
+    <a class="tab-btn" href="/challenges/aspnet-core-captive-dependency/" data-cc-slug="aspnet-core-captive-dependency">A singleton that uses DbContext</a>
+    <a class="tab-btn" href="/challenges/aspnet-core-new-httpclient-per-request/" data-cc-slug="aspnet-core-new-httpclient-per-request">A new HttpClient on every call</a>
+    <div class="eyebrow cc-side-head">EF Core</div>
+    <a class="tab-btn" href="/challenges/ef-core-n-plus-one-in-loop/" data-cc-slug="ef-core-n-plus-one-in-loop">A report that gets slower every month</a>
+    <div class="eyebrow cc-side-head">SQL Server</div>
+    <a class="tab-btn" href="/challenges/sql-not-in-with-null/" data-cc-slug="sql-not-in-with-null">NOT IN and a single NULL</a>
+    <div class="eyebrow cc-side-head">JavaScript</div>
+    <a class="tab-btn" href="/challenges/javascript-var-in-loop-settimeout/" data-cc-slug="javascript-var-in-loop-settimeout">setTimeout inside a var loop</a>
+    <a class="tab-btn" href="/challenges/javascript-event-loop-order/" data-cc-slug="javascript-event-loop-order">Promises, timers and the event loop</a>
+    <a class="tab-btn" href="/challenges/javascript-map-parseint/" data-cc-slug="javascript-map-parseint">map with parseInt</a>
+    <div class="eyebrow cc-side-head">TypeScript</div>
+    <a class="tab-btn" href="/challenges/typescript-nullish-vs-or/" data-cc-slug="typescript-nullish-vs-or">?? vs || for default values</a>
+    <a class="tab-btn" href="/challenges/typescript-as-cast-runtime/" data-cc-slug="typescript-as-cast-runtime">A type assertion on API data</a>
+    <div class="eyebrow cc-side-head">React</div>
+    <a class="tab-btn" href="/challenges/react-setstate-three-times/" data-cc-slug="react-setstate-three-times">Calling setCount three times</a>
+    <a class="tab-btn" href="/challenges/react-mutating-state-array/" data-cc-slug="react-mutating-state-array">The todo that never appears</a>
+    <a class="tab-btn" href="/challenges/react-stale-closure-setinterval/" data-cc-slug="react-stale-closure-setinterval">A timer that stops at 1</a>
+    <a class="tab-btn" href="/challenges/react-fetch-race-condition/" data-cc-slug="react-fetch-race-condition">The profile that shows the wrong user</a>
+  </nav>
+
+  <main>
+    <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/challenges/">challenges</a> / csharp-async-void-exception</div>
+    <p class="section-sub cc-meta"><span class="it-badge level-mid">Mid</span> <span class="cc-kind cc-kind-bug">Find the bug</span> <span class="it-q-meta"><a href="/interview/?topic=csharp-dotnet#question-bank">C# / .NET</a></span> <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=async#question-bank">Async</a><a class="it-tag" href="/interview/?tag=error-handling#question-bank">Error handling</a></span></p>
+    <h1 class="section-head">The try/catch that never catches</h1>
+    <p class="section-sub">The call is wrapped in try/catch, yet the exception takes the whole process down. Find the bug.</p>
+
+    <article class="cc-challenge" data-cc-slug="csharp-async-void-exception">
+      <p class="cc-prompt">The exception should be logged by the catch block. Instead the process crashes. Find the bug.</p>
+      <pre class="it-code cc-code" data-lang="C#"><code>public async void SaveAsync(Order order)
+{
+    await _repository.SaveAsync(order);
+    throw new InvalidOperationException(&quot;Validation failed&quot;);
+}
+
+public void Submit(Order order)
+{
+    try
+    {
+        SaveAsync(order);
+    }
+    catch (Exception ex)
+    {
+        _logger.LogError(ex, &quot;Save failed&quot;);
+    }
+}</code></pre>
+      <p class="cc-hint it-muted">Decide on your answer before you open it. Saying it out loud, as you would in an interview, is good practice.</p>
+
+      <details class="cc-reveal" id="answer">
+        <summary><span class="cc-reveal-closed">Show the answer</span><span class="cc-reveal-open">Hide the answer</span></summary>
+        <div class="cc-answer-short"><span class="cc-answer-label">Answer</span> <code>SaveAsync</code> is <code>async void</code>. There is no <code>Task</code> to carry the exception back, so it is thrown on the thread pool, after the <code>try</code> block has already finished, and crashes the process.</div>
+        <div class="prose cc-explain">
+        <h2>Why</h2>
+<p>An <code>async Task</code> method stores any exception inside the returned <code>Task</code>. The caller sees it when it awaits the task. An <code>async void</code> method has no task to store it in. When it throws after its first await, the exception is re-thrown on whatever <code>SynchronizationContext</code> was current when the method started, or on the thread pool if there was none, as in ASP.NET Core and console apps. An unhandled exception on a thread-pool thread terminates the process.</p>
+<p>The <code>try/catch</code> in <code>Submit</code> cannot help. <code>SaveAsync(order)</code> returns at the first <code>await</code>, the <code>try</code> block ends normally, and the exception happens later on another thread. The catch block only ever sees exceptions thrown before that first await.</p>
+<p><code>async void</code> causes other problems too: the caller cannot wait for completion, so in a web request the response can be sent and the scoped <code>DbContext</code> disposed while the save is still running, which shows up as <code>ObjectDisposedException</code>. Tests cannot await it either.</p>
+<p>The rule is simple: use <code>async void</code> only for event handlers, where the signature is fixed, and wrap the body of such a handler in its own try/catch. Everywhere else return <code>Task</code> (or <code>Task&lt;T&gt;</code>) and await it all the way up. Analysers such as VSTHRD100 and AsyncFixer flag <code>async void</code> methods for you.</p>
+        <h2>The fix</h2>
+        <pre class="it-code cc-code" data-lang="C#"><code>public async Task SaveAsync(Order order)
+{
+    await _repository.SaveAsync(order);
+    throw new InvalidOperationException(&quot;Validation failed&quot;);
+}
+
+public async Task SubmitAsync(Order order)
+{
+    try
+    {
+        await SaveAsync(order);      // the exception now arrives here
+    }
+    catch (Exception ex)
+    {
+        _logger.LogError(ex, &quot;Save failed&quot;);
+    }
+}</code></pre>
+        <p class="cc-takeaway"><b>Remember:</b> Return Task, not void, from async methods. Only event handlers should be async void.</p>
+        </div>
+      </details>
+    </article>
+
+    <div class="prose cc-related">
+      <h2>Related reading</h2>
+      <ul><li><a href="/interview/q/13/">How do async and await work?</a></li><li><a href="/interview/q/20/">Global exception handling in ASP.NET Core</a></li></ul>
+    </div>
+    <div class="kp-actions">
+      <a class="btn primary" href="/challenges/csharp-readonly-struct-field-copy/">Next challenge →</a>
+      <a class="btn" href="/challenges/?topic=csharp-dotnet">More C# / .NET challenges</a>
+      <a class="btn" href="/interview/?topic=csharp-dotnet#question-bank">Practise C# / .NET questions</a>
+    </div>
+    <nav class="kp-pager" aria-label="Other challenges"><a href="/challenges/csharp-async-execution-order/">← The order of an async call</a><a href="/challenges/csharp-readonly-struct-field-copy/">Calling a method on a readonly struct field →</a></nav>
+  </main>
+
+  <aside class="ad-rail">
+    <span class="ad-label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </aside>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/challenges.js"></script>
+</body>
+</html>

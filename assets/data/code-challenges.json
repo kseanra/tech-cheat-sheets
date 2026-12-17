@@ -1,0 +1,582 @@
+[
+  {
+    "slug": "csharp-closure-in-for-loop",
+    "kind": "output",
+    "topic": "csharp-dotnet",
+    "level": "Mid",
+    "tags": [
+      "language-features"
+    ],
+    "title": "Lambdas created in a for loop",
+    "summary": "Three lambdas, one loop variable. What do they print when they finally run?",
+    "prompt": "What does this program print?",
+    "lang": "csharp",
+    "code": "var actions = new List<Action>();\n\nfor (int i = 0; i < 3; i++)\n{\n    actions.Add(() => Console.Write(i + \" \"));\n}\n\nforeach (var action in actions)\n{\n    action();\n}",
+    "answer": "<code>3 3 3</code>",
+    "explanation": "\n<p>A lambda does not copy the value of a variable it uses. It <b>captures the variable itself</b>. The C# compiler moves <code>i</code> into a hidden class (a closure) so that the lambdas can still reach it after the loop ends, and all three lambdas share that one object.</p>\n<p>A <code>for</code> loop declares its variable once, outside the body, and then increments it. By the time the second loop calls the actions, the first loop has finished and <code>i</code> is <code>3</code>, the value that made the condition <code>i &lt; 3</code> false. Every lambda reads the same variable, so every lambda prints 3.</p>\n<p>A <code>foreach</code> loop behaves differently. Since C# 5 the compiler gives each iteration a fresh copy of the loop variable, so <code>foreach (var n in new[] { 0, 1, 2 }) actions.Add(() =&gt; Console.Write(n));</code> prints <code>0 1 2</code>. The change was made because so many people hit this bug with <code>foreach</code>; the <code>for</code> loop was left alone because its variable really is shared across iterations.</p>\n<p>The same trap appears in real code when you start tasks in a loop, for example <code>tasks.Add(Task.Run(() =&gt; Process(items[i])))</code>, which can read the wrong item or throw <code>ArgumentOutOfRangeException</code> when <code>i</code> has already reached <code>items.Count</code>.</p>\n",
+    "fix": "for (int i = 0; i < 3; i++)\n{\n    int copy = i;                 // a new variable on every iteration\n    actions.Add(() => Console.Write(copy + \" \"));\n}\n// prints: 0 1 2",
+    "takeaway": "Lambdas capture variables, not values. Copy a for-loop variable into a local inside the loop before you capture it.",
+    "related": [
+      [
+        "How do async and await work?",
+        "/interview/q/13/"
+      ]
+    ]
+  },
+  {
+    "slug": "csharp-readonly-struct-field-copy",
+    "kind": "output",
+    "topic": "csharp-dotnet",
+    "level": "Senior",
+    "tags": [
+      "memory",
+      "type-system"
+    ],
+    "title": "Calling a method on a readonly struct field",
+    "summary": "Increment() runs twice without an error. So why does the counter still say what it says?",
+    "prompt": "What does this program print?",
+    "lang": "csharp",
+    "code": "var holder = new Holder();\nholder.Counter.Increment();\nholder.Counter.Increment();\nConsole.WriteLine(holder.Counter.Value);\n\nstruct Counter\n{\n    public int Value;\n    public void Increment() => Value++;\n}\n\nclass Holder\n{\n    public readonly Counter Counter;\n}",
+    "answer": "<code>0</code>",
+    "explanation": "\n<p><code>Counter</code> is a mutable struct stored in a <code>readonly</code> field. The compiler must guarantee that a readonly field never changes after the constructor finishes, but it cannot tell whether <code>Increment()</code> modifies the struct. So it plays safe: before each call it <b>copies the field into a hidden temporary</b> and calls the method on the copy. This is called a defensive copy.</p>\n<p>Both calls to <code>Increment()</code> work, and each one raises <code>Value</code> to 1 on its own temporary copy, which is then thrown away. The field itself is never touched, so the program prints 0. There is no compile error and no warning by default, which is why this bug survives code review.</p>\n<p>Defensive copies also cost performance with large structs, because every method call or property read on an <code>in</code> parameter or readonly field copies the whole value. That is why .NET encourages two habits: make structs immutable and declare them <code>readonly struct</code>, so the compiler knows no method can mutate them and skips the copy; or mark individual members that don't mutate as <code>readonly</code>.</p>\n<p>If the counter really needs to change, it should not be a readonly field of a mutable struct. Either remove <code>readonly</code>, or make <code>Counter</code> a class, or make it an immutable value that returns a new instance (<code>Counter = Counter.Increment();</code>).</p>\n",
+    "fix": "readonly struct Counter\n{\n    public Counter(int value) => Value = value;\n    public int Value { get; }\n    public Counter Increment() => new(Value + 1);   // returns a new value\n}\n\nclass Holder\n{\n    public Counter Counter { get; private set; }\n    public void Tick() => Counter = Counter.Increment();\n}",
+    "takeaway": "Avoid mutable structs. A method called on a readonly struct field or an in parameter runs on a defensive copy.",
+    "related": [
+      [
+        "Value types vs reference types",
+        "/interview/q/1/"
+      ],
+      [
+        "Reducing allocations with Span<T>",
+        "/interview/q/37/"
+      ]
+    ]
+  },
+  {
+    "slug": "csharp-linq-deferred-execution",
+    "kind": "output",
+    "topic": "csharp-dotnet",
+    "level": "Junior",
+    "tags": [
+      "linq"
+    ],
+    "title": "LINQ and a list that changes",
+    "summary": "The filter is written before the list changes, and counted after. Which list does it see?",
+    "prompt": "What does this program print?",
+    "lang": "csharp",
+    "code": "var numbers = new List<int> { 1, 2, 3 };\n\nvar evens = numbers.Where(n => n % 2 == 0);\n\nnumbers.Add(4);\n\nConsole.WriteLine(evens.Count());",
+    "answer": "<code>2</code>",
+    "explanation": "\n<p>Most LINQ operators use <b>deferred execution</b>. <code>Where</code> does not filter anything when it is called. It returns an object that remembers the source (<code>numbers</code>) and the predicate. The filtering happens only when something enumerates it, such as <code>foreach</code>, <code>Count()</code>, <code>ToList()</code> or <code>First()</code>.</p>\n<p>Here, <code>evens</code> is enumerated by <code>Count()</code> on the last line, after <code>4</code> has been added. At that moment the list holds 1, 2, 3 and 4, and two of them are even, so the program prints 2.</p>\n<p>Deferred execution is usually a feature: you can build a query step by step and nothing runs until you need the result. It causes bugs in two situations. First, when the source changes between building and running the query, as here. Second, when a query is enumerated <b>more than once</b>: each <code>foreach</code> or <code>Count()</code> runs the whole pipeline again. With an in-memory list that wastes CPU; with an EF Core <code>IQueryable</code> it sends a second query to the database; with a method that yields random or time-based values it can even return different results.</p>\n<p>When you want a snapshot, materialise the query once with <code>ToList()</code> or <code>ToArray()</code>. Operators that return a single value, such as <code>Count()</code>, <code>Sum()</code> and <code>First()</code>, run immediately.</p>\n",
+    "fix": "var evens = numbers.Where(n => n % 2 == 0).ToList();   // snapshot now\nnumbers.Add(4);\nConsole.WriteLine(evens.Count);   // 1",
+    "takeaway": "LINQ queries run when they are enumerated, not when they are written. Call ToList() when you need a snapshot or will enumerate twice.",
+    "related": [
+      [
+        "IEnumerable vs IQueryable (comparison)",
+        "/compare/ienumerable-vs-iqueryable/"
+      ],
+      [
+        "IEnumerable<T> vs IQueryable<T> question",
+        "/interview/q/16/"
+      ]
+    ]
+  },
+  {
+    "slug": "csharp-object-equality-strings",
+    "kind": "output",
+    "topic": "csharp-dotnet",
+    "level": "Junior",
+    "tags": [
+      "type-system"
+    ],
+    "title": "Comparing two strings typed as object",
+    "summary": "Same text, two comparisons, two different answers. Which one is which?",
+    "prompt": "What does this program print?",
+    "lang": "csharp",
+    "code": "object a = \"hello\";\nobject b = new string(\"hello\".ToCharArray());\n\nConsole.WriteLine(a == b);\nConsole.WriteLine(a.Equals(b));",
+    "answer": "<code>False</code> then <code>True</code>",
+    "explanation": "\n<p>The two lines look like they ask the same question, but they are resolved in different ways.</p>\n<p><code>==</code> is an <b>operator</b>, and C# picks operators at compile time from the <b>static types</b> of the operands. Both variables are declared as <code>object</code>, so the compiler uses <code>object</code>'s <code>==</code>, which compares references. <code>a</code> points to the interned literal <code>\"hello\"</code>, and <code>b</code> points to a new string built from a char array. They are two different objects, so the result is <code>False</code>. (The compiler even warns about this with CS0252/CS0253 when one side is a string.)</p>\n<p><code>Equals</code> is a <b>virtual method</b>, so the call is resolved at run time from the actual type of the object. <code>a</code> is really a <code>string</code>, and <code>string.Equals(object)</code> compares the characters. The text is the same, so the result is <code>True</code>.</p>\n<p>If both variables had been declared as <code>string</code>, <code>==</code> would use the overloaded string operator and print <code>True</code> too. This matters in generic code, in collections of <code>object</code>, and with boxed value types: <code>(object)5 == (object)5</code> is also <code>False</code>. Use <code>Equals</code>, <code>string.Equals(a, b, StringComparison.Ordinal)</code> or <code>EqualityComparer&lt;T&gt;.Default</code> when you mean value equality.</p>\n",
+    "takeaway": "Operators bind to the compile-time type; Equals is virtual. With object or generics, == means reference equality.",
+    "related": [
+      [
+        "Value types vs reference types",
+        "/interview/q/1/"
+      ]
+    ]
+  },
+  {
+    "slug": "csharp-remove-from-list-in-foreach",
+    "kind": "bug",
+    "topic": "csharp-dotnet",
+    "level": "Junior",
+    "tags": [
+      "data-structures",
+      "debugging"
+    ],
+    "title": "Removing items inside foreach",
+    "summary": "A clean-up method that removes cancelled orders crashes the first time it finds one. Why?",
+    "prompt": "This method should remove every cancelled order. Find the bug.",
+    "lang": "csharp",
+    "code": "public void RemoveCancelled(List<Order> orders)\n{\n    foreach (var order in orders)\n    {\n        if (order.Status == OrderStatus.Cancelled)\n        {\n            orders.Remove(order);\n        }\n    }\n}",
+    "answer": "The list is changed while <code>foreach</code> is enumerating it, so the next step throws <code>InvalidOperationException: Collection was modified; enumeration operation may not execute.</code>",
+    "explanation": "\n<p><code>List&lt;T&gt;</code> keeps an internal version number that goes up every time the list is changed. Its enumerator records the version when the loop starts and checks it on every <code>MoveNext()</code>. After <code>Remove</code>, the versions no longer match, so the next iteration throws. This is a deliberate fail-fast check: without it, removing an item would shift the remaining items left and the loop would silently skip the one after the removed item.</p>\n<p>The bug often hides in testing because the exception only happens when a cancelled order exists. It throws even when the removed order is the last one, because the enumerator still calls <code>MoveNext()</code> one more time to find out that the loop is over.</p>\n<p>There are several correct fixes. <code>RemoveAll</code> with a predicate is the simplest and runs in a single O(n) pass. If you need to do more work per item, loop <b>backwards</b> with an index, so removing an item never shifts the ones you have not visited yet. Or build a new list with LINQ (<code>orders.Where(o =&gt; o.Status != OrderStatus.Cancelled).ToList()</code>) if the caller can accept a new instance.</p>\n<p>A detail interviewers like: since .NET Core 3.0, <code>Dictionary&lt;TKey, TValue&gt;.Remove</code> and <code>Clear</code> are allowed during enumeration and do not throw, but adding items still does. Don't rely on that for lists or other collections.</p>\n",
+    "fix": "public void RemoveCancelled(List<Order> orders)\n{\n    orders.RemoveAll(o => o.Status == OrderStatus.Cancelled);\n}\n\n// or, when each removal needs extra work:\nfor (int i = orders.Count - 1; i >= 0; i--)\n{\n    if (orders[i].Status == OrderStatus.Cancelled)\n        orders.RemoveAt(i);\n}",
+    "takeaway": "Never add to or remove from a List<T> inside foreach over it. Use RemoveAll, a backwards for loop, or a new list.",
+    "related": [
+      [
+        "Big-O: arrays and linked lists",
+        "/interview/q/11/"
+      ]
+    ]
+  },
+  {
+    "slug": "csharp-async-execution-order",
+    "kind": "output",
+    "topic": "csharp-dotnet",
+    "level": "Mid",
+    "tags": [
+      "async"
+    ],
+    "title": "The order of an async call",
+    "summary": "An async method is started but not awaited straight away. In what order do the letters appear?",
+    "prompt": "What does this program print?",
+    "lang": "csharp",
+    "code": "Console.Write(\"A \");\nTask task = WorkAsync();\nConsole.Write(\"C \");\nawait task;\nConsole.Write(\"E \");\n\nstatic async Task WorkAsync()\n{\n    Console.Write(\"B \");\n    await Task.Delay(100);\n    Console.Write(\"D \");\n}",
+    "answer": "<code>A B C D E</code>",
+    "explanation": "\n<p>A common misunderstanding is that calling an <code>async</code> method starts it on another thread. It does not. An async method runs <b>synchronously on the caller's thread</b> until it reaches its first <code>await</code> of something that is not already complete.</p>\n<p>So the program prints <code>A</code>, then calls <code>WorkAsync()</code>, which prints <code>B</code> straight away. At <code>await Task.Delay(100)</code> the delay is not finished, so <code>WorkAsync</code> registers the rest of its body as a continuation and returns an incomplete <code>Task</code> to the caller. The caller carries on and prints <code>C</code>. Then <code>await task</code> pauses the caller. About 100 ms later the timer fires, the continuation prints <code>D</code>, the task completes, and the caller resumes and prints <code>E</code>.</p>\n<p>This explains two practical things. First, starting several tasks before awaiting any of them (<code>var a = GetAAsync(); var b = GetBAsync(); await Task.WhenAll(a, b);</code>) lets them run concurrently, while awaiting each one in turn runs them one after another. Second, any slow synchronous code at the start of an async method, before its first real await, blocks the caller; that is why heavy CPU work before the first await can freeze a UI or hold a request thread.</p>\n<p>If <code>Task.Delay(100)</code> were replaced by an already-completed task, such as a cached <code>Task.FromResult</code>, the method would run to the end without yielding and the output would be <code>A B D C E</code>.</p>\n",
+    "takeaway": "An async method runs synchronously until its first await of an incomplete task. Start tasks first and await later to run them concurrently.",
+    "related": [
+      [
+        "How do async and await work?",
+        "/interview/q/13/"
+      ],
+      [
+        "Why .Result and .Wait() deadlock",
+        "/interview/q/36/"
+      ]
+    ]
+  },
+  {
+    "slug": "csharp-async-void-exception",
+    "kind": "bug",
+    "topic": "csharp-dotnet",
+    "level": "Mid",
+    "tags": [
+      "async",
+      "error-handling"
+    ],
+    "title": "The try/catch that never catches",
+    "summary": "The call is wrapped in try/catch, yet the exception takes the whole process down. Find the bug.",
+    "prompt": "The exception should be logged by the catch block. Instead the process crashes. Find the bug.",
+    "lang": "csharp",
+    "code": "public async void SaveAsync(Order order)\n{\n    await _repository.SaveAsync(order);\n    throw new InvalidOperationException(\"Validation failed\");\n}\n\npublic void Submit(Order order)\n{\n    try\n    {\n        SaveAsync(order);\n    }\n    catch (Exception ex)\n    {\n        _logger.LogError(ex, \"Save failed\");\n    }\n}",
+    "answer": "<code>SaveAsync</code> is <code>async void</code>. There is no <code>Task</code> to carry the exception back, so it is thrown on the thread pool, after the <code>try</code> block has already finished, and crashes the process.",
+    "explanation": "\n<p>An <code>async Task</code> method stores any exception inside the returned <code>Task</code>. The caller sees it when it awaits the task. An <code>async void</code> method has no task to store it in. When it throws after its first await, the exception is re-thrown on whatever <code>SynchronizationContext</code> was current when the method started, or on the thread pool if there was none, as in ASP.NET Core and console apps. An unhandled exception on a thread-pool thread terminates the process.</p>\n<p>The <code>try/catch</code> in <code>Submit</code> cannot help. <code>SaveAsync(order)</code> returns at the first <code>await</code>, the <code>try</code> block ends normally, and the exception happens later on another thread. The catch block only ever sees exceptions thrown before that first await.</p>\n<p><code>async void</code> causes other problems too: the caller cannot wait for completion, so in a web request the response can be sent and the scoped <code>DbContext</code> disposed while the save is still running, which shows up as <code>ObjectDisposedException</code>. Tests cannot await it either.</p>\n<p>The rule is simple: use <code>async void</code> only for event handlers, where the signature is fixed, and wrap the body of such a handler in its own try/catch. Everywhere else return <code>Task</code> (or <code>Task&lt;T&gt;</code>) and await it all the way up. Analysers such as VSTHRD100 and AsyncFixer flag <code>async void</code> methods for you.</p>\n",
+    "fix": "public async Task SaveAsync(Order order)\n{\n    await _repository.SaveAsync(order);\n    throw new InvalidOperationException(\"Validation failed\");\n}\n\npublic async Task SubmitAsync(Order order)\n{\n    try\n    {\n        await SaveAsync(order);      // the exception now arrives here\n    }\n    catch (Exception ex)\n    {\n        _logger.LogError(ex, \"Save failed\");\n    }\n}",
+    "takeaway": "Return Task, not void, from async methods. Only event handlers should be async void.",
+    "related": [
+      [
+        "How do async and await work?",
+        "/interview/q/13/"
+      ],
+      [
+        "Global exception handling in ASP.NET Core",
+        "/interview/q/20/"
+      ]
+    ]
+  },
+  {
+    "slug": "aspnet-core-captive-dependency",
+    "kind": "bug",
+    "topic": "aspnet-core",
+    "level": "Mid",
+    "tags": [
+      "dependency-injection",
+      "ef-core"
+    ],
+    "title": "A singleton that uses DbContext",
+    "summary": "A price cache works in a quick test but fails under load or refuses to start. Find the bug.",
+    "prompt": "This cache is registered at startup and injected into controllers. Find the bug.",
+    "lang": "csharp",
+    "code": "builder.Services.AddDbContext<ShopDb>(o =>\n    o.UseSqlServer(builder.Configuration.GetConnectionString(\"Shop\")));\n\nbuilder.Services.AddSingleton<PriceCache>();\n\npublic class PriceCache(ShopDb db)\n{\n    private readonly ConcurrentDictionary<int, decimal> _prices = new();\n\n    public async Task<decimal> GetAsync(int productId) =>\n        _prices.TryGetValue(productId, out var price)\n            ? price\n            : _prices[productId] = await db.Products\n                .Where(p => p.Id == productId)\n                .Select(p => p.Price)\n                .SingleAsync();\n}",
+    "answer": "A <b>captive dependency</b>: <code>AddDbContext</code> registers <code>ShopDb</code> as scoped, but the singleton <code>PriceCache</code> holds one instance for the whole life of the app.",
+    "explanation": "\n<p>A service can only safely depend on services that live <b>at least as long</b> as it does. <code>PriceCache</code> is created once, so the <code>ShopDb</code> it receives is created once too, and is then shared by every request on every thread. That breaks two rules of EF Core at the same time.</p>\n<p>First, <code>DbContext</code> is not thread-safe. Two requests that call <code>GetAsync</code> at the same moment use the same context, and EF Core throws <code>InvalidOperationException: A second operation was started on this context instance before a previous operation completed.</code> Second, the context's change tracker keeps every entity it has loaded, so memory grows for as long as the app runs and data can go stale.</p>\n<p>How it shows up depends on the environment. In Development, ASP.NET Core turns on scope validation and throws at startup or on first resolve with <code>Cannot consume scoped service 'ShopDb' from singleton 'PriceCache'</code>. In Production validation is off by default, so the app starts and fails only under concurrent load, which is the worst time to find it.</p>\n<p>Fixes: if the class does not need to be a singleton, register it as scoped. If it must be a singleton because the cache must be shared, inject <code>IServiceScopeFactory</code> (or <code>IDbContextFactory&lt;ShopDb&gt;</code>) and create a short-lived context for each database call, as below.</p>\n",
+    "fix": "builder.Services.AddDbContextFactory<ShopDb>(o =>\n    o.UseSqlServer(builder.Configuration.GetConnectionString(\"Shop\")));\nbuilder.Services.AddSingleton<PriceCache>();\n\npublic class PriceCache(IDbContextFactory<ShopDb> factory)\n{\n    private readonly ConcurrentDictionary<int, decimal> _prices = new();\n\n    public async Task<decimal> GetAsync(int productId)\n    {\n        if (_prices.TryGetValue(productId, out var price)) return price;\n\n        await using var db = await factory.CreateDbContextAsync();\n        price = await db.Products.Where(p => p.Id == productId)\n                                 .Select(p => p.Price).SingleAsync();\n        return _prices[productId] = price;\n    }\n}",
+    "takeaway": "Never inject a scoped service into a singleton. Use a scope factory or IDbContextFactory and create short-lived instances.",
+    "related": [
+      [
+        "What is a captive dependency?",
+        "/interview/q/40/"
+      ],
+      [
+        "AddSingleton vs AddScoped vs AddTransient",
+        "/compare/addsingleton-vs-addscoped-vs-addtransient/"
+      ]
+    ]
+  },
+  {
+    "slug": "aspnet-core-auth-middleware-order",
+    "kind": "bug",
+    "topic": "aspnet-core",
+    "level": "Junior",
+    "tags": [
+      "security",
+      "configuration"
+    ],
+    "title": "Everyone gets 401",
+    "summary": "JWT auth is configured and the token is valid, but every [Authorize] endpoint returns 401. Find the bug.",
+    "prompt": "Tokens decode fine on jwt.io and the issuer, audience and key are correct, yet every protected endpoint returns 401. Find the bug in Program.cs.",
+    "lang": "csharp",
+    "code": "builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)\n    .AddJwtBearer(o => builder.Configuration.Bind(\"Jwt\", o));\nbuilder.Services.AddAuthorization();\nbuilder.Services.AddControllers();\n\nvar app = builder.Build();\n\napp.UseHttpsRedirection();\napp.UseAuthorization();\napp.UseAuthentication();\napp.MapControllers();\n\napp.Run();",
+    "answer": "<code>UseAuthorization()</code> runs before <code>UseAuthentication()</code>. When authorization checks the request, nobody has read the token yet, so the user is anonymous and the request is challenged with 401.",
+    "explanation": "\n<p>Middleware runs in the order it is added. Each one does its work and then calls the next. <b>Authentication</b> middleware reads the credentials (here the <code>Authorization: Bearer</code> header), validates them and sets <code>HttpContext.User</code>. <b>Authorization</b> middleware looks at the endpoint's <code>[Authorize]</code> policy and checks it against <code>HttpContext.User</code>.</p>\n<p>With the order reversed, authorization sees an empty, unauthenticated user on every request. The default policy requires an authenticated user, so it calls the default scheme's challenge, and JwtBearer answers with <code>401 Unauthorized</code> and a <code>WWW-Authenticate: Bearer</code> header. Authentication then never gets the chance to run, because the pipeline has already been short-circuited. Anonymous endpoints still work, which makes the problem look like a token or key issue and sends people debugging the wrong thing.</p>\n<p>The rule of thumb for the common middleware is: exception handling first, then HTTPS redirection and static files, routing, CORS, <b>authentication, authorization</b>, then rate limiting and endpoints. CORS must run before authentication so that preflight requests are not rejected. If you call <code>UseRouting()</code> explicitly, authentication and authorization must come after it, because authorization needs to know which endpoint was selected to find its policy.</p>\n<p>A quick way to diagnose this kind of bug is to log <code>context.User.Identity?.IsAuthenticated</code> in a tiny inline middleware placed just before <code>MapControllers</code>.</p>\n",
+    "fix": "app.UseHttpsRedirection();\napp.UseAuthentication();   // who is calling?\napp.UseAuthorization();    // are they allowed?\napp.MapControllers();",
+    "takeaway": "Authentication must run before authorization: first identify the user, then check what they may do.",
+    "related": [
+      [
+        "What is middleware in ASP.NET Core?",
+        "/interview/q/5/"
+      ],
+      [
+        "Authentication vs authorization",
+        "/interview/q/19/"
+      ]
+    ]
+  },
+  {
+    "slug": "aspnet-core-new-httpclient-per-request",
+    "kind": "bug",
+    "topic": "aspnet-core",
+    "level": "Mid",
+    "tags": [
+      "performance",
+      "scaling"
+    ],
+    "title": "A new HttpClient on every call",
+    "summary": "This service passes every test, then starts failing with socket errors at peak traffic. Find the bug.",
+    "prompt": "Under load this API starts failing with SocketException errors and slow responses. Find the bug.",
+    "lang": "csharp",
+    "code": "public class WeatherService\n{\n    public async Task<Forecast?> GetForecastAsync(string city)\n    {\n        using var client = new HttpClient();\n        client.BaseAddress = new Uri(\"https://api.example-weather.com/\");\n\n        return await client.GetFromJsonAsync<Forecast>(\n            $\"forecast?city={Uri.EscapeDataString(city)}\");\n    }\n}",
+    "answer": "A new <code>HttpClient</code> is created and disposed for every request. Each one opens its own TCP connection, and closed connections stay in <code>TIME_WAIT</code>, so under load the server runs out of sockets (socket exhaustion).",
+    "explanation": "\n<p><code>HttpClient</code> looks disposable, so wrapping it in <code>using</code> feels correct. But each instance owns a connection pool. Disposing it closes its connections, and the operating system keeps every closed TCP connection in the <code>TIME_WAIT</code> state for up to a few minutes so that late packets are not mixed up with a new connection. At a few hundred requests per second those half-closed sockets pile up until no ephemeral ports are left, and new calls fail with <code>SocketException: Only one usage of each socket address is normally permitted</code> or simply hang.</p>\n<p>Even before ports run out, every call pays for a fresh DNS lookup, TCP handshake and TLS handshake, which can add tens to hundreds of milliseconds. That is often the first symptom: latency that rises with traffic.</p>\n<p>The fix is to <b>reuse</b> connections. In ASP.NET Core, register a typed client with <code>IHttpClientFactory</code>. The factory pools and recycles the underlying <code>HttpMessageHandler</code>s, so connections are reused but DNS changes are still picked up when a handler is rotated (every two minutes by default). Typed clients also give you one place to configure the base address, headers, timeouts and resilience policies such as retry and circuit breaker with <code>AddStandardResilienceHandler()</code>.</p>\n<p>Outside ASP.NET Core, a single static <code>HttpClient</code> with <code>SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(2) }</code> achieves the same thing.</p>\n",
+    "fix": "// Program.cs\nbuilder.Services.AddHttpClient<WeatherService>(c =>\n    c.BaseAddress = new Uri(\"https://api.example-weather.com/\"))\n    .AddStandardResilienceHandler();   // Microsoft.Extensions.Http.Resilience\n\npublic class WeatherService(HttpClient client)\n{\n    public Task<Forecast?> GetForecastAsync(string city) =>\n        client.GetFromJsonAsync<Forecast>(\n            $\"forecast?city={Uri.EscapeDataString(city)}\");\n}",
+    "takeaway": "Don't create and dispose HttpClient per request. Use IHttpClientFactory (typed clients) or one long-lived client.",
+    "related": [
+      [
+        "p95 latency jumps at peak traffic",
+        "/interview/q/39/"
+      ],
+      [
+        "Protecting an API from abuse",
+        "/interview/q/38/"
+      ]
+    ]
+  },
+  {
+    "slug": "ef-core-n-plus-one-in-loop",
+    "kind": "bug",
+    "topic": "ef-core",
+    "level": "Mid",
+    "tags": [
+      "ef-core",
+      "performance",
+      "databases"
+    ],
+    "title": "A report that gets slower every month",
+    "summary": "Fast with ten customers, painfully slow with ten thousand. The code looks fine. Find the bug.",
+    "prompt": "This report endpoint takes 30 seconds in production but is instant on a developer machine. Find the bug.",
+    "lang": "csharp",
+    "code": "public async Task<List<CustomerTotal>> GetTotalsAsync()\n{\n    var customers = await _db.Customers.ToListAsync();\n    var result = new List<CustomerTotal>();\n\n    foreach (var customer in customers)\n    {\n        var total = await _db.Orders\n            .Where(o => o.CustomerId == customer.Id)\n            .SumAsync(o => o.Amount);\n\n        result.Add(new CustomerTotal(customer.Name, total));\n    }\n\n    return result;\n}",
+    "answer": "The <b>N+1 query problem</b>: one query loads the customers, then the loop sends one more query per customer. 10,000 customers means 10,001 round trips to the database.",
+    "explanation": "\n<p>Each individual query here is fast, which is why the problem is easy to miss. On a developer machine with a few rows and a local database, 11 queries finish in milliseconds. In production the number of queries grows with the data, and each one pays network latency, command parsing and connection overhead. At 2 ms per round trip, 10,000 customers cost 20 seconds before the database does any real work.</p>\n<p>The code also loads every column of every customer and tracks them all in the change tracker, even though it only needs the name, which wastes memory.</p>\n<p>The fix is to let the database do the aggregation in <b>one query</b>. A projection with <code>Select</code> that uses the navigation property is translated by EF Core into a single SQL statement with a correlated subquery or a <code>GROUP BY</code>, and returns only the two values you need. Because it is a projection, nothing is tracked, so <code>AsNoTracking()</code> is not even required.</p>\n<p>To catch N+1 problems early, log the SQL EF Core sends (<code>LogTo</code> or the <code>Microsoft.EntityFrameworkCore.Database.Command</code> category) and look for the same statement repeated with different parameters, or watch query counts in Application Insights or MiniProfiler. Lazy-loading proxies make the same mistake invisible, because the extra queries happen inside a property getter.</p>\n",
+    "fix": "public Task<List<CustomerTotal>> GetTotalsAsync() =>\n    _db.Customers\n        .Select(c => new CustomerTotal(\n            c.Name,\n            c.Orders.Sum(o => o.Amount)))\n        .ToListAsync();            // one SQL query",
+    "takeaway": "Never query the database inside a loop over query results. Project with Select so one SQL statement does the work.",
+    "related": [
+      [
+        "The N+1 query problem",
+        "/interview/q/28/"
+      ],
+      [
+        "IEnumerable vs IQueryable",
+        "/compare/ienumerable-vs-iqueryable/"
+      ]
+    ]
+  },
+  {
+    "slug": "sql-not-in-with-null",
+    "kind": "output",
+    "topic": "sql-server",
+    "level": "Mid",
+    "tags": [
+      "databases"
+    ],
+    "title": "NOT IN and a single NULL",
+    "summary": "Three customers, one with no orders. How many does the query find?",
+    "prompt": "Customer 3 has no orders. How many rows does the final SELECT return?",
+    "lang": "sql",
+    "code": "CREATE TABLE Customers (Id INT PRIMARY KEY, Name NVARCHAR(50));\nCREATE TABLE Orders (Id INT PRIMARY KEY, CustomerId INT NULL);\n\nINSERT INTO Customers VALUES (1, 'Ana'), (2, 'Ben'), (3, 'Cai');\nINSERT INTO Orders VALUES (10, 1), (11, 2), (12, NULL);  -- a guest order\n\nSELECT Name\nFROM Customers\nWHERE Id NOT IN (SELECT CustomerId FROM Orders);",
+    "answer": "<b>0 rows.</b> One <code>NULL</code> in the subquery makes <code>NOT IN</code> return nothing.",
+    "explanation": "\n<p>SQL uses three-valued logic: a comparison can be TRUE, FALSE or UNKNOWN, and any comparison with <code>NULL</code> is UNKNOWN. <code>Id NOT IN (1, 2, NULL)</code> is shorthand for <code>Id &lt;&gt; 1 AND Id &lt;&gt; 2 AND Id &lt;&gt; NULL</code>. For Cai (Id 3) that becomes <code>TRUE AND TRUE AND UNKNOWN</code>, which is UNKNOWN. A <code>WHERE</code> clause keeps a row only when the condition is TRUE, so Cai is filtered out, and so is everyone else.</p>\n<p>This is a nasty bug because the query is correct until the first <code>NULL</code> appears in the column, perhaps months later when guest checkout is added. Nothing errors; the report just quietly becomes empty.</p>\n<p><code>IN</code> does not have the problem in the same way, because <code>Id = 1 OR Id = 2 OR Id = NULL</code> is TRUE as soon as one value matches. It is specifically the negated form that breaks.</p>\n<p>The safe pattern is <code>NOT EXISTS</code> with a correlated subquery. It asks \"is there a matching order?\", which is TRUE or FALSE for each customer and is not affected by NULLs in other rows. SQL Server usually produces the same efficient anti-semi-join plan for it. A <code>LEFT JOIN ... WHERE o.Id IS NULL</code> also works. If you must keep <code>NOT IN</code>, filter the NULLs out of the subquery with <code>WHERE CustomerId IS NOT NULL</code>.</p>\n",
+    "fix": "SELECT c.Name\nFROM Customers AS c\nWHERE NOT EXISTS (\n    SELECT 1 FROM Orders AS o WHERE o.CustomerId = c.Id\n);\n-- returns: Cai",
+    "takeaway": "NOT IN returns no rows if the subquery contains a NULL. Prefer NOT EXISTS for 'rows with no match'.",
+    "related": [
+      [
+        "Investigating a slow report query",
+        "/interview/q/29/"
+      ],
+      [
+        "Clustered vs non-clustered indexes",
+        "/interview/q/9/"
+      ]
+    ]
+  },
+  {
+    "slug": "javascript-var-in-loop-settimeout",
+    "kind": "output",
+    "topic": "javascript",
+    "level": "Junior",
+    "tags": [
+      "language-features",
+      "async"
+    ],
+    "title": "setTimeout inside a var loop",
+    "summary": "Three timers, zero delay, one loop variable. What gets logged?",
+    "prompt": "What does this code log?",
+    "lang": "javascript",
+    "code": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}",
+    "answer": "<code>3</code>, <code>3</code>, <code>3</code>",
+    "explanation": "\n<p>Two things combine here. First, <code>var</code> is <b>function-scoped</b>, not block-scoped, so there is only one <code>i</code> for the whole loop. Each arrow function closes over that same variable, not over its value at the time the timer was created.</p>\n<p>Second, <code>setTimeout(fn, 0)</code> does not run <code>fn</code> immediately. It schedules a task on the event loop's task queue, which only runs after the current synchronous code has finished. The loop runs to completion first, leaving <code>i</code> at 3, and only then do the three callbacks run. All three read the same variable and log 3.</p>\n<p>Changing <code>var</code> to <code>let</code> fixes it. <code>let</code> is block-scoped, and the specification creates a <b>new binding of <code>i</code> for every iteration</b> of a <code>for</code> loop, copying the current value into it. Each callback then closes over its own binding and the output is 0, 1, 2. Before ES2015 the fix was an IIFE that passed <code>i</code> in as a parameter, or <code>setTimeout</code>'s extra arguments: <code>setTimeout(console.log, 0, i)</code>.</p>\n<p>Notice that this is the opposite of C#: in C# a <code>for</code> loop variable is shared and <code>foreach</code> gets a new one per iteration, while in JavaScript a <code>let</code> in a <code>for</code> loop gets a new one per iteration. In modern code use <code>const</code> and <code>let</code> and treat <code>var</code> as legacy.</p>\n",
+    "fix": "for (let i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}\n// logs 0, 1, 2",
+    "takeaway": "var is function-scoped and shared by every closure in the loop. Use let, which creates a new binding per iteration.",
+    "related": [
+      [
+        "C# version: lambdas in a for loop",
+        "/challenges/csharp-closure-in-for-loop/"
+      ],
+      [
+        "JavaScript guide",
+        "/guides/javascript/"
+      ]
+    ]
+  },
+  {
+    "slug": "javascript-event-loop-order",
+    "kind": "output",
+    "topic": "javascript",
+    "level": "Mid",
+    "tags": [
+      "async"
+    ],
+    "title": "Promises, timers and the event loop",
+    "summary": "A timeout of zero and an already-resolved promise. Which callback wins?",
+    "prompt": "In what order are the numbers logged?",
+    "lang": "javascript",
+    "code": "console.log('1');\n\nsetTimeout(() => console.log('2'), 0);\n\nPromise.resolve().then(() => console.log('3'));\n\nconsole.log('4');",
+    "answer": "<code>1</code>, <code>4</code>, <code>3</code>, <code>2</code>",
+    "explanation": "\n<p>JavaScript runs one piece of code at a time on a single thread, and has two queues for work that should happen later.</p>\n<p>The <b>task queue</b> (also called the macrotask queue) holds callbacks from timers, I/O and UI events. The <b>microtask queue</b> holds promise reactions (<code>.then</code>, <code>.catch</code>, code after <code>await</code>) and <code>queueMicrotask</code> callbacks. The rule is: after the current script or task finishes, the engine drains the <b>whole microtask queue</b> before it takes the next task.</p>\n<p>So the synchronous code runs first and logs <code>1</code> and <code>4</code>. The timer callback was put in the task queue, and the <code>.then</code> callback was put in the microtask queue because the promise is already resolved. When the script ends, microtasks run first and log <code>3</code>. Only then does the event loop pick up the timer task and log <code>2</code>. A delay of <code>0</code> means \"as soon as possible after the current work\", never \"now\"; browsers also clamp deeply nested timers to at least 4 ms.</p>\n<p>This ordering explains real bugs. A long chain of microtasks, for example a promise loop that never yields, can starve timers and rendering just like a busy <code>while</code> loop. And code after an <code>await</code> always runs later than the synchronous code that follows the call, even if the awaited value is already available.</p>\n",
+    "takeaway": "Synchronous code first, then all microtasks (promises), then the next task (timers, events).",
+    "related": [
+      [
+        "C# version: the order of an async call",
+        "/challenges/csharp-async-execution-order/"
+      ],
+      [
+        "JavaScript guide",
+        "/guides/javascript/"
+      ]
+    ]
+  },
+  {
+    "slug": "javascript-map-parseint",
+    "kind": "output",
+    "topic": "javascript",
+    "level": "Mid",
+    "tags": [
+      "language-features"
+    ],
+    "title": "map with parseInt",
+    "summary": "Turning strings into numbers looks like a one-liner. What does this one return?",
+    "prompt": "What does this code log?",
+    "lang": "javascript",
+    "code": "const values = ['1', '2', '3'].map(parseInt);\nconsole.log(values);",
+    "answer": "<code>[1, NaN, NaN]</code>",
+    "explanation": "\n<p><code>Array.prototype.map</code> calls its callback with <b>three</b> arguments: the element, its index and the whole array. <code>parseInt</code> accepts <b>two</b>: the string and a radix (the number base). Passing <code>parseInt</code> directly means the index is used as the radix.</p>\n<p>The three calls are therefore <code>parseInt('1', 0)</code>, <code>parseInt('2', 1)</code> and <code>parseInt('3', 2)</code>. A radix of 0 is treated as \"not given\", so the first call uses base 10 and returns 1. A radix of 1 is outside the allowed range of 2 to 36, so the second returns <code>NaN</code>. In base 2 the only digits are 0 and 1, so <code>'3'</code> has no valid digits and the third also returns <code>NaN</code>.</p>\n<p>The general lesson is about passing a function reference as a callback when you don't control which arguments it will receive. It is safe only when the callback's extra parameters are ignored or mean the same thing. The same trap applies to your own functions: if someone later adds an optional second parameter to a function you pass to <code>map</code>, existing call sites change behaviour silently. TypeScript does not catch this case, because the signatures are compatible.</p>\n<p>Write an arrow function that passes exactly what you mean, or use <code>Number</code>, which takes a single argument. Note that they differ: <code>parseInt('12px', 10)</code> is 12, while <code>Number('12px')</code> is <code>NaN</code>, and <code>Number('')</code> is 0.</p>\n",
+    "fix": "const values = ['1', '2', '3'].map(s => parseInt(s, 10)); // [1, 2, 3]\n// or\nconst values2 = ['1', '2', '3'].map(Number);              // [1, 2, 3]",
+    "takeaway": "map passes (value, index, array). Wrap functions with optional parameters in an arrow function before passing them.",
+    "related": [
+      [
+        "JavaScript guide",
+        "/guides/javascript/"
+      ]
+    ]
+  },
+  {
+    "slug": "typescript-nullish-vs-or",
+    "kind": "output",
+    "topic": "typescript",
+    "level": "Junior",
+    "tags": [
+      "language-features"
+    ],
+    "title": "?? vs || for default values",
+    "summary": "Two ways to supply a default. They agree until the value is 0 or an empty string.",
+    "prompt": "What does this code log?",
+    "lang": "typescript",
+    "code": "interface Settings {\n  retries?: number;\n  label?: string;\n}\n\nconst s: Settings = { retries: 0, label: '' };\n\nconsole.log(`[${s.retries || 3}] [${s.retries ?? 3}] [${s.label || 'none'}] [${s.label ?? 'none'}]`);",
+    "answer": "<code>[3] [0] [none] []</code>",
+    "explanation": "\n<p>The two operators decide \"is this value missing?\" in different ways.</p>\n<p><code>a || b</code> returns <code>b</code> whenever <code>a</code> is <b>falsy</b>. The falsy values in JavaScript are <code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>''</code>, <code>null</code>, <code>undefined</code> and <code>NaN</code>. So <code>0 || 3</code> is 3 and <code>'' || 'none'</code> is <code>'none'</code>, even though the user deliberately set zero retries and an empty label.</p>\n<p><code>a ?? b</code>, the nullish coalescing operator, returns <code>b</code> only when <code>a</code> is <code>null</code> or <code>undefined</code>. Zero and the empty string are real values, so <code>0 ?? 3</code> is 0 and <code>'' ?? 'none'</code> is <code>''</code>, which is why the last pair of brackets is empty.</p>\n<p>For configuration, form values, counts and prices, <code>??</code> is almost always what you mean: \"use the default if nothing was provided\". Bugs from <code>||</code> are common with numeric settings (a timeout of 0 meaning \"no timeout\"), pagination (<code>page || 1</code> breaks a zero-based page 0) and React props. TypeScript types both expressions the same way here, so the compiler will not warn you; the typescript-eslint rule <code>prefer-nullish-coalescing</code> will.</p>\n<p>The same distinction exists for assignment: <code>x ||= y</code> and <code>x ??= y</code>. And <code>??</code> cannot be mixed with <code>||</code> or <code>&amp;&amp;</code> without parentheses; that is a syntax error by design.</p>\n",
+    "takeaway": "|| replaces every falsy value, including 0 and ''. ?? replaces only null and undefined.",
+    "related": [
+      [
+        "any vs unknown",
+        "/interview/q/7/"
+      ],
+      [
+        "type vs interface",
+        "/compare/type-vs-interface-typescript/"
+      ]
+    ]
+  },
+  {
+    "slug": "typescript-as-cast-runtime",
+    "kind": "output",
+    "topic": "typescript",
+    "level": "Mid",
+    "tags": [
+      "type-system",
+      "api-design"
+    ],
+    "title": "A type assertion on API data",
+    "summary": "The compiler is happy and the type says number. What happens at run time?",
+    "prompt": "The API returns the id as a string. What does this code log?",
+    "lang": "typescript",
+    "code": "type User = { id: number; name: string };\n\nconst json = '{\"id\":\"42\",\"name\":\"Ana\"}';   // what the API actually sends\nconst user = JSON.parse(json) as User;\n\nconsole.log(user.id === 42);\nconsole.log(user.id + 1);",
+    "answer": "<code>false</code> then <code>421</code>",
+    "explanation": "\n<p>TypeScript types exist only at compile time. The compiler erases them, so the JavaScript that runs is just <code>const user = JSON.parse(json);</code>. An <code>as</code> assertion is not a conversion and not a check. It tells the compiler \"trust me, this is a <code>User</code>\", and the compiler does.</p>\n<p>At run time <code>user.id</code> is the string <code>\"42\"</code>. Strict equality with the number 42 is <code>false</code>. And <code>+</code> with a string operand means concatenation, so <code>\"42\" + 1</code> is <code>\"421\"</code>. Meanwhile your editor shows <code>id: number</code> everywhere, so the bug is very hard to see by reading code.</p>\n<p><code>JSON.parse</code> returns <code>any</code>, and <code>response.json()</code> in <code>fetch</code> returns <code>Promise&lt;any&gt;</code>, which is how unchecked data slips into typed code. The same thing happens with generic helpers like <code>get&lt;User&gt;(url)</code> that just cast the body.</p>\n<p>Data that crosses a boundary, such as an HTTP response, <code>localStorage</code>, a message or a URL parameter, should be <b>validated at the boundary</b>. A schema library such as Zod or Valibot parses the value and returns a properly typed result, or throws with a clear message saying which field was wrong. You can also derive the TypeScript type from the schema so the two never drift apart. Treat the raw value as <code>unknown</code> until it has been checked.</p>\n",
+    "fix": "import { z } from 'zod';\n\nconst UserSchema = z.object({\n  id: z.coerce.number(),   // or z.number() to reject strings outright\n  name: z.string(),\n});\ntype User = z.infer<typeof UserSchema>;\n\nconst user: User = UserSchema.parse(JSON.parse(json));\nconsole.log(user.id === 42);  // true",
+    "takeaway": "'as' changes what the compiler believes, not the data. Validate external data at runtime, for example with a schema.",
+    "related": [
+      [
+        "Keeping API data type-safe at runtime",
+        "/interview/q/44/"
+      ],
+      [
+        "any vs unknown",
+        "/interview/q/7/"
+      ]
+    ]
+  },
+  {
+    "slug": "react-stale-closure-setinterval",
+    "kind": "bug",
+    "topic": "react",
+    "level": "Mid",
+    "tags": [
+      "react-hooks"
+    ],
+    "title": "A timer that stops at 1",
+    "summary": "The interval keeps firing, but the number on screen never goes past 1. Find the bug.",
+    "prompt": "This timer should count up every second. It shows 1 and stays there. Find the bug.",
+    "lang": "jsx",
+    "code": "function Timer() {\n  const [seconds, setSeconds] = useState(0);\n\n  useEffect(() => {\n    const id = setInterval(() => {\n      setSeconds(seconds + 1);\n    }, 1000);\n    return () => clearInterval(id);\n  }, []);\n\n  return <p>{seconds} seconds</p>;\n}",
+    "answer": "A <b>stale closure</b>: the effect runs once, so the interval callback always sees <code>seconds</code> from the first render, which is 0. It sets the state to 0 + 1 every second.",
+    "explanation": "\n<p>Each render of a function component is a separate call with its own constants. In the first render <code>seconds</code> is 0, and the effect's callback, including the interval callback inside it, closes over that 0. Because the dependency array is empty, the effect never runs again, so the interval keeps the callback from the first render forever.</p>\n<p>Every second it calls <code>setSeconds(0 + 1)</code>. The first call changes the state from 0 to 1 and re-renders. After that, setting 1 again is the same value, so React bails out and nothing changes on screen. The interval is still running; it is just doing the same thing each time.</p>\n<p>The best fix is the <b>functional updater</b>: <code>setSeconds(s =&gt; s + 1)</code>. React passes the latest state to the function, so the callback no longer needs to read <code>seconds</code> at all and the empty dependency array becomes correct.</p>\n<p>Adding <code>seconds</code> to the dependency array also works, but it tears down and recreates the interval on every tick, which drifts and is wasteful. The <code>react-hooks/exhaustive-deps</code> ESLint rule would have flagged the missing dependency here; treat its warnings as bugs rather than silencing them. When a callback needs to read many changing values without restarting the effect, store the latest value in a ref, or use <code>useEffectEvent</code> where your React version provides it.</p>\n",
+    "fix": "useEffect(() => {\n  const id = setInterval(() => {\n    setSeconds(s => s + 1);   // always uses the latest state\n  }, 1000);\n  return () => clearInterval(id);\n}, []);",
+    "takeaway": "When new state depends on old state, use the updater form setX(prev => ...). Don't ignore exhaustive-deps warnings.",
+    "related": [
+      [
+        "How useEffect's dependency array works",
+        "/interview/q/8/"
+      ],
+      [
+        "useMemo vs useCallback",
+        "/compare/usememo-vs-usecallback/"
+      ]
+    ]
+  },
+  {
+    "slug": "react-setstate-three-times",
+    "kind": "output",
+    "topic": "react",
+    "level": "Junior",
+    "tags": [
+      "react-hooks",
+      "state-management"
+    ],
+    "title": "Calling setCount three times",
+    "summary": "One click, three calls to setCount(count + 1). What does the button show afterwards?",
+    "prompt": "The button is clicked once. What number does it show afterwards?",
+    "lang": "jsx",
+    "code": "function Counter() {\n  const [count, setCount] = useState(0);\n\n  function handleClick() {\n    setCount(count + 1);\n    setCount(count + 1);\n    setCount(count + 1);\n  }\n\n  return <button onClick={handleClick}>{count}</button>;\n}",
+    "answer": "<code>1</code>",
+    "explanation": "\n<p>Calling a state setter does not change the <code>count</code> variable. <code>count</code> is a plain constant that belongs to the render that is currently on screen, and in that render it is 0. The setter asks React to schedule a re-render with a new value.</p>\n<p>So all three lines say <code>setCount(0 + 1)</code>. React queues three updates that each replace the state with 1. Since React 18 all state updates inside an event handler (and in timeouts and promises too) are <b>batched</b>: React waits until the handler finishes, applies the queued updates in order, and re-renders once. The final value is 1.</p>\n<p>When the next state depends on the previous one, pass an <b>updater function</b> instead: <code>setCount(c =&gt; c + 1)</code> three times queues three functions, and React runs each with the result of the previous one: 0 to 1, 1 to 2, 2 to 3. The button then shows 3.</p>\n<p>The same rule explains another common surprise: <code>setCount(count + 1); console.log(count);</code> logs the old value, because the variable in this render never changes. If you need the new value straight away, compute it into a local variable first and use that for both the setter and whatever comes next.</p>\n",
+    "fix": "function handleClick() {\n  setCount(c => c + 1);\n  setCount(c => c + 1);\n  setCount(c => c + 1);   // shows 3\n}",
+    "takeaway": "State is a snapshot per render. setX(value) replaces; setX(prev => next) builds on the queued value.",
+    "related": [
+      [
+        "Props vs state",
+        "/interview/q/4/"
+      ],
+      [
+        "How useEffect's dependency array works",
+        "/interview/q/8/"
+      ]
+    ]
+  },
+  {
+    "slug": "react-mutating-state-array",
+    "kind": "bug",
+    "topic": "react",
+    "level": "Junior",
+    "tags": [
+      "state-management"
+    ],
+    "title": "The todo that never appears",
+    "summary": "Clicking Add changes the array, the console proves it, but the list on screen does not update. Find the bug.",
+    "prompt": "Clicking Add should show the new todo. The list never updates. Find the bug.",
+    "lang": "jsx",
+    "code": "function TodoList() {\n  const [todos, setTodos] = useState([]);\n  const [text, setText] = useState('');\n\n  function addTodo() {\n    todos.push({ id: crypto.randomUUID(), text });\n    setTodos(todos);\n    setText('');\n  }\n\n  return (\n    <>\n      <input value={text} onChange={e => setText(e.target.value)} />\n      <button onClick={addTodo}>Add</button>\n      <ul>{todos.map(t => <li key={t.id}>{t.text}</li>)}</ul>\n    </>\n  );\n}",
+    "answer": "The array in state is <b>mutated</b> with <code>push</code> and then passed back to <code>setTodos</code>. It is the same array object, so React sees no change.",
+    "explanation": "\n<p>React decides whether state changed by comparing the old and new value with <code>Object.is</code>, which for objects and arrays means \"is it the same reference?\". <code>todos.push(...)</code> changes the existing array in place, and <code>setTodos(todos)</code> hands React the very same array. As far as React can tell, nothing happened, so it skips the update for <code>todos</code>.</p>\n<p>In this component the bug is partly hidden. <code>setText('')</code> does change state, so the component may re-render and the new todo can appear, but only by accident, and only because the old array was mutated. Remove the <code>setText</code> call, or move the list into a child wrapped in <code>React.memo</code>, and it stops working. Mutation also breaks <code>useMemo</code> and <code>useEffect</code> dependencies, undo history, and Strict Mode's double rendering checks.</p>\n<p>Treat state as <b>immutable</b>: create a new array or object for every change. For arrays use spread (<code>[...todos, item]</code>), <code>filter</code> to remove, <code>map</code> to update one item, and <code>toSorted</code>/<code>toSpliced</code> instead of <code>sort</code>/<code>splice</code>. For nested objects copy every level you change. If deep updates get painful, Immer (built into Redux Toolkit) lets you write mutating-looking code that produces new objects for you.</p>\n<p>Using the updater form, as in the fix, also avoids a stale <code>todos</code> if <code>addTodo</code> is ever called twice in one event.</p>\n",
+    "fix": "function addTodo() {\n  setTodos(prev => [...prev, { id: crypto.randomUUID(), text }]);\n  setText('');\n}",
+    "takeaway": "Never mutate state. Pass React a new array or object, or it may not re-render.",
+    "related": [
+      [
+        "Props vs state",
+        "/interview/q/4/"
+      ],
+      [
+        "Context, Redux Toolkit or Zustand?",
+        "/interview/q/41/"
+      ]
+    ]
+  },
+  {
+    "slug": "react-fetch-race-condition",
+    "kind": "bug",
+    "topic": "react",
+    "level": "Senior",
+    "tags": [
+      "react-hooks",
+      "async"
+    ],
+    "title": "The profile that shows the wrong user",
+    "summary": "Click through users quickly and the page sometimes shows a different user from the one selected. Find the bug.",
+    "prompt": "When a user clicks quickly between profiles, the page sometimes shows the previous user's details. Find the bug.",
+    "lang": "jsx",
+    "code": "function Profile({ userId }) {\n  const [user, setUser] = useState(null);\n\n  useEffect(() => {\n    fetch(`/api/users/${userId}`)\n      .then(res => res.json())\n      .then(data => setUser(data));\n  }, [userId]);\n\n  if (!user) return <p>Loading…</p>;\n  return <h2>{user.name}</h2>;\n}",
+    "answer": "A <b>race condition</b>: when <code>userId</code> changes, the old request is not cancelled or ignored. If it finishes after the new one, its <code>setUser</code> overwrites the correct data.",
+    "explanation": "\n<p>Network responses don't arrive in the order the requests were sent. Suppose the user clicks profile 1, then profile 2. Two effects run and two requests start. If the request for user 2 is fast and the one for user 1 is slow, the sequence is: user 2 arrives and is shown, then user 1 arrives and replaces it. The page now says user 1 while the selected <code>userId</code> is 2.</p>\n<p>The effect has a dependency on <code>userId</code>, which is correct, but it has <b>no cleanup</b>. React runs an effect's cleanup function before the next run of that effect and when the component unmounts. That is the place to tell the previous request that its result is no longer wanted.</p>\n<p>The usual fix is an <code>AbortController</code>: abort in the cleanup, which cancels the HTTP request in the browser and makes <code>fetch</code> reject with an <code>AbortError</code> that you ignore. A simpler alternative is an <code>ignore</code> flag set to true in the cleanup and checked before <code>setUser</code>. Both guarantee that only the latest request can update state. The code also never resets <code>user</code> or handles errors, so the old profile stays on screen while the new one loads and a failed request is silent.</p>\n<p>In production code, data libraries like TanStack Query or SWR, or a framework loader, handle cancellation, caching and deduplication for you, and are the better default.</p>\n",
+    "fix": "useEffect(() => {\n  const controller = new AbortController();\n  setUser(null);\n\n  fetch(`/api/users/${userId}`, { signal: controller.signal })\n    .then(res => res.json())\n    .then(data => setUser(data))\n    .catch(err => {\n      if (err.name !== 'AbortError') console.error(err);\n    });\n\n  return () => controller.abort();   // cancel the previous request\n}, [userId]);",
+    "takeaway": "An effect that fetches needs a cleanup that aborts or ignores the previous request, or an old response can win.",
+    "related": [
+      [
+        "Search results for an old query",
+        "/interview/q/43/"
+      ],
+      [
+        "How useEffect's dependency array works",
+        "/interview/q/8/"
+      ]
+    ]
+  }
+]

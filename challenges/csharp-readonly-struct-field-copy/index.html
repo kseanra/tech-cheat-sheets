@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HBXSY1GFYT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HBXSY1GFYT');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calling a method on a readonly struct field: C# / .NET Code Challenge</title>
+<meta name="description" content="C# / .NET code challenge: Increment() runs twice without an error. So why does the counter still say what it says?">
+<link rel="canonical" href="https://www.kaden.co.nz/challenges/csharp-readonly-struct-field-copy/">
+<!-- SEO:START -->
+<meta property="og:site_name" content="Kaden&#x27;s DevPrep Hub">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Calling a method on a readonly struct field: C# / .NET Code Challenge">
+<meta property="og:description" content="C# / .NET code challenge: Increment() runs twice without an error. So why does the counter still say what it says?">
+<meta property="og:url" content="https://www.kaden.co.nz/challenges/csharp-readonly-struct-field-copy/">
+<meta property="og:image" content="https://www.kaden.co.nz/assets/img/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_NZ">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.kaden.co.nz/"},{"@type":"ListItem","position":2,"name":"Code challenges","item":"https://www.kaden.co.nz/challenges/"},{"@type":"ListItem","position":3,"name":"Calling a method on a readonly struct field","item":"https://www.kaden.co.nz/challenges/csharp-readonly-struct-field-copy/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Calling a method on a readonly struct field","description":"C# / .NET code challenge: Increment() runs twice without an error. So why does the counter still say what it says?","url":"https://www.kaden.co.nz/challenges/csharp-readonly-struct-field-copy/","mainEntityOfPage":"https://www.kaden.co.nz/challenges/csharp-readonly-struct-field-copy/","image":"https://www.kaden.co.nz/assets/img/og-default.jpg","inLanguage":"en","author":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/"},"publisher":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/","logo":{"@type":"ImageObject","url":"https://www.kaden.co.nz/apple-touch-icon.png"}}}</script>
+<!-- SEO:END -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script>try{var t=localStorage.getItem('devprep.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="shell">
+  <nav class="sidebar" id="tabs">
+    <div class="eyebrow">Code challenges</div>
+    <a class="tab-btn" href="/challenges/">all challenges</a>
+    <div class="eyebrow cc-side-head">C# / .NET</div>
+    <a class="tab-btn" href="/challenges/csharp-linq-deferred-execution/" data-cc-slug="csharp-linq-deferred-execution">LINQ and a list that changes</a>
+    <a class="tab-btn" href="/challenges/csharp-object-equality-strings/" data-cc-slug="csharp-object-equality-strings">Comparing two strings typed as object</a>
+    <a class="tab-btn" href="/challenges/csharp-remove-from-list-in-foreach/" data-cc-slug="csharp-remove-from-list-in-foreach">Removing items inside foreach</a>
+    <a class="tab-btn" href="/challenges/csharp-closure-in-for-loop/" data-cc-slug="csharp-closure-in-for-loop">Lambdas created in a for loop</a>
+    <a class="tab-btn" href="/challenges/csharp-async-execution-order/" data-cc-slug="csharp-async-execution-order">The order of an async call</a>
+    <a class="tab-btn" href="/challenges/csharp-async-void-exception/" data-cc-slug="csharp-async-void-exception">The try/catch that never catches</a>
+    <a class="tab-btn active" href="/challenges/csharp-readonly-struct-field-copy/" data-cc-slug="csharp-readonly-struct-field-copy">Calling a method on a readonly struct field</a>
+    <div class="eyebrow cc-side-head">ASP.NET Core</div>
+    <a class="tab-btn" href="/challenges/aspnet-core-auth-middleware-order/" data-cc-slug="aspnet-core-auth-middleware-order">Everyone gets 401</a>
+    <a class="tab-btn" href="/challenges/aspnet-core-captive-dependency/" data-cc-slug="aspnet-core-captive-dependency">A singleton that uses DbContext</a>
+    <a class="tab-btn" href="/challenges/aspnet-core-new-httpclient-per-request/" data-cc-slug="aspnet-core-new-httpclient-per-request">A new HttpClient on every call</a>
+    <div class="eyebrow cc-side-head">EF Core</div>
+    <a class="tab-btn" href="/challenges/ef-core-n-plus-one-in-loop/" data-cc-slug="ef-core-n-plus-one-in-loop">A report that gets slower every month</a>
+    <div class="eyebrow cc-side-head">SQL Server</div>
+    <a class="tab-btn" href="/challenges/sql-not-in-with-null/" data-cc-slug="sql-not-in-with-null">NOT IN and a single NULL</a>
+    <div class="eyebrow cc-side-head">JavaScript</div>
+    <a class="tab-btn" href="/challenges/javascript-var-in-loop-settimeout/" data-cc-slug="javascript-var-in-loop-settimeout">setTimeout inside a var loop</a>
+    <a class="tab-btn" href="/challenges/javascript-event-loop-order/" data-cc-slug="javascript-event-loop-order">Promises, timers and the event loop</a>
+    <a class="tab-btn" href="/challenges/javascript-map-parseint/" data-cc-slug="javascript-map-parseint">map with parseInt</a>
+    <div class="eyebrow cc-side-head">TypeScript</div>
+    <a class="tab-btn" href="/challenges/typescript-nullish-vs-or/" data-cc-slug="typescript-nullish-vs-or">?? vs || for default values</a>
+    <a class="tab-btn" href="/challenges/typescript-as-cast-runtime/" data-cc-slug="typescript-as-cast-runtime">A type assertion on API data</a>
+    <div class="eyebrow cc-side-head">React</div>
+    <a class="tab-btn" href="/challenges/react-setstate-three-times/" data-cc-slug="react-setstate-three-times">Calling setCount three times</a>
+    <a class="tab-btn" href="/challenges/react-mutating-state-array/" data-cc-slug="react-mutating-state-array">The todo that never appears</a>
+    <a class="tab-btn" href="/challenges/react-stale-closure-setinterval/" data-cc-slug="react-stale-closure-setinterval">A timer that stops at 1</a>
+    <a class="tab-btn" href="/challenges/react-fetch-race-condition/" data-cc-slug="react-fetch-race-condition">The profile that shows the wrong user</a>
+  </nav>
+
+  <main>
+    <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/challenges/">challenges</a> / csharp-readonly-struct-field-copy</div>
+    <p class="section-sub cc-meta"><span class="it-badge level-senior">Senior</span> <span class="cc-kind cc-kind-output">What does it print?</span> <span class="it-q-meta"><a href="/interview/?topic=csharp-dotnet#question-bank">C# / .NET</a></span> <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=memory#question-bank">Memory</a><a class="it-tag" href="/interview/?tag=type-system#question-bank">Type system</a></span></p>
+    <h1 class="section-head">Calling a method on a readonly struct field</h1>
+    <p class="section-sub">Increment() runs twice without an error. So why does the counter still say what it says?</p>
+
+    <article class="cc-challenge" data-cc-slug="csharp-readonly-struct-field-copy">
+      <p class="cc-prompt">What does this program print?</p>
+      <pre class="it-code cc-code" data-lang="C#"><code>var holder = new Holder();
+holder.Counter.Increment();
+holder.Counter.Increment();
+Console.WriteLine(holder.Counter.Value);
+
+struct Counter
+{
+    public int Value;
+    public void Increment() =&gt; Value++;
+}
+
+class Holder
+{
+    public readonly Counter Counter;
+}</code></pre>
+      <p class="cc-hint it-muted">Decide on your answer before you open it. Saying it out loud, as you would in an interview, is good practice.</p>
+
+      <details class="cc-reveal" id="answer">
+        <summary><span class="cc-reveal-closed">Show the answer</span><span class="cc-reveal-open">Hide the answer</span></summary>
+        <div class="cc-answer-short"><span class="cc-answer-label">Answer</span> <code>0</code></div>
+        <div class="prose cc-explain">
+        <h2>Why</h2>
+<p><code>Counter</code> is a mutable struct stored in a <code>readonly</code> field. The compiler must guarantee that a readonly field never changes after the constructor finishes, but it cannot tell whether <code>Increment()</code> modifies the struct. So it plays safe: before each call it <b>copies the field into a hidden temporary</b> and calls the method on the copy. This is called a defensive copy.</p>
+<p>Both calls to <code>Increment()</code> work, and each one raises <code>Value</code> to 1 on its own temporary copy, which is then thrown away. The field itself is never touched, so the program prints 0. There is no compile error and no warning by default, which is why this bug survives code review.</p>
+<p>Defensive copies also cost performance with large structs, because every method call or property read on an <code>in</code> parameter or readonly field copies the whole value. That is why .NET encourages two habits: make structs immutable and declare them <code>readonly struct</code>, so the compiler knows no method can mutate them and skips the copy; or mark individual members that don't mutate as <code>readonly</code>.</p>
+<p>If the counter really needs to change, it should not be a readonly field of a mutable struct. Either remove <code>readonly</code>, or make <code>Counter</code> a class, or make it an immutable value that returns a new instance (<code>Counter = Counter.Increment();</code>).</p>
+        <h2>How to get the result you might have expected</h2>
+        <pre class="it-code cc-code" data-lang="C#"><code>readonly struct Counter
+{
+    public Counter(int value) =&gt; Value = value;
+    public int Value { get; }
+    public Counter Increment() =&gt; new(Value + 1);   // returns a new value
+}
+
+class Holder
+{
+    public Counter Counter { get; private set; }
+    public void Tick() =&gt; Counter = Counter.Increment();
+}</code></pre>
+        <p class="cc-takeaway"><b>Remember:</b> Avoid mutable structs. A method called on a readonly struct field or an in parameter runs on a defensive copy.</p>
+        </div>
+      </details>
+    </article>
+
+    <div class="prose cc-related">
+      <h2>Related reading</h2>
+      <ul><li><a href="/interview/q/1/">Value types vs reference types</a></li><li><a href="/interview/q/37/">Reducing allocations with Span&lt;T&gt;</a></li></ul>
+    </div>
+    <div class="kp-actions">
+      <a class="btn primary" href="/challenges/aspnet-core-auth-middleware-order/">Next challenge →</a>
+      <a class="btn" href="/challenges/?topic=csharp-dotnet">More C# / .NET challenges</a>
+      <a class="btn" href="/interview/?topic=csharp-dotnet#question-bank">Practise C# / .NET questions</a>
+    </div>
+    <nav class="kp-pager" aria-label="Other challenges"><a href="/challenges/csharp-async-void-exception/">← The try/catch that never catches</a><a href="/challenges/aspnet-core-auth-middleware-order/">Everyone gets 401 →</a></nav>
+  </main>
+
+  <aside class="ad-rail">
+    <span class="ad-label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </aside>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/challenges.js"></script>
+</body>
+</html>

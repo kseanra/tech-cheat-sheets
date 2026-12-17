@@ -5,6 +5,18 @@ Tool or Guide" task. Newest entries first. Never re-implement anything listed
 as `SHIPPED`; when starting a run, prefer the highest-priority `PLANNED` item
 over searching for a brand-new idea.
 
+## 2026-12-17 — New /challenges/ section: code challenges (SHIPPED)
+
+21 static "what does it print?" (12) and "find the bug" (9) snippets across C# /
+.NET, ASP.NET Core, EF Core, SQL Server, JavaScript, TypeScript and React. The
+answer, a 200-word explanation, the fixed code and a takeaway sit in a <details>
+the reader opens with a click. Source: assets/data/code-challenges.json; run
+`python3 scripts/build_challenges.py` after editing it (it also regenerates
+worker/challenge-links.ts, which links /interview/q/ pages to their challenges,
+and lists any sitemap/site-search lines still missing). Index filters by type,
+topic, level and tag (?kind=, ?topic=, ?level=, ?tag=). Answers seen are kept in
+localStorage key devprep.challenges.v1. No D1 changes.
+
 ## 2026-12-17 — New /compare/ section: interview comparison pages (SHIPPED)
 
 Eight static "X vs Y" pages (500–700 words each: short answer, comparison table,
