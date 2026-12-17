@@ -1,9 +1,10 @@
 # Weekly question generation
 
 A scheduled Claude task (on Ken's Claude plan, not the paid Claude API) runs this playbook once a
-week. It adds new **published** interview questions to `assets/data/interview-questions.json` and
-opens a pull request. Ken reviews and merges; the production deploy then migrates and seeds D1 by
-itself (`npm run deploy:prod`, see docs/BACKEND.md), so nothing has to be run by hand.
+week. It adds new **published** interview questions to `assets/data/interview-questions.json`,
+opens a pull request and merges it into main itself (Ken asked for no review step, 2026-12-17). The
+production deploy then migrates and seeds D1 by itself (`npm run deploy:prod`, see docs/BACKEND.md),
+so nothing has to be run by hand.
 
 ## Hard rules
 
@@ -15,7 +16,7 @@ itself (`npm run deploy:prod`, see docs/BACKEND.md), so nothing has to be run by
   same thing in other words.
 - Ids continue from the current maximum id + 1 (must stay below 100000).
 - Do not change code, scripts, migrations, other content sections or the site layout.
-- Do not merge the PR. Ken reviews it.
+- Merge only when every check below passes; otherwise leave the PR open and say why.
 
 ## How many and what
 
@@ -63,4 +64,10 @@ Copy the shape of the last entries in the file. Every field is required:
    need editing.
 4. Add a dated entry at the top of `docs/CONTENT_LOG.md` listing the new ids, topics and levels.
 5. Commit, push, and open a PR titled `Add N interview questions (YYYY-MM-DD)` whose body lists
-   each new question with its id, topic and level. Assign `kseanra` and request their review.
+   each new question with its id, topic and level. Assign `kseanra`.
+6. Wait for the Cloudflare Workers preview build on the PR to succeed and confirm the PR is
+   mergeable. Then squash-merge it:
+   `gh api -X PUT repos/kseanra/tech-cheat-sheets/pulls/<n>/merge -f merge_method=squash`.
+   Do not merge if a validation step or the preview build failed, or if the diff touches anything
+   other than `assets/data/interview-questions.json`, `assets/data/question-tags.json`, the pages
+   the build scripts regenerate, and `docs/CONTENT_LOG.md`.
