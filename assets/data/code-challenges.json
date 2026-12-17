@@ -1,58 +1,5 @@
 [
   {
-    "slug": "csharp-closure-in-for-loop",
-    "kind": "output",
-    "topic": "csharp-dotnet",
-    "level": "Mid",
-    "tags": [
-      "language-features"
-    ],
-    "title": "Lambdas created in a for loop",
-    "summary": "Three lambdas, one loop variable. What do they print when they finally run?",
-    "prompt": "What does this program print?",
-    "lang": "csharp",
-    "code": "var actions = new List<Action>();\n\nfor (int i = 0; i < 3; i++)\n{\n    actions.Add(() => Console.Write(i + \" \"));\n}\n\nforeach (var action in actions)\n{\n    action();\n}",
-    "answer": "<code>3 3 3</code>",
-    "explanation": "\n<p>A lambda does not copy the value of a variable it uses. It <b>captures the variable itself</b>. The C# compiler moves <code>i</code> into a hidden class (a closure) so that the lambdas can still reach it after the loop ends, and all three lambdas share that one object.</p>\n<p>A <code>for</code> loop declares its variable once, outside the body, and then increments it. By the time the second loop calls the actions, the first loop has finished and <code>i</code> is <code>3</code>, the value that made the condition <code>i &lt; 3</code> false. Every lambda reads the same variable, so every lambda prints 3.</p>\n<p>A <code>foreach</code> loop behaves differently. Since C# 5 the compiler gives each iteration a fresh copy of the loop variable, so <code>foreach (var n in new[] { 0, 1, 2 }) actions.Add(() =&gt; Console.Write(n));</code> prints <code>0 1 2</code>. The change was made because so many people hit this bug with <code>foreach</code>; the <code>for</code> loop was left alone because its variable really is shared across iterations.</p>\n<p>The same trap appears in real code when you start tasks in a loop, for example <code>tasks.Add(Task.Run(() =&gt; Process(items[i])))</code>, which can read the wrong item or throw <code>ArgumentOutOfRangeException</code> when <code>i</code> has already reached <code>items.Count</code>.</p>\n",
-    "fix": "for (int i = 0; i < 3; i++)\n{\n    int copy = i;                 // a new variable on every iteration\n    actions.Add(() => Console.Write(copy + \" \"));\n}\n// prints: 0 1 2",
-    "takeaway": "Lambdas capture variables, not values. Copy a for-loop variable into a local inside the loop before you capture it.",
-    "related": [
-      [
-        "How do async and await work?",
-        "/interview/q/13/"
-      ]
-    ]
-  },
-  {
-    "slug": "csharp-readonly-struct-field-copy",
-    "kind": "output",
-    "topic": "csharp-dotnet",
-    "level": "Senior",
-    "tags": [
-      "memory",
-      "type-system"
-    ],
-    "title": "Calling a method on a readonly struct field",
-    "summary": "Increment() runs twice without an error. So why does the counter still say what it says?",
-    "prompt": "What does this program print?",
-    "lang": "csharp",
-    "code": "var holder = new Holder();\nholder.Counter.Increment();\nholder.Counter.Increment();\nConsole.WriteLine(holder.Counter.Value);\n\nstruct Counter\n{\n    public int Value;\n    public void Increment() => Value++;\n}\n\nclass Holder\n{\n    public readonly Counter Counter;\n}",
-    "answer": "<code>0</code>",
-    "explanation": "\n<p><code>Counter</code> is a mutable struct stored in a <code>readonly</code> field. The compiler must guarantee that a readonly field never changes after the constructor finishes, but it cannot tell whether <code>Increment()</code> modifies the struct. So it plays safe: before each call it <b>copies the field into a hidden temporary</b> and calls the method on the copy. This is called a defensive copy.</p>\n<p>Both calls to <code>Increment()</code> work, and each one raises <code>Value</code> to 1 on its own temporary copy, which is then thrown away. The field itself is never touched, so the program prints 0. There is no compile error and no warning by default, which is why this bug survives code review.</p>\n<p>Defensive copies also cost performance with large structs, because every method call or property read on an <code>in</code> parameter or readonly field copies the whole value. That is why .NET encourages two habits: make structs immutable and declare them <code>readonly struct</code>, so the compiler knows no method can mutate them and skips the copy; or mark individual members that don't mutate as <code>readonly</code>.</p>\n<p>If the counter really needs to change, it should not be a readonly field of a mutable struct. Either remove <code>readonly</code>, or make <code>Counter</code> a class, or make it an immutable value that returns a new instance (<code>Counter = Counter.Increment();</code>).</p>\n",
-    "fix": "readonly struct Counter\n{\n    public Counter(int value) => Value = value;\n    public int Value { get; }\n    public Counter Increment() => new(Value + 1);   // returns a new value\n}\n\nclass Holder\n{\n    public Counter Counter { get; private set; }\n    public void Tick() => Counter = Counter.Increment();\n}",
-    "takeaway": "Avoid mutable structs. A method called on a readonly struct field or an in parameter runs on a defensive copy.",
-    "related": [
-      [
-        "Value types vs reference types",
-        "/interview/q/1/"
-      ],
-      [
-        "Reducing allocations with Span<T>",
-        "/interview/q/37/"
-      ]
-    ]
-  },
-  {
     "slug": "csharp-linq-deferred-execution",
     "kind": "output",
     "topic": "csharp-dotnet",
@@ -129,6 +76,30 @@
     ]
   },
   {
+    "slug": "csharp-closure-in-for-loop",
+    "kind": "output",
+    "topic": "csharp-dotnet",
+    "level": "Mid",
+    "tags": [
+      "language-features"
+    ],
+    "title": "Lambdas created in a for loop",
+    "summary": "Three lambdas, one loop variable. What do they print when they finally run?",
+    "prompt": "What does this program print?",
+    "lang": "csharp",
+    "code": "var actions = new List<Action>();\n\nfor (int i = 0; i < 3; i++)\n{\n    actions.Add(() => Console.Write(i + \" \"));\n}\n\nforeach (var action in actions)\n{\n    action();\n}",
+    "answer": "<code>3 3 3</code>",
+    "explanation": "\n<p>A lambda does not copy the value of a variable it uses. It <b>captures the variable itself</b>. The C# compiler moves <code>i</code> into a hidden class (a closure) so that the lambdas can still reach it after the loop ends, and all three lambdas share that one object.</p>\n<p>A <code>for</code> loop declares its variable once, outside the body, and then increments it. By the time the second loop calls the actions, the first loop has finished and <code>i</code> is <code>3</code>, the value that made the condition <code>i &lt; 3</code> false. Every lambda reads the same variable, so every lambda prints 3.</p>\n<p>A <code>foreach</code> loop behaves differently. Since C# 5 the compiler gives each iteration a fresh copy of the loop variable, so <code>foreach (var n in new[] { 0, 1, 2 }) actions.Add(() =&gt; Console.Write(n));</code> prints <code>0 1 2</code>. The change was made because so many people hit this bug with <code>foreach</code>; the <code>for</code> loop was left alone because its variable really is shared across iterations.</p>\n<p>The same trap appears in real code when you start tasks in a loop, for example <code>tasks.Add(Task.Run(() =&gt; Process(items[i])))</code>, which can read the wrong item or throw <code>ArgumentOutOfRangeException</code> when <code>i</code> has already reached <code>items.Count</code>.</p>\n",
+    "fix": "for (int i = 0; i < 3; i++)\n{\n    int copy = i;                 // a new variable on every iteration\n    actions.Add(() => Console.Write(copy + \" \"));\n}\n// prints: 0 1 2",
+    "takeaway": "Lambdas capture variables, not values. Copy a for-loop variable into a local inside the loop before you capture it.",
+    "related": [
+      [
+        "How do async and await work?",
+        "/interview/q/13/"
+      ]
+    ]
+  },
+  {
     "slug": "csharp-async-execution-order",
     "kind": "output",
     "topic": "csharp-dotnet",
@@ -185,31 +156,31 @@
     ]
   },
   {
-    "slug": "aspnet-core-captive-dependency",
-    "kind": "bug",
-    "topic": "aspnet-core",
-    "level": "Mid",
+    "slug": "csharp-readonly-struct-field-copy",
+    "kind": "output",
+    "topic": "csharp-dotnet",
+    "level": "Senior",
     "tags": [
-      "dependency-injection",
-      "ef-core"
+      "memory",
+      "type-system"
     ],
-    "title": "A singleton that uses DbContext",
-    "summary": "A price cache works in a quick test but fails under load or refuses to start. Find the bug.",
-    "prompt": "This cache is registered at startup and injected into controllers. Find the bug.",
+    "title": "Calling a method on a readonly struct field",
+    "summary": "Increment() runs twice without an error. So why does the counter still say what it says?",
+    "prompt": "What does this program print?",
     "lang": "csharp",
-    "code": "builder.Services.AddDbContext<ShopDb>(o =>\n    o.UseSqlServer(builder.Configuration.GetConnectionString(\"Shop\")));\n\nbuilder.Services.AddSingleton<PriceCache>();\n\npublic class PriceCache(ShopDb db)\n{\n    private readonly ConcurrentDictionary<int, decimal> _prices = new();\n\n    public async Task<decimal> GetAsync(int productId) =>\n        _prices.TryGetValue(productId, out var price)\n            ? price\n            : _prices[productId] = await db.Products\n                .Where(p => p.Id == productId)\n                .Select(p => p.Price)\n                .SingleAsync();\n}",
-    "answer": "A <b>captive dependency</b>: <code>AddDbContext</code> registers <code>ShopDb</code> as scoped, but the singleton <code>PriceCache</code> holds one instance for the whole life of the app.",
-    "explanation": "\n<p>A service can only safely depend on services that live <b>at least as long</b> as it does. <code>PriceCache</code> is created once, so the <code>ShopDb</code> it receives is created once too, and is then shared by every request on every thread. That breaks two rules of EF Core at the same time.</p>\n<p>First, <code>DbContext</code> is not thread-safe. Two requests that call <code>GetAsync</code> at the same moment use the same context, and EF Core throws <code>InvalidOperationException: A second operation was started on this context instance before a previous operation completed.</code> Second, the context's change tracker keeps every entity it has loaded, so memory grows for as long as the app runs and data can go stale.</p>\n<p>How it shows up depends on the environment. In Development, ASP.NET Core turns on scope validation and throws at startup or on first resolve with <code>Cannot consume scoped service 'ShopDb' from singleton 'PriceCache'</code>. In Production validation is off by default, so the app starts and fails only under concurrent load, which is the worst time to find it.</p>\n<p>Fixes: if the class does not need to be a singleton, register it as scoped. If it must be a singleton because the cache must be shared, inject <code>IServiceScopeFactory</code> (or <code>IDbContextFactory&lt;ShopDb&gt;</code>) and create a short-lived context for each database call, as below.</p>\n",
-    "fix": "builder.Services.AddDbContextFactory<ShopDb>(o =>\n    o.UseSqlServer(builder.Configuration.GetConnectionString(\"Shop\")));\nbuilder.Services.AddSingleton<PriceCache>();\n\npublic class PriceCache(IDbContextFactory<ShopDb> factory)\n{\n    private readonly ConcurrentDictionary<int, decimal> _prices = new();\n\n    public async Task<decimal> GetAsync(int productId)\n    {\n        if (_prices.TryGetValue(productId, out var price)) return price;\n\n        await using var db = await factory.CreateDbContextAsync();\n        price = await db.Products.Where(p => p.Id == productId)\n                                 .Select(p => p.Price).SingleAsync();\n        return _prices[productId] = price;\n    }\n}",
-    "takeaway": "Never inject a scoped service into a singleton. Use a scope factory or IDbContextFactory and create short-lived instances.",
+    "code": "var holder = new Holder();\nholder.Counter.Increment();\nholder.Counter.Increment();\nConsole.WriteLine(holder.Counter.Value);\n\nstruct Counter\n{\n    public int Value;\n    public void Increment() => Value++;\n}\n\nclass Holder\n{\n    public readonly Counter Counter;\n}",
+    "answer": "<code>0</code>",
+    "explanation": "\n<p><code>Counter</code> is a mutable struct stored in a <code>readonly</code> field. The compiler must guarantee that a readonly field never changes after the constructor finishes, but it cannot tell whether <code>Increment()</code> modifies the struct. So it plays safe: before each call it <b>copies the field into a hidden temporary</b> and calls the method on the copy. This is called a defensive copy.</p>\n<p>Both calls to <code>Increment()</code> work, and each one raises <code>Value</code> to 1 on its own temporary copy, which is then thrown away. The field itself is never touched, so the program prints 0. There is no compile error and no warning by default, which is why this bug survives code review.</p>\n<p>Defensive copies also cost performance with large structs, because every method call or property read on an <code>in</code> parameter or readonly field copies the whole value. That is why .NET encourages two habits: make structs immutable and declare them <code>readonly struct</code>, so the compiler knows no method can mutate them and skips the copy; or mark individual members that don't mutate as <code>readonly</code>.</p>\n<p>If the counter really needs to change, it should not be a readonly field of a mutable struct. Either remove <code>readonly</code>, or make <code>Counter</code> a class, or make it an immutable value that returns a new instance (<code>Counter = Counter.Increment();</code>).</p>\n",
+    "fix": "readonly struct Counter\n{\n    public Counter(int value) => Value = value;\n    public int Value { get; }\n    public Counter Increment() => new(Value + 1);   // returns a new value\n}\n\nclass Holder\n{\n    public Counter Counter { get; private set; }\n    public void Tick() => Counter = Counter.Increment();\n}",
+    "takeaway": "Avoid mutable structs. A method called on a readonly struct field or an in parameter runs on a defensive copy.",
     "related": [
       [
-        "What is a captive dependency?",
-        "/interview/q/40/"
+        "Value types vs reference types",
+        "/interview/q/1/"
       ],
       [
-        "AddSingleton vs AddScoped vs AddTransient",
-        "/compare/addsingleton-vs-addscoped-vs-addtransient/"
+        "Reducing allocations with Span<T>",
+        "/interview/q/37/"
       ]
     ]
   },
@@ -239,6 +210,35 @@
       [
         "Authentication vs authorization",
         "/interview/q/19/"
+      ]
+    ]
+  },
+  {
+    "slug": "aspnet-core-captive-dependency",
+    "kind": "bug",
+    "topic": "aspnet-core",
+    "level": "Mid",
+    "tags": [
+      "dependency-injection",
+      "ef-core"
+    ],
+    "title": "A singleton that uses DbContext",
+    "summary": "A price cache works in a quick test but fails under load or refuses to start. Find the bug.",
+    "prompt": "This cache is registered at startup and injected into controllers. Find the bug.",
+    "lang": "csharp",
+    "code": "builder.Services.AddDbContext<ShopDb>(o =>\n    o.UseSqlServer(builder.Configuration.GetConnectionString(\"Shop\")));\n\nbuilder.Services.AddSingleton<PriceCache>();\n\npublic class PriceCache(ShopDb db)\n{\n    private readonly ConcurrentDictionary<int, decimal> _prices = new();\n\n    public async Task<decimal> GetAsync(int productId) =>\n        _prices.TryGetValue(productId, out var price)\n            ? price\n            : _prices[productId] = await db.Products\n                .Where(p => p.Id == productId)\n                .Select(p => p.Price)\n                .SingleAsync();\n}",
+    "answer": "A <b>captive dependency</b>: <code>AddDbContext</code> registers <code>ShopDb</code> as scoped, but the singleton <code>PriceCache</code> holds one instance for the whole life of the app.",
+    "explanation": "\n<p>A service can only safely depend on services that live <b>at least as long</b> as it does. <code>PriceCache</code> is created once, so the <code>ShopDb</code> it receives is created once too, and is then shared by every request on every thread. That breaks two rules of EF Core at the same time.</p>\n<p>First, <code>DbContext</code> is not thread-safe. Two requests that call <code>GetAsync</code> at the same moment use the same context, and EF Core throws <code>InvalidOperationException: A second operation was started on this context instance before a previous operation completed.</code> Second, the context's change tracker keeps every entity it has loaded, so memory grows for as long as the app runs and data can go stale.</p>\n<p>How it shows up depends on the environment. In Development, ASP.NET Core turns on scope validation and throws at startup or on first resolve with <code>Cannot consume scoped service 'ShopDb' from singleton 'PriceCache'</code>. In Production validation is off by default, so the app starts and fails only under concurrent load, which is the worst time to find it.</p>\n<p>Fixes: if the class does not need to be a singleton, register it as scoped. If it must be a singleton because the cache must be shared, inject <code>IServiceScopeFactory</code> (or <code>IDbContextFactory&lt;ShopDb&gt;</code>) and create a short-lived context for each database call, as below.</p>\n",
+    "fix": "builder.Services.AddDbContextFactory<ShopDb>(o =>\n    o.UseSqlServer(builder.Configuration.GetConnectionString(\"Shop\")));\nbuilder.Services.AddSingleton<PriceCache>();\n\npublic class PriceCache(IDbContextFactory<ShopDb> factory)\n{\n    private readonly ConcurrentDictionary<int, decimal> _prices = new();\n\n    public async Task<decimal> GetAsync(int productId)\n    {\n        if (_prices.TryGetValue(productId, out var price)) return price;\n\n        await using var db = await factory.CreateDbContextAsync();\n        price = await db.Products.Where(p => p.Id == productId)\n                                 .Select(p => p.Price).SingleAsync();\n        return _prices[productId] = price;\n    }\n}",
+    "takeaway": "Never inject a scoped service into a singleton. Use a scope factory or IDbContextFactory and create short-lived instances.",
+    "related": [
+      [
+        "What is a captive dependency?",
+        "/interview/q/40/"
+      ],
+      [
+        "AddSingleton vs AddScoped vs AddTransient",
+        "/compare/addsingleton-vs-addscoped-vs-addtransient/"
       ]
     ]
   },
@@ -466,34 +466,6 @@
     ]
   },
   {
-    "slug": "react-stale-closure-setinterval",
-    "kind": "bug",
-    "topic": "react",
-    "level": "Mid",
-    "tags": [
-      "react-hooks"
-    ],
-    "title": "A timer that stops at 1",
-    "summary": "The interval keeps firing, but the number on screen never goes past 1. Find the bug.",
-    "prompt": "This timer should count up every second. It shows 1 and stays there. Find the bug.",
-    "lang": "jsx",
-    "code": "function Timer() {\n  const [seconds, setSeconds] = useState(0);\n\n  useEffect(() => {\n    const id = setInterval(() => {\n      setSeconds(seconds + 1);\n    }, 1000);\n    return () => clearInterval(id);\n  }, []);\n\n  return <p>{seconds} seconds</p>;\n}",
-    "answer": "A <b>stale closure</b>: the effect runs once, so the interval callback always sees <code>seconds</code> from the first render, which is 0. It sets the state to 0 + 1 every second.",
-    "explanation": "\n<p>Each render of a function component is a separate call with its own constants. In the first render <code>seconds</code> is 0, and the effect's callback, including the interval callback inside it, closes over that 0. Because the dependency array is empty, the effect never runs again, so the interval keeps the callback from the first render forever.</p>\n<p>Every second it calls <code>setSeconds(0 + 1)</code>. The first call changes the state from 0 to 1 and re-renders. After that, setting 1 again is the same value, so React bails out and nothing changes on screen. The interval is still running; it is just doing the same thing each time.</p>\n<p>The best fix is the <b>functional updater</b>: <code>setSeconds(s =&gt; s + 1)</code>. React passes the latest state to the function, so the callback no longer needs to read <code>seconds</code> at all and the empty dependency array becomes correct.</p>\n<p>Adding <code>seconds</code> to the dependency array also works, but it tears down and recreates the interval on every tick, which drifts and is wasteful. The <code>react-hooks/exhaustive-deps</code> ESLint rule would have flagged the missing dependency here; treat its warnings as bugs rather than silencing them. When a callback needs to read many changing values without restarting the effect, store the latest value in a ref, or use <code>useEffectEvent</code> where your React version provides it.</p>\n",
-    "fix": "useEffect(() => {\n  const id = setInterval(() => {\n    setSeconds(s => s + 1);   // always uses the latest state\n  }, 1000);\n  return () => clearInterval(id);\n}, []);",
-    "takeaway": "When new state depends on old state, use the updater form setX(prev => ...). Don't ignore exhaustive-deps warnings.",
-    "related": [
-      [
-        "How useEffect's dependency array works",
-        "/interview/q/8/"
-      ],
-      [
-        "useMemo vs useCallback",
-        "/compare/usememo-vs-usecallback/"
-      ]
-    ]
-  },
-  {
     "slug": "react-setstate-three-times",
     "kind": "output",
     "topic": "react",
@@ -547,6 +519,34 @@
       [
         "Context, Redux Toolkit or Zustand?",
         "/interview/q/41/"
+      ]
+    ]
+  },
+  {
+    "slug": "react-stale-closure-setinterval",
+    "kind": "bug",
+    "topic": "react",
+    "level": "Mid",
+    "tags": [
+      "react-hooks"
+    ],
+    "title": "A timer that stops at 1",
+    "summary": "The interval keeps firing, but the number on screen never goes past 1. Find the bug.",
+    "prompt": "This timer should count up every second. It shows 1 and stays there. Find the bug.",
+    "lang": "jsx",
+    "code": "function Timer() {\n  const [seconds, setSeconds] = useState(0);\n\n  useEffect(() => {\n    const id = setInterval(() => {\n      setSeconds(seconds + 1);\n    }, 1000);\n    return () => clearInterval(id);\n  }, []);\n\n  return <p>{seconds} seconds</p>;\n}",
+    "answer": "A <b>stale closure</b>: the effect runs once, so the interval callback always sees <code>seconds</code> from the first render, which is 0. It sets the state to 0 + 1 every second.",
+    "explanation": "\n<p>Each render of a function component is a separate call with its own constants. In the first render <code>seconds</code> is 0, and the effect's callback, including the interval callback inside it, closes over that 0. Because the dependency array is empty, the effect never runs again, so the interval keeps the callback from the first render forever.</p>\n<p>Every second it calls <code>setSeconds(0 + 1)</code>. The first call changes the state from 0 to 1 and re-renders. After that, setting 1 again is the same value, so React bails out and nothing changes on screen. The interval is still running; it is just doing the same thing each time.</p>\n<p>The best fix is the <b>functional updater</b>: <code>setSeconds(s =&gt; s + 1)</code>. React passes the latest state to the function, so the callback no longer needs to read <code>seconds</code> at all and the empty dependency array becomes correct.</p>\n<p>Adding <code>seconds</code> to the dependency array also works, but it tears down and recreates the interval on every tick, which drifts and is wasteful. The <code>react-hooks/exhaustive-deps</code> ESLint rule would have flagged the missing dependency here; treat its warnings as bugs rather than silencing them. When a callback needs to read many changing values without restarting the effect, store the latest value in a ref, or use <code>useEffectEvent</code> where your React version provides it.</p>\n",
+    "fix": "useEffect(() => {\n  const id = setInterval(() => {\n    setSeconds(s => s + 1);   // always uses the latest state\n  }, 1000);\n  return () => clearInterval(id);\n}, []);",
+    "takeaway": "When new state depends on old state, use the updater form setX(prev => ...). Don't ignore exhaustive-deps warnings.",
+    "related": [
+      [
+        "How useEffect's dependency array works",
+        "/interview/q/8/"
+      ],
+      [
+        "useMemo vs useCallback",
+        "/compare/usememo-vs-usecallback/"
       ]
     ]
   },

@@ -15,7 +15,7 @@ import {
   type Question, type QuestionRow,
 } from './data';
 import { NotFound, SITE, SITE_NAME, clip, fitTitle, esc, htmlResponse, page, pagerNav, plain, rich } from './html';
-import { CHALLENGE_LINKS } from './challenge-links';
+import { challengesForQuestion } from './challenges';
 
 export const BANK_PAGE_SIZE = 10;
 
@@ -213,11 +213,10 @@ export async function bankPage(db: D1Database, assets: Fetcher, url: URL, pageNo
 }
 
 /** Questions with a longer side-by-side page under /compare/ (static pages in compare/). */
-/** "Try the code challenge" links under a question, from worker/challenge-links.ts (generated). */
-function challengeLinks(id: number): string {
-  const list = CHALLENGE_LINKS[id];
-  if (!list?.length) return '';
-  const links = list.map(([slug, title]) => `<a href="/challenges/${esc(slug)}/">${esc(title)}</a>`).join(' · ');
+/** "Code challenge:" links under a question, from D1 (challenge_questions). */
+function challengeLinks(list: { slug: string; title: string }[]): string {
+  if (!list.length) return '';
+  const links = list.map(({ slug, title }) => `<a href="/challenges/${esc(slug)}/">${esc(title)}</a>`).join(' · ');
   return `        <p class="it-compare-link">${list.length > 1 ? 'Code challenges' : 'Code challenge'}: ${links} →</p>\n`;
 }
 
@@ -247,6 +246,8 @@ export async function questionPage(db: D1Database, url: URL, key: string): Promi
   if (!row) throw new NotFound();
   const q = toQuestion(row);
   const deep = deepDiveBlock(await loadDeepDive(db, q.id));
+  // Optional: before migration 0006 runs, question pages still render without these links.
+  const challenges = await challengesForQuestion(db, q.id).catch(() => []);
   const [prev, next] = await db.batch([
     db.prepare("SELECT slug, question FROM questions WHERE status = 'published' AND id < ? ORDER BY id DESC LIMIT 1").bind(q.id),
     db.prepare("SELECT slug, question FROM questions WHERE status = 'published' AND id > ? ORDER BY id LIMIT 1").bind(q.id),
@@ -265,7 +266,7 @@ export async function questionPage(db: D1Database, url: URL, key: string): Promi
     <article class="it-q-page" id="q${q.id}">
 ${answerBlock(q, 'h2')}
 ${deep}
-${challengeLinks(q.id)}${COMPARE[q.id] ? `        <p class="it-compare-link">Read the full comparison: <a href="/compare/${COMPARE[q.id][0]}/">${esc(COMPARE[q.id][1])} →</a></p>` : ''}
+${challengeLinks(challenges)}${COMPARE[q.id] ? `        <p class="it-compare-link">Read the full comparison: <a href="/compare/${COMPARE[q.id][0]}/">${esc(COMPARE[q.id][1])} →</a></p>` : ''}
     </article>
     <div class="kp-actions">
       <a class="btn primary" href="/interview/?topic=${esc(q.topicSlug)}">Practise ${esc(q.topic)} questions →</a>
