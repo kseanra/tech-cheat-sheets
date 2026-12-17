@@ -2788,5 +2788,440 @@
       "followUp": "What is the difference between direct and indirect prompt injection?",
       "followUpAnswer": "Direct injection is when the user themselves types instructions to make the model break its rules, such as a jailbreak. Indirect injection is when the malicious instructions come from content the app retrieves, such as a web page, email or document, so the attacker never talks to the system directly. Indirect injection is more dangerous for agents with tools, because it can turn the agent against its own user."
     }
+  },
+  {
+    "id": 71,
+    "level": "Junior",
+    "tags": [
+      "language-features",
+      "type-system"
+    ],
+    "isImportantTopic": true,
+    "topic": "C# / .NET",
+    "topicSlug": "csharp-dotnet",
+    "question": "What are nullable reference types in C#, and how do `?`, `?.`, `??` and `!` help you avoid `NullReferenceException`?",
+    "answer": "Nullable reference types (C# 8, switched on by default in new .NET projects with `<Nullable>enable</Nullable>`) let the compiler track which references may be null. `string` means \"never null\" and `string?` means \"may be null\". The compiler then warns when you dereference something that might be null, or assign null to a reference that should never hold it. It is a compile-time check only: the runtime type is the same, so you still validate data that comes from outside your code.",
+    "answerSteps": [
+      "`?` on a reference type marks it as nullable: `string? middleName`.",
+      "`?.` calls a member only if the object is not null, and returns null otherwise: `customer?.Address?.City`.",
+      "`??` supplies a fallback value, and `??=` assigns only when the variable is null: `name ?? \"Guest\"`.",
+      "`!` (the null-forgiving operator) tells the compiler \"trust me, this is not null\". It silences the warning but adds no runtime check."
+    ],
+    "answerStepsOrdered": false,
+    "code": "#nullable enable\nstatic string Greeting(Customer? customer)\n{\n    if (customer is null) return \"Hello, guest\";\n    var contact = customer.Email ?? \"no email on file\";\n    return $\"Hello {customer.Name} ({contact})\";\n}\n\npublic record Customer(string Name, string? Email);",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "Turn it on for the whole project with `<Nullable>enable</Nullable>` and treat the warnings as errors in new code.",
+      "It is a compile-time feature: JSON, databases and older libraries can still hand you nulls.",
+      "Use `!` rarely, and only where you can prove the value is set.",
+      "Pattern checks such as `is null` and `is not null` narrow the type just like `== null`."
+    ],
+    "isScenario": false,
+    "deepDive": {
+      "why": "`NullReferenceException` is the most common runtime crash in .NET code. Nullable reference types move many of those crashes to compile time, and every new .NET project template has them switched on. Interviewers ask this to see whether you understand what the annotations really guarantee, and whether you fix the warnings properly or just hide them with `!`.",
+      "example": "Fixing nullable warnings in a service by making the contract honest instead of silencing them.",
+      "exampleCode": "#nullable enable\npublic sealed class CustomerService(ICustomerRepository repo)\n{\n    // Warning CS8603: possible null reference return\n    // public Customer GetById(int id) => repo.Find(id);\n\n    // Option 1: make the contract honest, the caller must handle null\n    public Customer? FindById(int id) => repo.Find(id);\n\n    // Option 2: keep a non-null contract and fail loudly\n    public Customer GetById(int id) =>\n        repo.Find(id) ?? throw new KeyNotFoundException($\"Customer {id} not found\");\n\n    public string DisplayCity(int id) =>\n        FindById(id)?.Address?.City ?? \"Unknown\";\n}\n\npublic interface ICustomerRepository { Customer? Find(int id); }\npublic record Address(string City);\npublic record Customer(string Name, Address? Address);",
+      "exampleLanguage": "csharp",
+      "exampleNote": "Each warning is really a question: can this value be null here? If yes, change the type to nullable and handle the null case. If no, make the code prove it, for example by throwing a clear exception. Reaching for `!` hides the warning and keeps the original bug, which then surfaces later as a crash far from its cause.",
+      "mistakes": [
+        "Sprinkling `!` everywhere to make the warnings go away.",
+        "Assuming a non-nullable `string` property on a DTO can never be null after JSON deserialisation.",
+        "Leaving nullable checks off in an old project instead of enabling them file by file with `#nullable enable`.",
+        "Confusing nullable reference types with `Nullable<T>` for value types such as `int?`."
+      ],
+      "followUp": "What is the difference between `int?` and `string?`?",
+      "followUpAnswer": "`int?` is shorthand for `Nullable<int>`, a different type at runtime: a struct with `HasValue` and `Value` properties. `string?` is only an annotation for the compiler; at runtime it is still `System.String`. So `int?` changes how the value is stored and which members it has, while `string?` only changes the warnings you get when you compile."
+    }
+  },
+  {
+    "id": 72,
+    "level": "Junior",
+    "tags": [
+      "ef-core",
+      "databases"
+    ],
+    "isImportantTopic": false,
+    "topic": "Entity Framework Core",
+    "topicSlug": "ef-core",
+    "question": "How do you configure entities in EF Core? When do you use data annotations, and when the Fluent API?",
+    "answer": "EF Core builds its model from conventions first: a property called `Id` becomes the primary key, a `string` becomes `nvarchar(max)`, and navigation properties become relationships. You override the conventions in two ways. Data annotations are attributes on the entity class, such as `[Required]` and `[MaxLength(200)]`. The Fluent API is code in `OnModelCreating`, or in an `IEntityTypeConfiguration<T>` class, and can configure everything, including composite keys, relationships, delete behaviour, query filters and value conversions. If both set the same thing, the Fluent API wins.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": "public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)\n{\n    public DbSet<Order> Orders => Set<Order>();\n\n    protected override void OnModelCreating(ModelBuilder modelBuilder)\n    {\n        // Picks up every IEntityTypeConfiguration<T> in this assembly\n        modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);\n    }\n}\n\npublic class OrderConfiguration : IEntityTypeConfiguration<Order>\n{\n    public void Configure(EntityTypeBuilder<Order> b)\n    {\n        b.ToTable(\"Orders\");\n        b.Property(o => o.Reference).HasMaxLength(20).IsRequired();\n        b.HasIndex(o => o.Reference).IsUnique();\n        b.Property(o => o.Total).HasPrecision(18, 2);\n        b.HasMany(o => o.Lines).WithOne().HasForeignKey(l => l.OrderId)\n         .OnDelete(DeleteBehavior.Cascade);\n    }\n}",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "Rely on conventions first and configure only what differs.",
+      "The Fluent API can do everything; annotations cover only the common cases.",
+      "One `IEntityTypeConfiguration<T>` class per entity keeps `OnModelCreating` small.",
+      "Always set the precision of `decimal` columns and the length of strings you index."
+    ],
+    "isScenario": false,
+    "deepDive": {
+      "why": "Every EF Core project needs model configuration, and getting it wrong shows up as slow queries, rounding bugs on money columns or surprise cascade deletes. Interviewers ask this to see whether you know where configuration lives, what the conventions already do for you, and how you keep a large model readable as it grows.",
+      "example": "The same rules written as data annotations and as Fluent API, plus things only the Fluent API can express.",
+      "exampleCode": "// Data annotations: simple, and visible on the class\npublic class Product\n{\n    public int Id { get; set; }\n\n    [Required, MaxLength(200)]\n    public string Name { get; set; } = \"\";\n\n    [Precision(18, 2)]\n    public decimal Price { get; set; }\n\n    public ProductStatus Status { get; set; }\n    public bool IsDeleted { get; set; }\n}\n\npublic enum ProductStatus { Draft, Active, Retired }\n\n// Fluent API: the same rules, plus a value conversion and a global filter\npublic class ProductConfiguration : IEntityTypeConfiguration<Product>\n{\n    public void Configure(EntityTypeBuilder<Product> b)\n    {\n        b.Property(p => p.Name).HasMaxLength(200).IsRequired();\n        b.Property(p => p.Price).HasPrecision(18, 2);\n        b.Property(p => p.Status).HasConversion<string>().HasMaxLength(20);\n        b.HasQueryFilter(p => !p.IsDeleted);   // soft delete on every query\n    }\n}",
+      "exampleLanguage": "csharp",
+      "exampleNote": "Many teams use annotations only for rules that also matter to validation, such as `[Required]` and `[MaxLength]`, and keep every database-specific rule in configuration classes. That keeps the entities clean and puts the database design in one place that you can review next to the migrations it produces.",
+      "mistakes": [
+        "Leaving `decimal` properties without a precision, which gives a warning and can truncate money values.",
+        "Indexing a string column with no maximum length, so it becomes `nvarchar(max)` and SQL Server cannot index it.",
+        "Putting hundreds of lines in `OnModelCreating` instead of one configuration class per entity.",
+        "Changing the configuration and forgetting to add a migration, so the model and the database drift apart."
+      ],
+      "followUp": "What does `OnDelete(DeleteBehavior.Restrict)` change?",
+      "followUpAnswer": "By default a required relationship uses cascade delete, so deleting a parent row also deletes its children. `Restrict` (or `NoAction`) stops that: the database refuses to delete a parent that still has children, and you have to delete or move them yourself. Use it where losing child rows by accident would be costly, such as invoices under a customer, and to avoid SQL Server's \"multiple cascade paths\" error."
+    }
+  },
+  {
+    "id": 73,
+    "level": "Junior",
+    "tags": [
+      "databases"
+    ],
+    "isImportantTopic": true,
+    "topic": "SQL Server",
+    "topicSlug": "sql-server",
+    "question": "What is the difference between `INNER JOIN`, `LEFT JOIN`, `RIGHT JOIN` and `FULL OUTER JOIN`?",
+    "answer": "A join combines rows from two tables using a condition, usually a foreign key matching a primary key. The join type decides what happens to rows that have no match on the other side:",
+    "answerSteps": [
+      "`INNER JOIN` returns only the rows that match in both tables.",
+      "`LEFT JOIN` returns every row from the left table, with `NULL` in the right-hand columns when there is no match.",
+      "`RIGHT JOIN` is the mirror image: every row from the right table. Most people write it as a `LEFT JOIN` with the tables swapped.",
+      "`FULL OUTER JOIN` returns every row from both sides, matched where possible.",
+      "`CROSS JOIN` returns every combination of rows, with no condition at all."
+    ],
+    "answerStepsOrdered": false,
+    "code": "SELECT c.Name, o.Id AS OrderId, o.Total\nFROM Customers AS c\nLEFT JOIN Orders AS o ON o.CustomerId = c.Id;\n-- Customers with no orders still appear, with NULL OrderId and Total",
+    "codeLanguage": "sql",
+    "keyPoints": [
+      "Choose the join by asking which rows must appear even when there is no match.",
+      "A filter on the right-hand table in `WHERE` turns a `LEFT JOIN` back into an inner join; put it in `ON` instead.",
+      "`LEFT JOIN ... WHERE right.Id IS NULL` finds rows that have no match.",
+      "Joining on indexed foreign key columns keeps joins fast."
+    ],
+    "isScenario": false,
+    "deepDive": {
+      "why": "Joins are the most common SQL in any business application, and small mistakes give wrong totals without any error message. Interviewers use this question to check the basics, and then usually follow up with filtering on the outer side of a left join or counting after a join, which catch out many candidates.",
+      "example": "Find customers who have never ordered, then count 2026 orders per customer, including customers with zero.",
+      "exampleCode": "-- Customers with no orders at all\nSELECT c.Id, c.Name\nFROM Customers AS c\nLEFT JOIN Orders AS o ON o.CustomerId = c.Id\nWHERE o.Id IS NULL;\n\n-- Orders per customer in 2026, keeping customers with zero orders\nSELECT c.Id, c.Name, COUNT(o.Id) AS Orders2026\nFROM Customers AS c\nLEFT JOIN Orders AS o\n       ON o.CustomerId = c.Id\n      AND o.OrderDate >= '2026-01-01' AND o.OrderDate < '2027-01-01'\nGROUP BY c.Id, c.Name;\n\n-- Wrong: the date filter in WHERE removes the NULL rows,\n-- so customers with no 2026 orders disappear from the result\n--   ... LEFT JOIN Orders AS o ON o.CustomerId = c.Id\n--   WHERE o.OrderDate >= '2026-01-01'",
+      "exampleLanguage": "sql",
+      "exampleNote": "`COUNT(o.Id)` counts only non-null values, so customers with no matching orders correctly get 0. `COUNT(*)` would count the single row of `NULL`s that the left join produces and report 1, which is another very common bug in reports.",
+      "mistakes": [
+        "Putting a condition on the right-hand table in `WHERE` and silently losing the unmatched rows.",
+        "Using `COUNT(*)` after a left join, which counts an unmatched row as 1.",
+        "Joining on a column that is not unique, getting duplicated rows, then hiding them with `DISTINCT`.",
+        "Forgetting that `NULL = NULL` is not true, so rows with null keys never match."
+      ],
+      "followUp": "When would you use `EXISTS` instead of a join?",
+      "followUpAnswer": "Use `EXISTS` when you only need to know whether a matching row exists, not any of its columns, for example \"customers who have at least one open order\". A join returns one row per matching order and forces you to remove duplicates; `EXISTS` stops at the first match and returns each customer once. `NOT EXISTS` is also the safest way to find rows with no match, because `NOT IN` returns no rows at all if the subquery contains a `NULL`."
+    }
+  },
+  {
+    "id": 74,
+    "level": "Mid",
+    "tags": [
+      "api-design",
+      "error-handling"
+    ],
+    "isImportantTopic": true,
+    "topic": "ASP.NET Core",
+    "topicSlug": "aspnet-core",
+    "question": "How do you validate incoming requests in an ASP.NET Core API, and what should the client get back when validation fails?",
+    "answer": "Validate at the edge, before any business logic runs, and return `400 Bad Request` with a `ValidationProblemDetails` body that lists the errors per field. In controllers marked `[ApiController]`, data annotations such as `[Required]` and `[Range]` run during model binding, and an invalid model returns that 400 without your action running. For rules that need more logic, use `IValidatableObject` or a library such as FluentValidation. Minimal APIs did not validate automatically before .NET 10; there you call a validator yourself, or on .NET 10 switch on the built-in validation with `builder.Services.AddValidation()`.",
+    "answerSteps": [
+      "Simple field rules: data annotations on the request DTO.",
+      "Cross-field rules: `IValidatableObject` or FluentValidation.",
+      "Rules that need the database, such as \"email already registered\": check them in the service and return a 409 or 422 with a problem details body.",
+      "Always validate on the server, even when the React form already validates."
+    ],
+    "answerStepsOrdered": false,
+    "code": "public class CreateOrderRequest\n{\n    [Required, StringLength(20)]\n    public string CustomerRef { get; set; } = \"\";\n\n    [Range(1, 1000)]\n    public int Quantity { get; set; }\n\n    [EmailAddress]\n    public string? ContactEmail { get; set; }\n}\n\n[ApiController]\n[Route(\"api/orders\")]\npublic class OrdersController : ControllerBase\n{\n    [HttpPost]\n    public IActionResult Create(CreateOrderRequest request)\n    {\n        // Only runs when the model is valid; otherwise ASP.NET Core returns 400\n        return Created(\"/api/orders/1\", request);\n    }\n}",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "`[ApiController]` turns an invalid model into an automatic 400 with `ValidationProblemDetails`.",
+      "Return errors keyed by field so the front end can show each one next to its input.",
+      "Client-side validation is for user experience; server-side validation is for safety.",
+      "Keep business rules, such as stock levels and permissions, in the service layer rather than in attributes."
+    ],
+    "isScenario": false,
+    "deepDive": {
+      "why": "Bad input is one of the most common causes of bugs and security holes in an API. Interviewers ask this to check that you always validate on the server, know what the framework already does for you, and return errors in a consistent, machine-readable format that a front end can display without special cases.",
+      "example": "A FluentValidation validator for a cross-field rule, used from a minimal API endpoint and returning the standard validation problem response.",
+      "exampleCode": "public record BookingRequest(DateOnly From, DateOnly To, int Guests);\n\npublic class BookingValidator : AbstractValidator<BookingRequest>\n{\n    public BookingValidator()\n    {\n        RuleFor(b => b.Guests).InclusiveBetween(1, 8);\n        RuleFor(b => b.To).GreaterThan(b => b.From)\n            .WithMessage(\"'To' must be after 'From'.\");\n    }\n}\n\n// Program.cs\nbuilder.Services.AddScoped<IValidator<BookingRequest>, BookingValidator>();\n\napp.MapPost(\"/bookings\", async (BookingRequest req, IValidator<BookingRequest> validator) =>\n{\n    var result = await validator.ValidateAsync(req);\n    if (!result.IsValid)\n        return Results.ValidationProblem(result.ToDictionary());\n\n    return Results.Created(\"/bookings/1\", req);\n});",
+      "exampleLanguage": "csharp",
+      "exampleNote": "`Results.ValidationProblem` returns the same 400 shape as the automatic controller response, so the front end can handle both kinds of endpoint in the same way. The body has `title`, `status` and an `errors` object such as `{ \"To\": [\"'To' must be after 'From'.\"] }`, which maps directly onto form fields.",
+      "mistakes": [
+        "Trusting client-side validation and skipping it on the server.",
+        "Returning a plain string or a 500 for bad input instead of a 400 with field errors.",
+        "Assuming minimal APIs check data annotations automatically on versions before .NET 10.",
+        "Putting database lookups inside validation attributes, which makes them slow and hard to test."
+      ],
+      "followUp": "What is the difference between a 400 and a 422 response?",
+      "followUpAnswer": "`400 Bad Request` means the request is malformed or fails basic validation, such as a missing field or a value out of range. `422 Unprocessable Content` is often used when the request is well formed but breaks a business rule, such as ordering more than is in stock. ASP.NET Core uses 400 for automatic validation. Whichever you choose for business rules, be consistent and document it so clients know what to expect."
+    }
+  },
+  {
+    "id": 75,
+    "level": "Mid",
+    "tags": [
+      "async"
+    ],
+    "isImportantTopic": true,
+    "topic": "C# / .NET",
+    "topicSlug": "csharp-dotnet",
+    "question": "What is a `CancellationToken`, and how do you cancel long-running async work properly?",
+    "answer": "A `CancellationToken` is a cooperative signal that says \"please stop\". The caller owns a `CancellationTokenSource` and calls `Cancel()` or sets a timeout; the code doing the work receives the token and observes it, usually by passing it to every async API it calls. Nothing is killed by force: the work stops at the next point that checks the token, normally by throwing `OperationCanceledException`.",
+    "answerSteps": [
+      "Accept a `CancellationToken` as the last parameter of every async method.",
+      "Pass it on to every async call inside: EF Core, `HttpClient`, `Task.Delay`, streams.",
+      "In CPU-bound loops, call `token.ThrowIfCancellationRequested()` every so often.",
+      "In ASP.NET Core, add it as an action or endpoint parameter; it is cancelled when the client disconnects.",
+      "Catch `OperationCanceledException` only where you can handle it, and do not log it as an error."
+    ],
+    "answerStepsOrdered": false,
+    "code": "using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(2));\ntry\n{\n    var total = await SumSlowlyAsync(100, cts.Token);\n    Console.WriteLine($\"Total: {total}\");\n}\ncatch (OperationCanceledException)\n{\n    Console.WriteLine(\"Cancelled after 2 seconds\");\n}\n\nstatic async Task<int> SumSlowlyAsync(int count, CancellationToken ct)\n{\n    var sum = 0;\n    for (var i = 1; i <= count; i++)\n    {\n        await Task.Delay(100, ct);   // throws when the token is cancelled\n        sum += i;\n    }\n    return sum;\n}",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "Cancellation is cooperative: code must pass the token on or check it.",
+      "The endpoint's token (`HttpContext.RequestAborted`) lets the server stop work for a client that has gone.",
+      "Use `CancellationTokenSource.CreateLinkedTokenSource` to combine a caller's token with your own timeout.",
+      "Dispose `CancellationTokenSource` objects, especially ones with a timeout."
+    ],
+    "isScenario": false,
+    "deepDive": {
+      "why": "Without cancellation, a closed browser tab or a caller that gave up still leaves your server running database queries and HTTP calls whose results nobody will read. Under load this wastes threads, connections and money. Interviewers ask this to check that you write async code that can be stopped, which matters in APIs, background services and desktop apps alike.",
+      "example": "An API endpoint that stops its database query when the client disconnects, with an extra timeout for a slow downstream call.",
+      "exampleCode": "app.MapGet(\"/reports/{id:int}\", async (int id, AppDbContext db,\n    IHttpClientFactory http, CancellationToken ct) =>\n{\n    // ct is cancelled if the client disconnects\n    var report = await db.Reports.AsNoTracking()\n        .FirstOrDefaultAsync(r => r.Id == id, ct);\n    if (report is null) return Results.NotFound();\n\n    // Our own 5-second limit for the downstream call, still honouring ct\n    using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);\n    timeout.CancelAfter(TimeSpan.FromSeconds(5));\n\n    var client = http.CreateClient(\"pricing\");\n    var prices = await client.GetStringAsync($\"/prices/{report.ProductId}\", timeout.Token);\n\n    return Results.Ok(new { report.Title, prices });\n});",
+      "exampleLanguage": "csharp",
+      "exampleNote": "The linked source is cancelled when either the client disconnects or five seconds pass, whichever comes first. Because the token is passed to EF Core and to `HttpClient`, both stop their work instead of finishing a result that would only be thrown away.",
+      "mistakes": [
+        "Accepting a token but never passing it to the async calls inside the method.",
+        "Catching `OperationCanceledException` and logging it as an error, which floods the logs every time a user navigates away.",
+        "Using `CancellationToken.None` deep in the call chain, which breaks cancellation for everything below it.",
+        "Checking `IsCancellationRequested` and then returning a half-finished result as if it were complete."
+      ],
+      "followUp": "What is the difference between `OperationCanceledException` and `TaskCanceledException`?",
+      "followUpAnswer": "`TaskCanceledException` derives from `OperationCanceledException`. Some APIs, such as `Task.Delay` and `HttpClient`, throw the derived type and others throw the base type, so always catch `OperationCanceledException`, which covers both. With `HttpClient`, a `TaskCanceledException` can also mean the client's own `Timeout` expired rather than your token, so check `ct.IsCancellationRequested` to tell the two apart."
+    }
+  },
+  {
+    "id": 76,
+    "level": "Mid",
+    "tags": [
+      "react-hooks",
+      "debugging"
+    ],
+    "isImportantTopic": true,
+    "topic": "React",
+    "topicSlug": "react",
+    "question": "In development your `useEffect` runs twice and the API is called twice. Why does this happen, and what is the right fix?",
+    "answer": "In development, React's `<StrictMode>` deliberately mounts each component, runs its effects, cleans them up and runs them again. It does this to expose effects that are missing a cleanup, and it does not happen in a production build. The fix is not to switch Strict Mode off or add a \"has already run\" ref, but to make the effect safe to run twice: return a cleanup that cancels or ignores the first request, or move data fetching into a library such as TanStack Query that de-duplicates requests.",
+    "answerSteps": [
+      "Check that it only happens in development with `<StrictMode>`; if it also happens in production, look for dependencies that change on every render.",
+      "Add a cleanup function that aborts the request with `AbortController` or ignores its result.",
+      "Make the dependency array correct, so the effect re-runs only when its inputs really change.",
+      "For server data, prefer a data-fetching library or a framework loader over hand-written effects."
+    ],
+    "answerStepsOrdered": false,
+    "code": "useEffect(() => {\n  const controller = new AbortController();\n\n  fetch(`/api/orders/${orderId}`, { signal: controller.signal })\n    .then((res) => res.json())\n    .then(setOrder)\n    .catch((err) => {\n      if (err.name !== 'AbortError') setError(err);\n    });\n\n  return () => controller.abort(); // cleanup: cancel the first request\n}, [orderId]);",
+    "codeLanguage": "tsx",
+    "keyPoints": [
+      "The double run is a development-only check from Strict Mode, not a bug in React.",
+      "Every effect that starts something (a request, a subscription, a timer) needs a cleanup that stops it.",
+      "A `useRef` flag that skips the second run hides the real bug.",
+      "Actions that change data on the server, such as a POST, belong in event handlers, not effects."
+    ],
+    "isScenario": true,
+    "deepDive": {
+      "why": "Almost every React developer meets this, and many \"fix\" it the wrong way. Interviewers ask it to check that you understand the effect lifecycle, why cleanups exist, and the difference between development checks and production behaviour. The same missing cleanup causes real bugs in production when a dependency changes or a user leaves the page in the middle of a request.",
+      "example": "A chat room subscription that would leak a connection without a cleanup.",
+      "exampleCode": "function ChatRoom({ roomId }: { roomId: string }) {\n  const [messages, setMessages] = useState<Message[]>([]);\n\n  useEffect(() => {\n    const connection = createConnection(roomId);\n    connection.on('message', (m: Message) => setMessages((prev) => [...prev, m]));\n    connection.connect();\n\n    // Without this, Strict Mode shows two connections in development,\n    // and in production changing roomId leaves the old room connected.\n    return () => connection.disconnect();\n  }, [roomId]);\n\n  return <MessageList items={messages} />;\n}",
+      "exampleLanguage": "tsx",
+      "exampleNote": "With the cleanup, the development sequence is connect, disconnect, connect, so only one connection stays open. That is exactly what happens in production when `roomId` changes: disconnect from the old room, then connect to the new one. Strict Mode simply makes the missing cleanup visible on day one instead of in a bug report.",
+      "mistakes": [
+        "Removing `<StrictMode>` to make the double call go away.",
+        "Adding a `useRef` \"already ran\" flag, which breaks as soon as the dependencies really change.",
+        "Sending a POST or an analytics event from an effect, so it is duplicated; it belongs in the event handler.",
+        "Leaving the dependency array empty while using props inside the effect, which gives stale data."
+      ],
+      "followUp": "Why does React run effects twice in development instead of just warning?",
+      "followUpAnswer": "Because a missing cleanup is hard to spot by reading code but easy to spot by running it. Mounting, unmounting and mounting again simulates what really happens with fast refresh, with UIs that hide and show components, and with the `<Activity>` component (React 19.2) that hides parts of the page while keeping their state. If a component works after that cycle in development, it will work in those cases too."
+    }
+  },
+  {
+    "id": 77,
+    "level": "Mid",
+    "tags": [
+      "type-system"
+    ],
+    "isImportantTopic": false,
+    "topic": "TypeScript",
+    "topicSlug": "typescript",
+    "question": "What does the `satisfies` operator do, and how is it different from a type annotation or `as`?",
+    "answer": "`satisfies` (TypeScript 4.9 and later) checks that a value matches a type without changing the type TypeScript infers for it. A type annotation (`const x: T = ...`) also checks, but then widens the variable to `T`, so you lose the specific details. `as T` is a type assertion: it tells the compiler to trust you and can hide real mistakes. Use `satisfies` when you want both the check and the precise inferred type.",
+    "answerSteps": [],
+    "answerStepsOrdered": false,
+    "code": "type Route = { path: string; auth: boolean };\n\n// Annotation: checked, but the keys widen to string\nconst routesA: Record<string, Route> = {\n  home: { path: '/', auth: false },\n  admin: { path: '/admin', auth: true },\n};\nroutesA.typo;            // no error: the type is just Route\n\n// satisfies: checked, and the keys stay 'home' | 'admin'\nconst routes = {\n  home: { path: '/', auth: false },\n  admin: { path: '/admin', auth: true },\n} satisfies Record<string, Route>;\nroutes.admin.path;       // OK\n// routes.typo;          // error: Property 'typo' does not exist",
+    "codeLanguage": "ts",
+    "keyPoints": [
+      "`satisfies` validates without widening; an annotation validates and widens.",
+      "`as` skips most checks and should be a last resort.",
+      "It is ideal for config objects, route tables and lookup maps.",
+      "Combine it with `as const` to keep literal values too: `{ ... } as const satisfies T`."
+    ],
+    "isScenario": false,
+    "deepDive": {
+      "why": "Config objects, route maps and design tokens are everywhere in front-end code, and teams often have to choose between type safety and good autocomplete. Interviewers ask about `satisfies` to see whether you keep up with modern TypeScript and understand the difference between checking a type and asserting one, which is where many runtime bugs slip in.",
+      "example": "A colour palette where every value must be a valid colour, but each entry keeps its own precise type.",
+      "exampleCode": "type Colour = `#${string}` | [number, number, number];\n\nconst palette = {\n  primary: '#7c3aed',\n  accent: [245, 158, 11],\n} satisfies Record<string, Colour>;\n\n// TypeScript still knows the exact shape of each entry\npalette.primary.toUpperCase();      // string methods allowed\npalette.accent.map((c) => c / 255); // tuple methods allowed\n\n// With an annotation, both would be Colour, and these calls\n// would need narrowing first.\n\n// With 'as', a wrong value slips through without an error:\nconst fromCms: Record<string, string> = { primary: 'purple' };\nconst bad = fromCms as Record<string, Colour>;",
+      "exampleLanguage": "typescript",
+      "exampleNote": "`satisfies` reports a typo or a wrong value at the line where the object is written, which is where you want the error. The assertion version compiles because `as` only checks that the two types are roughly compatible (any `string` might start with `#`), so `'purple'` reaches runtime and breaks the page later.",
+      "mistakes": [
+        "Using `as` to silence an error instead of fixing the data or the type.",
+        "Annotating config objects and then losing autocomplete on their keys.",
+        "Thinking `satisfies` changes runtime behaviour; like all types, it disappears after compilation.",
+        "Writing `as const` after `satisfies` instead of before it; the order is `as const satisfies T`."
+      ],
+      "followUp": "When is `as` still the right tool?",
+      "followUpAnswer": "When you genuinely know more than the compiler and cannot express it in types, such as an element from `document.getElementById` that you know is an `HTMLInputElement`, or partial fakes in tests. Even then, prefer a runtime check (`instanceof`, a type guard or a schema library such as Zod) where the data comes from outside your code, because an assertion is only a promise and is never checked at runtime."
+    }
+  },
+  {
+    "id": 78,
+    "level": "Senior",
+    "tags": [
+      "databases",
+      "performance",
+      "api-design"
+    ],
+    "isImportantTopic": true,
+    "topic": "SQL Server",
+    "topicSlug": "sql-server",
+    "question": "An API lists orders with `OFFSET`/`FETCH` paging. Page 1 is fast, but page 5,000 of a 50-million-row table takes seconds. Why, and how would you redesign it?",
+    "answer": "`OFFSET n ROWS` still has to read and throw away the first n rows, so the cost grows with the page number: a deep page reads hundreds of thousands of index rows just to return 50. The fix is keyset (seek) pagination. Remember the sort key of the last row on the page and ask for the rows after it, so SQL Server seeks straight to the right place in an index and reads only the rows it returns.",
+    "answerSteps": [
+      "Confirm it with the actual plan and `SET STATISTICS IO ON`: logical reads grow with the page number.",
+      "Pick a stable, unique sort order, for example `(OrderDate DESC, Id DESC)`.",
+      "Create an index that matches that order and covers the listed columns.",
+      "Change the API to return a cursor (the last row's key) and accept it on the next request.",
+      "Keep `OFFSET` only where users really jump to page N, and cap the maximum page."
+    ],
+    "answerStepsOrdered": true,
+    "code": "-- Index that matches the sort order and covers the list columns\nCREATE INDEX IX_Orders_OrderDate_Id\n    ON dbo.Orders (OrderDate DESC, Id DESC)\n    INCLUDE (CustomerId, Total, Status);\n\n-- Next page after the last row the client saw\nSELECT TOP (50) Id, OrderDate, CustomerId, Total, Status\nFROM dbo.Orders\nWHERE OrderDate < @LastDate\n   OR (OrderDate = @LastDate AND Id < @LastId)\nORDER BY OrderDate DESC, Id DESC;",
+    "codeLanguage": "sql",
+    "keyPoints": [
+      "`OFFSET` cost grows with the page number; keyset cost stays the same on every page.",
+      "The sort must be unique, so add the primary key as a tie-breaker.",
+      "Keyset pages stay stable when new rows are inserted, unlike offsets, which shift.",
+      "The trade-off: no \"jump to page 3,000\", only next and previous."
+    ],
+    "isScenario": true,
+    "deepDive": {
+      "why": "Paging through big tables is a classic senior question because the naive approach works in development and degrades slowly in production. Interviewers want to hear that you can explain the cost from the execution plan, know the keyset alternative and its trade-offs, and can carry the design through to the API contract and the front end.",
+      "example": "The EF Core and API side of keyset paging, with an opaque cursor the client sends back.",
+      "exampleCode": "public record OrderRow(int Id, DateTime OrderDate, decimal Total);\npublic record Page<T>(IReadOnlyList<T> Items, string? NextCursor);\n\npublic async Task<Page<OrderRow>> GetOrdersAsync(string? cursor, CancellationToken ct)\n{\n    var query = db.Orders.AsNoTracking();\n\n    if (cursor is not null)\n    {\n        var (lastDate, lastId) = Cursor.Decode(cursor);\n        query = query.Where(o => o.OrderDate < lastDate\n            || (o.OrderDate == lastDate && o.Id < lastId));\n    }\n\n    var items = await query\n        .OrderByDescending(o => o.OrderDate).ThenByDescending(o => o.Id)\n        .Take(50)\n        .Select(o => new OrderRow(o.Id, o.OrderDate, o.Total))\n        .ToListAsync(ct);\n\n    var next = items.Count == 50 ? Cursor.Encode(items[^1].OrderDate, items[^1].Id) : null;\n    return new Page<OrderRow>(items, next);\n}\n\nstatic class Cursor\n{\n    public static string Encode(DateTime date, int id) =>\n        Convert.ToBase64String(Encoding.UTF8.GetBytes($\"{date:O}|{id}\"));\n\n    public static (DateTime Date, int Id) Decode(string cursor)\n    {\n        var parts = Encoding.UTF8.GetString(Convert.FromBase64String(cursor)).Split('|');\n        return (DateTime.Parse(parts[0], null, DateTimeStyles.RoundtripKind), int.Parse(parts[1]));\n    }\n}",
+      "exampleLanguage": "csharp",
+      "exampleNote": "The cursor is opaque to the client, which simply sends back `nextCursor` to get the next page, so it fits infinite scroll or a \"Load more\" button naturally. Base64 is not security: validate the decoded values, return a 400 for a malformed cursor, and never use the cursor for authorisation.",
+      "mistakes": [
+        "Sorting by a column that is not unique, such as `OrderDate` alone, so rows are skipped or repeated across pages.",
+        "Creating the index in a different order from the `ORDER BY`, so SQL Server still sorts millions of rows.",
+        "Running `COUNT(*)` over the whole table on every request just to show a total.",
+        "Letting clients ask for any page size, including 100,000 rows."
+      ],
+      "followUp": "How do you support a \"Previous\" button with keyset paging?",
+      "followUpAnswer": "Keep the key of the first row on the current page as a \"before\" cursor. For the previous page, flip both the comparison and the sort (rows after that key in ascending order), take 50, then reverse the list in code before returning it. Many APIs return both `nextCursor` and `prevCursor`, so the client never needs to know how they are built."
+    }
+  },
+  {
+    "id": 79,
+    "level": "Senior",
+    "tags": [
+      "error-handling",
+      "scaling"
+    ],
+    "isImportantTopic": true,
+    "topic": "ASP.NET Core",
+    "topicSlug": "aspnet-core",
+    "question": "Your API calls a third-party payment service that is sometimes slow and sometimes returns 503. When it struggles, your own API slows down and fails too. How do you make the integration resilient?",
+    "answer": "Treat the dependency as unreliable and protect your own service from it. Use `IHttpClientFactory` with a resilience pipeline from `Microsoft.Extensions.Http.Resilience`, which is built on Polly: short timeouts, a few retries with exponential backoff and jitter for transient errors, and a circuit breaker that fails fast while the service is down. Make retried calls idempotent, and decide what the user sees when payments are unavailable.",
+    "answerSteps": [
+      "Measure first: the dependency's latency and error rate, and how many of your requests are waiting on it.",
+      "Set a timeout per attempt and an overall timeout, far shorter than the default 100 seconds.",
+      "Retry only transient failures (timeouts, 5xx, 429) with backoff and jitter, and only for idempotent calls or calls with an idempotency key.",
+      "Add a circuit breaker so you stop calling a failing service and fail fast instead.",
+      "Add a fallback: queue the payment for later, show \"payment pending\", or switch the feature off.",
+      "Alert when the circuit opens and when the dependency's latency rises."
+    ],
+    "answerStepsOrdered": true,
+    "code": "builder.Services.AddHttpClient<PaymentClient>(client =>\n{\n    client.BaseAddress = new Uri(\"https://payments.example.com\");\n})\n.AddStandardResilienceHandler(options =>\n{\n    options.AttemptTimeout.Timeout = TimeSpan.FromSeconds(3);\n    options.TotalRequestTimeout.Timeout = TimeSpan.FromSeconds(10);\n    options.Retry.MaxRetryAttempts = 2;\n    options.CircuitBreaker.BreakDuration = TimeSpan.FromSeconds(30);\n});",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "Timeouts protect your threads, retries handle short blips, and circuit breakers handle outages.",
+      "Retrying a payment call without an idempotency key can charge the customer twice.",
+      "Use jitter so many server instances do not all retry at the same moment.",
+      "Retries multiply load: three layers that each retry three times turn one call into 27."
+    ],
+    "isScenario": true,
+    "deepDive": {
+      "why": "Every real system depends on services it does not control. Senior candidates are expected to know how one slow dependency can tie up threads and connections and take everything else down with it (a cascading failure), and how to contain it. Interviewers listen for timeouts, careful retries, circuit breakers, idempotency and a clear plan for what the user sees.",
+      "example": "The payment client sending an idempotency key so retries are safe, and a fallback when the circuit is open.",
+      "exampleCode": "public sealed class PaymentClient(HttpClient http)\n{\n    public async Task<PaymentResult> ChargeAsync(ChargeRequest request, CancellationToken ct)\n    {\n        using var message = new HttpRequestMessage(HttpMethod.Post, \"/v1/charges\")\n        {\n            Content = JsonContent.Create(request)\n        };\n        // Same key on every retry: the provider charges at most once\n        message.Headers.Add(\"Idempotency-Key\", request.OrderId.ToString());\n\n        using var response = await http.SendAsync(message, ct);\n        response.EnsureSuccessStatusCode();\n        return await response.Content.ReadFromJsonAsync<PaymentResult>(ct)\n            ?? throw new InvalidOperationException(\"Empty payment response\");\n    }\n}\n\n// In the order service\ntry\n{\n    var result = await payments.ChargeAsync(charge, ct);\n    order.MarkPaid(result.PaymentId);\n}\ncatch (BrokenCircuitException)\n{\n    // Provider is down: accept the order and charge it later from a queue\n    order.MarkPaymentPending();\n    await outbox.EnqueueAsync(new RetryCharge(order.Id), ct);\n}",
+      "exampleLanguage": "csharp",
+      "exampleNote": "When every retry fails you get an `HttpRequestException` or a `TimeoutRejectedException`; when the circuit is open you get a `BrokenCircuitException` straight away, without waiting on the provider at all. Handling those cases on purpose is what turns a provider outage into a delayed payment instead of a failed checkout.",
+      "mistakes": [
+        "Keeping the default 100-second `HttpClient` timeout, so requests pile up while the provider is slow.",
+        "Retrying POST requests that are not idempotent and creating duplicate charges.",
+        "Creating a new `HttpClient` for every call, which can exhaust sockets.",
+        "Stacking retries in the client, the gateway and the caller, so one outage becomes a retry storm."
+      ],
+      "followUp": "Where would you not add retries?",
+      "followUpAnswer": "Do not retry errors that will not change, such as 400, 401, 403 or 404, and do not retry non-idempotent calls unless the API supports an idempotency key. Avoid retries deep inside a call chain when a higher layer already retries; pick one layer, usually the one closest to the failing dependency. For user-facing requests with a tight latency budget, a fast failure with a clear message is often better than retrying."
+    }
+  },
+  {
+    "id": 80,
+    "level": "Senior",
+    "tags": [
+      "api-design",
+      "architecture"
+    ],
+    "isImportantTopic": true,
+    "topic": "System Design",
+    "topicSlug": "system-design",
+    "question": "A mobile app sometimes sends the same \"place order\" request twice when the network drops, and customers get charged twice. How do you design the API so repeated requests are safe?",
+    "answer": "Make the operation idempotent: sending the same request twice must have the same effect as sending it once. The client creates a unique idempotency key (a GUID) for each user action and sends it in a header on the first try and on every retry. The server stores the key, with the result, in the same transaction as the order. A repeat with the same key gets the stored result back instead of creating a second order, and the payment provider is called with the same key so it charges only once.",
+    "answerSteps": [
+      "The client generates an `Idempotency-Key` per user action and reuses it on every retry.",
+      "The server looks the key up; if it has a completed result, it returns that result.",
+      "If not, it inserts the key as \"in progress\" under a unique constraint, so only one request can win a race.",
+      "It does the work and saves the result and the key in the same transaction.",
+      "It returns `409 Conflict` if the same key arrives with a different body, or while the first request is still running.",
+      "Keys expire after a sensible window, such as 24 hours."
+    ],
+    "answerStepsOrdered": true,
+    "code": "CREATE TABLE IdempotencyKeys (\n    [Key]        uniqueidentifier NOT NULL,\n    CustomerId   int              NOT NULL,\n    RequestHash  binary(32)       NOT NULL,\n    Status       varchar(20)      NOT NULL,  -- InProgress / Completed\n    ResponseCode int              NULL,\n    ResponseBody nvarchar(max)    NULL,\n    CreatedAt    datetime2        NOT NULL DEFAULT sysutcdatetime(),\n    CONSTRAINT PK_IdempotencyKeys PRIMARY KEY (CustomerId, [Key])\n);",
+    "codeLanguage": "sql",
+    "keyPoints": [
+      "GET, PUT and DELETE are idempotent by design; POST is not, so it needs a key.",
+      "A unique constraint, not an \"if exists\" check, is what stops two concurrent duplicates.",
+      "Scope keys per customer so one client can never read another's stored response.",
+      "Pass the key on to downstream services, such as the payment provider."
+    ],
+    "isScenario": true,
+    "deepDive": {
+      "why": "Networks fail after the server has done the work but before the client hears back, so clients must retry, and retries create duplicates. This is a classic system design question for payments, orders and messaging. Interviewers look for idempotency keys, a race-safe implementation, and awareness that the same problem appears with message queues that deliver at least once.",
+      "example": "An ASP.NET Core endpoint that uses the key table to return the original result on a retry.",
+      "exampleCode": "app.MapPost(\"/orders\", async (PlaceOrder cmd, HttpRequest http,\n    ICurrentUser user, OrderService orders, AppDbContext db, CancellationToken ct) =>\n{\n    if (!Guid.TryParse(http.Headers[\"Idempotency-Key\"], out var key))\n        return Results.BadRequest(\"Idempotency-Key header is required.\");\n\n    var existing = await db.IdempotencyKeys.FindAsync([user.Id, key], ct);\n    if (existing is { Status: \"Completed\" })\n        return Results.Content(existing.ResponseBody, \"application/json\",\n            statusCode: existing.ResponseCode);\n    if (existing is not null)\n        return Results.Conflict(\"This request is still being processed.\");\n\n    try\n    {\n        // Saves the order and the key in one transaction\n        var order = await orders.PlaceAsync(user.Id, key, cmd, ct);\n        return Results.Created($\"/orders/{order.Id}\", order);\n    }\n    catch (DbUpdateException ex) when (ex.IsUniqueViolation()) // SQL errors 2601/2627\n    {\n        // Another request with the same key won the race\n        return Results.Conflict(\"Duplicate request.\");\n    }\n});",
+      "exampleLanguage": "csharp",
+      "exampleNote": "The primary key on `(CustomerId, Key)` is the real guard: two identical requests that arrive at the same moment cannot both insert it, so only one order is ever created. A complete version also hashes the request body and rejects a reused key with a different body, and a clean-up job deletes old keys.",
+      "mistakes": [
+        "Checking \"does this order already exist?\" and then inserting, which still lets two concurrent requests both pass.",
+        "Generating the key on the server, so a retry gets a new key and is not recognised.",
+        "Saving the key in a different transaction from the order, so a crash in between leaves them out of step.",
+        "Forgetting the downstream payment call, which can still charge twice."
+      ],
+      "followUp": "How does the same idea apply to message queues?",
+      "followUpAnswer": "Most queues, such as Amazon SQS, Azure Service Bus and RabbitMQ, deliver at least once, so a consumer can see the same message twice. Give each message a unique id and have the consumer record processed ids in an inbox table, in the same transaction as its work, skipping any id it has already seen. Together with the outbox pattern on the sending side, this gives effectively-once processing."
+    }
   }
 ]
