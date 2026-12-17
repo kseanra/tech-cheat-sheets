@@ -5,6 +5,21 @@ Tool or Guide" task. Newest entries first. Never re-implement anything listed
 as `SHIPPED`; when starting a run, prefer the highest-priority `PLANNED` item
 over searching for a brand-new idea.
 
+## 2026-12-17 — Weekly interview questions: 10 new published questions (SHIPPED)
+
+Ids 71–80, appended to assets/data/interview-questions.json (weekly scheduled run,
+docs/QUESTION_GENERATION.md). Levels 3 Junior / 4 Mid / 3 Senior; 5 scenarios.
+- 71 C# / .NET (Junior): nullable reference types and `?`, `?.`, `??`, `!`
+- 72 Entity Framework Core (Junior): data annotations vs the Fluent API
+- 73 SQL Server (Junior): INNER, LEFT, RIGHT and FULL OUTER JOIN
+- 74 ASP.NET Core (Mid): request validation and ValidationProblemDetails
+- 75 C# / .NET (Mid): CancellationToken and cancelling async work
+- 76 React (Mid, scenario): useEffect runs twice in development (Strict Mode)
+- 77 TypeScript (Mid): the `satisfies` operator vs annotations and `as`
+- 78 SQL Server (Senior, scenario): deep OFFSET paging vs keyset pagination
+- 79 ASP.NET Core (Senior, scenario): resilient calls to a flaky payment API
+- 80 System Design (Senior, scenario): idempotent "place order" API
+
 ## 2026-12-17 — New /challenges/ section: code challenges (SHIPPED)
 
 21 static "what does it print?" (12) and "find the bug" (9) snippets across C# /

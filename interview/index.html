@@ -64,7 +64,7 @@
 
     <section class="it-bank" id="question-bank" aria-labelledby="bankHeading">
       <div class="section-block-head">
-        <h2 id="bankHeading">Question bank <span class="muted-inline" id="itBankCount">(70 questions)</span></h2>
+        <h2 id="bankHeading">Question bank <span class="muted-inline" id="itBankCount">(80 questions)</span></h2>
         <a href="/knowledge/">knowledge points by topic →</a>
       </div>
       <form class="it-bank-filters" id="itBankFilters" method="get" action="/interview/#question-bank">
@@ -1587,6 +1587,381 @@ Console.WriteLine(reply.Content[0].Text);</code></pre>
             <li>The model must never have more permissions than the current user.</li>
             <li>Indirect injection through RAG documents and tool results is the bigger risk for agents.</li>
             <li>Red-team the app with injection attempts before release.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="it-q" id="q71" data-topic="C# / .NET" data-topic-slug="csharp-dotnet" data-level="Junior" data-tags="language-features type-system" data-search="c# / .net junior language features type system what are nullable reference types in c#, and how do ?, ?., ?? and ! help you avoid nullreferenceexception? nullable reference types (c# 8, switched on by default in new .net projects with &lt;nullable&gt;enable&lt;/nullable&gt;) let the compiler track which references may be null. string means &quot;never null&quot; and string? means &quot;may be null&quot;. the compiler then warns when you dereference something that might be null, or assign null to a reference that should never hold it. it is a compile-time check only: the runtime type is the same, so you still validate data that comes from outside your code. ? on a reference type marks it as nullable: string? middlename. ?. calls a member only if the object is not null, and returns null otherwise: customer?.address?.city. ?? supplies a fallback value, and ??= assigns only when the variable is null: name ?? &quot;guest&quot;. ! (the null-forgiving operator) tells the compiler &quot;trust me, this is not null&quot;. it silences the warning but adds no runtime check. turn it on for the whole project with &lt;nullable&gt;enable&lt;/nullable&gt; and treat the warnings as errors in new code. it is a compile-time feature: json, databases and older libraries can still hand you nulls. use ! rarely, and only where you can prove the value is set. pattern checks such as is null and is not null narrow the type just like == null.">
+        <summary>
+          <span class="it-badge level-junior">Junior</span>
+          <span class="it-q-title"><span class="it-q-num">Q71.</span> What are nullable reference types in C#, and how do <code>?</code>, <code>?.</code>, <code>??</code> and <code>!</code> help you avoid <code>NullReferenceException</code>?</span>
+          <span class="it-q-meta"><a href="/knowledge/csharp-dotnet/">C# / .NET</a> <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=language-features#question-bank">Language features</a><a class="it-tag" href="/interview/?tag=type-system#question-bank">Type system</a></span></span>
+        </summary>
+        <div class="it-answer">
+          <h4 class="it-answer-head">Model answer</h4>
+          <p>Nullable reference types (C# 8, switched on by default in new .NET projects with <code>&lt;Nullable&gt;enable&lt;/Nullable&gt;</code>) let the compiler track which references may be null. <code>string</code> means &quot;never null&quot; and <code>string?</code> means &quot;may be null&quot;. The compiler then warns when you dereference something that might be null, or assign null to a reference that should never hold it. It is a compile-time check only: the runtime type is the same, so you still validate data that comes from outside your code.</p>
+          <ul class="it-steps">
+            <li><code>?</code> on a reference type marks it as nullable: <code>string? middleName</code>.</li>
+            <li><code>?.</code> calls a member only if the object is not null, and returns null otherwise: <code>customer?.Address?.City</code>.</li>
+            <li><code>??</code> supplies a fallback value, and <code>??=</code> assigns only when the variable is null: <code>name ?? &quot;Guest&quot;</code>.</li>
+            <li><code>!</code> (the null-forgiving operator) tells the compiler &quot;trust me, this is not null&quot;. It silences the warning but adds no runtime check.</li>
+          </ul>
+          <pre class="it-code" data-lang="csharp"><code>#nullable enable
+static string Greeting(Customer? customer)
+{
+    if (customer is null) return &quot;Hello, guest&quot;;
+    var contact = customer.Email ?? &quot;no email on file&quot;;
+    return $&quot;Hello {customer.Name} ({contact})&quot;;
+}
+
+public record Customer(string Name, string? Email);</code></pre>
+          <h4 class="it-answer-head">Key points</h4>
+          <ul class="it-keypoints">
+            <li>Turn it on for the whole project with <code>&lt;Nullable&gt;enable&lt;/Nullable&gt;</code> and treat the warnings as errors in new code.</li>
+            <li>It is a compile-time feature: JSON, databases and older libraries can still hand you nulls.</li>
+            <li>Use <code>!</code> rarely, and only where you can prove the value is set.</li>
+            <li>Pattern checks such as <code>is null</code> and <code>is not null</code> narrow the type just like <code>== null</code>.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="it-q" id="q72" data-topic="Entity Framework Core" data-topic-slug="ef-core" data-level="Junior" data-tags="ef-core databases" data-search="entity framework core junior ef core sql &amp; databases how do you configure entities in ef core? when do you use data annotations, and when the fluent api? ef core builds its model from conventions first: a property called id becomes the primary key, a string becomes nvarchar(max), and navigation properties become relationships. you override the conventions in two ways. data annotations are attributes on the entity class, such as [required] and [maxlength(200)]. the fluent api is code in onmodelcreating, or in an ientitytypeconfiguration&lt;t&gt; class, and can configure everything, including composite keys, relationships, delete behaviour, query filters and value conversions. if both set the same thing, the fluent api wins. rely on conventions first and configure only what differs. the fluent api can do everything; annotations cover only the common cases. one ientitytypeconfiguration&lt;t&gt; class per entity keeps onmodelcreating small. always set the precision of decimal columns and the length of strings you index.">
+        <summary>
+          <span class="it-badge level-junior">Junior</span>
+          <span class="it-q-title"><span class="it-q-num">Q72.</span> How do you configure entities in EF Core? When do you use data annotations, and when the Fluent API?</span>
+          <span class="it-q-meta"><a href="/knowledge/ef-core/">Entity Framework Core</a> <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=ef-core#question-bank">EF Core</a><a class="it-tag" href="/interview/?tag=databases#question-bank">SQL &amp; databases</a></span></span>
+        </summary>
+        <div class="it-answer">
+          <h4 class="it-answer-head">Model answer</h4>
+          <p>EF Core builds its model from conventions first: a property called <code>Id</code> becomes the primary key, a <code>string</code> becomes <code>nvarchar(max)</code>, and navigation properties become relationships. You override the conventions in two ways. Data annotations are attributes on the entity class, such as <code>[Required]</code> and <code>[MaxLength(200)]</code>. The Fluent API is code in <code>OnModelCreating</code>, or in an <code>IEntityTypeConfiguration&lt;T&gt;</code> class, and can configure everything, including composite keys, relationships, delete behaviour, query filters and value conversions. If both set the same thing, the Fluent API wins.</p>
+          <pre class="it-code" data-lang="csharp"><code>public class AppDbContext(DbContextOptions&lt;AppDbContext&gt; options) : DbContext(options)
+{
+    public DbSet&lt;Order&gt; Orders =&gt; Set&lt;Order&gt;();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        // Picks up every IEntityTypeConfiguration&lt;T&gt; in this assembly
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+    }
+}
+
+public class OrderConfiguration : IEntityTypeConfiguration&lt;Order&gt;
+{
+    public void Configure(EntityTypeBuilder&lt;Order&gt; b)
+    {
+        b.ToTable(&quot;Orders&quot;);
+        b.Property(o =&gt; o.Reference).HasMaxLength(20).IsRequired();
+        b.HasIndex(o =&gt; o.Reference).IsUnique();
+        b.Property(o =&gt; o.Total).HasPrecision(18, 2);
+        b.HasMany(o =&gt; o.Lines).WithOne().HasForeignKey(l =&gt; l.OrderId)
+         .OnDelete(DeleteBehavior.Cascade);
+    }
+}</code></pre>
+          <h4 class="it-answer-head">Key points</h4>
+          <ul class="it-keypoints">
+            <li>Rely on conventions first and configure only what differs.</li>
+            <li>The Fluent API can do everything; annotations cover only the common cases.</li>
+            <li>One <code>IEntityTypeConfiguration&lt;T&gt;</code> class per entity keeps <code>OnModelCreating</code> small.</li>
+            <li>Always set the precision of <code>decimal</code> columns and the length of strings you index.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="it-q" id="q73" data-topic="SQL Server" data-topic-slug="sql-server" data-level="Junior" data-tags="databases" data-search="sql server junior sql &amp; databases what is the difference between inner join, left join, right join and full outer join? a join combines rows from two tables using a condition, usually a foreign key matching a primary key. the join type decides what happens to rows that have no match on the other side: inner join returns only the rows that match in both tables. left join returns every row from the left table, with null in the right-hand columns when there is no match. right join is the mirror image: every row from the right table. most people write it as a left join with the tables swapped. full outer join returns every row from both sides, matched where possible. cross join returns every combination of rows, with no condition at all. choose the join by asking which rows must appear even when there is no match. a filter on the right-hand table in where turns a left join back into an inner join; put it in on instead. left join ... where right.id is null finds rows that have no match. joining on indexed foreign key columns keeps joins fast.">
+        <summary>
+          <span class="it-badge level-junior">Junior</span>
+          <span class="it-q-title"><span class="it-q-num">Q73.</span> What is the difference between <code>INNER JOIN</code>, <code>LEFT JOIN</code>, <code>RIGHT JOIN</code> and <code>FULL OUTER JOIN</code>?</span>
+          <span class="it-q-meta"><a href="/knowledge/sql-server/">SQL Server</a> <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=databases#question-bank">SQL &amp; databases</a></span></span>
+        </summary>
+        <div class="it-answer">
+          <h4 class="it-answer-head">Model answer</h4>
+          <p>A join combines rows from two tables using a condition, usually a foreign key matching a primary key. The join type decides what happens to rows that have no match on the other side:</p>
+          <ul class="it-steps">
+            <li><code>INNER JOIN</code> returns only the rows that match in both tables.</li>
+            <li><code>LEFT JOIN</code> returns every row from the left table, with <code>NULL</code> in the right-hand columns when there is no match.</li>
+            <li><code>RIGHT JOIN</code> is the mirror image: every row from the right table. Most people write it as a <code>LEFT JOIN</code> with the tables swapped.</li>
+            <li><code>FULL OUTER JOIN</code> returns every row from both sides, matched where possible.</li>
+            <li><code>CROSS JOIN</code> returns every combination of rows, with no condition at all.</li>
+          </ul>
+          <pre class="it-code" data-lang="sql"><code>SELECT c.Name, o.Id AS OrderId, o.Total
+FROM Customers AS c
+LEFT JOIN Orders AS o ON o.CustomerId = c.Id;
+-- Customers with no orders still appear, with NULL OrderId and Total</code></pre>
+          <h4 class="it-answer-head">Key points</h4>
+          <ul class="it-keypoints">
+            <li>Choose the join by asking which rows must appear even when there is no match.</li>
+            <li>A filter on the right-hand table in <code>WHERE</code> turns a <code>LEFT JOIN</code> back into an inner join; put it in <code>ON</code> instead.</li>
+            <li><code>LEFT JOIN ... WHERE right.Id IS NULL</code> finds rows that have no match.</li>
+            <li>Joining on indexed foreign key columns keeps joins fast.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="it-q" id="q74" data-topic="ASP.NET Core" data-topic-slug="aspnet-core" data-level="Mid" data-tags="api-design error-handling" data-search="asp.net core mid api design error handling how do you validate incoming requests in an asp.net core api, and what should the client get back when validation fails? validate at the edge, before any business logic runs, and return 400 bad request with a validationproblemdetails body that lists the errors per field. in controllers marked [apicontroller], data annotations such as [required] and [range] run during model binding, and an invalid model returns that 400 without your action running. for rules that need more logic, use ivalidatableobject or a library such as fluentvalidation. minimal apis did not validate automatically before .net 10; there you call a validator yourself, or on .net 10 switch on the built-in validation with builder.services.addvalidation(). simple field rules: data annotations on the request dto. cross-field rules: ivalidatableobject or fluentvalidation. rules that need the database, such as &quot;email already registered&quot;: check them in the service and return a 409 or 422 with a problem details body. always validate on the server, even when the react form already validates. [apicontroller] turns an invalid model into an automatic 400 with validationproblemdetails. return errors keyed by field so the front end can show each one next to its input. client-side validation is for user experience; server-side validation is for safety. keep business rules, such as stock levels and permissions, in the service layer rather than in attributes.">
+        <summary>
+          <span class="it-badge level-mid">Mid</span>
+          <span class="it-q-title"><span class="it-q-num">Q74.</span> How do you validate incoming requests in an ASP.NET Core API, and what should the client get back when validation fails?</span>
+          <span class="it-q-meta"><a href="/knowledge/aspnet-core/">ASP.NET Core</a> <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=api-design#question-bank">API design</a><a class="it-tag" href="/interview/?tag=error-handling#question-bank">Error handling</a></span></span>
+        </summary>
+        <div class="it-answer">
+          <h4 class="it-answer-head">Model answer</h4>
+          <p>Validate at the edge, before any business logic runs, and return <code>400 Bad Request</code> with a <code>ValidationProblemDetails</code> body that lists the errors per field. In controllers marked <code>[ApiController]</code>, data annotations such as <code>[Required]</code> and <code>[Range]</code> run during model binding, and an invalid model returns that 400 without your action running. For rules that need more logic, use <code>IValidatableObject</code> or a library such as FluentValidation. Minimal APIs did not validate automatically before .NET 10; there you call a validator yourself, or on .NET 10 switch on the built-in validation with <code>builder.Services.AddValidation()</code>.</p>
+          <ul class="it-steps">
+            <li>Simple field rules: data annotations on the request DTO.</li>
+            <li>Cross-field rules: <code>IValidatableObject</code> or FluentValidation.</li>
+            <li>Rules that need the database, such as &quot;email already registered&quot;: check them in the service and return a 409 or 422 with a problem details body.</li>
+            <li>Always validate on the server, even when the React form already validates.</li>
+          </ul>
+          <pre class="it-code" data-lang="csharp"><code>public class CreateOrderRequest
+{
+    [Required, StringLength(20)]
+    public string CustomerRef { get; set; } = &quot;&quot;;
+
+    [Range(1, 1000)]
+    public int Quantity { get; set; }
+
+    [EmailAddress]
+    public string? ContactEmail { get; set; }
+}
+
+[ApiController]
+[Route(&quot;api/orders&quot;)]
+public class OrdersController : ControllerBase
+{
+    [HttpPost]
+    public IActionResult Create(CreateOrderRequest request)
+    {
+        // Only runs when the model is valid; otherwise ASP.NET Core returns 400
+        return Created(&quot;/api/orders/1&quot;, request);
+    }
+}</code></pre>
+          <h4 class="it-answer-head">Key points</h4>
+          <ul class="it-keypoints">
+            <li><code>[ApiController]</code> turns an invalid model into an automatic 400 with <code>ValidationProblemDetails</code>.</li>
+            <li>Return errors keyed by field so the front end can show each one next to its input.</li>
+            <li>Client-side validation is for user experience; server-side validation is for safety.</li>
+            <li>Keep business rules, such as stock levels and permissions, in the service layer rather than in attributes.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="it-q" id="q75" data-topic="C# / .NET" data-topic-slug="csharp-dotnet" data-level="Mid" data-tags="async" data-search="c# / .net mid async what is a cancellationtoken, and how do you cancel long-running async work properly? a cancellationtoken is a cooperative signal that says &quot;please stop&quot;. the caller owns a cancellationtokensource and calls cancel() or sets a timeout; the code doing the work receives the token and observes it, usually by passing it to every async api it calls. nothing is killed by force: the work stops at the next point that checks the token, normally by throwing operationcanceledexception. accept a cancellationtoken as the last parameter of every async method. pass it on to every async call inside: ef core, httpclient, task.delay, streams. in cpu-bound loops, call token.throwifcancellationrequested() every so often. in asp.net core, add it as an action or endpoint parameter; it is cancelled when the client disconnects. catch operationcanceledexception only where you can handle it, and do not log it as an error. cancellation is cooperative: code must pass the token on or check it. the endpoint&#x27;s token (httpcontext.requestaborted) lets the server stop work for a client that has gone. use cancellationtokensource.createlinkedtokensource to combine a caller&#x27;s token with your own timeout. dispose cancellationtokensource objects, especially ones with a timeout.">
+        <summary>
+          <span class="it-badge level-mid">Mid</span>
+          <span class="it-q-title"><span class="it-q-num">Q75.</span> What is a <code>CancellationToken</code>, and how do you cancel long-running async work properly?</span>
+          <span class="it-q-meta"><a href="/knowledge/csharp-dotnet/">C# / .NET</a> <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=async#question-bank">Async</a></span></span>
+        </summary>
+        <div class="it-answer">
+          <h4 class="it-answer-head">Model answer</h4>
+          <p>A <code>CancellationToken</code> is a cooperative signal that says &quot;please stop&quot;. The caller owns a <code>CancellationTokenSource</code> and calls <code>Cancel()</code> or sets a timeout; the code doing the work receives the token and observes it, usually by passing it to every async API it calls. Nothing is killed by force: the work stops at the next point that checks the token, normally by throwing <code>OperationCanceledException</code>.</p>
+          <ul class="it-steps">
+            <li>Accept a <code>CancellationToken</code> as the last parameter of every async method.</li>
+            <li>Pass it on to every async call inside: EF Core, <code>HttpClient</code>, <code>Task.Delay</code>, streams.</li>
+            <li>In CPU-bound loops, call <code>token.ThrowIfCancellationRequested()</code> every so often.</li>
+            <li>In ASP.NET Core, add it as an action or endpoint parameter; it is cancelled when the client disconnects.</li>
+            <li>Catch <code>OperationCanceledException</code> only where you can handle it, and do not log it as an error.</li>
+          </ul>
+          <pre class="it-code" data-lang="csharp"><code>using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(2));
+try
+{
+    var total = await SumSlowlyAsync(100, cts.Token);
+    Console.WriteLine($&quot;Total: {total}&quot;);
+}
+catch (OperationCanceledException)
+{
+    Console.WriteLine(&quot;Cancelled after 2 seconds&quot;);
+}
+
+static async Task&lt;int&gt; SumSlowlyAsync(int count, CancellationToken ct)
+{
+    var sum = 0;
+    for (var i = 1; i &lt;= count; i++)
+    {
+        await Task.Delay(100, ct);   // throws when the token is cancelled
+        sum += i;
+    }
+    return sum;
+}</code></pre>
+          <h4 class="it-answer-head">Key points</h4>
+          <ul class="it-keypoints">
+            <li>Cancellation is cooperative: code must pass the token on or check it.</li>
+            <li>The endpoint&#x27;s token (<code>HttpContext.RequestAborted</code>) lets the server stop work for a client that has gone.</li>
+            <li>Use <code>CancellationTokenSource.CreateLinkedTokenSource</code> to combine a caller&#x27;s token with your own timeout.</li>
+            <li>Dispose <code>CancellationTokenSource</code> objects, especially ones with a timeout.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="it-q" id="q76" data-topic="React" data-topic-slug="react" data-level="Mid" data-tags="react-hooks debugging" data-search="react mid react hooks troubleshooting in development your useeffect runs twice and the api is called twice. why does this happen, and what is the right fix? in development, react&#x27;s &lt;strictmode&gt; deliberately mounts each component, runs its effects, cleans them up and runs them again. it does this to expose effects that are missing a cleanup, and it does not happen in a production build. the fix is not to switch strict mode off or add a &quot;has already run&quot; ref, but to make the effect safe to run twice: return a cleanup that cancels or ignores the first request, or move data fetching into a library such as tanstack query that de-duplicates requests. check that it only happens in development with &lt;strictmode&gt;; if it also happens in production, look for dependencies that change on every render. add a cleanup function that aborts the request with abortcontroller or ignores its result. make the dependency array correct, so the effect re-runs only when its inputs really change. for server data, prefer a data-fetching library or a framework loader over hand-written effects. the double run is a development-only check from strict mode, not a bug in react. every effect that starts something (a request, a subscription, a timer) needs a cleanup that stops it. a useref flag that skips the second run hides the real bug. actions that change data on the server, such as a post, belong in event handlers, not effects.">
+        <summary>
+          <span class="it-badge level-mid">Mid</span>
+          <span class="it-q-title"><span class="it-q-num">Q76.</span> In development your <code>useEffect</code> runs twice and the API is called twice. Why does this happen, and what is the right fix?</span>
+          <span class="it-q-meta"><a href="/knowledge/react/">React</a> · Scenario <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=react-hooks#question-bank">React hooks</a><a class="it-tag" href="/interview/?tag=debugging#question-bank">Troubleshooting</a></span></span>
+        </summary>
+        <div class="it-answer">
+          <h4 class="it-answer-head">Model answer</h4>
+          <p>In development, React&#x27;s <code>&lt;StrictMode&gt;</code> deliberately mounts each component, runs its effects, cleans them up and runs them again. It does this to expose effects that are missing a cleanup, and it does not happen in a production build. The fix is not to switch Strict Mode off or add a &quot;has already run&quot; ref, but to make the effect safe to run twice: return a cleanup that cancels or ignores the first request, or move data fetching into a library such as TanStack Query that de-duplicates requests.</p>
+          <ul class="it-steps">
+            <li>Check that it only happens in development with <code>&lt;StrictMode&gt;</code>; if it also happens in production, look for dependencies that change on every render.</li>
+            <li>Add a cleanup function that aborts the request with <code>AbortController</code> or ignores its result.</li>
+            <li>Make the dependency array correct, so the effect re-runs only when its inputs really change.</li>
+            <li>For server data, prefer a data-fetching library or a framework loader over hand-written effects.</li>
+          </ul>
+          <pre class="it-code" data-lang="tsx"><code>useEffect(() =&gt; {
+  const controller = new AbortController();
+
+  fetch(`/api/orders/${orderId}`, { signal: controller.signal })
+    .then((res) =&gt; res.json())
+    .then(setOrder)
+    .catch((err) =&gt; {
+      if (err.name !== &#x27;AbortError&#x27;) setError(err);
+    });
+
+  return () =&gt; controller.abort(); // cleanup: cancel the first request
+}, [orderId]);</code></pre>
+          <h4 class="it-answer-head">Key points</h4>
+          <ul class="it-keypoints">
+            <li>The double run is a development-only check from Strict Mode, not a bug in React.</li>
+            <li>Every effect that starts something (a request, a subscription, a timer) needs a cleanup that stops it.</li>
+            <li>A <code>useRef</code> flag that skips the second run hides the real bug.</li>
+            <li>Actions that change data on the server, such as a POST, belong in event handlers, not effects.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="it-q" id="q77" data-topic="TypeScript" data-topic-slug="typescript" data-level="Mid" data-tags="type-system" data-search="typescript mid type system what does the satisfies operator do, and how is it different from a type annotation or as? satisfies (typescript 4.9 and later) checks that a value matches a type without changing the type typescript infers for it. a type annotation (const x: t = ...) also checks, but then widens the variable to t, so you lose the specific details. as t is a type assertion: it tells the compiler to trust you and can hide real mistakes. use satisfies when you want both the check and the precise inferred type. satisfies validates without widening; an annotation validates and widens. as skips most checks and should be a last resort. it is ideal for config objects, route tables and lookup maps. combine it with as const to keep literal values too: { ... } as const satisfies t.">
+        <summary>
+          <span class="it-badge level-mid">Mid</span>
+          <span class="it-q-title"><span class="it-q-num">Q77.</span> What does the <code>satisfies</code> operator do, and how is it different from a type annotation or <code>as</code>?</span>
+          <span class="it-q-meta"><a href="/knowledge/typescript/">TypeScript</a> <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=type-system#question-bank">Type system</a></span></span>
+        </summary>
+        <div class="it-answer">
+          <h4 class="it-answer-head">Model answer</h4>
+          <p><code>satisfies</code> (TypeScript 4.9 and later) checks that a value matches a type without changing the type TypeScript infers for it. A type annotation (<code>const x: T = ...</code>) also checks, but then widens the variable to <code>T</code>, so you lose the specific details. <code>as T</code> is a type assertion: it tells the compiler to trust you and can hide real mistakes. Use <code>satisfies</code> when you want both the check and the precise inferred type.</p>
+          <pre class="it-code" data-lang="ts"><code>type Route = { path: string; auth: boolean };
+
+// Annotation: checked, but the keys widen to string
+const routesA: Record&lt;string, Route&gt; = {
+  home: { path: &#x27;/&#x27;, auth: false },
+  admin: { path: &#x27;/admin&#x27;, auth: true },
+};
+routesA.typo;            // no error: the type is just Route
+
+// satisfies: checked, and the keys stay &#x27;home&#x27; | &#x27;admin&#x27;
+const routes = {
+  home: { path: &#x27;/&#x27;, auth: false },
+  admin: { path: &#x27;/admin&#x27;, auth: true },
+} satisfies Record&lt;string, Route&gt;;
+routes.admin.path;       // OK
+// routes.typo;          // error: Property &#x27;typo&#x27; does not exist</code></pre>
+          <h4 class="it-answer-head">Key points</h4>
+          <ul class="it-keypoints">
+            <li><code>satisfies</code> validates without widening; an annotation validates and widens.</li>
+            <li><code>as</code> skips most checks and should be a last resort.</li>
+            <li>It is ideal for config objects, route tables and lookup maps.</li>
+            <li>Combine it with <code>as const</code> to keep literal values too: <code>{ ... } as const satisfies T</code>.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="it-q" id="q78" data-topic="SQL Server" data-topic-slug="sql-server" data-level="Senior" data-tags="databases performance api-design" data-search="sql server senior sql &amp; databases performance api design an api lists orders with offset/fetch paging. page 1 is fast, but page 5,000 of a 50-million-row table takes seconds. why, and how would you redesign it? offset n rows still has to read and throw away the first n rows, so the cost grows with the page number: a deep page reads hundreds of thousands of index rows just to return 50. the fix is keyset (seek) pagination. remember the sort key of the last row on the page and ask for the rows after it, so sql server seeks straight to the right place in an index and reads only the rows it returns. confirm it with the actual plan and set statistics io on: logical reads grow with the page number. pick a stable, unique sort order, for example (orderdate desc, id desc). create an index that matches that order and covers the listed columns. change the api to return a cursor (the last row&#x27;s key) and accept it on the next request. keep offset only where users really jump to page n, and cap the maximum page. offset cost grows with the page number; keyset cost stays the same on every page. the sort must be unique, so add the primary key as a tie-breaker. keyset pages stay stable when new rows are inserted, unlike offsets, which shift. the trade-off: no &quot;jump to page 3,000&quot;, only next and previous.">
+        <summary>
+          <span class="it-badge level-senior">Senior</span>
+          <span class="it-q-title"><span class="it-q-num">Q78.</span> An API lists orders with <code>OFFSET</code>/<code>FETCH</code> paging. Page 1 is fast, but page 5,000 of a 50-million-row table takes seconds. Why, and how would you redesign it?</span>
+          <span class="it-q-meta"><a href="/knowledge/sql-server/">SQL Server</a> · Scenario <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=databases#question-bank">SQL &amp; databases</a><a class="it-tag" href="/interview/?tag=performance#question-bank">Performance</a><a class="it-tag" href="/interview/?tag=api-design#question-bank">API design</a></span></span>
+        </summary>
+        <div class="it-answer">
+          <h4 class="it-answer-head">Model answer</h4>
+          <p><code>OFFSET n ROWS</code> still has to read and throw away the first n rows, so the cost grows with the page number: a deep page reads hundreds of thousands of index rows just to return 50. The fix is keyset (seek) pagination. Remember the sort key of the last row on the page and ask for the rows after it, so SQL Server seeks straight to the right place in an index and reads only the rows it returns.</p>
+          <ol class="it-steps">
+            <li>Confirm it with the actual plan and <code>SET STATISTICS IO ON</code>: logical reads grow with the page number.</li>
+            <li>Pick a stable, unique sort order, for example <code>(OrderDate DESC, Id DESC)</code>.</li>
+            <li>Create an index that matches that order and covers the listed columns.</li>
+            <li>Change the API to return a cursor (the last row&#x27;s key) and accept it on the next request.</li>
+            <li>Keep <code>OFFSET</code> only where users really jump to page N, and cap the maximum page.</li>
+          </ol>
+          <pre class="it-code" data-lang="sql"><code>-- Index that matches the sort order and covers the list columns
+CREATE INDEX IX_Orders_OrderDate_Id
+    ON dbo.Orders (OrderDate DESC, Id DESC)
+    INCLUDE (CustomerId, Total, Status);
+
+-- Next page after the last row the client saw
+SELECT TOP (50) Id, OrderDate, CustomerId, Total, Status
+FROM dbo.Orders
+WHERE OrderDate &lt; @LastDate
+   OR (OrderDate = @LastDate AND Id &lt; @LastId)
+ORDER BY OrderDate DESC, Id DESC;</code></pre>
+          <h4 class="it-answer-head">Key points</h4>
+          <ul class="it-keypoints">
+            <li><code>OFFSET</code> cost grows with the page number; keyset cost stays the same on every page.</li>
+            <li>The sort must be unique, so add the primary key as a tie-breaker.</li>
+            <li>Keyset pages stay stable when new rows are inserted, unlike offsets, which shift.</li>
+            <li>The trade-off: no &quot;jump to page 3,000&quot;, only next and previous.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="it-q" id="q79" data-topic="ASP.NET Core" data-topic-slug="aspnet-core" data-level="Senior" data-tags="error-handling scaling" data-search="asp.net core senior error handling scaling &amp; cloud your api calls a third-party payment service that is sometimes slow and sometimes returns 503. when it struggles, your own api slows down and fails too. how do you make the integration resilient? treat the dependency as unreliable and protect your own service from it. use ihttpclientfactory with a resilience pipeline from microsoft.extensions.http.resilience, which is built on polly: short timeouts, a few retries with exponential backoff and jitter for transient errors, and a circuit breaker that fails fast while the service is down. make retried calls idempotent, and decide what the user sees when payments are unavailable. measure first: the dependency&#x27;s latency and error rate, and how many of your requests are waiting on it. set a timeout per attempt and an overall timeout, far shorter than the default 100 seconds. retry only transient failures (timeouts, 5xx, 429) with backoff and jitter, and only for idempotent calls or calls with an idempotency key. add a circuit breaker so you stop calling a failing service and fail fast instead. add a fallback: queue the payment for later, show &quot;payment pending&quot;, or switch the feature off. alert when the circuit opens and when the dependency&#x27;s latency rises. timeouts protect your threads, retries handle short blips, and circuit breakers handle outages. retrying a payment call without an idempotency key can charge the customer twice. use jitter so many server instances do not all retry at the same moment. retries multiply load: three layers that each retry three times turn one call into 27.">
+        <summary>
+          <span class="it-badge level-senior">Senior</span>
+          <span class="it-q-title"><span class="it-q-num">Q79.</span> Your API calls a third-party payment service that is sometimes slow and sometimes returns 503. When it struggles, your own API slows down and fails too. How do you make the integration resilient?</span>
+          <span class="it-q-meta"><a href="/knowledge/aspnet-core/">ASP.NET Core</a> · Scenario <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=error-handling#question-bank">Error handling</a><a class="it-tag" href="/interview/?tag=scaling#question-bank">Scaling &amp; cloud</a></span></span>
+        </summary>
+        <div class="it-answer">
+          <h4 class="it-answer-head">Model answer</h4>
+          <p>Treat the dependency as unreliable and protect your own service from it. Use <code>IHttpClientFactory</code> with a resilience pipeline from <code>Microsoft.Extensions.Http.Resilience</code>, which is built on Polly: short timeouts, a few retries with exponential backoff and jitter for transient errors, and a circuit breaker that fails fast while the service is down. Make retried calls idempotent, and decide what the user sees when payments are unavailable.</p>
+          <ol class="it-steps">
+            <li>Measure first: the dependency&#x27;s latency and error rate, and how many of your requests are waiting on it.</li>
+            <li>Set a timeout per attempt and an overall timeout, far shorter than the default 100 seconds.</li>
+            <li>Retry only transient failures (timeouts, 5xx, 429) with backoff and jitter, and only for idempotent calls or calls with an idempotency key.</li>
+            <li>Add a circuit breaker so you stop calling a failing service and fail fast instead.</li>
+            <li>Add a fallback: queue the payment for later, show &quot;payment pending&quot;, or switch the feature off.</li>
+            <li>Alert when the circuit opens and when the dependency&#x27;s latency rises.</li>
+          </ol>
+          <pre class="it-code" data-lang="csharp"><code>builder.Services.AddHttpClient&lt;PaymentClient&gt;(client =&gt;
+{
+    client.BaseAddress = new Uri(&quot;https://payments.example.com&quot;);
+})
+.AddStandardResilienceHandler(options =&gt;
+{
+    options.AttemptTimeout.Timeout = TimeSpan.FromSeconds(3);
+    options.TotalRequestTimeout.Timeout = TimeSpan.FromSeconds(10);
+    options.Retry.MaxRetryAttempts = 2;
+    options.CircuitBreaker.BreakDuration = TimeSpan.FromSeconds(30);
+});</code></pre>
+          <h4 class="it-answer-head">Key points</h4>
+          <ul class="it-keypoints">
+            <li>Timeouts protect your threads, retries handle short blips, and circuit breakers handle outages.</li>
+            <li>Retrying a payment call without an idempotency key can charge the customer twice.</li>
+            <li>Use jitter so many server instances do not all retry at the same moment.</li>
+            <li>Retries multiply load: three layers that each retry three times turn one call into 27.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="it-q" id="q80" data-topic="System Design" data-topic-slug="system-design" data-level="Senior" data-tags="api-design architecture" data-search="system design senior api design architecture a mobile app sometimes sends the same &quot;place order&quot; request twice when the network drops, and customers get charged twice. how do you design the api so repeated requests are safe? make the operation idempotent: sending the same request twice must have the same effect as sending it once. the client creates a unique idempotency key (a guid) for each user action and sends it in a header on the first try and on every retry. the server stores the key, with the result, in the same transaction as the order. a repeat with the same key gets the stored result back instead of creating a second order, and the payment provider is called with the same key so it charges only once. the client generates an idempotency-key per user action and reuses it on every retry. the server looks the key up; if it has a completed result, it returns that result. if not, it inserts the key as &quot;in progress&quot; under a unique constraint, so only one request can win a race. it does the work and saves the result and the key in the same transaction. it returns 409 conflict if the same key arrives with a different body, or while the first request is still running. keys expire after a sensible window, such as 24 hours. get, put and delete are idempotent by design; post is not, so it needs a key. a unique constraint, not an &quot;if exists&quot; check, is what stops two concurrent duplicates. scope keys per customer so one client can never read another&#x27;s stored response. pass the key on to downstream services, such as the payment provider.">
+        <summary>
+          <span class="it-badge level-senior">Senior</span>
+          <span class="it-q-title"><span class="it-q-num">Q80.</span> A mobile app sometimes sends the same &quot;place order&quot; request twice when the network drops, and customers get charged twice. How do you design the API so repeated requests are safe?</span>
+          <span class="it-q-meta"><a href="/knowledge/system-design/">System Design</a> · Scenario <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=api-design#question-bank">API design</a><a class="it-tag" href="/interview/?tag=architecture#question-bank">Architecture</a></span></span>
+        </summary>
+        <div class="it-answer">
+          <h4 class="it-answer-head">Model answer</h4>
+          <p>Make the operation idempotent: sending the same request twice must have the same effect as sending it once. The client creates a unique idempotency key (a GUID) for each user action and sends it in a header on the first try and on every retry. The server stores the key, with the result, in the same transaction as the order. A repeat with the same key gets the stored result back instead of creating a second order, and the payment provider is called with the same key so it charges only once.</p>
+          <ol class="it-steps">
+            <li>The client generates an <code>Idempotency-Key</code> per user action and reuses it on every retry.</li>
+            <li>The server looks the key up; if it has a completed result, it returns that result.</li>
+            <li>If not, it inserts the key as &quot;in progress&quot; under a unique constraint, so only one request can win a race.</li>
+            <li>It does the work and saves the result and the key in the same transaction.</li>
+            <li>It returns <code>409 Conflict</code> if the same key arrives with a different body, or while the first request is still running.</li>
+            <li>Keys expire after a sensible window, such as 24 hours.</li>
+          </ol>
+          <pre class="it-code" data-lang="sql"><code>CREATE TABLE IdempotencyKeys (
+    [Key]        uniqueidentifier NOT NULL,
+    CustomerId   int              NOT NULL,
+    RequestHash  binary(32)       NOT NULL,
+    Status       varchar(20)      NOT NULL,  -- InProgress / Completed
+    ResponseCode int              NULL,
+    ResponseBody nvarchar(max)    NULL,
+    CreatedAt    datetime2        NOT NULL DEFAULT sysutcdatetime(),
+    CONSTRAINT PK_IdempotencyKeys PRIMARY KEY (CustomerId, [Key])
+);</code></pre>
+          <h4 class="it-answer-head">Key points</h4>
+          <ul class="it-keypoints">
+            <li>GET, PUT and DELETE are idempotent by design; POST is not, so it needs a key.</li>
+            <li>A unique constraint, not an &quot;if exists&quot; check, is what stops two concurrent duplicates.</li>
+            <li>Scope keys per customer so one client can never read another&#x27;s stored response.</li>
+            <li>Pass the key on to downstream services, such as the payment provider.</li>
           </ul>
         </div>
       </details>
