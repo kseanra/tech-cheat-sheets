@@ -86,6 +86,24 @@ npm run db:migrate:remote
 npm run db:seed:remote
 ```
 
+## Automatic migrate and seed on deploy
+
+Production deploys run `npm run deploy:prod`, which applies new migrations, seeds D1 from the JSON
+files and then deploys the Worker, in that order. If a migration or the seed fails, the deploy stops
+and the live site keeps the previous version.
+
+Cloudflare setting (one time): Workers & Pages → `tech-doc` → Settings → Build → **Deploy command**:
+`npm run deploy:prod`. Leave the preview (non-production branch) command as it is, so PR previews
+never write to the production database.
+
+The build's API token needs **Account → D1 → Edit**. If the build log shows an authentication error
+on the `d1 migrations apply` step, edit the token (Build → API token, or My Profile → API Tokens)
+and add that permission.
+
+The seed is safe to run on every deploy: it upserts topics, questions and challenges by key and never
+deletes a question, so practice questions (ids 100000+) are untouched. Practice questions still go
+in with `npm run practice:import:remote`, by hand.
+
 ## Local development
 
 ```sh
@@ -96,7 +114,7 @@ npm run dev                               # http://localhost:8787/api/v1/topics
 
 ## After editing content
 
-Edit the JSON, run the two existing build scripts as before (they keep the static fallback current), then `npm run db:seed:remote`. The seed is idempotent: it upserts every row from the JSON and never deletes anything.
+Edit the JSON, run the two existing build scripts as before (they keep the static fallback current), then merge: the production deploy seeds D1 (or run `npm run db:seed:remote` yourself). The seed is idempotent: it upserts every row from the JSON and never deletes anything.
 
 Each question can carry a `deepDive` object (why interviewers ask it, a worked example, common mistakes, a follow-up question). It is stored in `questions.deep_dive` (migration `0004`) and shown only on the question's own page, `/interview/q/<slug>/`, so the bank and topic pages stay short. Run `npm run db:migrate:remote` once before the first seed that includes it; pages keep working without the migration, just without the deep dive.
 
