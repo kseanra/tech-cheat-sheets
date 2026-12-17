@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Turns assets/data/*.json into SQL that upserts the D1 content tables, and writes it
+ * Turns assets/data/*.json (topics, questions, code challenges) into SQL that upserts the D1 content tables, and writes it
  * to .wrangler/seed.sql (or the path given as the first argument).
  *
  * The JSON files stay the place you edit content. Normally run through npm, which works
@@ -21,6 +21,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 const TOPICS = read('assets/data/knowledge-topics.json');
 const QUESTIONS = read('assets/data/interview-questions.json');
+const CHALLENGES = read('assets/data/code-challenges.json');
 const OUT = process.argv[2] ?? join(ROOT, '.wrangler', 'seed.sql');
 const TAGS = new Set(read('assets/data/question-tags.json').map((t) => t.slug));
 const LEVELS = new Set(['Junior', 'Mid', 'Senior']);
@@ -66,6 +67,25 @@ for (const q of QUESTIONS) {
   seenSlugs.add(slug);
   q._slug = slug;
 }
+// Code challenges: topic may also be 'javascript' (no knowledge topic). Keep in step with
+// TOPICS in worker/challenges.ts and scripts/build_challenges.py.
+const CHALLENGE_TOPICS = new Set([...topicSlugs, 'javascript']);
+const CHALLENGE_LANGS = new Set(['csharp', 'sql', 'javascript', 'typescript', 'jsx']);
+const seenChallenges = new Set();
+for (const c of CHALLENGES) {
+  const at = `challenge ${c.slug}`;
+  if (!/^[a-z0-9-]+$/.test(c.slug ?? '')) errors.push(`${at}: slug must be lower-case letters, digits and dashes`);
+  if (seenChallenges.has(c.slug)) errors.push(`duplicate challenge slug ${c.slug}`);
+  seenChallenges.add(c.slug);
+  if (c.kind !== 'output' && c.kind !== 'bug') errors.push(`${at}: kind must be 'output' or 'bug'`);
+  if (!CHALLENGE_TOPICS.has(c.topic)) errors.push(`${at}: unknown topic '${c.topic}'`);
+  if (!LEVELS.has(c.level)) errors.push(`${at}: level must be Junior, Mid or Senior`);
+  if (!CHALLENGE_LANGS.has(c.lang)) errors.push(`${at}: unknown lang '${c.lang}'`);
+  for (const t of c.tags ?? []) if (!TAGS.has(t)) errors.push(`${at}: unknown tag '${t}'`);
+  for (const f of ['title', 'summary', 'prompt', 'code', 'answer', 'explanation', 'takeaway']) {
+    if (!c[f]) errors.push(`${at}: missing ${f}`);
+  }
+}
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
@@ -89,9 +109,23 @@ for (const q of QUESTIONS) {
     key_points: q.keyPoints ?? [], deep_dive: q.deepDive ?? {}, tags: q.tags ?? [], status: q.status ?? 'published',
   }, 'id'));
 }
+CHALLENGES.forEach((c, i) => {
+  out.push(upsert('code_challenges', {
+    slug: c.slug, kind: c.kind, topic_slug: c.topic, level: c.level, tags: c.tags ?? [],
+    title: c.title, summary: c.summary, prompt: c.prompt, lang: c.lang, code: c.code,
+    answer: c.answer, explanation: c.explanation, fix: c.fix ?? null, takeaway: c.takeaway,
+    related: c.related ?? [], sort_order: i, status: c.status ?? 'published',
+  }, 'slug'));
+  // Question links are rebuilt from "related" each time, so removing a link takes effect.
+  out.push(`DELETE FROM challenge_questions WHERE challenge_slug = ${sql(c.slug)};`);
+  for (const [, href] of c.related ?? []) {
+    const m = /^\/interview\/q\/(\d+)\/$/.exec(href);
+    if (m) out.push(`INSERT INTO challenge_questions (challenge_slug, question_id) VALUES (${sql(c.slug)}, ${m[1]});`);
+  }
+});
 // Nothing is ever deleted: questions removed from the JSON stay in D1, and practice
 // questions (ids from 100000 up, see docs/BACKEND.md) are never touched by this script.
 
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, out.join('\n') + '\n', 'utf8');
-console.log(`Wrote ${TOPICS.length} topics and ${QUESTIONS.length} questions to ${OUT}`);
+console.log(`Wrote ${TOPICS.length} topics, ${QUESTIONS.length} questions and ${CHALLENGES.length} code challenges to ${OUT}`);

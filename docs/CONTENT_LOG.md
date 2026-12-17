@@ -15,7 +15,9 @@ the reader opens with a click. Source: assets/data/code-challenges.json; run
 worker/challenge-links.ts, which links /interview/q/ pages to their challenges,
 and lists any sitemap/site-search lines still missing). Index filters by type,
 topic, level and tag (?kind=, ?topic=, ?level=, ?tag=). Answers seen are kept in
-localStorage key devprep.challenges.v1. No D1 changes.
+localStorage key devprep.challenges.v1.
+Update (same day): challenges moved to D1 (migration 0006, table code_challenges,
+seeded by `npm run db:seed:remote`); the static pages are now the fallback.
 
 ## 2026-12-17 — New /compare/ section: interview comparison pages (SHIPPED)
 

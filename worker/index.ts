@@ -4,14 +4,16 @@
  *   /api/*            JSON API over D1 (worker/api.ts)
  *   /interview/*      server-rendered from D1 (worker/interview.ts, worker/practical.ts)
  *   /knowledge/*      server-rendered from D1 (worker/knowledge.ts)
+ *   /challenges/*     server-rendered from D1 (worker/challenges.ts)
  *   /sitemap.xml      static sitemap + question pages from D1
  *   everything else   static files, unchanged
  *
- * Rendered pages are cached at the edge. If D1 fails, /interview/ and /knowledge/ fall back
+ * Rendered pages are cached at the edge. If D1 fails, /interview/, /knowledge/ and /challenges/ fall back
  * to the generated static HTML, so those sections never go down with the database.
  */
 import { handleApi, type Env } from './api';
 import { NotFound, htmlResponse, page } from './html';
+import { challengePage, challengesIndex } from './challenges';
 import { bankPage, questionPage } from './interview';
 import { knowledgeIndex, topicPage } from './knowledge';
 import { practicalIndex, practicalTaskPage } from './practical';
@@ -43,6 +45,9 @@ function route(env: WorkerEnv, url: URL): (() => Promise<Response>) | null {
     if (n < 2) return async () => Response.redirect(`${url.origin}/knowledge/${topicPaged[1]}/`, 301);
     return () => topicPage(env.DB, topicPaged[1], n);
   }
+  if (p === '/challenges/') return () => challengesIndex(env.DB, url);
+  const challenge = p.match(/^\/challenges\/([a-z0-9-]+)\/$/);
+  if (challenge) return () => challengePage(env.DB, challenge[1]);
   if (p === '/sitemap.xml') return () => sitemap(env.DB, env.ASSETS, url);
   return null;
 }
@@ -63,7 +68,7 @@ function notFound(): Response {
   }), 404);
 }
 
-const CACHE_VERSION = '2026-12-17-challenges';
+const CACHE_VERSION = '2026-12-17-challenges-d1';
 
 export default {
   async fetch(request: Request, env: WorkerEnv, ctx: ExecutionContext): Promise<Response> {
@@ -85,7 +90,14 @@ export default {
       if (res.status === 200 && request.method === 'GET') ctx.waitUntil(cache.put(cacheKey, res.clone()));
       return res;
     } catch (e) {
-      if (e instanceof NotFound) return notFound();
+      if (e instanceof NotFound) {
+        // A challenge that is in the static copy but not (yet) in D1, e.g. before db:seed runs.
+        if (url.pathname.startsWith('/challenges/')) {
+          const file = await env.ASSETS.fetch(request);
+          if (file.ok) return file;
+        }
+        return notFound();
+      }
       console.error('render failed, serving static fallback', url.pathname, e);
       if (url.pathname.startsWith('/interview/page/')) return Response.redirect(`${url.origin}/interview/`, 302);
       // Question pages have no static copy; send people to the static bank instead of a blank 404.

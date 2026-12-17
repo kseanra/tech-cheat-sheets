@@ -11,7 +11,8 @@ Interview questions and knowledge topics are stored in a Cloudflare D1 database.
 | `/interview/q/<slug>/` | One question per page. `/interview/q/<id>/` redirects here, and old `/interview/#q12` links are redirected by `interview.js`. |
 | `/interview/practical/`, `/interview/practical/<slug>/` | Practical tests (below). Filters: `?category=` (react or api) and `?level=` (Intermediate or Senior), both `noindex` |
 | `/knowledge/`, `/knowledge/<slug>/`, `/knowledge/<slug>/page/N/` | Topic index and topic pages, 10 questions per page (junior → senior; essentials on page 1), with level and tag menus that filter the page in place |
-| `/sitemap.xml` | The static `sitemap.xml` plus every question page, bank page and later topic page |
+| `/challenges/`, `/challenges/<slug>/` | Code challenges (below). `?kind=&topic=&level=&tag=` filter the list in place and are `noindex` |
+| `/sitemap.xml` | The static `sitemap.xml` plus every question page, bank page and later topic page, and any challenge not in the static file |
 | `/api/v1/*` | JSON API, below |
 | everything else | Static files |
 
@@ -98,6 +99,15 @@ npm run dev                               # http://localhost:8787/api/v1/topics
 Edit the JSON, run the two existing build scripts as before (they keep the static fallback current), then `npm run db:seed:remote`. The seed is idempotent: it upserts every row from the JSON and never deletes anything.
 
 Each question can carry a `deepDive` object (why interviewers ask it, a worked example, common mistakes, a follow-up question). It is stored in `questions.deep_dive` (migration `0004`) and shown only on the question's own page, `/interview/q/<slug>/`, so the bank and topic pages stay short. Run `npm run db:migrate:remote` once before the first seed that includes it; pages keep working without the migration, just without the deep dive.
+
+## Code challenges
+
+`/challenges/` and `/challenges/<slug>/` are rendered from the `code_challenges` table (migration `0006`), which `npm run db:seed:remote` fills from `assets/data/code-challenges.json`, in the same run as the questions. `challenge_questions` maps each challenge to the `/interview/q/<id>/` links in its `related` list, and question pages show those as "Code challenge:" links.
+
+- Edit the JSON (it is in display order; `sort_order` is the position in the file), run `python3 scripts/build_challenges.py` to refresh the static copy in `challenges/`, then `npm run db:seed:remote`.
+- `worker/challenges.ts` renders the same markup as `scripts/build_challenges.py`; keep them in step.
+- Fallbacks: if the table is missing or empty, or a slug is only in the static copy, the Worker serves the static file. Question pages render without challenge links until migration `0006` has run.
+- Set `"status": "draft"` on a challenge to hide it from the D1 pages (the static copy still has it until you remove it from the JSON).
 
 ## Practical tests
 

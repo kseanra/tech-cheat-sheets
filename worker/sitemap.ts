@@ -3,6 +3,7 @@ import { BANK_PAGE_SIZE } from './interview';
 import { SITE, esc } from './html';
 import { TOPIC_PAGE_SIZE, topicPath } from './knowledge';
 import { practicalSitemapUrls } from './practical';
+import { challengeSitemapUrls } from './challenges';
 
 export async function sitemap(db: D1Database, assets: Fetcher, url: URL): Promise<Response> {
   const base = await assets.fetch(new Request(`${url.origin}/sitemap.xml`));
@@ -20,11 +21,14 @@ export async function sitemap(db: D1Database, assets: Fetcher, url: URL): Promis
       `  <url><loc>${SITE}${esc(topicPath(t.slug, i + 2))}</loc></url>`));
   // Practical tests are optional here: before migration 0003 runs, the sitemap still works.
   const practical = await practicalSitemapUrls(db).catch(() => [] as string[]);
+  // Same for code challenges before migration 0006; only those missing from sitemap.xml are added.
+  const challenges = await challengeSitemapUrls(db, xml).catch(() => [] as string[]);
   const extra = [
     ...Array.from({ length: Math.max(0, pages - 1) }, (_, i) => `  <url><loc>${SITE}/interview/page/${i + 2}/</loc></url>`),
     ...topicPages,
     ...results.map((r) => `  <url><loc>${SITE}/interview/q/${esc(r.slug)}/</loc><lastmod>${r.day}</lastmod></url>`),
     ...practical,
+    ...challenges,
   ].join('\n');
   return new Response(xml.replace('</urlset>', `${extra}\n</urlset>`), {
     headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=0, s-maxage=3600' },
