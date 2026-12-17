@@ -23,6 +23,7 @@ window.SITE_INDEX = [
   {title:'Docker Guide',          url:'/guides/docker/', category:'guide', keywords:'docker cli container image run build'},
 
   {title:'Technical Interview Practice', url:'/interview/', category:'interview', popular:true, keywords:'interview technical test practice questions model answers senior developer c# .net asp.net core react typescript ef core sql server redis signalr aws mock interview'},
+  {title:'Interview Flashcards', url:'/interview/flashcards/', category:'interview', popular:true, keywords:'flashcards flash cards quick recall spaced repetition leitner revise review study deck junior mid senior tags c# .net react typescript ai'},
   {title:'Practical Tests: React and ASP.NET Core Web API', url:'/interview/practical/', category:'interview', popular:true, keywords:'practical test coding task take-home one hour react typescript asp.net core web api endpoint branch model answer intermediate senior'},
   {title:'Interview Comparisons (X vs Y)', url:'/compare/', category:'compare', popular:true, keywords:'difference between vs versus compare comparison interview'},
   {title:'IEnumerable vs IQueryable', url:'/compare/ienumerable-vs-iqueryable/', category:'compare', keywords:'ienumerable vs iqueryable c# / .net difference between versus'},
