@@ -14,6 +14,7 @@
     knowledge:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/>',
     flashcards:'<rect x="3" y="7" width="14" height="12" rx="2"/><path d="M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/>',
     practical:'<path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 5-2 14"/>',
+    challenges:'<path d="M8 4H7a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h1"/><path d="M16 4h1a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-1"/><path d="M12 8v5M12 16.5v.5"/>',
     compare:'<path d="M12 3v18"/><path d="M4 7h5v10H4z"/><path d="M15 7h5v10h-5z"/>',
     tools:'<path d="M14 6a4 4 0 0 0 5 5l-8 8a2 2 0 0 1-3-3z"/>',
     guides:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',
@@ -25,6 +26,7 @@
     {label:'Flashcards',      href:'/interview/flashcards/', icon:'flashcards'},
     {label:'Knowledge',       href:'/knowledge/',          icon:'knowledge'},
     {label:'Practical tests', href:'/interview/practical/', icon:'practical'},
+    {label:'Code challenges', href:'/challenges/',         icon:'challenges'},
     {label:'Comparisons',     href:'/compare/',            icon:'compare'}
   ];
   var MORE = [

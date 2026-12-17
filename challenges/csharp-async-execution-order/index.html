@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HBXSY1GFYT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HBXSY1GFYT');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The order of an async call: C# / .NET Code Challenge</title>
+<meta name="description" content="C# / .NET code challenge: An async method is started but not awaited straight away. In what order do the letters appear?">
+<link rel="canonical" href="https://www.kaden.co.nz/challenges/csharp-async-execution-order/">
+<!-- SEO:START -->
+<meta property="og:site_name" content="Kaden&#x27;s DevPrep Hub">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The order of an async call: C# / .NET Code Challenge">
+<meta property="og:description" content="C# / .NET code challenge: An async method is started but not awaited straight away. In what order do the letters appear?">
+<meta property="og:url" content="https://www.kaden.co.nz/challenges/csharp-async-execution-order/">
+<meta property="og:image" content="https://www.kaden.co.nz/assets/img/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_NZ">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.kaden.co.nz/"},{"@type":"ListItem","position":2,"name":"Code challenges","item":"https://www.kaden.co.nz/challenges/"},{"@type":"ListItem","position":3,"name":"The order of an async call","item":"https://www.kaden.co.nz/challenges/csharp-async-execution-order/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The order of an async call","description":"C# / .NET code challenge: An async method is started but not awaited straight away. In what order do the letters appear?","url":"https://www.kaden.co.nz/challenges/csharp-async-execution-order/","mainEntityOfPage":"https://www.kaden.co.nz/challenges/csharp-async-execution-order/","image":"https://www.kaden.co.nz/assets/img/og-default.jpg","inLanguage":"en","author":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/"},"publisher":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/","logo":{"@type":"ImageObject","url":"https://www.kaden.co.nz/apple-touch-icon.png"}}}</script>
+<!-- SEO:END -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script>try{var t=localStorage.getItem('devprep.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="shell">
+  <nav class="sidebar" id="tabs">
+    <div class="eyebrow">Code challenges</div>
+    <a class="tab-btn" href="/challenges/">all challenges</a>
+    <div class="eyebrow cc-side-head">C# / .NET</div>
+    <a class="tab-btn" href="/challenges/csharp-linq-deferred-execution/" data-cc-slug="csharp-linq-deferred-execution">LINQ and a list that changes</a>
+    <a class="tab-btn" href="/challenges/csharp-object-equality-strings/" data-cc-slug="csharp-object-equality-strings">Comparing two strings typed as object</a>
+    <a class="tab-btn" href="/challenges/csharp-remove-from-list-in-foreach/" data-cc-slug="csharp-remove-from-list-in-foreach">Removing items inside foreach</a>
+    <a class="tab-btn" href="/challenges/csharp-closure-in-for-loop/" data-cc-slug="csharp-closure-in-for-loop">Lambdas created in a for loop</a>
+    <a class="tab-btn active" href="/challenges/csharp-async-execution-order/" data-cc-slug="csharp-async-execution-order">The order of an async call</a>
+    <a class="tab-btn" href="/challenges/csharp-async-void-exception/" data-cc-slug="csharp-async-void-exception">The try/catch that never catches</a>
+    <a class="tab-btn" href="/challenges/csharp-readonly-struct-field-copy/" data-cc-slug="csharp-readonly-struct-field-copy">Calling a method on a readonly struct field</a>
+    <div class="eyebrow cc-side-head">ASP.NET Core</div>
+    <a class="tab-btn" href="/challenges/aspnet-core-auth-middleware-order/" data-cc-slug="aspnet-core-auth-middleware-order">Everyone gets 401</a>
+    <a class="tab-btn" href="/challenges/aspnet-core-captive-dependency/" data-cc-slug="aspnet-core-captive-dependency">A singleton that uses DbContext</a>
+    <a class="tab-btn" href="/challenges/aspnet-core-new-httpclient-per-request/" data-cc-slug="aspnet-core-new-httpclient-per-request">A new HttpClient on every call</a>
+    <div class="eyebrow cc-side-head">EF Core</div>
+    <a class="tab-btn" href="/challenges/ef-core-n-plus-one-in-loop/" data-cc-slug="ef-core-n-plus-one-in-loop">A report that gets slower every month</a>
+    <div class="eyebrow cc-side-head">SQL Server</div>
+    <a class="tab-btn" href="/challenges/sql-not-in-with-null/" data-cc-slug="sql-not-in-with-null">NOT IN and a single NULL</a>
+    <div class="eyebrow cc-side-head">JavaScript</div>
+    <a class="tab-btn" href="/challenges/javascript-var-in-loop-settimeout/" data-cc-slug="javascript-var-in-loop-settimeout">setTimeout inside a var loop</a>
+    <a class="tab-btn" href="/challenges/javascript-event-loop-order/" data-cc-slug="javascript-event-loop-order">Promises, timers and the event loop</a>
+    <a class="tab-btn" href="/challenges/javascript-map-parseint/" data-cc-slug="javascript-map-parseint">map with parseInt</a>
+    <div class="eyebrow cc-side-head">TypeScript</div>
+    <a class="tab-btn" href="/challenges/typescript-nullish-vs-or/" data-cc-slug="typescript-nullish-vs-or">?? vs || for default values</a>
+    <a class="tab-btn" href="/challenges/typescript-as-cast-runtime/" data-cc-slug="typescript-as-cast-runtime">A type assertion on API data</a>
+    <div class="eyebrow cc-side-head">React</div>
+    <a class="tab-btn" href="/challenges/react-setstate-three-times/" data-cc-slug="react-setstate-three-times">Calling setCount three times</a>
+    <a class="tab-btn" href="/challenges/react-mutating-state-array/" data-cc-slug="react-mutating-state-array">The todo that never appears</a>
+    <a class="tab-btn" href="/challenges/react-stale-closure-setinterval/" data-cc-slug="react-stale-closure-setinterval">A timer that stops at 1</a>
+    <a class="tab-btn" href="/challenges/react-fetch-race-condition/" data-cc-slug="react-fetch-race-condition">The profile that shows the wrong user</a>
+  </nav>
+
+  <main>
+    <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/challenges/">challenges</a> / csharp-async-execution-order</div>
+    <p class="section-sub cc-meta"><span class="it-badge level-mid">Mid</span> <span class="cc-kind cc-kind-output">What does it print?</span> <span class="it-q-meta"><a href="/interview/?topic=csharp-dotnet#question-bank">C# / .NET</a></span> <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=async#question-bank">Async</a></span></p>
+    <h1 class="section-head">The order of an async call</h1>
+    <p class="section-sub">An async method is started but not awaited straight away. In what order do the letters appear?</p>
+
+    <article class="cc-challenge" data-cc-slug="csharp-async-execution-order">
+      <p class="cc-prompt">What does this program print?</p>
+      <pre class="it-code cc-code" data-lang="C#"><code>Console.Write(&quot;A &quot;);
+Task task = WorkAsync();
+Console.Write(&quot;C &quot;);
+await task;
+Console.Write(&quot;E &quot;);
+
+static async Task WorkAsync()
+{
+    Console.Write(&quot;B &quot;);
+    await Task.Delay(100);
+    Console.Write(&quot;D &quot;);
+}</code></pre>
+      <p class="cc-hint it-muted">Decide on your answer before you open it. Saying it out loud, as you would in an interview, is good practice.</p>
+
+      <details class="cc-reveal" id="answer">
+        <summary><span class="cc-reveal-closed">Show the answer</span><span class="cc-reveal-open">Hide the answer</span></summary>
+        <div class="cc-answer-short"><span class="cc-answer-label">Answer</span> <code>A B C D E</code></div>
+        <div class="prose cc-explain">
+        <h2>Why</h2>
+<p>A common misunderstanding is that calling an <code>async</code> method starts it on another thread. It does not. An async method runs <b>synchronously on the caller's thread</b> until it reaches its first <code>await</code> of something that is not already complete.</p>
+<p>So the program prints <code>A</code>, then calls <code>WorkAsync()</code>, which prints <code>B</code> straight away. At <code>await Task.Delay(100)</code> the delay is not finished, so <code>WorkAsync</code> registers the rest of its body as a continuation and returns an incomplete <code>Task</code> to the caller. The caller carries on and prints <code>C</code>. Then <code>await task</code> pauses the caller. About 100 ms later the timer fires, the continuation prints <code>D</code>, the task completes, and the caller resumes and prints <code>E</code>.</p>
+<p>This explains two practical things. First, starting several tasks before awaiting any of them (<code>var a = GetAAsync(); var b = GetBAsync(); await Task.WhenAll(a, b);</code>) lets them run concurrently, while awaiting each one in turn runs them one after another. Second, any slow synchronous code at the start of an async method, before its first real await, blocks the caller; that is why heavy CPU work before the first await can freeze a UI or hold a request thread.</p>
+<p>If <code>Task.Delay(100)</code> were replaced by an already-completed task, such as a cached <code>Task.FromResult</code>, the method would run to the end without yielding and the output would be <code>A B D C E</code>.</p>
+        <p class="cc-takeaway"><b>Remember:</b> An async method runs synchronously until its first await of an incomplete task. Start tasks first and await later to run them concurrently.</p>
+        </div>
+      </details>
+    </article>
+
+    <div class="prose cc-related">
+      <h2>Related reading</h2>
+      <ul><li><a href="/interview/q/13/">How do async and await work?</a></li><li><a href="/interview/q/36/">Why .Result and .Wait() deadlock</a></li></ul>
+    </div>
+    <div class="kp-actions">
+      <a class="btn primary" href="/challenges/csharp-async-void-exception/">Next challenge →</a>
+      <a class="btn" href="/challenges/?topic=csharp-dotnet">More C# / .NET challenges</a>
+      <a class="btn" href="/interview/?topic=csharp-dotnet#question-bank">Practise C# / .NET questions</a>
+    </div>
+    <nav class="kp-pager" aria-label="Other challenges"><a href="/challenges/csharp-closure-in-for-loop/">← Lambdas created in a for loop</a><a href="/challenges/csharp-async-void-exception/">The try/catch that never catches →</a></nav>
+  </main>
+
+  <aside class="ad-rail">
+    <span class="ad-label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </aside>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/challenges.js"></script>
+</body>
+</html>

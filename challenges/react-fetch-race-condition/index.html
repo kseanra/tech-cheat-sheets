@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HBXSY1GFYT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HBXSY1GFYT');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The profile that shows the wrong user: React Code Challenge</title>
+<meta name="description" content="React code challenge: Click through users quickly and the page sometimes shows a different user from the one selected. Find the bug.">
+<link rel="canonical" href="https://www.kaden.co.nz/challenges/react-fetch-race-condition/">
+<!-- SEO:START -->
+<meta property="og:site_name" content="Kaden&#x27;s DevPrep Hub">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The profile that shows the wrong user: React Code Challenge">
+<meta property="og:description" content="React code challenge: Click through users quickly and the page sometimes shows a different user from the one selected. Find the bug.">
+<meta property="og:url" content="https://www.kaden.co.nz/challenges/react-fetch-race-condition/">
+<meta property="og:image" content="https://www.kaden.co.nz/assets/img/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_NZ">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.kaden.co.nz/"},{"@type":"ListItem","position":2,"name":"Code challenges","item":"https://www.kaden.co.nz/challenges/"},{"@type":"ListItem","position":3,"name":"The profile that shows the wrong user","item":"https://www.kaden.co.nz/challenges/react-fetch-race-condition/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The profile that shows the wrong user","description":"React code challenge: Click through users quickly and the page sometimes shows a different user from the one selected. Find the bug.","url":"https://www.kaden.co.nz/challenges/react-fetch-race-condition/","mainEntityOfPage":"https://www.kaden.co.nz/challenges/react-fetch-race-condition/","image":"https://www.kaden.co.nz/assets/img/og-default.jpg","inLanguage":"en","author":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/"},"publisher":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/","logo":{"@type":"ImageObject","url":"https://www.kaden.co.nz/apple-touch-icon.png"}}}</script>
+<!-- SEO:END -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script>try{var t=localStorage.getItem('devprep.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="shell">
+  <nav class="sidebar" id="tabs">
+    <div class="eyebrow">Code challenges</div>
+    <a class="tab-btn" href="/challenges/">all challenges</a>
+    <div class="eyebrow cc-side-head">C# / .NET</div>
+    <a class="tab-btn" href="/challenges/csharp-linq-deferred-execution/" data-cc-slug="csharp-linq-deferred-execution">LINQ and a list that changes</a>
+    <a class="tab-btn" href="/challenges/csharp-object-equality-strings/" data-cc-slug="csharp-object-equality-strings">Comparing two strings typed as object</a>
+    <a class="tab-btn" href="/challenges/csharp-remove-from-list-in-foreach/" data-cc-slug="csharp-remove-from-list-in-foreach">Removing items inside foreach</a>
+    <a class="tab-btn" href="/challenges/csharp-closure-in-for-loop/" data-cc-slug="csharp-closure-in-for-loop">Lambdas created in a for loop</a>
+    <a class="tab-btn" href="/challenges/csharp-async-execution-order/" data-cc-slug="csharp-async-execution-order">The order of an async call</a>
+    <a class="tab-btn" href="/challenges/csharp-async-void-exception/" data-cc-slug="csharp-async-void-exception">The try/catch that never catches</a>
+    <a class="tab-btn" href="/challenges/csharp-readonly-struct-field-copy/" data-cc-slug="csharp-readonly-struct-field-copy">Calling a method on a readonly struct field</a>
+    <div class="eyebrow cc-side-head">ASP.NET Core</div>
+    <a class="tab-btn" href="/challenges/aspnet-core-auth-middleware-order/" data-cc-slug="aspnet-core-auth-middleware-order">Everyone gets 401</a>
+    <a class="tab-btn" href="/challenges/aspnet-core-captive-dependency/" data-cc-slug="aspnet-core-captive-dependency">A singleton that uses DbContext</a>
+    <a class="tab-btn" href="/challenges/aspnet-core-new-httpclient-per-request/" data-cc-slug="aspnet-core-new-httpclient-per-request">A new HttpClient on every call</a>
+    <div class="eyebrow cc-side-head">EF Core</div>
+    <a class="tab-btn" href="/challenges/ef-core-n-plus-one-in-loop/" data-cc-slug="ef-core-n-plus-one-in-loop">A report that gets slower every month</a>
+    <div class="eyebrow cc-side-head">SQL Server</div>
+    <a class="tab-btn" href="/challenges/sql-not-in-with-null/" data-cc-slug="sql-not-in-with-null">NOT IN and a single NULL</a>
+    <div class="eyebrow cc-side-head">JavaScript</div>
+    <a class="tab-btn" href="/challenges/javascript-var-in-loop-settimeout/" data-cc-slug="javascript-var-in-loop-settimeout">setTimeout inside a var loop</a>
+    <a class="tab-btn" href="/challenges/javascript-event-loop-order/" data-cc-slug="javascript-event-loop-order">Promises, timers and the event loop</a>
+    <a class="tab-btn" href="/challenges/javascript-map-parseint/" data-cc-slug="javascript-map-parseint">map with parseInt</a>
+    <div class="eyebrow cc-side-head">TypeScript</div>
+    <a class="tab-btn" href="/challenges/typescript-nullish-vs-or/" data-cc-slug="typescript-nullish-vs-or">?? vs || for default values</a>
+    <a class="tab-btn" href="/challenges/typescript-as-cast-runtime/" data-cc-slug="typescript-as-cast-runtime">A type assertion on API data</a>
+    <div class="eyebrow cc-side-head">React</div>
+    <a class="tab-btn" href="/challenges/react-setstate-three-times/" data-cc-slug="react-setstate-three-times">Calling setCount three times</a>
+    <a class="tab-btn" href="/challenges/react-mutating-state-array/" data-cc-slug="react-mutating-state-array">The todo that never appears</a>
+    <a class="tab-btn" href="/challenges/react-stale-closure-setinterval/" data-cc-slug="react-stale-closure-setinterval">A timer that stops at 1</a>
+    <a class="tab-btn active" href="/challenges/react-fetch-race-condition/" data-cc-slug="react-fetch-race-condition">The profile that shows the wrong user</a>
+  </nav>
+
+  <main>
+    <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/challenges/">challenges</a> / react-fetch-race-condition</div>
+    <p class="section-sub cc-meta"><span class="it-badge level-senior">Senior</span> <span class="cc-kind cc-kind-bug">Find the bug</span> <span class="it-q-meta"><a href="/interview/?topic=react#question-bank">React</a></span> <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=react-hooks#question-bank">React hooks</a><a class="it-tag" href="/interview/?tag=async#question-bank">Async</a></span></p>
+    <h1 class="section-head">The profile that shows the wrong user</h1>
+    <p class="section-sub">Click through users quickly and the page sometimes shows a different user from the one selected. Find the bug.</p>
+
+    <article class="cc-challenge" data-cc-slug="react-fetch-race-condition">
+      <p class="cc-prompt">When a user clicks quickly between profiles, the page sometimes shows the previous user&#x27;s details. Find the bug.</p>
+      <pre class="it-code cc-code" data-lang="React (JSX)"><code>function Profile({ userId }) {
+  const [user, setUser] = useState(null);
+
+  useEffect(() =&gt; {
+    fetch(`/api/users/${userId}`)
+      .then(res =&gt; res.json())
+      .then(data =&gt; setUser(data));
+  }, [userId]);
+
+  if (!user) return &lt;p&gt;Loading…&lt;/p&gt;;
+  return &lt;h2&gt;{user.name}&lt;/h2&gt;;
+}</code></pre>
+      <p class="cc-hint it-muted">Decide on your answer before you open it. Saying it out loud, as you would in an interview, is good practice.</p>
+
+      <details class="cc-reveal" id="answer">
+        <summary><span class="cc-reveal-closed">Show the answer</span><span class="cc-reveal-open">Hide the answer</span></summary>
+        <div class="cc-answer-short"><span class="cc-answer-label">Answer</span> A <b>race condition</b>: when <code>userId</code> changes, the old request is not cancelled or ignored. If it finishes after the new one, its <code>setUser</code> overwrites the correct data.</div>
+        <div class="prose cc-explain">
+        <h2>Why</h2>
+<p>Network responses don't arrive in the order the requests were sent. Suppose the user clicks profile 1, then profile 2. Two effects run and two requests start. If the request for user 2 is fast and the one for user 1 is slow, the sequence is: user 2 arrives and is shown, then user 1 arrives and replaces it. The page now says user 1 while the selected <code>userId</code> is 2.</p>
+<p>The effect has a dependency on <code>userId</code>, which is correct, but it has <b>no cleanup</b>. React runs an effect's cleanup function before the next run of that effect and when the component unmounts. That is the place to tell the previous request that its result is no longer wanted.</p>
+<p>The usual fix is an <code>AbortController</code>: abort in the cleanup, which cancels the HTTP request in the browser and makes <code>fetch</code> reject with an <code>AbortError</code> that you ignore. A simpler alternative is an <code>ignore</code> flag set to true in the cleanup and checked before <code>setUser</code>. Both guarantee that only the latest request can update state. The code also never resets <code>user</code> or handles errors, so the old profile stays on screen while the new one loads and a failed request is silent.</p>
+<p>In production code, data libraries like TanStack Query or SWR, or a framework loader, handle cancellation, caching and deduplication for you, and are the better default.</p>
+        <h2>The fix</h2>
+        <pre class="it-code cc-code" data-lang="React (JSX)"><code>useEffect(() =&gt; {
+  const controller = new AbortController();
+  setUser(null);
+
+  fetch(`/api/users/${userId}`, { signal: controller.signal })
+    .then(res =&gt; res.json())
+    .then(data =&gt; setUser(data))
+    .catch(err =&gt; {
+      if (err.name !== &#x27;AbortError&#x27;) console.error(err);
+    });
+
+  return () =&gt; controller.abort();   // cancel the previous request
+}, [userId]);</code></pre>
+        <p class="cc-takeaway"><b>Remember:</b> An effect that fetches needs a cleanup that aborts or ignores the previous request, or an old response can win.</p>
+        </div>
+      </details>
+    </article>
+
+    <div class="prose cc-related">
+      <h2>Related reading</h2>
+      <ul><li><a href="/interview/q/43/">Search results for an old query</a></li><li><a href="/interview/q/8/">How useEffect&#x27;s dependency array works</a></li></ul>
+    </div>
+    <div class="kp-actions">
+      <a class="btn primary" href="/challenges/">All challenges</a>
+      <a class="btn" href="/challenges/?topic=react">More React challenges</a>
+      <a class="btn" href="/interview/?topic=react#question-bank">Practise React questions</a>
+    </div>
+    <nav class="kp-pager" aria-label="Other challenges"><a href="/challenges/react-stale-closure-setinterval/">← A timer that stops at 1</a><span></span></nav>
+  </main>
+
+  <aside class="ad-rail">
+    <span class="ad-label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </aside>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/challenges.js"></script>
+</body>
+</html>

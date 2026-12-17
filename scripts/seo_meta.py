@@ -37,6 +37,7 @@ SECTION_NAMES = {
     "tools": "Tools",
     "guides": "Guides",
     "compare": "Compare",
+    "challenges": "Code challenges",
     "errors": "Errors",
     "about": "About",
     "contact": "Contact",
@@ -181,7 +182,7 @@ def apply(page: str, rel: str) -> str:
     if not parts:
         og_type, ld = "website", website_ld()
     else:
-        is_article = (parts[0] == "errors" and len(parts) == 3) or (parts[0] in ("guides", "compare") and len(parts) == 2)
+        is_article = (parts[0] == "errors" and len(parts) == 3) or (parts[0] in ("guides", "compare", "challenges") and len(parts) == 2)
         og_type = "article" if is_article else "website"
         ld = [breadcrumb_ld(crumbs_for(rel, h1))]
         if is_article:

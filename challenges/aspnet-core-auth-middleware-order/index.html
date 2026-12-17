@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HBXSY1GFYT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HBXSY1GFYT');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3830116872007511"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everyone gets 401: ASP.NET Core Code Challenge</title>
+<meta name="description" content="ASP.NET Core code challenge: JWT auth is configured and the token is valid, but every [Authorize] endpoint returns 401. Find the bug.">
+<link rel="canonical" href="https://www.kaden.co.nz/challenges/aspnet-core-auth-middleware-order/">
+<!-- SEO:START -->
+<meta property="og:site_name" content="Kaden&#x27;s DevPrep Hub">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Everyone gets 401: ASP.NET Core Code Challenge">
+<meta property="og:description" content="ASP.NET Core code challenge: JWT auth is configured and the token is valid, but every [Authorize] endpoint returns 401. Find the bug.">
+<meta property="og:url" content="https://www.kaden.co.nz/challenges/aspnet-core-auth-middleware-order/">
+<meta property="og:image" content="https://www.kaden.co.nz/assets/img/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_NZ">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.kaden.co.nz/"},{"@type":"ListItem","position":2,"name":"Code challenges","item":"https://www.kaden.co.nz/challenges/"},{"@type":"ListItem","position":3,"name":"Everyone gets 401","item":"https://www.kaden.co.nz/challenges/aspnet-core-auth-middleware-order/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Everyone gets 401","description":"ASP.NET Core code challenge: JWT auth is configured and the token is valid, but every [Authorize] endpoint returns 401. Find the bug.","url":"https://www.kaden.co.nz/challenges/aspnet-core-auth-middleware-order/","mainEntityOfPage":"https://www.kaden.co.nz/challenges/aspnet-core-auth-middleware-order/","image":"https://www.kaden.co.nz/assets/img/og-default.jpg","inLanguage":"en","author":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/"},"publisher":{"@type":"Organization","name":"Kaden's DevPrep Hub","url":"https://www.kaden.co.nz/","logo":{"@type":"ImageObject","url":"https://www.kaden.co.nz/apple-touch-icon.png"}}}</script>
+<!-- SEO:END -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script>try{var t=localStorage.getItem('devprep.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="shell">
+  <nav class="sidebar" id="tabs">
+    <div class="eyebrow">Code challenges</div>
+    <a class="tab-btn" href="/challenges/">all challenges</a>
+    <div class="eyebrow cc-side-head">C# / .NET</div>
+    <a class="tab-btn" href="/challenges/csharp-linq-deferred-execution/" data-cc-slug="csharp-linq-deferred-execution">LINQ and a list that changes</a>
+    <a class="tab-btn" href="/challenges/csharp-object-equality-strings/" data-cc-slug="csharp-object-equality-strings">Comparing two strings typed as object</a>
+    <a class="tab-btn" href="/challenges/csharp-remove-from-list-in-foreach/" data-cc-slug="csharp-remove-from-list-in-foreach">Removing items inside foreach</a>
+    <a class="tab-btn" href="/challenges/csharp-closure-in-for-loop/" data-cc-slug="csharp-closure-in-for-loop">Lambdas created in a for loop</a>
+    <a class="tab-btn" href="/challenges/csharp-async-execution-order/" data-cc-slug="csharp-async-execution-order">The order of an async call</a>
+    <a class="tab-btn" href="/challenges/csharp-async-void-exception/" data-cc-slug="csharp-async-void-exception">The try/catch that never catches</a>
+    <a class="tab-btn" href="/challenges/csharp-readonly-struct-field-copy/" data-cc-slug="csharp-readonly-struct-field-copy">Calling a method on a readonly struct field</a>
+    <div class="eyebrow cc-side-head">ASP.NET Core</div>
+    <a class="tab-btn active" href="/challenges/aspnet-core-auth-middleware-order/" data-cc-slug="aspnet-core-auth-middleware-order">Everyone gets 401</a>
+    <a class="tab-btn" href="/challenges/aspnet-core-captive-dependency/" data-cc-slug="aspnet-core-captive-dependency">A singleton that uses DbContext</a>
+    <a class="tab-btn" href="/challenges/aspnet-core-new-httpclient-per-request/" data-cc-slug="aspnet-core-new-httpclient-per-request">A new HttpClient on every call</a>
+    <div class="eyebrow cc-side-head">EF Core</div>
+    <a class="tab-btn" href="/challenges/ef-core-n-plus-one-in-loop/" data-cc-slug="ef-core-n-plus-one-in-loop">A report that gets slower every month</a>
+    <div class="eyebrow cc-side-head">SQL Server</div>
+    <a class="tab-btn" href="/challenges/sql-not-in-with-null/" data-cc-slug="sql-not-in-with-null">NOT IN and a single NULL</a>
+    <div class="eyebrow cc-side-head">JavaScript</div>
+    <a class="tab-btn" href="/challenges/javascript-var-in-loop-settimeout/" data-cc-slug="javascript-var-in-loop-settimeout">setTimeout inside a var loop</a>
+    <a class="tab-btn" href="/challenges/javascript-event-loop-order/" data-cc-slug="javascript-event-loop-order">Promises, timers and the event loop</a>
+    <a class="tab-btn" href="/challenges/javascript-map-parseint/" data-cc-slug="javascript-map-parseint">map with parseInt</a>
+    <div class="eyebrow cc-side-head">TypeScript</div>
+    <a class="tab-btn" href="/challenges/typescript-nullish-vs-or/" data-cc-slug="typescript-nullish-vs-or">?? vs || for default values</a>
+    <a class="tab-btn" href="/challenges/typescript-as-cast-runtime/" data-cc-slug="typescript-as-cast-runtime">A type assertion on API data</a>
+    <div class="eyebrow cc-side-head">React</div>
+    <a class="tab-btn" href="/challenges/react-setstate-three-times/" data-cc-slug="react-setstate-three-times">Calling setCount three times</a>
+    <a class="tab-btn" href="/challenges/react-mutating-state-array/" data-cc-slug="react-mutating-state-array">The todo that never appears</a>
+    <a class="tab-btn" href="/challenges/react-stale-closure-setinterval/" data-cc-slug="react-stale-closure-setinterval">A timer that stops at 1</a>
+    <a class="tab-btn" href="/challenges/react-fetch-race-condition/" data-cc-slug="react-fetch-race-condition">The profile that shows the wrong user</a>
+  </nav>
+
+  <main>
+    <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/challenges/">challenges</a> / aspnet-core-auth-middleware-order</div>
+    <p class="section-sub cc-meta"><span class="it-badge level-junior">Junior</span> <span class="cc-kind cc-kind-bug">Find the bug</span> <span class="it-q-meta"><a href="/interview/?topic=aspnet-core#question-bank">ASP.NET Core</a></span> <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=security#question-bank">Security &amp; auth</a><a class="it-tag" href="/interview/?tag=configuration#question-bank">Configuration</a></span></p>
+    <h1 class="section-head">Everyone gets 401</h1>
+    <p class="section-sub">JWT auth is configured and the token is valid, but every [Authorize] endpoint returns 401. Find the bug.</p>
+
+    <article class="cc-challenge" data-cc-slug="aspnet-core-auth-middleware-order">
+      <p class="cc-prompt">Tokens decode fine on jwt.io and the issuer, audience and key are correct, yet every protected endpoint returns 401. Find the bug in Program.cs.</p>
+      <pre class="it-code cc-code" data-lang="C#"><code>builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(o =&gt; builder.Configuration.Bind(&quot;Jwt&quot;, o));
+builder.Services.AddAuthorization();
+builder.Services.AddControllers();
+
+var app = builder.Build();
+
+app.UseHttpsRedirection();
+app.UseAuthorization();
+app.UseAuthentication();
+app.MapControllers();
+
+app.Run();</code></pre>
+      <p class="cc-hint it-muted">Decide on your answer before you open it. Saying it out loud, as you would in an interview, is good practice.</p>
+
+      <details class="cc-reveal" id="answer">
+        <summary><span class="cc-reveal-closed">Show the answer</span><span class="cc-reveal-open">Hide the answer</span></summary>
+        <div class="cc-answer-short"><span class="cc-answer-label">Answer</span> <code>UseAuthorization()</code> runs before <code>UseAuthentication()</code>. When authorization checks the request, nobody has read the token yet, so the user is anonymous and the request is challenged with 401.</div>
+        <div class="prose cc-explain">
+        <h2>Why</h2>
+<p>Middleware runs in the order it is added. Each one does its work and then calls the next. <b>Authentication</b> middleware reads the credentials (here the <code>Authorization: Bearer</code> header), validates them and sets <code>HttpContext.User</code>. <b>Authorization</b> middleware looks at the endpoint's <code>[Authorize]</code> policy and checks it against <code>HttpContext.User</code>.</p>
+<p>With the order reversed, authorization sees an empty, unauthenticated user on every request. The default policy requires an authenticated user, so it calls the default scheme's challenge, and JwtBearer answers with <code>401 Unauthorized</code> and a <code>WWW-Authenticate: Bearer</code> header. Authentication then never gets the chance to run, because the pipeline has already been short-circuited. Anonymous endpoints still work, which makes the problem look like a token or key issue and sends people debugging the wrong thing.</p>
+<p>The rule of thumb for the common middleware is: exception handling first, then HTTPS redirection and static files, routing, CORS, <b>authentication, authorization</b>, then rate limiting and endpoints. CORS must run before authentication so that preflight requests are not rejected. If you call <code>UseRouting()</code> explicitly, authentication and authorization must come after it, because authorization needs to know which endpoint was selected to find its policy.</p>
+<p>A quick way to diagnose this kind of bug is to log <code>context.User.Identity?.IsAuthenticated</code> in a tiny inline middleware placed just before <code>MapControllers</code>.</p>
+        <h2>The fix</h2>
+        <pre class="it-code cc-code" data-lang="C#"><code>app.UseHttpsRedirection();
+app.UseAuthentication();   // who is calling?
+app.UseAuthorization();    // are they allowed?
+app.MapControllers();</code></pre>
+        <p class="cc-takeaway"><b>Remember:</b> Authentication must run before authorization: first identify the user, then check what they may do.</p>
+        </div>
+      </details>
+    </article>
+
+    <div class="prose cc-related">
+      <h2>Related reading</h2>
+      <ul><li><a href="/interview/q/5/">What is middleware in ASP.NET Core?</a></li><li><a href="/interview/q/19/">Authentication vs authorization</a></li></ul>
+    </div>
+    <div class="kp-actions">
+      <a class="btn primary" href="/challenges/aspnet-core-captive-dependency/">Next challenge →</a>
+      <a class="btn" href="/challenges/?topic=aspnet-core">More ASP.NET Core challenges</a>
+      <a class="btn" href="/interview/?topic=aspnet-core#question-bank">Practise ASP.NET Core questions</a>
+    </div>
+    <nav class="kp-pager" aria-label="Other challenges"><a href="/challenges/csharp-readonly-struct-field-copy/">← Calling a method on a readonly struct field</a><a href="/challenges/aspnet-core-captive-dependency/">A singleton that uses DbContext →</a></nav>
+  </main>
+
+  <aside class="ad-rail">
+    <span class="ad-label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3830116872007511"
+         data-ad-slot="1171484549"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </aside>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/site-search.js"></script>
+<script src="/assets/js/chrome.js"></script>
+<script src="/assets/js/challenges.js"></script>
+</body>
+</html>
