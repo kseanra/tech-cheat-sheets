@@ -8,13 +8,15 @@ so nothing has to be run by hand.
 
 ## Hard rules
 
-- **Published questions only.** Never write practice questions (status `practice`, ids 100000+).
+- **Published questions only.** Never write practice questions (status `practice`).
   They are not for the public repo; they stay on the manual `npm run practice:import:remote` route.
 - **Never delete or rewrite existing questions.** Only append new objects to the end of the array.
   Fixing an obvious typo in an old question is fine only if it is called out in the PR.
 - No duplicates: before writing, read every existing `question` and skip anything that asks the
   same thing in other words.
-- Ids continue from the current maximum id + 1 (must stay below 100000).
+- Ids are one increasing sequence shared with D1. The first new question is **100234**, then each
+  one is the current maximum id in the JSON + 1. Never use 81 to 100233 (practice questions sit at
+  100000 to 100233) or 1000000+ (future practice imports); `json-to-sql.mjs` rejects them.
 - Do not change code, scripts, migrations, other content sections or the site layout.
 - Merge only when every check below passes; otherwise leave the PR open and say why.
 

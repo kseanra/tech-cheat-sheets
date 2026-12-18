@@ -25,6 +25,13 @@ const CHALLENGES = read('assets/data/code-challenges.json');
 const OUT = process.argv[2] ?? join(ROOT, '.wrangler', 'seed.sql');
 const TAGS = new Set(read('assets/data/question-tags.json').map((t) => t.slug));
 const LEVELS = new Set(['Junior', 'Mid', 'Senior']);
+// Question id ranges (Ken, 2026-12-18: one increasing sequence in the questions table).
+// 1-80 were added before the change and keep their ids. 100000-100233 are practice questions that
+// were imported first. Every new JSON question continues from 100234, one after another, and
+// practice imports now start at 1000000 so the two never meet. See docs/BACKEND.md.
+const LEGACY_MAX_ID = 80;
+const PRACTICE_BLOCK = [100000, 100233];
+const PRACTICE_IMPORT_START = 1000000;
 const STOP = new Set(['a', 'an', 'the', 'is', 'are', 'what', 'how', 'do', 'does', 'you', 'your', 'in', 'of',
   'to', 'and', 'or', 'for', 'on', 'with', 'between', 'would', 'can', 'why', 'when']);
 
@@ -42,11 +49,11 @@ function slugify(text, maxWords = 8) {
   return (kept.length ? kept : words).slice(0, maxWords).join('-');
 }
 
-function upsert(table, cols, key) {
+function upsert(table, cols, key, guard = '') {
   const names = Object.keys(cols);
   const updates = names.filter((c) => c !== key).map((c) => `${c} = excluded.${c}`).join(', ');
   return `INSERT INTO ${table} (${names.join(', ')}) VALUES (${Object.values(cols).map(sql).join(', ')}) ` +
-    `ON CONFLICT(${key}) DO UPDATE SET ${updates}, updated_at = datetime('now');`;
+    `ON CONFLICT(${key}) DO UPDATE SET ${updates}, updated_at = datetime('now')${guard ? ` WHERE ${guard}` : ''};`;
 }
 
 const topicSlugs = new Set(TOPICS.map((t) => t.slug));
@@ -55,7 +62,9 @@ const seenIds = new Set();
 const seenSlugs = new Set();
 for (const q of QUESTIONS) {
   if (seenIds.has(q.id)) errors.push(`duplicate question id ${q.id}`);
-  if (!Number.isInteger(q.id) || q.id < 1 || q.id >= 100000) errors.push(`question ${q.id}: JSON ids must be 1 to 99999 (100000+ is for imported practice questions)`);
+  if (!Number.isInteger(q.id) || q.id < 1 || (q.id > LEGACY_MAX_ID && q.id <= PRACTICE_BLOCK[1]) || q.id >= PRACTICE_IMPORT_START) {
+    errors.push(`question ${q.id}: new JSON ids continue from ${PRACTICE_BLOCK[1] + 1} (${PRACTICE_BLOCK[0]}-${PRACTICE_BLOCK[1]} are imported practice questions, ${PRACTICE_IMPORT_START}+ is for future imports)`);
+  }
   seenIds.add(q.id);
   if (!topicSlugs.has(q.topicSlug)) errors.push(`question ${q.id}: unknown topicSlug '${q.topicSlug}'`);
   if (!LEVELS.has(q.level)) errors.push(`question ${q.id}: level must be Junior, Mid or Senior, not '${q.level}'`);
@@ -107,7 +116,7 @@ for (const q of QUESTIONS) {
     answer_steps: q.answerSteps ?? [], answer_steps_ordered: Boolean(q.answerStepsOrdered),
     code: q.code ?? null, code_language: q.codeLanguage ?? null,
     key_points: q.keyPoints ?? [], deep_dive: q.deepDive ?? {}, tags: q.tags ?? [], status: q.status ?? 'published',
-  }, 'id'));
+  }, 'id', "questions.status <> 'practice'")); // never overwrite an imported practice question
 }
 CHALLENGES.forEach((c, i) => {
   out.push(upsert('code_challenges', {
@@ -124,7 +133,7 @@ CHALLENGES.forEach((c, i) => {
   }
 });
 // Nothing is ever deleted: questions removed from the JSON stay in D1, and practice
-// questions (ids from 100000 up, see docs/BACKEND.md) are never touched by this script.
+// questions (100000-100233 and 1000000 up, see docs/BACKEND.md) are never touched by this script.
 
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, out.join('\n') + '\n', 'utf8');

@@ -41,7 +41,16 @@ Interview questions and knowledge topics are stored in a Cloudflare D1 database.
 | `practice` | hidden | yes |
 | `draft` | hidden | no |
 
-Questions are never deleted. The JSON files own ids 1 to 99999; imported practice questions start at 100000. Publish one with `npx wrangler d1 execute devfix-content --remote --command "UPDATE questions SET status = 'published' WHERE id = 100123"`.
+Questions are never deleted. Ids form one increasing sequence (Ken, 2026-12-18):
+
+| Ids | Who owns them |
+| --- | --- |
+| 1 to 80 | JSON questions added before the change (kept as they are) |
+| 100000 to 100233 | The first practice imports |
+| 100234 to 999999 | Every new JSON question, one after another |
+| 1000000 and up | Later practice imports |
+
+`json-to-sql.mjs` rejects JSON ids outside 1-80 and 100234-999999, and its upsert never overwrites a row whose status is `practice`. Publish one with `npx wrangler d1 execute devfix-content --remote --command "UPDATE questions SET status = 'published' WHERE id = 100123"`.
 
 ## Levels and tags
 
@@ -61,7 +70,7 @@ There is no automatic generator. To add practice-only questions (runner only, ne
 
 Files may also use the D1 column names (`topic_slug`, `key_points`, ...). Each row may set `status`: `practice` (the default, runner only), `published` (also on the site) or `draft`.
 
-`scripts/practice-to-sql.mjs` checks every file (topic, level, required fields) and stops on any error. Each question gets the next id from 100000 up (any `id` in the file is ignored). A question whose text is already in D1 is skipped, so importing the same file twice is safe.
+`scripts/practice-to-sql.mjs` checks every file (topic, level, required fields) and stops on any error. Each question gets the next id from 1000000 up (any `id` in the file is ignored), so imports never take an id the JSON will use. A question whose text is already in D1 is skipped, so importing the same file twice is safe.
 
 ## API
 
@@ -101,7 +110,7 @@ on the `d1 migrations apply` step, edit the token (Build → API token, or My Pr
 and add that permission.
 
 The seed is safe to run on every deploy: it upserts topics, questions and challenges by key and never
-deletes a question, so practice questions (ids 100000+) are untouched. Practice questions still go
+deletes a question, so practice questions (100000-100233 and 1000000+) are untouched. Practice questions still go
 in with `npm run practice:import:remote`, by hand.
 
 ## Local development
