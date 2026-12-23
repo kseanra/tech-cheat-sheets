@@ -37,9 +37,13 @@
     {label:'Errors', href:'/errors/', icon:'errors'}
   ];
 
+  // Technical lists sit under Top questions: /interview/technical-questions/ and /interview/<name>-interview-questions/.
+  var TOP_LIST = /^\/interview\/(technical-questions|[a-z0-9-]+-interview-questions)\//;
+
   function isActive(path, href){
+    if (href === '/interview/top-questions/' && TOP_LIST.test(path)) return true;
     if (href === '/') return path === '/' || path === '/index.html';
-    if (href === '/interview/' && (path.indexOf('/interview/practical/') === 0 || path.indexOf('/interview/flashcards/') === 0 || path.indexOf('/interview/top-questions/') === 0)) return false;
+    if (href === '/interview/' && (path.indexOf('/interview/practical/') === 0 || path.indexOf('/interview/flashcards/') === 0 || path.indexOf('/interview/top-questions/') === 0 || TOP_LIST.test(path))) return false;
     return path.indexOf(href) === 0;
   }
 

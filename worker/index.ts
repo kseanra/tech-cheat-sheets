@@ -2,7 +2,8 @@
  * Worker entry for www.kaden.co.nz (Worker "tech-doc" with static assets).
  *
  *   /api/*            JSON API over D1 (worker/api.ts)
- *   /interview/*      server-rendered from D1 (worker/interview.ts, worker/top.ts, worker/practical.ts)
+ *   /interview/*      server-rendered from D1 (worker/interview.ts, worker/top.ts, worker/technical.ts,
+ *                     worker/practical.ts)
  *   /knowledge/*      server-rendered from D1 (worker/knowledge.ts)
  *   /challenges/*     server-rendered from D1 (worker/challenges.ts)
  *   /sitemap.xml      static sitemap + question pages from D1
@@ -18,7 +19,8 @@ import { bankPage, questionPage } from './interview';
 import { knowledgeIndex, topicPage } from './knowledge';
 import { practicalIndex, practicalTaskPage } from './practical';
 import { sitemap } from './sitemap';
-import { TOP_PATH, topQuestionsPage } from './top';
+import { TECHNICAL_PATH, TOP_PATH, technicalIndex, technicalListPage } from './technical';
+import { topQuestionsPage } from './top';
 
 type WorkerEnv = Env & { ASSETS: Fetcher };
 
@@ -35,6 +37,9 @@ function route(env: WorkerEnv, url: URL): (() => Promise<Response>) | null {
   const question = p.match(/^\/interview\/q\/([a-z0-9-]+)\/?$/);
   if (question) return () => questionPage(env.DB, url, question[1]);
   if (p === TOP_PATH) return () => topQuestionsPage(env.DB);
+  if (p === TECHNICAL_PATH) return () => technicalIndex(env.DB);
+  const technical = p.match(/^\/interview\/([a-z0-9-]+-interview-questions)\/$/);
+  if (technical) return () => technicalListPage(env.DB, technical[1]);
   if (p === '/interview/practical/') return () => practicalIndex(env.DB, url);
   const task = p.match(/^\/interview\/practical\/([a-z0-9-]+)\/?$/);
   if (task) return () => practicalTaskPage(env.DB, task[1]);
@@ -70,7 +75,7 @@ function notFound(): Response {
   }), 404);
 }
 
-const CACHE_VERSION = '2026-12-23-non-technical';
+const CACHE_VERSION = '2026-12-24-technical-lists';
 
 export default {
   async fetch(request: Request, env: WorkerEnv, ctx: ExecutionContext): Promise<Response> {
@@ -101,8 +106,8 @@ export default {
         return notFound();
       }
       console.error('render failed, serving static fallback', url.pathname, e);
-      // No static copy of the top questions page either; the static bank has the same questions.
-      if (url.pathname.startsWith('/interview/page/') || url.pathname === TOP_PATH) return Response.redirect(`${url.origin}/interview/`, 302);
+      // The question list pages have no static copy either; the static bank has the same questions.
+      if (url.pathname.startsWith('/interview/page/') || /^\/interview\/(top-questions|technical-questions|[a-z0-9-]+-interview-questions)\/$/.test(url.pathname)) return Response.redirect(`${url.origin}/interview/`, 302);
       // Question pages have no static copy; send people to the static bank instead of a blank 404.
       const q = url.pathname.match(/^\/interview\/q\/(\d+)\/?$/);
       if (url.pathname.startsWith('/interview/q/')) return Response.redirect(`${url.origin}/interview/${q ? `#q${q[1]}` : '#question-bank'}`, 302);

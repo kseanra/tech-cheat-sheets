@@ -7,8 +7,8 @@
 import { QUESTION_COLUMNS, QUESTION_FROM, toQuestion, type Question, type QuestionRow } from './data';
 import { NotFound, SITE, brandTitle, clip, esc, htmlResponse, page, plain, rich } from './html';
 import type { DeepDive } from './interview';
+import { TECHNICAL_PATH, TOP_PATH, loadTechnicalLists, technicalLinks } from './technical';
 
-export const TOP_PATH = '/interview/top-questions/';
 const TOPIC = 'non-technical';
 
 type TopQuestion = Question & { sample: string };
@@ -55,10 +55,15 @@ export async function topQuestionsPage(db: D1Database): Promise<Response> {
   const number = new Map(ordered.map((q, i) => [q.id, i + 1]));
   const heading = `Top ${ordered.length} Non-Technical Interview Questions and Answers`;
 
+  // Optional: this page still renders if the technical lists cannot be loaded.
+  const technical = await loadTechnicalLists(db).catch(() => []);
+
   const sidebar = `  <nav class="sidebar" id="tabs">
     <div class="eyebrow">Top questions</div>
 ${groups.map((g) => `    <a class="tab-btn" href="#${g.id}">${esc(g.label.replace(' questions', ''))}<span class="count" title="${g.items.length} questions">${g.items.length}</span></a>`).join('\n')}
-  </nav>`;
+${technical.length ? `    <div class="eyebrow cc-side-head">Technical</div>
+    <a class="tab-btn" href="${TECHNICAL_PATH}">All technical lists<span class="count" title="${technical.length} lists">${technical.length}</span></a>
+` : ''}  </nav>`;
 
   const contents = groups.map((g) => `      <p><b>${esc(g.label)}</b></p>
       <ol class="tq-toc" start="${number.get(g.items[0].id)}">
@@ -92,7 +97,7 @@ ${g.items.map((q) => questionItem(q, number.get(q.id)!)).join('\n')}
     <div class="kp-actions">
       <a class="btn primary" href="/interview/?topic=${TOPIC}">Practise these as a mock interview →</a>
       <a class="btn" href="/knowledge/${TOPIC}/">Knowledge points</a>
-    </div>
+${technical.length ? `      <a class="btn" href="${TECHNICAL_PATH}">Technical questions by topic</a>\n` : ''}    </div>
 
     <nav aria-label="Questions on this page">
       <h2 class="kp-section-head">Jump to a question</h2>
@@ -100,7 +105,7 @@ ${contents}
     </nav>
 
 ${sections}
-  </main>`;
+${technical.length ? `    <h2 class="kp-section-head">Technical questions by topic and level</h2>\n${technicalLinks(technical)}\n` : ''}  </main>`;
 
   return htmlResponse(page({
     title: brandTitle(heading),
