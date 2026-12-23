@@ -13,6 +13,7 @@
     interview:'<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
     knowledge:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/>',
     flashcards:'<rect x="3" y="7" width="14" height="12" rx="2"/><path d="M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/>',
+    top:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 5l1-1v4M4 11h2l-2 3h2M4 17h2v3H4"/>',
     practical:'<path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 5-2 14"/>',
     challenges:'<path d="M8 4H7a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h1"/><path d="M16 4h1a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-1"/><path d="M12 8v5M12 16.5v.5"/>',
     compare:'<path d="M12 3v18"/><path d="M4 7h5v10H4z"/><path d="M15 7h5v10h-5z"/>',
@@ -23,6 +24,7 @@
   var SECTIONS = [
     {label:'Home',            href:'/',                    icon:'home'},
     {label:'Interview',       href:'/interview/',          icon:'interview'},
+    {label:'Top questions',   href:'/interview/top-questions/', icon:'top'},
     {label:'Flashcards',      href:'/interview/flashcards/', icon:'flashcards'},
     {label:'Knowledge',       href:'/knowledge/',          icon:'knowledge'},
     {label:'Practical tests', href:'/interview/practical/', icon:'practical'},
@@ -37,7 +39,7 @@
 
   function isActive(path, href){
     if (href === '/') return path === '/' || path === '/index.html';
-    if (href === '/interview/' && (path.indexOf('/interview/practical/') === 0 || path.indexOf('/interview/flashcards/') === 0)) return false;
+    if (href === '/interview/' && (path.indexOf('/interview/practical/') === 0 || path.indexOf('/interview/flashcards/') === 0 || path.indexOf('/interview/top-questions/') === 0)) return false;
     return path.indexOf(href) === 0;
   }
 

@@ -5,6 +5,27 @@ Tool or Guide" task. Newest entries first. Never re-implement anything listed
 as `SHIPPED`; when starting a run, prefer the highest-priority `PLANNED` item
 over searching for a brand-new idea.
 
+## 2026-12-23 — Non-technical questions: new topic and "Top questions" page (SHIPPED)
+
+Ken asked for non-technical interview questions after a requirements question caught him out, and
+for the Top questions section to be about them. New page `/interview/top-questions/`
+(worker/top.ts), new knowledge topic `non-technical` (15 essentials), new tags `requirements`,
+`communication` and `behavioural`, and ids 100234–100246. No code samples; sample answers are
+made-up examples to adapt.
+- 100234 (Junior): functional vs non-functional requirements
+- 100235 (Mid, scenario): vague booking-system brief, what to ask first (mock conversation)
+- 100236 (Junior): what to do when requirements are unclear
+- 100237 (Mid): questions that uncover non-functional requirements
+- 100238 (Senior, scenario): turning "fast, secure, easy to use" into testable requirements
+- 100239 (Senior, scenario): two stakeholders, time for one
+- 100240 (Mid, scenario): requirement changes halfway through
+- 100241 (Junior): tell me about yourself
+- 100242 (Mid): disagreement with a colleague
+- 100243 (Mid): a mistake and what you learned
+- 100244 (Mid, scenario): about to miss a deadline
+- 100245 (Senior): explaining a technical problem to a non-technical person
+- 100246 (Junior): do you have any questions for us?
+
 ## 2026-12-17 — Weekly interview questions: 10 new published questions (SHIPPED)
 
 Ids 71–80, appended to assets/data/interview-questions.json (weekly scheduled run,

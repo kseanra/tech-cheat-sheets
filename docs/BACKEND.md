@@ -9,6 +9,7 @@ Interview questions and knowledge topics are stored in a Cloudflare D1 database.
 | `/interview/` | Runner + page 1 of the bank (10 a page, numbered pager). `?topic=<slug>&level=<Junior|Mid|Senior>&tag=<tag>&q=<text>` filters (old `level=Beginner` links still work); filtered views are `noindex`. |
 | `/interview/page/N/` | Later bank pages, canonical to themselves |
 | `/interview/q/<slug>/` | One question per page. `/interview/q/<id>/` redirects here, and old `/interview/#q12` links are redirected by `interview.js`. |
+| `/interview/top-questions/` | Every published `non-technical` question on one page, with sample answers (`worker/top.ts`). Questions tagged `requirements` come first; new ones appear by themselves. |
 | `/interview/practical/`, `/interview/practical/<slug>/` | Practical tests (below). Filters: `?category=` (react or api) and `?level=` (Intermediate or Senior), both `noindex` |
 | `/knowledge/`, `/knowledge/<slug>/`, `/knowledge/<slug>/page/N/` | Topic index and topic pages, 10 questions per page (junior → senior; essentials on page 1), with level and tag menus that filter the page in place |
 | `/challenges/`, `/challenges/<slug>/` | Code challenges (below). `?kind=&topic=&level=&tag=` filter the list in place and are `noindex` |
