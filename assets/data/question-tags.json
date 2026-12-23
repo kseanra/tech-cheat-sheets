@@ -114,5 +114,17 @@
   {
     "slug": "agents",
     "label": "AI agents"
+  },
+  {
+    "slug": "requirements",
+    "label": "Requirements"
+  },
+  {
+    "slug": "communication",
+    "label": "Communication"
+  },
+  {
+    "slug": "behavioural",
+    "label": "Behavioural"
   }
 ]

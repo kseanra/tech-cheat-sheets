@@ -31,6 +31,9 @@ so nothing has to be run by hand.
   if nothing fits, and say so in the PR.
 - About a third should be scenario questions (`"isScenario": true`: "a page is slow, what do you
   check?", "how would you design...").
+- For the `non-technical` topic, leave `code` and `exampleCode` as `null`, put the sample answer or mock
+  conversation in `deepDive.example`, and label it as a made-up example to adapt. Never write it as
+  Ken's own experience.
 - Accurate for current versions (C# 12/13, .NET 8/9, React 19, TypeScript 5). If a fact may have
   changed, check it before writing it.
 

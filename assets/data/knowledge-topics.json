@@ -284,5 +284,29 @@
       "**Responsible AI:** defend against prompt injection and data leakage: separate instructions from untrusted content, filter inputs and outputs, and never let the model hold secrets or more permissions than the user.",
       "**Responsible AI:** tell users they are talking to AI, show sources, keep a human in the loop for high-impact decisions, and red-team the system before release."
     ]
+  },
+  {
+    "topic": "Non-Technical",
+    "slug": "non-technical",
+    "title": "Non-Technical",
+    "summary": "Requirements gathering, clarifying questions, functional and non-functional requirements, communication and behavioural questions.",
+    "intro": "Most developer interviews include questions with no code in them: how you find out what to build, how you deal with people, and what you do when things go wrong. Requirements questions catch many good developers out, because the interviewer gives a vague brief and waits to see what you ask. Start with the requirements points below, learn the order of questions, then prepare two or three true stories of your own for the behavioural part. The sample answers are made-up examples to adapt, so replace the details with your own experience.",
+    "essentials": [
+      "**Requirements:** functional requirements say what the system does. Non-functional requirements say how well it must do it: speed, load, availability, security, usability and cost.",
+      "**Requirements:** when a brief is vague, ask before you design. Use a fixed order: goal, users, main features, rules and edge cases, qualities, limits.",
+      "**Requirements:** ask for the goal first: \"What problem does this solve, and how will you know it worked?\"",
+      "**Requirements:** find edge cases by walking through one real example from start to finish and asking \"what if?\" at each step.",
+      "**Requirements:** agree what is out of scope for the first version, not only what is in it.",
+      "**Requirements:** finish by repeating back what you heard and stating your assumptions aloud.",
+      "**Non-functional:** ask about business impact, not jargon. \"What happens if it is down for an hour?\" works better than \"what availability do you need?\"",
+      "**Non-functional:** make it measurable: who does what, under which load, with what result. \"95% of searches in under one second with 300 users\" can be tested; \"fast\" cannot.",
+      "**Non-functional:** 99.9% availability allows about 43 minutes of downtime in a 30-day month, and 99.99% allows about 4 minutes. Each step up costs more.",
+      "**Non-functional:** remember six words: speed, scale, security, uptime, support, cost. Add usability and recovery when they matter.",
+      "**Priorities:** MoSCoW sorts work into must, should, could and will not have this time. If something goes in, something else comes out or the date moves.",
+      "**Behavioural:** use STAR: Situation, Task, Action, Result. Spend most of the time on your own actions, and finish with what you learned.",
+      "**Behavioural:** prepare true stories about a disagreement, a mistake, a deadline and something you are proud of. One story can often answer several questions.",
+      "**Communication:** with non-technical people, give the effect first, then the cause in plain words, then the options.",
+      "**Communication:** share bad news early and bring options with it."
+    ]
   }
 ]

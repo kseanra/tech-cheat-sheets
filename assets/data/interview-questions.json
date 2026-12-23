@@ -3223,5 +3223,600 @@
       "followUp": "How does the same idea apply to message queues?",
       "followUpAnswer": "Most queues, such as Amazon SQS, Azure Service Bus and RabbitMQ, deliver at least once, so a consumer can see the same message twice. Give each message a unique id and have the consumer record processed ids in an inbox table, in the same transaction as its work, skipping any id it has already seen. Together with the outbox pattern on the sending side, this gives effectively-once processing."
     }
+  },
+  {
+    "id": 100234,
+    "level": "Junior",
+    "tags": [
+      "requirements"
+    ],
+    "isImportantTopic": false,
+    "topic": "Non-Technical",
+    "topicSlug": "non-technical",
+    "question": "What is the difference between functional and non-functional requirements? Give examples of each.",
+    "answer": "Functional requirements say what the system does: the features, inputs, outputs and business rules. Non-functional requirements say how well it must do it, and under what limits: speed, load, availability, security, accessibility and cost. A quick test is to ask \"is this something a user does, or a quality of how it works?\" \"A customer can cancel a booking\" is functional. \"The cancel page responds within one second for 500 users at once\" is non-functional.",
+    "answerSteps": [
+      "**Functional:** a customer can search, book, pay and cancel.",
+      "**Functional (business rule):** a booking cannot be cancelled less than 24 hours before it starts.",
+      "**Performance:** 95% of searches return in under one second.",
+      "**Availability:** the site is up 99.9% of the month, which allows about 43 minutes of downtime.",
+      "**Security and privacy:** only the customer and support staff can see a booking, and access is logged.",
+      "**Usability:** the booking flow meets WCAG 2.2 AA and works on a phone."
+    ],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Functional is what the system does; non-functional is how well it does it.",
+      "Give one feature and turn it into both kinds, so the difference is obvious.",
+      "A useful non-functional requirement has a number or a clear pass/fail test.",
+      "Non-functional requirements often drive the architecture and the cost."
+    ],
+    "isScenario": false,
+    "deepDive": {
+      "why": "It sounds like a definition question, but the interviewer is checking whether you think past the feature list. Teams that only collect features find out about load, security and audit rules just before release, when they are expensive to fix. A short definition followed by one clear example shows you have the idea; a list of textbook terms does not.",
+      "example": "**Sample answer to adapt.** This is a made-up example, so swap in your own project and facts:\n\n**Short version:** \"Functional requirements are what the system does, such as 'a customer can reset their password'. Non-functional requirements are how well it does it, such as 'the reset email arrives within 30 seconds' or 'it handles 5,000 users at once'. I try to make the non-functional ones measurable, because 'fast' cannot be tested.\"\n\n**Longer version:** \"Take a leave request system. Functionally, an employee submits a request, the manager approves or declines it, and the balance is updated. Non-functionally, only the employee, their manager and HR can see it, approval pages load within two seconds, and every decision is kept for audit.\n\nThe second list changes the design more than the first. The audit rule means I store a history of changes instead of overwriting a status column. So when I pick up a feature I ask about both.\"",
+      "exampleCode": null,
+      "exampleLanguage": null,
+      "exampleNote": "Give the short version first and stop; use the longer one if they ask for more. Its last part links a non-functional requirement to a design decision, which shows you use the idea and have not just memorised it.",
+      "mistakes": [
+        "Saying non-functional requirements are \"optional\" or \"nice to have\". A site that leaks data has failed, whatever its features.",
+        "Giving vague examples such as \"it should be fast\" with no number.",
+        "Calling a technology choice a requirement. \"Use Redis\" is a solution; \"search results in under one second\" is the requirement.",
+        "Listing ten categories from memory without tying any of them to a real feature."
+      ],
+      "followUp": "Is \"users must log in\" functional or non-functional?",
+      "followUpAnswer": "Logging in is a feature, so it is functional. The security goal behind it is non-functional: only authorised people can see customer data, and accounts lock after repeated failures. The line is blurred in places, and saying so is fine. What matters is that both the feature and the quality behind it are written down and can be tested."
+    }
+  },
+  {
+    "id": 100235,
+    "level": "Mid",
+    "tags": [
+      "requirements",
+      "communication"
+    ],
+    "isImportantTopic": false,
+    "topic": "Non-Technical",
+    "topicSlug": "non-technical",
+    "question": "The interviewer says: \"We need an online booking system. How would you start?\" What do you ask before designing anything?",
+    "answer": "Do not start with tables or technology. The brief is vague on purpose, and the interviewer wants to see you ask. Say that you would like to ask a few questions first, then work through them in a fixed order: goal, users, main features, rules and edge cases, qualities such as load and security, then limits such as budget and deadline. Finish by repeating back what you heard and stating your assumptions. Six to eight good questions are enough.",
+    "answerSteps": [
+      "**Goal:** \"What problem does this solve, and how will you know it worked?\"",
+      "**Users:** \"Who will use it: customers, staff, admins? What does each need to do?\"",
+      "**Main flow:** \"Can you walk me through one booking from start to finish? How is it done today?\"",
+      "**Scope:** \"What must be in the first version, and what can wait?\"",
+      "**Rules and edge cases:** \"What if two people want the same slot? Can a booking be changed, cancelled or refunded?\"",
+      "**Qualities:** \"How many bookings a day, and when is it busiest? What happens to the business if it is down for an hour? What personal data do we hold?\"",
+      "**Limits:** \"Is there a deadline, a budget, or an existing system it must work with?\"",
+      "**Play it back:** \"So the must-haves are online booking and cancelling, and the main constraint is the June deadline. Is that right?\""
+    ],
+    "answerStepsOrdered": true,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Ask before you design, and tell the interviewer that is what you are doing.",
+      "Use a fixed order so you never go blank: goal, users, features, rules, qualities, limits.",
+      "Ask about non-functional needs without being prompted.",
+      "Summarise and state your assumptions before moving on."
+    ],
+    "isScenario": true,
+    "deepDive": {
+      "why": "A vague brief is a test of how you handle uncertainty. In real work a request is rarely complete, and a developer who builds the first idea they have can waste weeks. The interviewer is looking for order and curiosity, and for whether you listen to each answer and use it. They do not expect you to know the booking business.",
+      "example": "**Mock conversation.** This is a made-up example, so practise it with your own wording:\n\n**You:** \"Before I design anything, can I ask a few questions? First, who is booking what?\"\n\n**Interviewer:** \"Patients booking appointments at a group of clinics.\"\n\n**You:** \"Thanks. How do they book today, and what is wrong with that?\"\n\n**Interviewer:** \"By phone. The lines are jammed every Monday morning.\"\n\n**You:** \"So the main goal is fewer phone calls, and Monday morning is our peak. Roughly how many bookings is that?\"\n\n**Interviewer:** \"About 2,000 across all the clinics between 8 and 10.\"\n\n**You:** \"And since this is health data, who is allowed to see an appointment, and do you need a record of who looked at it?\"\n\n**Interviewer:** \"Only clinic staff and the patient. Yes, we need a record.\"\n\n**You:** \"Let me check I have it. Version one lets patients book and cancel online, handles about 2,000 bookings in two hours without double-booking, and logs every access. I will assume reminders can wait. Is that fair?\"",
+      "exampleCode": null,
+      "exampleLanguage": null,
+      "exampleNote": "Notice that each question builds on the last answer. The candidate also turned \"jammed on Monday\" into a load figure and \"health data\" into an access and audit rule. Those are non-functional requirements found through ordinary conversation.",
+      "mistakes": [
+        "Going straight to \"I would use microservices\" before knowing who the users are.",
+        "Firing off a memorised list without listening to the answers.",
+        "Asking only about features, so load, security and downtime never come up.",
+        "Asking questions for so long that you never reach a design. Summarise after a few minutes and move on."
+      ],
+      "followUp": "What if the interviewer answers \"you decide\"?",
+      "followUpAnswer": "Make a sensible assumption, say it aloud and carry on: \"I will assume one clinic group, 2,000 bookings on a busy morning and no payments in version one. If that is wrong, the part that changes most is the booking table.\" This shows you can keep moving without all the facts, and that you know which assumption matters most."
+    }
+  },
+  {
+    "id": 100236,
+    "level": "Junior",
+    "tags": [
+      "requirements",
+      "communication"
+    ],
+    "isImportantTopic": false,
+    "topic": "Non-Technical",
+    "topicSlug": "non-technical",
+    "question": "What do you do when the requirements are unclear?",
+    "answer": "Do not guess in silence, and do not stop work until everything is perfect. Write down what you understand and what you are assuming, then sort the gaps. Ask the product owner about the ones that would change the design, and choose a sensible default for the small ones. Build a simple version, show it early and adjust. Keep the answers in the ticket, so the whole team works from the same facts.",
+    "answerSteps": [
+      "Write one or two sentences on what you think is wanted, and list your assumptions.",
+      "Split the gaps: which ones are expensive to get wrong, and which are easy to change later?",
+      "Ask specific questions with a suggestion: \"Should a cancelled order still show in the list? I would say yes, greyed out.\"",
+      "Agree a few examples of what \"done\" looks like.",
+      "Show a sketch or an early version within days, then adjust.",
+      "Update the ticket with every answer."
+    ],
+    "answerStepsOrdered": true,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Write down assumptions so that other people can correct them.",
+      "Ask first about the gaps that would change the design.",
+      "Offer a suggestion with each question to make it easy to answer.",
+      "Show something early, because people react better to a screen than to a document."
+    ],
+    "isScenario": false,
+    "deepDive": {
+      "why": "Unclear tickets are part of every developer job, so this tells the interviewer how much help you will need. They are listening for a balance. Someone who asks nothing builds the wrong thing, and someone who asks about every detail slows everyone down. Good candidates can tell which gaps matter and keep work moving on the rest.",
+      "example": "**Sample answer to adapt.** This is a made-up example, so swap in your own project and facts:\n\n**Short version:** \"I write down what I understand and what I am assuming, then ask the product owner about the gaps that would change the design. For smaller gaps, I build a simple version, show it early and adjust.\"\n\n**Longer version:** \"Suppose a ticket says 'let managers export the report'. I would note my assumptions: a CSV file, the same filters as the screen, managers only. The gap that matters is size, because 500 rows can download at once but 500,000 needs a background job and an email. So I would ask that one first.\n\nThe column order is easy to change, so I would pick one, show the product owner a sample file the next day, and fix whatever they notice.\"",
+      "exampleCode": null,
+      "exampleLanguage": null,
+      "exampleNote": "The size question is the strongest part of the longer answer. It is a non-functional requirement hidden inside a one-line ticket, and it decides how the feature is built. Finding one like that in your own example will impress most interviewers.",
+      "mistakes": [
+        "Saying \"I just ask my manager\" with no sign of thinking first.",
+        "Making a big assumption and mentioning it only when the work is finished.",
+        "Sending a list of twenty questions in one message.",
+        "Getting an answer in a chat and never writing it in the ticket."
+      ],
+      "followUp": "What if the product owner is away and you cannot get an answer?",
+      "followUpAnswer": "Look for someone else who knows, such as a support colleague, a tester or a user. If nobody does, choose the option that is easiest to undo, write down that you chose it and why, and send the product owner a short note. Then work on the parts that do not depend on the answer. For something hard to undo, such as deleting data, wait and pick up other work."
+    }
+  },
+  {
+    "id": 100237,
+    "level": "Mid",
+    "tags": [
+      "requirements",
+      "communication"
+    ],
+    "isImportantTopic": false,
+    "topic": "Non-Technical",
+    "topicSlug": "non-technical",
+    "question": "A client has only told you the features they want. Which questions do you ask to uncover the non-functional requirements?",
+    "answer": "Clients rarely say \"non-functional requirement\", so ask about their business in plain words and translate the answers yourself. Asking \"what availability do you need?\" usually gets \"100%\". Asking \"what happens if it is down for an hour on a Friday?\" gets a useful answer. Go through a short list of areas, ask one concrete question for each, and write the reply as something you can measure.",
+    "answerSteps": [
+      "**Speed:** \"Which screens do people use all day? How long do they wait now, and is that acceptable?\"",
+      "**Load and growth:** \"How many people use it on your busiest day? What do you expect in two years?\"",
+      "**Availability:** \"What hours must it work? What does an hour of downtime cost you?\"",
+      "**Recovery:** \"If we had to restore a backup, how much work could you afford to lose: a day, an hour, nothing?\"",
+      "**Security and privacy:** \"What is the most sensitive data here? Who must never see it? Do any laws or contracts apply?\"",
+      "**Usability:** \"Who are the users, on what devices? Do any use a screen reader?\"",
+      "**Support and audit:** \"Who looks after it after launch? Do you ever need to prove who changed something?\"",
+      "**Integration and cost:** \"What must it connect to, and is there a monthly limit on running costs?\""
+    ],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Ask about business impact in plain language and avoid jargon.",
+      "Cover speed, load, availability, recovery, security, usability, support and cost.",
+      "Follow up every vague reply with \"can you give me an example or a number?\"",
+      "Offer options with a price, because \"100% uptime\" sounds free until it has a cost."
+    ],
+    "isScenario": false,
+    "deepDive": {
+      "why": "This is where many candidates get stuck: they know the term but not what to say to a client. The interviewer wants to hear real questions you would use in a meeting. They are also checking that you can talk to people outside IT, and that you know these answers shape hosting, design and price.",
+      "example": "**Sample answer to adapt.** This is a made-up example, so swap in your own project and facts:\n\n\"I would pick the most important feature and ask about it from several angles. Say it is an ordering portal for shops. I would ask when most orders arrive, and suppose they say just before a 4 pm cut-off. Then I would ask what happens if the site is down at 3:45, and they say trucks leave without stock.\n\nFrom those two answers I already have a peak time to load test, a period when we never deploy, and a reason to have a fallback such as emailed orders. Then I would ask who can see prices, because shops often have different deals, and that gives me an access rule. I would write these up in one page with numbers and ask the client to confirm them.\"",
+      "exampleCode": null,
+      "exampleLanguage": null,
+      "exampleNote": "An easy way to remember the areas is six words: speed, scale, security, uptime, support, cost. If you go blank, follow one order through its life: someone places it (speed), many people place it at once (scale), someone tries to misuse it (security), something breaks (uptime), and someone has to look after it (support and cost).",
+      "mistakes": [
+        "Asking \"what are your non-functional requirements?\" and accepting \"none\".",
+        "Accepting \"as fast as possible\" or \"always up\" without asking what it is worth.",
+        "Leaving security, privacy and backups until just before launch.",
+        "Asking about every area in equal depth. Spend the time on the ones that could sink the project."
+      ],
+      "followUp": "The client says it must be up 100% of the time. What do you say?",
+      "followUpAnswer": "Agree with the goal, then make the trade-off visible: \"No system is up all the time, so let us find the right level. 99.9% allows about 43 minutes of downtime a month, and 99.99% allows about 4, but the second needs more servers, automatic failover and more testing. Which hours matter most?\" Clients often need very high availability only in business hours, which can be much cheaper."
+    }
+  },
+  {
+    "id": 100238,
+    "level": "Senior",
+    "tags": [
+      "requirements",
+      "testing"
+    ],
+    "isImportantTopic": false,
+    "topic": "Non-Technical",
+    "topicSlug": "non-technical",
+    "question": "A stakeholder says the new system \"must be fast, secure and easy to use\". How do you turn that into requirements you can test?",
+    "answer": "Those are goals, and nobody can prove they were met. Take each word and ask what it means in one specific situation, then write down who does what, under which conditions, and what result counts as a pass. Agree the numbers with the stakeholder, based on today's figures where they exist. Then put each one in the plan as an acceptance criterion with a test or a monitor behind it.",
+    "answerSteps": [
+      "Ask for a concrete case: \"Which screen, for whom, at what time of day?\"",
+      "Measure the current system so the target starts from a fact.",
+      "Write it as situation, action and measurable result.",
+      "Agree how it will be checked: load test, security review, user test or live monitoring.",
+      "Record the cost of a stricter target, so the choice is deliberate.",
+      "Keep checking after release, because data grows and speed can drift."
+    ],
+    "answerStepsOrdered": true,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Vague words are the start of a conversation and not yet a requirement.",
+      "Use percentiles, such as 95% of requests, because averages hide slow cases.",
+      "Every target needs conditions: how many users, how much data, which device.",
+      "If you cannot say how to test it, it is not finished."
+    ],
+    "isScenario": true,
+    "deepDive": {
+      "why": "Senior developers are expected to protect the team from requirements that can never be signed off. \"Fast\" means one thing to the person paying and another to the person building, and the disagreement usually appears at acceptance testing. The interviewer wants to see you turn an opinion into something both sides can check, without making the stakeholder feel interrogated.",
+      "example": "**Before and after.** The figures below are examples; agree your own with the stakeholder:\n\n**\"Fast\"** becomes: with 300 staff signed in and five years of data, 95% of customer searches show results within one second. Checked by a load test before each release and a dashboard in production.\n\n**\"Secure\"** becomes: staff sign in with multi-factor authentication, see only customers in their own region, and every view of a customer record is logged for two years. Checked by automated permission tests and an outside penetration test before launch.\n\n**\"Easy to use\"** becomes: a new staff member can register a customer without help in under three minutes after a 15-minute introduction. Checked by watching five real users try it. The screens also meet WCAG 2.2 AA.\n\n**How to say it in the interview:** \"I would ask what fast means for the screen they care about most, measure it today, and agree a number we can both test.\"",
+      "exampleCode": null,
+      "exampleLanguage": null,
+      "exampleNote": "Each version names the situation, the measure and the check. \"Easy to use\" looks impossible to measure, but a task, a time limit and a few real users are enough. That example is worth remembering because interviewers often pick the softest word.",
+      "mistakes": [
+        "Inventing numbers yourself and never confirming them with the business.",
+        "Using an average response time, which can look healthy while one user in twenty waits ten seconds.",
+        "Setting a target with no conditions, so it passes on an empty test database and fails in production.",
+        "Treating \"secure\" as one item to tick instead of sign-in, access, logging and data protection."
+      ],
+      "followUp": "What do you do if a target turns out to be too expensive to meet?",
+      "followUpAnswer": "Take it back to the stakeholder with options and prices, and do not quietly miss it. For example: \"One second for every search needs a separate search service. Two seconds needs only a better index. Or we can do one second for recent customers and two for older ones.\" Then record the decision and who made it. The requirement belongs to the business, and your job is to make the trade-off clear."
+    }
+  },
+  {
+    "id": 100239,
+    "level": "Senior",
+    "tags": [
+      "requirements",
+      "communication"
+    ],
+    "isImportantTopic": false,
+    "topic": "Non-Technical",
+    "topicSlug": "non-technical",
+    "question": "Two stakeholders want different things and there is only time to build one before the deadline. How do you handle it?",
+    "answer": "Do not pick a winner yourself, and do not promise both. Find out what each person is trying to achieve, because two different requests often share a goal. Then compare the options on the same terms: value to the business, cost of delay, effort and risk. Bring that comparison and your own recommendation to the person who owns the priority, get a clear decision, and tell both stakeholders what was decided and why.",
+    "answerSteps": [
+      "Talk to each stakeholder separately and ask what happens if they do not get it by the date.",
+      "Look for a smaller version that meets both needs.",
+      "Estimate effort and risk with the team, not alone.",
+      "Sort the work into must, should, could and will not have this time (MoSCoW).",
+      "Take a one-page comparison with a recommendation to the product owner or sponsor.",
+      "Write the decision down and tell everyone, including when the other item will be looked at again."
+    ],
+    "answerStepsOrdered": true,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Ask about the need behind each request before comparing solutions.",
+      "Compare both on value, cost of delay, effort and risk.",
+      "The decision belongs to whoever owns the priority; you supply facts and a recommendation.",
+      "Non-functional work, such as a security fix, competes for the same time and must be on the list."
+    ],
+    "isScenario": true,
+    "deepDive": {
+      "why": "Conflicting priorities are normal in senior roles, and the technical part is usually the easy part. The interviewer is listening for whether you stay neutral, use evidence and get a decision from the right person. They also want to know you can say no to somebody without damaging the relationship.",
+      "example": "**Sample answer to adapt.** This is a made-up example, so swap in your own project and facts:\n\n\"Say sales want a discount feature and finance want a new tax report, with three weeks to go. I would ask each what happens if theirs is late. Suppose finance has a legal filing date, and sales has a campaign that could start two weeks later.\n\nI would ask the team for estimates and look for a smaller version. Perhaps sales can start with one fixed discount code, which takes two days, instead of a full discount screen. Then I would go to the product owner and say: I recommend the tax report first because the date is fixed by law, plus the simple discount code, with the full screen next month.\n\nOnce it is agreed, I would tell sales myself, explain the reason and give them the date we will come back to it.\"",
+      "exampleCode": null,
+      "exampleLanguage": null,
+      "exampleNote": "If you have a true story of your own, use it in place of this one, and finish with the result. The parts to keep are the question about consequences, the smaller version, and one named person making the decision.",
+      "mistakes": [
+        "Saying yes to both and hoping the team works weekends.",
+        "Choosing the louder or more senior person without looking at the impact.",
+        "Hiding the conflict from the product owner until the deadline is close.",
+        "Letting a non-functional need, such as performance or security, lose every time because nobody argues for it."
+      ],
+      "followUp": "What if the product owner decides against your recommendation?",
+      "followUpAnswer": "Check that they have understood the main risk, say it once clearly, then support the decision. \"I would do the report first because of the filing date, but if you accept that risk we will start with discounts today.\" Write down the decision and the risk. The exception is something unsafe or illegal, which you should raise with someone more senior."
+    }
+  },
+  {
+    "id": 100240,
+    "level": "Mid",
+    "tags": [
+      "requirements",
+      "communication"
+    ],
+    "isImportantTopic": false,
+    "topic": "Non-Technical",
+    "topicSlug": "non-technical",
+    "question": "Halfway through development the client changes a key requirement. What do you do?",
+    "answer": "Treat it as normal, and do not just say yes or no. First find out what changed and why. Then work out the impact on finished work, design, tests, date and cost, including non-functional effects such as extra load or new personal data. Give the client clear options: swap it for something else, move the date, or do it in the next version. Once they choose, update the written requirements and tell the team.",
+    "answerSteps": [
+      "Ask what happened: \"What have you learned that makes this important now?\"",
+      "Repeat the change in your own words and confirm it.",
+      "Check the impact with the team: code, data, tests, other features, security and performance.",
+      "Offer two or three options, each with its effect on scope, date and cost.",
+      "Get the decision in writing and update the backlog and acceptance criteria.",
+      "Afterwards, ask whether earlier demos would have caught it sooner."
+    ],
+    "answerStepsOrdered": true,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Understand the reason before you estimate the change.",
+      "Show the impact and the options, and let the client choose.",
+      "If something goes in, something else comes out or the date moves.",
+      "Short cycles and regular demos make changes cheaper."
+    ],
+    "isScenario": true,
+    "deepDive": {
+      "why": "Every project has changes, so the interviewer is not looking for a way to stop them. They want to see that you stay calm, protect the team from silent extra work, and keep the client informed. Weak answers sit at either end: refusing because \"it was signed off\", or agreeing on the spot and paying for it later.",
+      "example": "**Sample answer to adapt.** This is a made-up example, so swap in your own project and facts:\n\n\"Imagine we are building a portal where one person per company places orders, and halfway through the client says several people need to, with approval by a manager. I would first ask why. Perhaps a large customer has said they will not sign without it, so it really does matter.\n\nThen I would look at the impact with the team. It touches sign-in, permissions, the order status and the emails, so say two weeks. I would go back with options: launch on time with several users but no approval step, move the launch by two weeks and include everything, or keep the date and drop the reporting page.\n\nIf the client picks the first option, we update the stories, add permission tests, and plan approval for the next release.\"",
+      "exampleCode": null,
+      "exampleLanguage": null,
+      "exampleNote": "The answer works because it gives the client a real choice while protecting quality. It also mentions permissions, which is the non-functional side of the change that is easy to forget.",
+      "mistakes": [
+        "Saying yes in the meeting before checking the impact.",
+        "Blaming the client for not knowing earlier.",
+        "Squeezing it in by cutting tests, so the cost comes back as bugs.",
+        "Making the change in code but leaving the written requirements out of date."
+      ],
+      "followUp": "How do you tell a small change from scope creep?",
+      "followUpAnswer": "One small change is fine; scope creep is many of them with no decision behind any. Keep a visible list and estimate each item, however small. When the total starts to threaten the date, show the list to the client and agree what to drop. That keeps the talk about the total amount of work, so it does not feel like an argument over one request."
+    }
+  },
+  {
+    "id": 100241,
+    "level": "Junior",
+    "tags": [
+      "communication",
+      "behavioural"
+    ],
+    "isImportantTopic": false,
+    "topic": "Non-Technical",
+    "topicSlug": "non-technical",
+    "question": "Tell me about yourself.",
+    "answer": "Give a 60 to 90 second summary that leads to this job, not your life story. Use three parts: present, past, future. Say what you do now and what you are good at, pick one or two past results that match the job advert, then say why this role is the next step. Stop there and let the interviewer choose what to ask about.",
+    "answerSteps": [
+      "**Present:** your role, your main skills and the kind of system you work on.",
+      "**Past:** one or two results that match the advert, with a number if you have an honest one.",
+      "**Future:** what you want to do next and why this company fits.",
+      "Practise it aloud until it sounds natural and stays under 90 seconds."
+    ],
+    "answerStepsOrdered": true,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Present, past, future keeps you on track.",
+      "Pick details that match the job advert and leave the rest out.",
+      "Include one concrete result.",
+      "End with why you want this role, then stop talking."
+    ],
+    "isScenario": false,
+    "deepDive": {
+      "why": "It is usually the first question, so it sets the tone and gives the interviewer things to ask about. They want to hear whether you can sum up something complex clearly, and whether you understand what the job needs. Whatever you mention here is likely to come back as a follow-up, so include only things you would enjoy talking about.",
+      "example": "**Sample answer to adapt.** This is a made-up example, so swap in your own project and facts:\n\n\"I am a full-stack developer working mainly with ASP.NET Core and React. At the moment I am on a team of five that looks after an internal ordering system used by about 200 staff.\n\nBefore that I worked in support, which taught me to ask users what they are really trying to do. That still helps: last year I sat with the warehouse team, found that most of their time went on one slow search page, and we cut it from eight seconds to under one.\n\nI would like to work on a product with more users and be more involved in design decisions. Your advert mentions both, so I was keen to talk to you.\"",
+      "exampleCode": null,
+      "exampleLanguage": null,
+      "exampleNote": "Swap every fact for your own. The shape to keep is one line on the present, one short story that shows a skill, and one line that links to the advert. If you have no job experience yet, use a course project or a personal project for the middle part.",
+      "mistakes": [
+        "Reading your CV aloud from the first job onwards.",
+        "Sharing private details, such as family, health or age, which the interviewer does not need.",
+        "Speaking for five minutes, so there is less time for the questions that show your strengths.",
+        "Being so general (\"I am a hard worker\") that nothing gives the interviewer a follow-up."
+      ],
+      "followUp": "Why do you want to leave your current job?",
+      "followUpAnswer": "Talk about what you are moving towards, and keep it short and true. \"I have learned a lot there, but the product is stable now and I want to do more design work, which this role offers.\" Do not criticise your manager or colleagues, because the interviewer will wonder what you will say about them. If you were made redundant, say so plainly and move on to what you want next."
+    }
+  },
+  {
+    "id": 100242,
+    "level": "Mid",
+    "tags": [
+      "behavioural",
+      "communication"
+    ],
+    "isImportantTopic": false,
+    "topic": "Non-Technical",
+    "topicSlug": "non-technical",
+    "question": "Tell me about a time you disagreed with a colleague. How did you resolve it?",
+    "answer": "Choose a real, work-related disagreement that ended reasonably well, such as a design choice or a code review. Tell it with STAR: Situation, Task, Action, Result. Spend most of the time on the action, which should show that you listened, looked for facts and stayed respectful. End with the result and what you learned. You do not have to be the one who was right.",
+    "answerSteps": [
+      "**Situation:** one or two sentences of background.",
+      "**Task:** what had to be decided, and your part in it.",
+      "**Action:** how you listened, what evidence you gathered and how you reached agreement.",
+      "**Result:** what happened to the work and to the relationship.",
+      "**Lesson:** one thing you do differently now."
+    ],
+    "answerStepsOrdered": true,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Use STAR and spend about 60% of the answer on your actions.",
+      "Show that you understood the other person's view.",
+      "Settle it with evidence, such as a small test, and not with seniority.",
+      "Pick a disagreement about work, never about personality."
+    ],
+    "isScenario": false,
+    "deepDive": {
+      "why": "Teams disagree every week, and the interviewer wants to know what that is like with you in the room. They are checking that you can hold an opinion without making it personal, change your mind when the facts change, and support a decision that was not yours. \"I never disagree with anyone\" sounds like someone who stays quiet when they see a problem.",
+      "example": "**Sample answer to adapt.** This is a made-up example, so swap in your own project and facts:\n\n**Short version:** \"We disagreed on whether to rewrite a module. I suggested we each list the risks and try a one-day test. The test showed a small refactor was enough, so we did that and released on time.\"\n\n**Longer version:** \"A colleague wanted to rewrite our invoicing module before a release, and I thought it was too risky with three weeks left. I was responsible for that part of the release, so we needed a decision quickly.\n\nI asked them to explain their thinking first, and they made a good point: every small change there was breaking something else. So we each wrote down the risks of both choices, and spent one day trying the worst part of the code. It turned out that splitting one large class and adding tests solved most of the problem.\n\nWe did the small refactor and released on time, and my colleague led that work because it was their idea to fix it. Since then I start with 'what would we need to see to decide?' and not with my own opinion.\"",
+      "exampleCode": null,
+      "exampleLanguage": null,
+      "exampleNote": "The candidate gives credit to the other person and shares the result. That matters more than who was right. Prepare one story like this from your own work, plus a second in which you changed your mind.",
+      "mistakes": [
+        "Making the colleague sound foolish or lazy.",
+        "Saying you have never had a disagreement.",
+        "Telling a story in which the manager stepped in and you did nothing.",
+        "Spending two minutes on technical background and ten seconds on how you handled it."
+      ],
+      "followUp": "What if you still could not agree?",
+      "followUpAnswer": "Set a time limit, then ask the person who owns the decision, going together with both options written fairly. Once it is decided, support it fully, even if it was not your choice. If the risk is serious, such as a security hole, say so clearly and make sure it is recorded. For anything easy to undo, it is often better to try one option and review it in two weeks."
+    }
+  },
+  {
+    "id": 100243,
+    "level": "Mid",
+    "tags": [
+      "behavioural"
+    ],
+    "isImportantTopic": false,
+    "topic": "Non-Technical",
+    "topicSlug": "non-technical",
+    "question": "Tell me about a mistake you made at work and what you learned from it.",
+    "answer": "Pick a real mistake that had some effect but was put right, and take responsibility for it in the first sentence. Describe it briefly, then spend most of the answer on how you reported it, how you fixed it and what you changed so that it cannot easily happen again. The interviewer cares much more about your reaction than about the mistake.",
+    "answerSteps": [
+      "Name the mistake plainly: \"I released a change that...\"",
+      "Say what effect it had, without drama and without hiding it.",
+      "Explain how quickly you told people and what you did first.",
+      "Describe the fix, then the lasting change: a test, a check or a new habit.",
+      "Finish with evidence that the lesson stuck."
+    ],
+    "answerStepsOrdered": true,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Own the mistake; do not share it out among the team.",
+      "Telling people early is as important as the fix.",
+      "Show a lasting change in the process, not only \"I am more careful now\".",
+      "Choose something real but not reckless or dishonest."
+    ],
+    "isScenario": false,
+    "deepDive": {
+      "why": "Everyone breaks something in the end. What costs a company money is a person who hides it. The interviewer is checking honesty, calm under pressure and whether you fix causes as well as symptoms. A fake weakness, such as \"I work too hard\", tells them you may not be open when a real problem comes up.",
+      "example": "**Sample answer to adapt.** This is a made-up example, so swap in your own project and facts:\n\n\"I once ran a data clean-up script that also changed about 300 active customer records, because my filter was wrong. I noticed within ten minutes when the row count looked too high.\n\nI told my team lead straight away and we paused the job that emails customers, so nobody received wrong information. Then I restored those rows from the backup and checked them against the audit log, which took about two hours.\n\nAfterwards I wrote a short review. We agreed that any script that changes live data is reviewed by a second person, runs in a transaction, and prints the expected row count before it commits. I have followed that ever since, and it has caught one wrong filter, which was mine.\"",
+      "exampleCode": null,
+      "exampleLanguage": null,
+      "exampleNote": "Look at the order: what happened, telling someone, limiting the damage, fixing it, then preventing it. That order works for almost any mistake, whether it is a missed deadline, a misunderstood requirement or a bad release. Remove any customer names or confidential details from your own story.",
+      "mistakes": [
+        "Choosing a mistake that is really a boast.",
+        "Blaming the tester, the client or \"communication issues\".",
+        "Choosing something that shows poor judgement, such as sharing passwords or ignoring a security rule.",
+        "Stopping at the fix and never saying what changed afterwards."
+      ],
+      "followUp": "How do you decide when to tell your manager about a problem?",
+      "followUpAnswer": "As soon as it could affect users, data, money or a date, even before you have a fix. Keep the first message short: what happened, who is affected, what you are doing now, and when you will give the next update. For a small slip that affects nobody, fix it and mention it in the normal way. If you are unsure which it is, tell them."
+    }
+  },
+  {
+    "id": 100244,
+    "level": "Mid",
+    "tags": [
+      "behavioural",
+      "communication"
+    ],
+    "isImportantTopic": false,
+    "topic": "Non-Technical",
+    "topicSlug": "non-technical",
+    "question": "You realise you are going to miss a deadline. What do you do?",
+    "answer": "Say so early, and bring options with the news. Work out what is left and why it slipped, then tell the people who depend on the date while there is still time to act. Offer choices, such as a smaller release on the day, a later date for everything, or help with a specific part. Agree a new plan, give regular updates, and afterwards look at why the estimate was wrong.",
+    "answerSteps": [
+      "Check the facts: what is done, what is left, and what is blocking it.",
+      "Tell your lead or client the same day, with the cause and the likely size of the delay.",
+      "Separate what must ship on the date from what can follow later.",
+      "Offer two or three options with a recommendation.",
+      "Confirm the new plan in writing and send short, regular updates.",
+      "Review it later: was it the estimate, unclear requirements or interruptions?"
+    ],
+    "answerStepsOrdered": true,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Early bad news gives people choices; late bad news does not.",
+      "Bring options and a recommendation, not only the problem.",
+      "Cut scope before you cut testing or security.",
+      "Learn from it, so the next estimate is better."
+    ],
+    "isScenario": true,
+    "deepDive": {
+      "why": "Managers can plan around a delay they know about, but not around a surprise on the last day. The interviewer wants to see judgement and openness more than heroics. \"I would work all weekend\" may be right once in a while, but as a first answer it suggests you would hide the risk and hope.",
+      "example": "**Sample answer to adapt.** This is a made-up example, so swap in your own project and facts:\n\n\"On a customer import feature due on a Friday, I found on the Tuesday that the files came in three formats and not one. I spent an hour checking and worked out that I needed about four more days.\n\nI told my lead that afternoon. I said: we can release on Friday with the format that covers 80% of customers and add the other two next week, or move the whole release to the following Thursday. I recommended the first.\n\nThey agreed, we told the client the same day, and the first part went out on time. Since then I ask for real sample files before I estimate anything with an import, because that is what I had missed.\"",
+      "exampleCode": null,
+      "exampleLanguage": null,
+      "exampleNote": "The story has a clear moment of telling someone, a choice with a recommendation, and a cause that was fixed. The cause is also a requirements lesson: ask to see real data early. If your own example ended badly, you can still use it, as long as you say what you changed.",
+      "mistakes": [
+        "Waiting until the last day because you hope to catch up.",
+        "Reporting \"nearly done\" for a week. Say what is finished and what is not.",
+        "Dropping tests to hit the date and not telling anyone.",
+        "Blaming others for the delay, even if they caused part of it."
+      ],
+      "followUp": "What if the date really cannot move?",
+      "followUpAnswer": "Then scope has to. Ask what the smallest useful version is on that day, agree it with whoever owns the date, and put the rest in a dated follow-up. Extra people help only if the work divides cleanly, because they need time to get started. Short overtime can be an option if the team agrees, but it is not a plan. Do not cut security or data safety."
+    }
+  },
+  {
+    "id": 100245,
+    "level": "Senior",
+    "tags": [
+      "communication",
+      "behavioural"
+    ],
+    "isImportantTopic": false,
+    "topic": "Non-Technical",
+    "topicSlug": "non-technical",
+    "question": "How do you explain a technical problem to someone who is not technical?",
+    "answer": "Start with what it means for them, not with how it works. Say the effect on their customers, money or dates in the first sentence, then the cause in everyday words, then the options and what you need from them. Use one simple comparison if it helps, avoid abbreviations, and check they have what they need by asking which option they prefer. Keep the technical detail ready in case they ask.",
+    "answerSteps": [
+      "Decide what the person needs: a decision, reassurance or just information.",
+      "Lead with the effect: \"Customers may wait ten seconds at checkout on busy days.\"",
+      "Give the cause in one plain sentence.",
+      "Offer options with cost, time and risk.",
+      "Ask an open question to check understanding, such as \"How would that affect your launch?\""
+    ],
+    "answerStepsOrdered": true,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Effect first, cause second, options third.",
+      "Match the detail to the decision they have to make.",
+      "Use one comparison, then return to the real situation.",
+      "Never make the other person feel slow for asking."
+    ],
+    "isScenario": false,
+    "deepDive": {
+      "why": "Senior developers spend a lot of time with product owners, clients and managers. If those people do not understand a risk, they cannot fund the fix. The interviewer may even test it on the spot by asking you to explain an API or a cache to them as if they were a customer, so listen for that and answer without jargon.",
+      "example": "**Technical version:** \"We have lock contention on the orders table because the reporting query does a full scan, so writes time out at peak.\"\n\n**Plain version.** This is a made-up example to adapt: \"At busy times about one customer in fifty gets an error when they pay. It happens because our sales report and our checkout use the same records at the same moment, a bit like a stocktake blocking the only till.\n\nWe have two choices. We can run the report at night, which takes a day to change, but you would see yesterday's numbers. Or we can give reports their own copy of the data, which takes three weeks and keeps the numbers close to live. I suggest we do the first one now to stop the errors, then decide on the second. Would yesterday's numbers cause you a problem?\"",
+      "exampleCode": null,
+      "exampleLanguage": null,
+      "exampleNote": "The plain version is longer but more useful: it has an effect, a cause, two options, a recommendation and a question. The final question also gathers a requirement, because it asks how fresh the report data needs to be.",
+      "mistakes": [
+        "Starting with the cause, so the listener is lost before they learn why it matters.",
+        "Swapping one piece of jargon for another, such as explaining \"latency\" with \"round trips\".",
+        "Simplifying so much that it becomes untrue, for example \"it is fixed\" when it is only less likely.",
+        "Asking \"does that make sense?\", which most people answer with a polite yes."
+      ],
+      "followUp": "How would you explain technical debt to a manager who wants only new features?",
+      "followUpAnswer": "Link it to something they already feel. \"Adding a payment type took two days last year and takes two weeks now, because each change touches the same tangled code. If we spend three weeks tidying that part, the next four payment types should be much quicker.\" Ask for a specific piece of work with a clear benefit, not for \"time to refactor\", and report afterwards whether it helped."
+    }
+  },
+  {
+    "id": 100246,
+    "level": "Junior",
+    "tags": [
+      "communication"
+    ],
+    "isImportantTopic": false,
+    "topic": "Non-Technical",
+    "topicSlug": "non-technical",
+    "question": "Do you have any questions for us?",
+    "answer": "Always have some, because \"no\" can look like a lack of interest. Prepare five or six and expect to ask two or three. Good ones help you decide whether you want the job and show how you think about work: what success looks like, how requirements reach the team, how code gets released and what the hardest current problem is. Listen to the answers and follow up on one of them.",
+    "answerSteps": [
+      "**The role:** \"What would a good first three months look like?\"",
+      "**Requirements:** \"How does an idea become a ticket? Do developers talk to users directly?\"",
+      "**Quality:** \"How do you decide on targets for speed, security or uptime, and who owns them?\"",
+      "**Delivery:** \"How does a change get from my machine to production, and how often?\"",
+      "**Team:** \"How is the team made up, and how do you handle disagreements about design?\"",
+      "**Challenge:** \"What is the biggest problem you hope this person will solve?\"",
+      "**Next steps:** \"What happens after today, and when might I hear from you?\""
+    ],
+    "answerStepsOrdered": false,
+    "code": null,
+    "codeLanguage": null,
+    "keyPoints": [
+      "Prepare five or six questions, because some will be answered during the interview.",
+      "Match the question to the person: work and team for a developer, goals for a manager.",
+      "Ask about something they said earlier to show you listened.",
+      "Leave pay and leave for the recruiter or a later stage, unless they raise them."
+    ],
+    "isScenario": false,
+    "deepDive": {
+      "why": "This is still part of the interview. Your questions show what you care about and whether you have thought about the job. They also help you: how a team handles requirements, testing and releases tells you more about daily life there than the advert does. If you got stuck earlier on a requirements question, this is also a natural place to show real interest in the subject.",
+      "example": "**Sample answer to adapt.** This is a made-up example, so swap in your own project and facts:\n\n\"Yes, thank you. You mentioned earlier that the booking system is being replaced. How are you finding out what the new one needs to do: do the developers get to talk to the clinic staff?\"\n\n**Interviewer:** \"Mostly it comes through the product owner, but we would like that to change.\"\n\n\"That is interesting, because I like watching people use the system before I build anything. Would there be room in this role to do some of that? And my last question: what would you want this person to have achieved after three months?\"",
+      "exampleCode": null,
+      "exampleLanguage": null,
+      "exampleNote": "The first question refers back to the conversation, the follow-up uses the answer, and the last one helps the interviewer picture you in the job. Bring your questions in a notebook; reading from notes at this point is perfectly normal.",
+      "mistakes": [
+        "Saying \"no, I think you covered everything\".",
+        "Asking something the company's home page answers.",
+        "Asking only about pay, holidays and working from home in a first technical interview.",
+        "Asking ten questions when the time is nearly up. Pick the two that matter most to you."
+      ],
+      "followUp": "What answers should make you careful about accepting the job?",
+      "followUpAnswer": "Listen for vague or uneasy replies. Examples are nobody knowing how priorities are set, releases that always need late nights, no tests and no plan for any, or a role that has been filled several times in a year. One of these is not a reason to walk away, but ask a calm follow-up such as \"what are you doing about that?\" A team that is honest about its problems is often a good sign."
+    }
   }
 ]

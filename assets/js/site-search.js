@@ -23,6 +23,7 @@ window.SITE_INDEX = [
   {title:'Docker Guide',          url:'/guides/docker/', category:'guide', keywords:'docker cli container image run build'},
 
   {title:'Technical Interview Practice', url:'/interview/', category:'interview', popular:true, keywords:'interview technical test practice questions model answers senior developer c# .net asp.net core react typescript ef core sql server redis signalr aws mock interview'},
+  {title:'Top Non-Technical Interview Questions', url:'/interview/top-questions/', category:'interview', popular:true, keywords:'top non-technical interview questions and answers requirements gathering functional non-functional clarifying questions behavioural behavioral soft skills star tell me about yourself disagreement mistake deadline sample answers'},
   {title:'Interview Flashcards', url:'/interview/flashcards/', category:'interview', popular:true, keywords:'flashcards flash cards quick recall spaced repetition leitner revise review study deck junior mid senior tags c# .net react typescript ai'},
   {title:'Practical Tests: React and ASP.NET Core Web API', url:'/interview/practical/', category:'interview', popular:true, keywords:'practical test coding task take-home one hour react typescript asp.net core web api endpoint branch model answer intermediate senior'},
   {title:'Interview Comparisons (X vs Y)', url:'/compare/', category:'compare', popular:true, keywords:'difference between vs versus compare comparison interview'},
@@ -71,6 +72,7 @@ window.SITE_INDEX = [
   {title:'Data Structures and Algorithms knowledge points', url:'/knowledge/data-structures-algorithms/', category:'knowledge', keywords:'data structures & algorithms data structures and algorithms interview knowledge points key concepts'},
   {title:'System Design knowledge points', url:'/knowledge/system-design/', category:'knowledge', keywords:'system design system design interview knowledge points key concepts'},
   {title:'AI knowledge points', url:'/knowledge/ai/', category:'knowledge', keywords:'ai artificial intelligence llm large language models rag retrieval augmented generation ai agents prompt engineering vector databases embeddings mcp model context protocol semantic kernel azure openai ai system design responsible ai interview knowledge points key concepts'},
+  {title:'Non-Technical knowledge points', url:'/knowledge/non-technical/', category:'knowledge', keywords:'non-technical non technical soft skills behavioural behavioral interview requirements gathering functional non-functional requirements clarifying questions star method communication stakeholder tell me about yourself'},
 
   {title:'Docker errors',                          url:'/errors/docker/', category:'error', keywords:'docker error solutions index'},
   {title:'Docker: container name already in use', url:'/errors/docker/container-name-in-use/', category:'error', keywords:'docker error container name already in use conflict'},

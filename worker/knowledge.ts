@@ -214,7 +214,7 @@ export async function knowledgeIndex(db: D1Database): Promise<Response> {
       <a href="/interview/">interview practice</a> question on that topic, grouped from junior to senior level and tagged by concept. Tick the points you know to
       track your progress (saved in your browser only), filter to find a concept quickly, and open any model answer in place.</p>
       <p>Start with the four core topics — C# and .NET, ASP.NET Core, React and TypeScript — then fill gaps in data, infrastructure and
-      system design. When a topic feels solid, test yourself with a scored mock interview on just that topic.</p>
+      system design, and practise the <a href="/knowledge/non-technical/">non-technical questions</a> too. When a topic feels solid, test yourself with a scored mock interview on just that topic.</p>
     </div>
 
     <div class="grid kp-grid">
