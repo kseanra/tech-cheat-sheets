@@ -13,7 +13,7 @@
  */
 import { LEVELS, QUESTION_COLUMNS, QUESTION_FROM, TAGS, allTopics, tagLabel, toQuestion, type Question, type QuestionRow, type Topic } from './data';
 import { tagChips } from './interview';
-import { loadTopPages, topPageLinks, topPagesFor } from './top';
+import { loadTechnicalLists, technicalLinks, technicalListsFor } from './technical';
 import { NotFound, brandTitle, clip, esc, htmlResponse, page, pagerNav, plain, rich } from './html';
 
 export const TOPIC_PAGE_SIZE = 10;
@@ -127,7 +127,7 @@ export async function topicPage(db: D1Database, slug: string, pageNo = 1): Promi
   const pageNote = pages > 1 ? ` · showing ${first}–${last}, page ${pageNo} of ${pages}` : '';
   const questionPager = pagerNav(pageNo, pages, (n) => `${topicPath(t.slug, n)}#questions`, `${t.title} question pages`);
 
-  const topPages = topPagesFor(await loadTopPages(db), t.slug);
+  const lists = technicalListsFor(await loadTechnicalLists(db), t.slug);
   const prev = topics[index - 1];
   const next = topics[index + 1];
   const pager = '    <nav class="kp-pager" aria-label="Other topics">' +
@@ -179,7 +179,7 @@ ${pageNo === 1 ? essentialsCard : ''}    <h2 class="kp-section-head" id="questio
 ${groups.join('\n')}
 
     <p class="muted-inline kp-empty" id="kpEmpty" hidden>No knowledge points match this filter.</p>
-${questionPager}${topPages.length ? `    <h2 class="kp-section-head">Read every question on one page</h2>\n${topPageLinks(topPages)}\n` : ''}${pager}
+${questionPager}${lists.length ? `    <h2 class="kp-section-head">Read every question on one page</h2>\n${technicalLinks(lists)}\n` : ''}${pager}
   </main>`;
 
   return htmlResponse(page({
@@ -216,7 +216,7 @@ export async function knowledgeIndex(db: D1Database): Promise<Response> {
       <a href="/interview/">interview practice</a> question on that topic, grouped from junior to senior level and tagged by concept. Tick the points you know to
       track your progress (saved in your browser only), filter to find a concept quickly, and open any model answer in place.</p>
       <p>Start with the four core topics — C# and .NET, ASP.NET Core, React and TypeScript — then fill gaps in data, infrastructure and
-      system design. When a topic feels solid, test yourself with a scored mock interview on just that topic.</p>
+      system design, and practise the <a href="/knowledge/non-technical/">non-technical questions</a> too. When a topic feels solid, test yourself with a scored mock interview on just that topic.</p>
     </div>
 
     <div class="grid kp-grid">

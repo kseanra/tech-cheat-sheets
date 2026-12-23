@@ -629,7 +629,7 @@
     }
     var params = new URLSearchParams(location.search);
     // /interview/?topics=csharp-dotnet,ef-core&level=Senior preselects several topics and one level
-    // (linked from the "top interview questions" pages).
+    // (linked from the technical question lists).
     var many = (params.get('topics') || '').split(',');
     var several = topics.filter(function(t){ return many.indexOf(t.slug) !== -1; });
     if (several.length){

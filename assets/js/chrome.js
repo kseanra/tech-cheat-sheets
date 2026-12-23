@@ -37,8 +37,8 @@
     {label:'Errors', href:'/errors/', icon:'errors'}
   ];
 
-  // The lists under Top questions live at /interview/<name>-interview-questions/.
-  var TOP_LIST = /^\/interview\/[a-z0-9-]+-interview-questions\//;
+  // Technical lists sit under Top questions: /interview/technical-questions/ and /interview/<name>-interview-questions/.
+  var TOP_LIST = /^\/interview\/(technical-questions|[a-z0-9-]+-interview-questions)\//;
 
   function isActive(path, href){
     if (href === '/interview/top-questions/' && TOP_LIST.test(path)) return true;

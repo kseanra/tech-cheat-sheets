@@ -16,7 +16,7 @@ import {
 } from './data';
 import { NotFound, SITE, SITE_NAME, clip, fitTitle, esc, htmlResponse, page, pagerNav, plain, rich } from './html';
 import { challengesForQuestion } from './challenges';
-import { loadTopPages, topPageLinks, topPagesFor } from './top';
+import { loadTechnicalLists, technicalLinks, technicalListsFor } from './technical';
 
 export const BANK_PAGE_SIZE = 10;
 
@@ -249,7 +249,7 @@ export async function questionPage(db: D1Database, url: URL, key: string): Promi
   const deep = deepDiveBlock(await loadDeepDive(db, q.id));
   // Optional: before migration 0006 runs, question pages still render without these links.
   const challenges = await challengesForQuestion(db, q.id).catch(() => []);
-  const topPages = topPagesFor(await loadTopPages(db), q.topicSlug, q.level);
+  const lists = technicalListsFor(await loadTechnicalLists(db), q.topicSlug, q.level);
   const [prev, next] = await db.batch([
     db.prepare("SELECT slug, question FROM questions WHERE status = 'published' AND id < ? ORDER BY id DESC LIMIT 1").bind(q.id),
     db.prepare("SELECT slug, question FROM questions WHERE status = 'published' AND id > ? ORDER BY id LIMIT 1").bind(q.id),
@@ -275,7 +275,7 @@ ${challengeLinks(challenges)}${COMPARE[q.id] ? `        <p class="it-compare-lin
       <a class="btn" href="/knowledge/${esc(q.topicSlug)}/#q${q.id}">${esc(q.topic)} knowledge points</a>
       <a class="btn" href="/interview/#question-bank">All questions</a>
     </div>
-${topPages.length ? `    <h2 class="kp-section-head">More questions like this</h2>\n${topPageLinks(topPages)}\n` : ''}    <nav class="kp-pager" aria-label="Other questions">${p ? link(p, '← previous question') : '<span></span>'}${n ? link(n, 'next question →') : '<span></span>'}</nav>
+${lists.length ? `    <h2 class="kp-section-head">More questions like this</h2>\n${technicalLinks(lists)}\n` : ''}    <nav class="kp-pager" aria-label="Other questions">${p ? link(p, '← previous question') : '<span></span>'}${n ? link(n, 'next question →') : '<span></span>'}</nav>
   </main>`;
 
   const questionText = plain(q.question);

@@ -1,176 +1,122 @@
 /**
- * "Top interview questions" landing pages, read from D1.
+ * /interview/top-questions/: the top non-technical interview questions on one page, read from D1.
  *
- *   /interview/top-questions/                 list of the pages below
- *   /interview/<name>-interview-questions/    every published question for a topic or role, on one page
- *
- * Page copy lives in assets/data/top-question-pages.json. The question count in titles is always
- * the number of questions the page really lists. A page exists only while it has at least
- * MIN_QUESTIONS, so links must come from loadTopPages() rather than from the JSON directly.
+ * Lists every published question of the `non-technical` topic with its model answer and the sample
+ * answer from its deep dive. Questions tagged `requirements` come first, then the rest.
  */
-import CONFIG from '../assets/data/top-question-pages.json';
-import { LEVELS, QUESTION_COLUMNS, QUESTION_FROM, toQuestion, type Question, type QuestionRow } from './data';
+import { QUESTION_COLUMNS, QUESTION_FROM, toQuestion, type Question, type QuestionRow } from './data';
 import { NotFound, SITE, brandTitle, clip, esc, htmlResponse, page, plain, rich } from './html';
+import type { DeepDive } from './interview';
+import { TECHNICAL_PATH, TOP_PATH, loadTechnicalLists, technicalLinks } from './technical';
 
-export interface TopPage {
-  slug: string;
-  name: string;
-  topics: string[];
-  level: string | null;
-  summary: string;
-  intro: string[];
-  focus: string[];
-  tip: string;
-  /** Number of questions the page lists. */
-  count: number;
-}
+const TOPIC = 'non-technical';
 
-export const TOP_INDEX_PATH = '/interview/top-questions/';
-const MIN_QUESTIONS = 10;
+type TopQuestion = Question & { sample: string };
 
-/** Questions that repeat another one (id -> the id kept). They keep their own page, but are not listed twice here. */
-const DUPLICATE_IDS = Object.keys(CONFIG.duplicates).map(Number);
-const LISTED = `q.status = 'published'${DUPLICATE_IDS.length ? ` AND q.id NOT IN (${DUPLICATE_IDS.join(',')})` : ''}`;
-
-export const topPath = (p: { slug: string }): string => `/interview/${p.slug}/`;
-const heading = (p: TopPage): string => `${p.count} ${p.name} Interview Questions and Answers`;
-
-/** The pages that currently have enough questions, with their live counts, in JSON order. */
-export async function loadTopPages(db: D1Database): Promise<TopPage[]> {
-  const { results } = await db
-    .prepare(`SELECT q.topic_slug AS topic, q.level, COUNT(*) AS n FROM questions q WHERE ${LISTED} GROUP BY q.topic_slug, q.level`)
-    .all<{ topic: string; level: string; n: number }>();
-  return CONFIG.pages
-    .map((p) => ({
-      ...p,
-      count: results
-        .filter((r) => p.topics.includes(r.topic) && (!p.level || r.level === p.level))
-        .reduce((sum, r) => sum + r.n, 0),
-    }))
-    .filter((p) => p.count >= MIN_QUESTIONS);
-}
-
-/** Pages that list a given topic (and level, when the page is for one level): the topic's own page first. */
-export function topPagesFor(pages: TopPage[], topicSlug: string, level?: string): TopPage[] {
-  return pages.filter((p) => p.topics.includes(topicSlug) && (!p.level || !level || p.level === level));
-}
-
-function sidebar(pages: TopPage[], active: string | null): string {
-  const link = (p: TopPage) =>
-    `    <a class="tab-btn${p.slug === active ? ' active' : ''}" href="${topPath(p)}">${esc(p.name)}<span class="count" title="${p.count} questions">${p.count}</span></a>`;
-  const byTopic = pages.filter((p) => !p.level);
-  const byLevel = pages.filter((p) => p.level);
-  return [
-    '  <nav class="sidebar" id="tabs">',
-    '    <div class="eyebrow">Top questions</div>',
-    `    <a class="tab-btn${active === null ? ' active' : ''}" href="${TOP_INDEX_PATH}">All lists</a>`,
-    ...byTopic.map(link),
-    ...(byLevel.length ? ['    <div class="eyebrow cc-side-head">By level</div>', ...byLevel.map(link)] : []),
-    '  </nav>',
-  ].join('\n');
-}
-
-function questionItem(q: Question, n: number): string {
+function questionItem(q: TopQuestion, n: number): string {
   const tag = q.answerStepsOrdered ? 'ol' : 'ul';
   const steps = q.answerSteps.length
     ? `\n          <${tag} class="it-steps">${q.answerSteps.map((s) => `<li>${rich(s)}</li>`).join('')}</${tag}>`
     : '';
-  const more = q.code ? 'Code example and key points' : 'Key points interviewers listen for';
+  const sample = q.sample
+    ? `\n          <details class="tq-sample">
+            <summary>Sample answer</summary>
+${q.sample.split(/\n\s*\n/).map((t) => `            <p>${rich(t.trim())}</p>`).join('\n')}
+          </details>`
+    : '';
+  const more = 'Key points, common mistakes and the follow-up question';
   return `      <article class="it-q tq-item" id="q${q.id}">
         <h3 class="tq-question"><span class="it-q-num">${n}.</span> ${rich(q.question)}</h3>
-        <p class="tq-meta"><span class="it-badge level-${q.level.toLowerCase()}">${esc(q.level)}</span>${q.isScenario ? ' <span class="it-badge it-scenario">Scenario</span>' : ''}</p>
+        <p class="tq-meta"><span class="it-badge level-${q.level.toLowerCase()}">${esc(q.level)}</span></p>
         <div class="it-answer">
-          <p>${rich(q.answer)}</p>${steps}
+          <p>${rich(q.answer)}</p>${steps}${sample}
         </div>
         <a class="kp-link" href="/interview/q/${esc(q.slug)}/" aria-label="${esc(`${more}: ${plain(q.question)}`)}">${more} →</a>
       </article>`;
 }
 
-/** Topic pages are split by level; pages for one level are split by topic (when they have several). */
-function groupQuestions(p: TopPage, qs: Question[]): { id: string; label: string; items: Question[] }[] {
-  const groups = p.level
-    ? p.topics.map((t) => {
-        const items = qs.filter((q) => q.topicSlug === t);
-        return { id: t, label: items[0]?.topic ?? t, items };
-      })
-    : LEVELS.map((l) => ({ id: l.toLowerCase(), label: l, items: qs.filter((q) => q.level === l) }));
-  return groups.filter((g) => g.items.length);
-}
-
-export async function topQuestionsPage(db: D1Database, slug: string): Promise<Response> {
-  const pages = await loadTopPages(db);
-  const p = pages.find((x) => x.slug === slug);
-  if (!p) throw new NotFound();
+export async function topQuestionsPage(db: D1Database): Promise<Response> {
   const { results } = await db
-    .prepare(`SELECT ${QUESTION_COLUMNS} ${QUESTION_FROM} WHERE ${LISTED}
-      AND q.topic_slug IN (${p.topics.map(() => '?').join(',')})${p.level ? ' AND q.level = ?' : ''} ORDER BY q.id`)
-    .bind(...p.topics, ...(p.level ? [p.level] : []))
-    .all<QuestionRow>();
-  const groups = groupQuestions(p, results.map(toQuestion));
+    .prepare(`SELECT ${QUESTION_COLUMNS}, q.deep_dive ${QUESTION_FROM} WHERE q.status = 'published' AND q.topic_slug = ? ORDER BY q.id`)
+    .bind(TOPIC)
+    .all<QuestionRow & { deep_dive: string }>();
+  if (!results.length) throw new NotFound();
+  const questions: TopQuestion[] = results.map((row) => ({
+    ...toQuestion(row),
+    sample: (JSON.parse(row.deep_dive) as DeepDive).example ?? '',
+  }));
+
+  const isRequirements = (q: Question) => q.tags.includes('requirements');
+  const groups = [
+    { id: 'requirements', label: 'Requirements questions', items: questions.filter(isRequirements) },
+    { id: 'behavioural', label: 'Communication and behavioural questions', items: questions.filter((q) => !isRequirements(q)) },
+  ].filter((g) => g.items.length);
   const ordered = groups.flatMap((g) => g.items);
-  // Same number as the list below, even if a question was published between the two queries.
-  p.count = ordered.length;
+  const number = new Map(ordered.map((q, i) => [q.id, i + 1]));
+  const heading = `Top ${ordered.length} Non-Technical Interview Questions and Answers`;
 
-  let n = 0;
-  const sections = groups.map((g) => {
-    const items = g.items.map((q) => questionItem(q, ++n)).join('\n');
-    const title = `${g.label} ${p.level ? `questions for ${p.level.toLowerCase()} developers` : `${p.name} questions`}`;
-    return `    <section class="tq-group">
-      <h2 class="kp-section-head" id="${esc(g.id)}">${esc(title)}</h2>
-${items}
-    </section>`;
-  });
-  n = 0;
-  const contents = groups.map((g) => `      <details class="tq-toc">
-        <summary>${esc(g.label)} <span class="muted-inline">(${g.items.length})</span></summary>
-        <ol start="${n + 1}">
-${g.items.map((q) => { n++; return `          <li><a href="#q${q.id}">${rich(q.question)}</a></li>`; }).join('\n')}
-        </ol>
-      </details>`).join('\n');
+  // Optional: this page still renders if the technical lists cannot be loaded.
+  const technical = await loadTechnicalLists(db).catch(() => []);
 
-  const related = pages.filter((x) => x.slug !== p.slug && x.topics.some((t) => p.topics.includes(t)));
-  const practise = `/interview/?${p.topics.length === 1 ? 'topic' : 'topics'}=${p.topics.join(',')}${p.level ? `&level=${p.level}` : ''}`;
+  const sidebar = `  <nav class="sidebar" id="tabs">
+    <div class="eyebrow">Top questions</div>
+${groups.map((g) => `    <a class="tab-btn" href="#${g.id}">${esc(g.label.replace(' questions', ''))}<span class="count" title="${g.items.length} questions">${g.items.length}</span></a>`).join('\n')}
+${technical.length ? `    <div class="eyebrow cc-side-head">Technical</div>
+    <a class="tab-btn" href="${TECHNICAL_PATH}">All technical lists<span class="count" title="${technical.length} lists">${technical.length}</span></a>
+` : ''}  </nav>`;
 
-  const body = `${sidebar(pages, p.slug)}
+  const contents = groups.map((g) => `      <p><b>${esc(g.label)}</b></p>
+      <ol class="tq-toc" start="${number.get(g.items[0].id)}">
+${g.items.map((q) => `        <li><a href="#q${q.id}">${rich(q.question)}</a></li>`).join('\n')}
+      </ol>`).join('\n');
+
+  const sections = groups.map((g) => `    <section>
+      <h2 class="kp-section-head" id="${g.id}">${esc(g.label)}</h2>
+${g.items.map((q) => questionItem(q, number.get(q.id)!)).join('\n')}
+    </section>`).join('\n');
+
+  const body = `${sidebar}
 
   <main class="wide">
-    <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/interview/">interview</a> / <a href="${TOP_INDEX_PATH}">top questions</a> / ${esc(p.name.toLowerCase())}</div>
-    <h1 class="section-head">${esc(heading(p))}</h1>
-    <p class="section-sub">${esc(p.summary)}</p>
+    <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/interview/">interview</a> / top questions</div>
+    <h1 class="section-head">${esc(heading)}</h1>
+    <p class="section-sub">Requirements, communication and behavioural questions for developers, with guidance and sample answers.</p>
 
     <div class="prose">
-${p.intro.map((t) => `      <p>${rich(t)}</p>`).join('\n')}
-      <h2>What interviewers check</h2>
+      <p>Some of the hardest interview questions have no code in them. You get a vague brief and have to decide what to ask, or you have to
+      describe a disagreement without sounding difficult. Read the guidance for each question first, then open the sample answer.</p>
+      <h2>If you go blank on a requirements question</h2>
       <ul>
-${p.focus.map((t) => `        <li>${rich(t)}</li>`).join('\n')}
+        <li><b>Ask in this order:</b> goal, users, main features, rules and edge cases, qualities, limits.</li>
+        <li><b>For the qualities (non-functional requirements), remember six words:</b> speed, scale, security, uptime, support, cost.</li>
+        <li><b>Finish by checking:</b> “So the must-haves are X and Y, and the main constraint is Z. Is that right?”</li>
       </ul>
-      <p><b>Tip:</b> ${rich(p.tip)}</p>
+      <p><b>Tip:</b> the sample answers are made-up examples. Keep the shape, but use your own projects and facts, because the next
+      question will be about the details.</p>
     </div>
     <div class="kp-actions">
-      <a class="btn primary" href="${esc(practise)}">Practise these as a mock interview →</a>
-      <a class="btn" href="/interview/flashcards/">Flashcards</a>
-${p.topics.length === 1 ? `      <a class="btn" href="/knowledge/${esc(p.topics[0])}/">Knowledge points</a>\n` : ''}    </div>
+      <a class="btn primary" href="/interview/?topic=${TOPIC}">Practise these as a mock interview →</a>
+      <a class="btn" href="/knowledge/${TOPIC}/">Knowledge points</a>
+${technical.length ? `      <a class="btn" href="${TECHNICAL_PATH}">Technical questions by topic</a>\n` : ''}    </div>
 
-    <nav class="tq-contents" aria-label="Questions on this page">
+    <nav aria-label="Questions on this page">
       <h2 class="kp-section-head">Jump to a question</h2>
 ${contents}
     </nav>
 
-${sections.join('\n')}
+${sections}
+${technical.length ? `    <h2 class="kp-section-head">Technical questions by topic and level</h2>\n${technicalLinks(technical)}\n` : ''}  </main>`;
 
-${related.length ? `    <h2 class="kp-section-head">Related lists</h2>\n${topPageLinks(related)}\n` : ''}  </main>`;
-
-  const url = `${SITE}${topPath(p)}`;
   return htmlResponse(page({
-    title: brandTitle(heading(p)),
-    description: clip(`${p.count} ${p.name} interview questions with clear model answers. ${p.summary.replace(', from junior to senior', '')}`, 160),
-    canonical: topPath(p),
-    breadcrumbs: [['Home', '/'], ['Interview', '/interview/'], ['Top questions', TOP_INDEX_PATH], [p.name, topPath(p)]],
+    title: brandTitle(heading),
+    description: clip(`${ordered.length} non-technical interview questions for developers with sample answers: functional and non-functional requirements, clarifying questions, teamwork and deadlines.`, 160),
+    canonical: TOP_PATH,
+    breadcrumbs: [['Home', '/'], ['Interview', '/interview/'], ['Top questions', TOP_PATH]],
     jsonLd: [{
       '@context': 'https://schema.org',
       '@type': 'ItemList',
-      name: heading(p),
-      url,
+      name: heading,
+      url: `${SITE}${TOP_PATH}`,
       numberOfItems: ordered.length,
       itemListElement: ordered.map((q, i) => ({
         '@type': 'ListItem', position: i + 1, name: plain(q.question), url: `${SITE}/interview/q/${q.slug}/`,
@@ -180,62 +126,4 @@ ${related.length ? `    <h2 class="kp-section-head">Related lists</h2>\n${topPag
     body,
     scripts: [],
   }));
-}
-
-/** Row of links to top-question pages. */
-export function topPageLinks(pages: TopPage[]): string {
-  return `    <p class="tq-links">${pages.map((p) => `<a class="it-chip" href="${topPath(p)}">${esc(p.name)} interview questions</a>`).join('')}</p>`;
-}
-
-export async function topQuestionsIndex(db: D1Database): Promise<Response> {
-  const pages = await loadTopPages(db);
-  if (!pages.length) throw new NotFound();
-  const card = (p: TopPage) => `      <a class="grid-card" href="${topPath(p)}">
-        <span class="g-badge live">${p.count} questions</span>
-        <div class="g-title">${esc(p.name)} interview questions</div>
-        <div class="g-desc">${esc(p.summary)}</div>
-      </a>`;
-  const byTopic = pages.filter((p) => !p.level);
-  const byLevel = pages.filter((p) => p.level);
-
-  const body = `${sidebar(pages, null)}
-
-  <main class="wide">
-    <div class="eyebrow-crumb"><a href="/">home</a> / <a href="/interview/">interview</a> / top questions</div>
-    <h1 class="section-head">Top interview questions for developers</h1>
-    <p class="section-sub">Every question for a topic or role on one page, with a model answer you can read straight through.</p>
-
-    <div class="prose kp-index-prose">
-      <p>Use these lists for a quick read before an interview: pick the technology in the job advert, skim the questions, and stop at the ones you
-      could not answer out loud. Each question links to its own page with the key points, and often a code example.</p>
-      <p>When you have read a list, test yourself on it with a <a href="/interview/">mock interview</a> or
-      <a href="/interview/flashcards/">flashcards</a>. Reading an answer and giving one are different skills.</p>
-    </div>
-
-    <h2 class="kp-section-head">By topic</h2>
-    <div class="grid kp-grid">
-${byTopic.map(card).join('\n')}
-    </div>
-${byLevel.length ? `
-    <h2 class="kp-section-head">By role and level</h2>
-    <div class="grid kp-grid">
-${byLevel.map(card).join('\n')}
-    </div>
-` : ''}  </main>`;
-
-  return htmlResponse(page({
-    title: brandTitle('Top Developer Interview Questions by Topic'),
-    description: clip('Top interview questions and answers for developers, by topic and level: C#, ASP.NET Core, React, TypeScript, SQL Server, system design, AWS, AI and more.', 160),
-    canonical: TOP_INDEX_PATH,
-    breadcrumbs: [['Home', '/'], ['Interview', '/interview/'], ['Top questions', TOP_INDEX_PATH]],
-    shellClass: 'shell',
-    body,
-    scripts: [],
-  }));
-}
-
-export async function topSitemapUrls(db: D1Database): Promise<string[]> {
-  const pages = await loadTopPages(db);
-  if (!pages.length) return [];
-  return [TOP_INDEX_PATH, ...pages.map(topPath)].map((path) => `  <url><loc>${SITE}${esc(path)}</loc></url>`);
 }
