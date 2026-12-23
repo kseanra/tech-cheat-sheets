@@ -1344,4 +1344,6 @@ footer.site-footer{font-family:var(--sans); font-size:13px;}
 .tq-question{font-size:17px; font-weight:600; line-height:1.45; margin:0 0 8px; color:var(--strong);}
 .tq-meta{display:flex; flex-wrap:wrap; gap:6px; margin:0;}
 .tq-sample{margin:14px 0 10px;}
-.tq-sample > summary{cursor:pointer; font-weight:600; font-size:14.5px;}
+.tq-item .tq-sample > summary{display:inline-flex; gap:8px; margin-bottom:10px; padding:7px 14px; cursor:pointer; font-weight:600; font-size:14px; border:1px solid var(--hairline); border-radius:8px;}
+.tq-item .tq-sample > summary::before{content:"▸";}
+.tq-item .tq-sample[open] > summary::before{content:"▾";}
