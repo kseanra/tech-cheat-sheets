@@ -1336,3 +1336,16 @@ footer.site-footer{font-family:var(--sans); font-size:13px;}
 .cc-card[hidden]{display:none;}
 .dash-modes > .dash-mode:last-child:nth-child(odd){grid-column:1 / -1;}
 @media (max-width: 720px){ .sidebar .eyebrow.cc-side-head{display:none;} }
+
+/* ---- top interview questions (/interview/top-questions/, /interview/<name>-interview-questions/) ---- */
+.tq-links{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0;}
+.tq-links .it-chip{text-decoration:none;}
+.tq-toc{border-bottom:1px solid var(--hairline); padding:10px 0;}
+.tq-toc > summary{cursor:pointer; font-weight:600; font-size:14.5px;}
+.tq-toc ol{margin:10px 0 4px; padding-left:34px; font-size:14px; line-height:1.5;}
+.tq-toc li{margin-bottom:6px;}
+.tq-group > .kp-section-head{margin-bottom:12px; scroll-margin-top:70px;}
+.tq-item{margin-bottom:12px; padding:18px 20px;}
+.tq-question{font-size:17px; font-weight:600; line-height:1.45; margin:0 0 8px; color:var(--strong);}
+.tq-meta{display:flex; flex-wrap:wrap; gap:6px; margin:0;}
+.tq-item code{overflow-wrap:anywhere;}

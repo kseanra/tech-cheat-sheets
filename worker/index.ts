@@ -2,7 +2,8 @@
  * Worker entry for www.kaden.co.nz (Worker "tech-doc" with static assets).
  *
  *   /api/*            JSON API over D1 (worker/api.ts)
- *   /interview/*      server-rendered from D1 (worker/interview.ts, worker/practical.ts)
+ *   /interview/*      server-rendered from D1 (worker/interview.ts, worker/practical.ts,
+ *                     and worker/top.ts for the "top interview questions" pages)
  *   /knowledge/*      server-rendered from D1 (worker/knowledge.ts)
  *   /challenges/*     server-rendered from D1 (worker/challenges.ts)
  *   /sitemap.xml      static sitemap + question pages from D1
@@ -18,6 +19,7 @@ import { bankPage, questionPage } from './interview';
 import { knowledgeIndex, topicPage } from './knowledge';
 import { practicalIndex, practicalTaskPage } from './practical';
 import { sitemap } from './sitemap';
+import { TOP_INDEX_PATH, topQuestionsIndex, topQuestionsPage } from './top';
 
 type WorkerEnv = Env & { ASSETS: Fetcher };
 
@@ -33,6 +35,9 @@ function route(env: WorkerEnv, url: URL): (() => Promise<Response>) | null {
   }
   const question = p.match(/^\/interview\/q\/([a-z0-9-]+)\/?$/);
   if (question) return () => questionPage(env.DB, url, question[1]);
+  if (p === TOP_INDEX_PATH) return () => topQuestionsIndex(env.DB);
+  const top = p.match(/^\/interview\/([a-z0-9-]+-interview-questions)\/$/);
+  if (top) return () => topQuestionsPage(env.DB, top[1]);
   if (p === '/interview/practical/') return () => practicalIndex(env.DB, url);
   const task = p.match(/^\/interview\/practical\/([a-z0-9-]+)\/?$/);
   if (task) return () => practicalTaskPage(env.DB, task[1]);
@@ -68,7 +73,7 @@ function notFound(): Response {
   }), 404);
 }
 
-const CACHE_VERSION = '2026-12-17-challenges-d1';
+const CACHE_VERSION = '2026-12-23-top-questions';
 
 export default {
   async fetch(request: Request, env: WorkerEnv, ctx: ExecutionContext): Promise<Response> {
@@ -99,6 +104,8 @@ export default {
         return notFound();
       }
       console.error('render failed, serving static fallback', url.pathname, e);
+      // Top-question pages have no static copy either.
+      if (/^\/interview\/(top-questions|[a-z0-9-]+-interview-questions)\/$/.test(url.pathname)) return Response.redirect(`${url.origin}/interview/`, 302);
       if (url.pathname.startsWith('/interview/page/')) return Response.redirect(`${url.origin}/interview/`, 302);
       // Question pages have no static copy; send people to the static bank instead of a blank 404.
       const q = url.pathname.match(/^\/interview\/q\/(\d+)\/?$/);

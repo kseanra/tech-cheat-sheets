@@ -627,8 +627,17 @@
       setupPrefs.topics = [match.topic];
       setupPrefs.count = Math.min(match.count, 50);
     }
-    renderSetup();
     var params = new URLSearchParams(location.search);
+    // /interview/?topics=csharp-dotnet,ef-core&level=Senior preselects several topics and one level
+    // (linked from the "top interview questions" pages).
+    var many = (params.get('topics') || '').split(',');
+    var several = topics.filter(function(t){ return many.indexOf(t.slug) !== -1; });
+    if (several.length){
+      setupPrefs.topics = several.map(function(t){ return t.topic; });
+      setupPrefs.count = Math.min(several.reduce(function(n, t){ return n + t.count; }, 0), 50);
+    }
+    if (LEVELS.indexOf(params.get('level')) !== -1) setupPrefs.levels = [params.get('level')];
+    renderSetup();
     // /interview/?resume=1 reopens the saved session (the home page's "Resume" button).
     if (params.get('resume')){
       var saved = loadSaved();

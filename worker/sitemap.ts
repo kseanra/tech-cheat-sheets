@@ -1,9 +1,10 @@
-/** /sitemap.xml: the static sitemap plus every question page, bank page and later topic page from D1. */
+/** /sitemap.xml: the static sitemap plus the top-question pages and every question page, bank page and later topic page from D1. */
 import { BANK_PAGE_SIZE } from './interview';
 import { SITE, esc } from './html';
 import { TOPIC_PAGE_SIZE, topicPath } from './knowledge';
 import { practicalSitemapUrls } from './practical';
 import { challengeSitemapUrls } from './challenges';
+import { topSitemapUrls } from './top';
 
 export async function sitemap(db: D1Database, assets: Fetcher, url: URL): Promise<Response> {
   const base = await assets.fetch(new Request(`${url.origin}/sitemap.xml`));
@@ -24,6 +25,7 @@ export async function sitemap(db: D1Database, assets: Fetcher, url: URL): Promis
   // Same for code challenges before migration 0006; only those missing from sitemap.xml are added.
   const challenges = await challengeSitemapUrls(db, xml).catch(() => [] as string[]);
   const extra = [
+    ...(await topSitemapUrls(db)),
     ...Array.from({ length: Math.max(0, pages - 1) }, (_, i) => `  <url><loc>${SITE}/interview/page/${i + 2}/</loc></url>`),
     ...topicPages,
     ...results.map((r) => `  <url><loc>${SITE}/interview/q/${esc(r.slug)}/</loc><lastmod>${r.day}</lastmod></url>`),

@@ -1,0 +1,388 @@
+{
+  "duplicates": {
+    "100170": 71,
+    "100172": 75,
+    "100056": 77,
+    "100008": 76,
+    "100002": 100051,
+    "100003": 100050,
+    "100006": 100115,
+    "100014": 100053,
+    "100015": 100052,
+    "100025": 74,
+    "100021": 100045,
+    "100022": 100109,
+    "100024": 100174,
+    "100026": 100047,
+    "100027": 100046,
+    "100029": 100175,
+    "100037": 100048,
+    "100129": 73,
+    "100131": 78,
+    "100059": 72
+  },
+  "pages": [
+    {
+      "slug": "csharp-interview-questions",
+      "name": "C#",
+      "topics": [
+        "csharp-dotnet"
+      ],
+      "level": null,
+      "summary": "Value types, async and await, LINQ, garbage collection, Span<T> and source generators, from junior to senior.",
+      "intro": [
+        "C# interviews usually open with the type system and then move quickly to `async`. Interviewers are less interested in definitions than in whether you know what the runtime does: when a value is copied, when a query runs, and which thread continues after an `await`.",
+        "Junior questions here cover the language basics. Mid-level questions ask you to choose between similar tools, and senior questions are about performance, threading and what happens under load."
+      ],
+      "focus": [
+        "**Types and equality:** value and reference types, boxing, `==` against `Equals()`, and records.",
+        "**Async code:** what `await` does, why `.Result` is dangerous, and how cancellation is passed along.",
+        "**Collections and LINQ:** deferred execution and where a query really runs.",
+        "**Memory:** garbage collection, `IDisposable`, and how to allocate less on a hot path."
+      ],
+      "tip": "Give a one-sentence definition, then a bug you have seen it cause. That second sentence is what separates you from someone who memorised the list."
+    },
+    {
+      "slug": "aspnet-core-interview-questions",
+      "name": "ASP.NET Core",
+      "topics": [
+        "aspnet-core"
+      ],
+      "level": null,
+      "summary": "Middleware, dependency injection, authentication, caching, resilience and debugging a slow API, from junior to senior.",
+      "intro": [
+        "ASP.NET Core interviews follow the life of a request: how it enters the middleware pipeline, reaches an endpoint, gets its dependencies and turns into a response. If you can walk through that path aloud, many of the questions below answer themselves.",
+        "Senior rounds move from how a feature works to what you do when it breaks. Expect scenarios such as duplicate orders, thread pool starvation and a slow third-party service."
+      ],
+      "focus": [
+        "**The request pipeline:** middleware order, routing, filters and model binding.",
+        "**Dependency injection:** the three lifetimes and the captive dependency trap.",
+        "**Security:** authentication against authorization, JWT bearer tokens, CORS and policies.",
+        "**Production behaviour:** health checks, rate limiting, idempotency, tracing and graceful shutdown."
+      ],
+      "tip": "For scenario questions, say what you would measure before you say what you would change. Interviewers listen for that order."
+    },
+    {
+      "slug": "react-interview-questions",
+      "name": "React",
+      "topics": [
+        "react"
+      ],
+      "level": null,
+      "summary": "Hooks, state, re-renders, Server Components, React 19 features and performance scenarios, from junior to senior.",
+      "intro": [
+        "Most React interviews come back to one question: why did this component render, and was that a problem? Hooks, keys, memoisation, context and the React Compiler are all different angles on it.",
+        "The list starts with props, state and JSX, continues with effects, custom hooks and testing, and ends with the senior topics: Server Components, hydration, concurrent rendering and large slow pages."
+      ],
+      "focus": [
+        "**State and rendering:** what causes a re-render, where state should live, and why keys matter.",
+        "**Effects:** dependency arrays, clean-up, race conditions and the double run in StrictMode.",
+        "**Data fetching:** loading and error states, stale caches and optimistic updates.",
+        "**Performance:** memoisation, long lists, code splitting and bundle size."
+      ],
+      "tip": "When you are asked about a hook, also say when you would not use it. Reaching for `useEffect` or `useMemo` by habit is a common reason for a follow-up question."
+    },
+    {
+      "slug": "typescript-interview-questions",
+      "name": "TypeScript",
+      "topics": [
+        "typescript"
+      ],
+      "level": null,
+      "summary": "type vs interface, unknown, generics, discriminated unions, infer and branded types, from junior to senior.",
+      "intro": [
+        "TypeScript questions test whether you use the compiler to prevent bugs or only to silence it. The early ones compare features that look alike, such as `any` and `unknown`. The later ones ask you to model a real problem so that wrong code does not compile.",
+        "Remember throughout that types are gone at run time. Several of these questions, on API data and type assertions in particular, depend on that single fact."
+      ],
+      "focus": [
+        "**Everyday choices:** `type` or `interface`, enums or unions, and what `strict` turns on.",
+        "**Narrowing:** type guards, discriminated unions and exhaustive checks with `never`.",
+        "**Reusable types:** generics, utility types, `keyof`, `typeof` and `as const`.",
+        "**Advanced types:** conditional and mapped types, `infer` and branded ids."
+      ],
+      "tip": "Practise writing a generic function by hand. Many interviews include a small typing exercise, and it is much harder without an editor correcting you."
+    },
+    {
+      "slug": "sql-server-interview-questions",
+      "name": "SQL Server",
+      "topics": [
+        "sql-server"
+      ],
+      "level": null,
+      "summary": "Joins, indexes, window functions, isolation levels, deadlocks and slow query investigation, from junior to senior.",
+      "intro": [
+        "SQL Server questions for application developers have two halves. The first is writing correct queries: joins, grouping, keys and window functions. The second is explaining why a correct query is slow.",
+        "You do not need to be a database administrator, but you should be able to read an execution plan at a basic level and explain how an index changes it."
+      ],
+      "focus": [
+        "**Query basics:** join types, `WHERE` against `HAVING`, and temporary tables against CTEs.",
+        "**Indexes:** clustered, non-clustered, covering and columnstore, and what makes a predicate SARGable.",
+        "**Concurrency:** isolation levels, deadlocks and safe upserts.",
+        "**Performance problems:** parameter sniffing, Query Store, deep paging and large deletes."
+      ],
+      "tip": "For any slow query question, start with the evidence: the actual execution plan, the reads and the waits. Suggesting an index before looking is the answer interviewers hear too often."
+    },
+    {
+      "slug": "entity-framework-core-interview-questions",
+      "name": "Entity Framework Core",
+      "topics": [
+        "ef-core"
+      ],
+      "level": null,
+      "summary": "DbContext, change tracking, N+1 queries, migrations, concurrency and bulk updates, from junior to senior.",
+      "intro": [
+        "EF Core interviews check that you know what SQL your code produces. The N+1 problem, tracking, split queries and lazy loading all come down to that, and they are the areas where EF Core applications most often go wrong.",
+        "Later questions cover running it in production: deploying migrations safely, handling two users editing one row, and importing large amounts of data."
+      ],
+      "focus": [
+        "**Core concepts:** what a `DbContext` represents, entity states and migrations.",
+        "**Loading data:** eager, explicit and lazy loading, `Include` and `AsNoTracking()`.",
+        "**Saving data:** transactions, concurrency tokens, `ExecuteUpdate` and `ExecuteDelete`.",
+        "**Design features:** query filters, value converters, owned types and interceptors."
+      ],
+      "tip": "Turn on SQL logging in a small project and run a few of these queries yourself. Being able to describe the SQL makes every EF Core answer stronger."
+    },
+    {
+      "slug": "system-design-interview-questions",
+      "name": "System Design",
+      "topics": [
+        "system-design"
+      ],
+      "level": null,
+      "summary": "Scaling, caching, sharding, CAP and full designs such as a URL shortener, ticket booking and a news feed.",
+      "intro": [
+        "System design rounds have no single correct answer. The interviewer wants to see how you clarify a vague request, estimate its size, propose something simple and then improve it as the requirements get harder.",
+        "This list mixes building blocks, such as load balancers, sharding and consistent hashing, with complete design exercises. Learn the building blocks first, because every design uses several of them."
+      ],
+      "focus": [
+        "**Scaling:** vertical and horizontal scaling, load balancing and sharding.",
+        "**Data:** caching layers, consistency and the CAP theorem in practice.",
+        "**Communication:** HTTP calls or messaging, and publishing events reliably.",
+        "**Full designs:** URL shortener, notifications, file storage, activity feed and ticket booking."
+      ],
+      "tip": "Spend the first few minutes on questions: how many users, how much data, and what may be stale or lost. Designing before asking is the most common mistake in this round."
+    },
+    {
+      "slug": "data-structures-algorithms-interview-questions",
+      "name": "Data Structures and Algorithms",
+      "topics": [
+        "data-structures-algorithms"
+      ],
+      "level": null,
+      "summary": "Big-O, hash tables, binary search, sliding window, graphs, dynamic programming and LRU cache, from junior to senior.",
+      "intro": [
+        "Coding rounds reuse a small number of patterns. Once you recognise that a problem is a sliding window, a graph search or a top-K heap, most of the work is done, so this list is organised around patterns rather than hundreds of separate puzzles.",
+        "The questions begin with complexity and the basic structures, then move through search and dynamic programming to problems such as an LRU cache and scheduling meeting rooms."
+      ],
+      "focus": [
+        "**Foundations:** Big-O, arrays, linked lists, stacks, queues and hash tables.",
+        "**Array patterns:** two pointers, sliding window and binary search.",
+        "**Graphs and trees:** breadth-first and depth-first search, ordering tasks and shortest paths.",
+        "**Combined structures:** LRU cache, tries, union-find and Bloom filters."
+      ],
+      "tip": "Say the brute-force solution and its complexity first, then improve it. It gives you a working answer early and shows the interviewer how you think."
+    },
+    {
+      "slug": "aws-interview-questions",
+      "name": "AWS",
+      "topics": [
+        "aws"
+      ],
+      "level": null,
+      "summary": "IAM, VPC, S3, Lambda, SQS, DynamoDB, high availability and cost control for developers, from junior to senior.",
+      "intro": [
+        "These AWS questions are aimed at developers who deploy and run their own services, not at full-time cloud engineers. Many of them use a .NET API as the example, but the reasoning applies to any language.",
+        "Interviewers often ask you to choose between two services. A good answer names the deciding factor, such as traffic pattern, ordering, operational effort or cost, instead of listing features."
+      ],
+      "focus": [
+        "**Security:** IAM roles, least privilege and access across accounts.",
+        "**Running code:** containers or Lambda, cold starts, and what to put in front of an API.",
+        "**Data and messaging:** S3, RDS availability, DynamoDB keys, and SQS standard or FIFO queues.",
+        "**Operations:** logs and traces, infrastructure as code and reducing the bill."
+      ],
+      "tip": "Prepare one real architecture you have worked on and be ready to explain every service in it, including what you would change now."
+    },
+    {
+      "slug": "redis-interview-questions",
+      "name": "Redis",
+      "topics": [
+        "redis"
+      ],
+      "level": null,
+      "summary": "Data types, cache-aside, eviction, persistence, distributed locks, Streams and Cluster, from junior to senior.",
+      "intro": [
+        "Redis usually appears in an interview as \"how would you cache this?\", and the follow-ups are about what goes wrong: stale data, many requests missing the cache at once, or memory filling up.",
+        "Beyond caching, expect questions on using Redis for rate limiting, leaderboards, messaging and locks, and on what you can lose when a node fails."
+      ],
+      "focus": [
+        "**Basics:** data types, expiry, and what single-threaded command execution means for you.",
+        "**Caching:** cache-aside, eviction policies, stampedes and combining local and shared caches.",
+        "**Patterns:** rate limiting, leaderboards, distributed locks, Pub/Sub and Streams.",
+        "**Reliability:** RDB and AOF persistence, replication, Sentinel and Cluster."
+      ],
+      "tip": "Whenever you propose a cache, say how entries expire and what happens when Redis is down. Those are nearly always the next two questions."
+    },
+    {
+      "slug": "signalr-interview-questions",
+      "name": "SignalR",
+      "topics": [
+        "signalr"
+      ],
+      "level": null,
+      "summary": "Hubs, groups, transports, authentication, reconnection and scaling to many servers, from junior to senior.",
+      "intro": [
+        "SignalR is easy to demo and harder to run. Interviewers move quickly from sending a message to a group to what happens when a phone loses its connection or the application runs on three servers.",
+        "If you have used SignalR in only one project, focus on reconnection, authentication and scale-out. They come up more than any other part of it."
+      ],
+      "focus": [
+        "**Hub basics:** the hub lifecycle, groups, users and strongly typed hubs.",
+        "**Connections:** transports, reconnection and missed messages.",
+        "**Security:** authenticating connections and controlling who can join a group.",
+        "**Scale:** backplanes, tracking who is online, and tuning for many connections."
+      ],
+      "tip": "State early that SignalR does not guarantee delivery. It shows you understand its limits, and it leads naturally into how you recover missed updates."
+    },
+    {
+      "slug": "ai-interview-questions",
+      "name": "AI",
+      "topics": [
+        "ai"
+      ],
+      "level": null,
+      "summary": "LLMs, RAG, embeddings, agents, MCP, prompt injection and Azure OpenAI for software developers.",
+      "intro": [
+        "These are AI questions for software developers who build features on top of large language models, not for researchers who train them. They cover the vocabulary, the common architectures and the ways these features fail in production.",
+        "Many teams are still learning this area, so clear and careful answers stand out. Explain what the model can get wrong and how your code limits the damage."
+      ],
+      "focus": [
+        "**Fundamentals:** tokens, context windows, embeddings and why models hallucinate.",
+        "**RAG:** retrieval against fine-tuning, vector stores, and diagnosing poor answers.",
+        "**Agents and tools:** when an agent is worth it, the Model Context Protocol and safe actions.",
+        "**Production:** structured output, rate limits, evaluation, monitoring and prompt injection."
+      ],
+      "tip": "Tools in this field change quickly. If you are asked about a library you have not used, explain the problem it solves and how you would evaluate it."
+    },
+    {
+      "slug": "webpack-interview-questions",
+      "name": "Webpack",
+      "topics": [
+        "webpack"
+      ],
+      "level": null,
+      "summary": "Loaders, plugins, tree shaking, code splitting, Module Federation and build speed, from junior to senior.",
+      "intro": [
+        "Webpack still builds many established front ends, so these questions matter most when you are joining an existing codebase. Teams want to know that you can keep a build healthy, not that you can write a configuration from memory.",
+        "The senior questions are practical: a bundle that is too large, a build that takes minutes, and whether to move to Vite or Rspack."
+      ],
+      "focus": [
+        "**Configuration:** entry, output, mode, loaders, plugins and module resolution.",
+        "**Bundle size:** tree shaking, code splitting and long-term caching.",
+        "**Development:** the dev server, Hot Module Replacement and source maps.",
+        "**Large projects:** Module Federation, slow builds and planning a migration."
+      ],
+      "tip": "Run a bundle analyser on a project you know and be ready to describe what you found. A concrete number is more convincing than a list of plugins."
+    },
+    {
+      "slug": "kendo-ui-interview-questions",
+      "name": "Kendo UI",
+      "topics": [
+        "kendo-ui"
+      ],
+      "level": null,
+      "summary": "Grid, DataSource, templates, server paging, editing, accessibility and moving from jQuery to KendoReact.",
+      "intro": [
+        "Kendo UI questions come up for line-of-business applications, where the Grid does most of the work. Expect to explain how it loads, filters, edits and exports large sets of data together with an ASP.NET Core API.",
+        "The later questions cover custom filters, slow grids, time zone bugs and replacing jQuery widgets with KendoReact a piece at a time."
+      ],
+      "focus": [
+        "**Fundamentals:** the DataSource, column templates and theming.",
+        "**Grid features:** server paging, editing modes, exports, saved layouts and master-detail.",
+        "**Quality:** validation, accessibility and correct dates across time zones.",
+        "**Large applications:** Grid performance and gradual migration to React."
+      ],
+      "tip": "Be clear about which work happens in the browser and which on the server. For large grids that decision matters more than any widget option."
+    },
+    {
+      "slug": "junior-react-interview-questions",
+      "name": "Junior React",
+      "topics": [
+        "react"
+      ],
+      "level": "Junior",
+      "summary": "JSX, props, state, keys, useEffect, useRef and the rules of hooks, for a first React role.",
+      "intro": [
+        "Interviews for a first React role stay close to the fundamentals. You will be asked to explain props, state, lists and effects in your own words, and often to build a small form or list while someone watches.",
+        "Short, correct answers are enough at this level. Nobody expects you to know every hook, but you should be comfortable explaining why a component rendered again."
+      ],
+      "focus": [
+        "**Building blocks:** JSX, fragments, props, state and conditional rendering.",
+        "**Lists:** why each item needs a stable key.",
+        "**First hooks:** `useEffect`, `useRef` and the rules that apply to all hooks.",
+        "**Data flow:** lifting state up so that two components can share it."
+      ],
+      "tip": "Build a small app with a list, a form and one API call, and practise explaining each line. Most junior questions can be answered from that one project."
+    },
+    {
+      "slug": "senior-react-interview-questions",
+      "name": "Senior React",
+      "topics": [
+        "react"
+      ],
+      "level": "Senior",
+      "summary": "Server Components, hydration, state architecture, race conditions and performance, for experienced developers.",
+      "intro": [
+        "Senior React interviews are about judgement. You are given a slow page, a stale list or a crowded context and asked to find the cause, compare the options and explain the cost of the one you choose.",
+        "You should also be able to discuss where React is going, including Server Components, Server Actions and the React Compiler, and whether each is worth adopting in an existing application."
+      ],
+      "focus": [
+        "**Architecture:** choosing between Context, a store and a server-state library.",
+        "**Debugging:** race conditions, hydration mismatches and stale caches.",
+        "**Performance:** large editable tables, heavy bundles and contexts that re-render everything.",
+        "**Modern React:** Server Components, Suspense and the compiler."
+      ],
+      "tip": "Use a real example from your work for at least one performance question, with the measurement before and after. Expect the interviewer to dig into it."
+    },
+    {
+      "slug": "junior-dotnet-developer-interview-questions",
+      "name": "Junior .NET Developer",
+      "topics": [
+        "csharp-dotnet",
+        "aspnet-core",
+        "ef-core"
+      ],
+      "level": "Junior",
+      "summary": "C# basics, ASP.NET Core and Entity Framework Core questions for a first .NET job.",
+      "intro": [
+        "A junior .NET interview usually covers three things: the C# language, a simple ASP.NET Core API and saving data with Entity Framework Core. This page brings the junior questions from all three together so you can prepare in one place.",
+        "You are not expected to have run large systems. Interviewers want to see that you understand the code you write and can say what you would look up."
+      ],
+      "focus": [
+        "**C#:** value and reference types, interfaces, strings, null handling and `async`.",
+        "**ASP.NET Core:** middleware, routing, model binding and dependency injection lifetimes.",
+        "**EF Core:** `DbContext`, migrations, entity states and loading related data."
+      ],
+      "tip": "Build one small API with a database and be ready to follow a request through it, from the URL to the SQL and back. It connects all three sections."
+    },
+    {
+      "slug": "senior-dotnet-developer-interview-questions",
+      "name": "Senior .NET Developer",
+      "topics": [
+        "csharp-dotnet",
+        "aspnet-core",
+        "ef-core"
+      ],
+      "level": "Senior",
+      "summary": "Threading, memory, API resilience, idempotency, zero-downtime migrations and EF Core performance.",
+      "intro": [
+        "Senior .NET interviews assume you know the syntax and ask what you do when a system misbehaves. The questions on this page combine C# internals, ASP.NET Core in production and Entity Framework Core under load.",
+        "Many are scenarios with more than one good answer. Explain the trade-off, say what you would measure, and describe how you would roll the change out safely."
+      ],
+      "focus": [
+        "**C# and the runtime:** deadlocks, allocations, channels, Native AOT and source generators.",
+        "**ASP.NET Core:** thread pool starvation, idempotent endpoints, resilience, tracing and multi-tenancy.",
+        "**EF Core:** concurrency conflicts, safe migrations, transactions and bulk imports."
+      ],
+      "tip": "Prepare two stories: a production incident you diagnosed and a design decision you would now make differently. They fit most of the scenarios below."
+    }
+  ]
+}

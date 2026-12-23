@@ -9,6 +9,7 @@ Interview questions and knowledge topics are stored in a Cloudflare D1 database.
 | `/interview/` | Runner + page 1 of the bank (10 a page, numbered pager). `?topic=<slug>&level=<Junior|Mid|Senior>&tag=<tag>&q=<text>` filters (old `level=Beginner` links still work); filtered views are `noindex`. |
 | `/interview/page/N/` | Later bank pages, canonical to themselves |
 | `/interview/q/<slug>/` | One question per page. `/interview/q/<id>/` redirects here, and old `/interview/#q12` links are redirected by `interview.js`. |
+| `/interview/top-questions/`, `/interview/<name>-interview-questions/` | "Top interview questions" lists (below) |
 | `/interview/practical/`, `/interview/practical/<slug>/` | Practical tests (below). Filters: `?category=` (react or api) and `?level=` (Intermediate or Senior), both `noindex` |
 | `/knowledge/`, `/knowledge/<slug>/`, `/knowledge/<slug>/page/N/` | Topic index and topic pages, 10 questions per page (junior → senior; essentials on page 1), with level and tag menus that filter the page in place |
 | `/challenges/`, `/challenges/<slug>/` | Code challenges (below). `?kind=&topic=&level=&tag=` filter the list in place and are `noindex` |
@@ -32,6 +33,17 @@ Interview questions and knowledge topics are stored in a Cloudflare D1 database.
 | `worker/interview.ts`, `worker/knowledge.ts`, `worker/sitemap.ts` | Server-rendered pages |
 | `worker/data.ts`, `worker/html.ts` | Shared D1 queries and HTML helpers |
 | `wrangler.jsonc`, `.assetsignore` | Cloudflare config; `.assetsignore` keeps source files from being served |
+
+## Top interview questions pages
+
+`worker/top.ts` renders one page per entry in `assets/data/top-question-pages.json` (slug, topics, optional level, intro copy),
+with every matching published question from D1. New questions appear by themselves, and the number in the title is always
+the number listed. A page exists only while it has at least 10 questions; otherwise it is a 404 and is left out of the
+sitemap and every generated link. To add a page, add an entry with its own intro (the slug must end in
+`-interview-questions`), then add it to `assets/js/site-search.js` and the chips on the home page.
+
+`duplicates` in the same file maps a question id to the id it repeats. Those questions keep their own page and stay in the
+bank, but these lists leave them out.
 
 ## Question statuses
 

@@ -13,6 +13,7 @@
  */
 import { LEVELS, QUESTION_COLUMNS, QUESTION_FROM, TAGS, allTopics, tagLabel, toQuestion, type Question, type QuestionRow, type Topic } from './data';
 import { tagChips } from './interview';
+import { loadTopPages, topPageLinks, topPagesFor } from './top';
 import { NotFound, brandTitle, clip, esc, htmlResponse, page, pagerNav, plain, rich } from './html';
 
 export const TOPIC_PAGE_SIZE = 10;
@@ -126,6 +127,7 @@ export async function topicPage(db: D1Database, slug: string, pageNo = 1): Promi
   const pageNote = pages > 1 ? ` · showing ${first}–${last}, page ${pageNo} of ${pages}` : '';
   const questionPager = pagerNav(pageNo, pages, (n) => `${topicPath(t.slug, n)}#questions`, `${t.title} question pages`);
 
+  const topPages = topPagesFor(await loadTopPages(db), t.slug);
   const prev = topics[index - 1];
   const next = topics[index + 1];
   const pager = '    <nav class="kp-pager" aria-label="Other topics">' +
@@ -177,7 +179,7 @@ ${pageNo === 1 ? essentialsCard : ''}    <h2 class="kp-section-head" id="questio
 ${groups.join('\n')}
 
     <p class="muted-inline kp-empty" id="kpEmpty" hidden>No knowledge points match this filter.</p>
-${questionPager}${pager}
+${questionPager}${topPages.length ? `    <h2 class="kp-section-head">Read every question on one page</h2>\n${topPageLinks(topPages)}\n` : ''}${pager}
   </main>`;
 
   return htmlResponse(page({

@@ -20,6 +20,7 @@ Structured data by page type:
 - Home: `WebSite` + `Organization`.
 - Every other page: `BreadcrumbList`.
 - Error fixes and guides: `TechArticle`.
+- Top-question pages (`/interview/<name>-interview-questions/`): `ItemList` linking to each question page.
 - Question pages (`/interview/q/<slug>/`): `FAQPage` with the question and model answer. This is site-written
   Q&A, so `FAQPage` is the right type (`QAPage` is for pages where users post answers). Google currently shows
   FAQ rich results only for a few authoritative sites, so expect breadcrumbs, not FAQ snippets, in results.
@@ -29,7 +30,7 @@ The share image is `assets/img/og-default.jpg` (1200 × 630).
 ## Checklist for a new page
 
 1. Unique title and description, canonical link to itself.
-2. Add it to `sitemap.xml` (question, bank-page, topic-page and practical-test URLs are added by `worker/sitemap.ts`).
+2. Add it to `sitemap.xml` (question, top-question, bank-page, topic-page and practical-test URLs are added by `worker/sitemap.ts`).
 3. Run `python3 scripts/seo_meta.py`.
 4. If the page shell in `worker/html.ts` changed, bump `CACHE_VERSION` in `worker/index.ts`.
 
