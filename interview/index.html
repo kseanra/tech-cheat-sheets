@@ -64,7 +64,7 @@
 
     <section class="it-bank" id="question-bank" aria-labelledby="bankHeading">
       <div class="section-block-head">
-        <h2 id="bankHeading">Question bank <span class="muted-inline" id="itBankCount">(93 questions)</span></h2>
+        <h2 id="bankHeading">Question bank <span class="muted-inline" id="itBankCount">(103 questions)</span></h2>
         <a href="/knowledge/">knowledge points by topic →</a>
       </div>
       <form class="it-bank-filters" id="itBankFilters" method="get" action="/interview/#question-bank">
@@ -2300,6 +2300,425 @@ ORDER BY OrderDate DESC, Id DESC;</code></pre>
             <li>Match the question to the person: work and team for a developer, goals for a manager.</li>
             <li>Ask about something they said earlier to show you listened.</li>
             <li>Leave pay and leave for the recruiter or a later stage, unless they raise them.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="it-q" id="q100247" data-topic="C# / .NET" data-topic-slug="csharp-dotnet" data-level="Junior" data-tags="language-features linq" data-search="c# / .net junior language features linq what is an extension method in c#, and when should you write one? an extension method is a static method that you can call as if it were an instance method of another type. you put it in a static class and mark the first parameter with this. it lets you add behaviour to types you do not own, such as string or an interface, without inheritance or changing their source. linq is the best-known example: where and select are extension methods on ienumerable&lt;t&gt;. the compiler simply rewrites text.truncate(10) to stringextensions.truncate(text, 10). create a static class, usually named after the type it extends, such as stringextensions. add a static method whose first parameter is the type to extend, marked with this. import the class&#x27;s namespace with using wherever you want to call it. call it like a normal method; the compiler passes the object as the first argument. it is syntax sugar for a static method call; the extended type is not changed. it can use only the accessible members of the type, never its private fields. an instance method that fits the call always wins over an extension method. the method is only visible when its namespace is imported.">
+        <summary>
+          <span class="it-badge level-junior">Junior</span>
+          <span class="it-q-title"><span class="it-q-num">Q100247.</span> What is an extension method in C#, and when should you write one?</span>
+          <span class="it-q-meta"><a href="/knowledge/csharp-dotnet/">C# / .NET</a> <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=language-features#question-bank">Language features</a><a class="it-tag" href="/interview/?tag=linq#question-bank">LINQ</a></span></span>
+        </summary>
+        <div class="it-answer">
+          <h4 class="it-answer-head">Model answer</h4>
+          <p>An extension method is a static method that you can call as if it were an instance method of another type. You put it in a static class and mark the first parameter with <code>this</code>. It lets you add behaviour to types you do not own, such as <code>string</code> or an interface, without inheritance or changing their source. LINQ is the best-known example: <code>Where</code> and <code>Select</code> are extension methods on <code>IEnumerable&lt;T&gt;</code>. The compiler simply rewrites <code>text.Truncate(10)</code> to <code>StringExtensions.Truncate(text, 10)</code>.</p>
+          <ol class="it-steps">
+            <li>Create a <code>static</code> class, usually named after the type it extends, such as <code>StringExtensions</code>.</li>
+            <li>Add a <code>static</code> method whose first parameter is the type to extend, marked with <code>this</code>.</li>
+            <li>Import the class&#x27;s namespace with <code>using</code> wherever you want to call it.</li>
+            <li>Call it like a normal method; the compiler passes the object as the first argument.</li>
+          </ol>
+          <pre class="it-code" data-lang="csharp"><code>// Both lines compile to the same call
+var a = &quot;Hello extension methods&quot;.Truncate(5);                   // Hello...
+var b = StringExtensions.Truncate(&quot;Hello extension methods&quot;, 5); // Hello...
+
+public static class StringExtensions
+{
+    public static string Truncate(this string text, int maxLength)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        ArgumentOutOfRangeException.ThrowIfNegative(maxLength);
+        return text.Length &lt;= maxLength ? text : text[..maxLength] + &quot;...&quot;;
+    }
+}</code></pre>
+          <h4 class="it-answer-head">Key points</h4>
+          <ul class="it-keypoints">
+            <li>It is syntax sugar for a static method call; the extended type is not changed.</li>
+            <li>It can use only the accessible members of the type, never its private fields.</li>
+            <li>An instance method that fits the call always wins over an extension method.</li>
+            <li>The method is only visible when its namespace is imported.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="it-q" id="q100248" data-topic="SQL Server" data-topic-slug="sql-server" data-level="Junior" data-tags="databases debugging" data-search="sql server junior sql &amp; databases troubleshooting you need the customers who have never placed an order. your query uses not in and returns no rows, although you know such customers exist. what is wrong? the subquery almost certainly returns a null. in sql, null means &quot;unknown&quot;, so comparing anything with it gives unknown, not true or false. id not in (1, 2, null) means id &lt;&gt; 1 and id &lt;&gt; 2 and id &lt;&gt; null, and that last part can never be true, so no row passes the where. use not exists instead: it only asks whether a matching row exists, so a null does no harm. run the subquery on its own and look for rows where the column is null. rewrite the query with not exists, which handles null the way you expect. if you must keep not in, add where customerid is not null to the subquery. ask whether the column should allow null at all; if not, clean the data and make it not null. null = null is not true; it is unknown. test with is null or is not null. where keeps only rows where the condition is true, so unknown rows disappear. one null in a not in list makes the whole query return no rows. prefer not exists for &quot;has no matching row&quot; questions.">
+        <summary>
+          <span class="it-badge level-junior">Junior</span>
+          <span class="it-q-title"><span class="it-q-num">Q100248.</span> You need the customers who have never placed an order. Your query uses <code>NOT IN</code> and returns no rows, although you know such customers exist. What is wrong?</span>
+          <span class="it-q-meta"><a href="/knowledge/sql-server/">SQL Server</a> · Scenario <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=databases#question-bank">SQL &amp; databases</a><a class="it-tag" href="/interview/?tag=debugging#question-bank">Troubleshooting</a></span></span>
+        </summary>
+        <div class="it-answer">
+          <h4 class="it-answer-head">Model answer</h4>
+          <p>The subquery almost certainly returns a <code>NULL</code>. In SQL, <code>NULL</code> means &quot;unknown&quot;, so comparing anything with it gives <code>UNKNOWN</code>, not true or false. <code>Id NOT IN (1, 2, NULL)</code> means <code>Id &lt;&gt; 1 AND Id &lt;&gt; 2 AND Id &lt;&gt; NULL</code>, and that last part can never be true, so no row passes the <code>WHERE</code>. Use <code>NOT EXISTS</code> instead: it only asks whether a matching row exists, so a <code>NULL</code> does no harm.</p>
+          <ol class="it-steps">
+            <li>Run the subquery on its own and look for rows where the column <code>IS NULL</code>.</li>
+            <li>Rewrite the query with <code>NOT EXISTS</code>, which handles <code>NULL</code> the way you expect.</li>
+            <li>If you must keep <code>NOT IN</code>, add <code>WHERE CustomerId IS NOT NULL</code> to the subquery.</li>
+            <li>Ask whether the column should allow <code>NULL</code> at all; if not, clean the data and make it <code>NOT NULL</code>.</li>
+          </ol>
+          <pre class="it-code" data-lang="sql"><code>-- Returns nothing if any order has CustomerId = NULL
+SELECT c.Id, c.Name
+FROM Customers AS c
+WHERE c.Id NOT IN (SELECT o.CustomerId FROM Orders AS o);
+
+-- Correct: NULLs in Orders do not matter
+SELECT c.Id, c.Name
+FROM Customers AS c
+WHERE NOT EXISTS (
+    SELECT 1 FROM Orders AS o WHERE o.CustomerId = c.Id
+);</code></pre>
+          <h4 class="it-answer-head">Key points</h4>
+          <ul class="it-keypoints">
+            <li><code>NULL = NULL</code> is not true; it is <code>UNKNOWN</code>. Test with <code>IS NULL</code> or <code>IS NOT NULL</code>.</li>
+            <li><code>WHERE</code> keeps only rows where the condition is true, so <code>UNKNOWN</code> rows disappear.</li>
+            <li>One <code>NULL</code> in a <code>NOT IN</code> list makes the whole query return no rows.</li>
+            <li>Prefer <code>NOT EXISTS</code> for &quot;has no matching row&quot; questions.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="it-q" id="q100249" data-topic="React" data-topic-slug="react" data-level="Junior" data-tags="state-management debugging" data-search="react junior state management troubleshooting you call items.push(newitem) and then setitems(items), but the list on screen does not update. why, and how do you fix it? react compares the old state and the new state with object.is. push changes the existing array, so you hand react the same array reference it already has. react sees no change and skips the re-render. the fix is to treat state as read-only and pass a new array: setitems(prev =&gt; [...prev, newitem]). the same rule applies to objects: copy the object with the changed field instead of assigning to it. to add, spread into a new array: [...prev, item]. to remove, use filter, which returns a new array. to change one item, use map and return a copy of that item only. to sort or reverse, use tosorted() and toreversed(), or copy the array first. react decides whether state changed by reference, not by looking inside the object. treat every object and array in state as read-only. push, splice, sort and reverse change the array; map, filter and spread create a new one. use the updater form prev =&gt; ... when the new state depends on the old state.">
+        <summary>
+          <span class="it-badge level-junior">Junior</span>
+          <span class="it-q-title"><span class="it-q-num">Q100249.</span> You call <code>items.push(newItem)</code> and then <code>setItems(items)</code>, but the list on screen does not update. Why, and how do you fix it?</span>
+          <span class="it-q-meta"><a href="/knowledge/react/">React</a> · Scenario <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=state-management#question-bank">State management</a><a class="it-tag" href="/interview/?tag=debugging#question-bank">Troubleshooting</a></span></span>
+        </summary>
+        <div class="it-answer">
+          <h4 class="it-answer-head">Model answer</h4>
+          <p>React compares the old state and the new state with <code>Object.is</code>. <code>push</code> changes the existing array, so you hand React the same array reference it already has. React sees no change and skips the re-render. The fix is to treat state as read-only and pass a new array: <code>setItems(prev =&gt; [...prev, newItem])</code>. The same rule applies to objects: copy the object with the changed field instead of assigning to it.</p>
+          <ul class="it-steps">
+            <li>To add, spread into a new array: <code>[...prev, item]</code>.</li>
+            <li>To remove, use <code>filter</code>, which returns a new array.</li>
+            <li>To change one item, use <code>map</code> and return a copy of that item only.</li>
+            <li>To sort or reverse, use <code>toSorted()</code> and <code>toReversed()</code>, or copy the array first.</li>
+          </ul>
+          <pre class="it-code" data-lang="tsx"><code>import { useState } from &quot;react&quot;;
+
+export function TodoList() {
+  const [items, setItems] = useState&lt;string[]&gt;([&quot;Buy milk&quot;]);
+
+  function addWrong() {
+    items.push(&quot;Walk the dog&quot;); // changes the existing array
+    setItems(items);            // same reference, so React skips the render
+  }
+
+  function addRight() {
+    setItems(prev =&gt; [...prev, &quot;Walk the dog&quot;]); // new array, new reference
+  }
+
+  return (
+    &lt;&gt;
+      &lt;button onClick={addWrong}&gt;Add (wrong)&lt;/button&gt;
+      &lt;button onClick={addRight}&gt;Add (right)&lt;/button&gt;
+      &lt;ul&gt;{items.map((item, i) =&gt; &lt;li key={i}&gt;{item}&lt;/li&gt;)}&lt;/ul&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+          <h4 class="it-answer-head">Key points</h4>
+          <ul class="it-keypoints">
+            <li>React decides whether state changed by reference, not by looking inside the object.</li>
+            <li>Treat every object and array in state as read-only.</li>
+            <li><code>push</code>, <code>splice</code>, <code>sort</code> and <code>reverse</code> change the array; <code>map</code>, <code>filter</code> and spread create a new one.</li>
+            <li>Use the updater form <code>prev =&gt; ...</code> when the new state depends on the old state.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="it-q" id="q100250" data-topic="TypeScript" data-topic-slug="typescript" data-level="Mid" data-tags="type-system" data-search="typescript mid type system why does typescript report an unknown property when you pass an object literal directly, but not when you store it in a variable first? typescript is structurally typed: an object fits a type if it has at least the required properties, and extra ones are normally allowed. a fresh object literal gets an additional excess property check, because an unknown property written there is probably a typo. once you store the object in a variable without an annotation, it is no longer &quot;fresh&quot;, so only the normal structural rule applies and the extra property is accepted. it is a lint-like check for typos, not a guarantee that no extra data exists. an object literal assigned straight to a typed target: checked for unknown properties. the same object in an unannotated variable: extra properties allowed. a type assertion with as: the check is switched off. annotating the variable or using satisfies: the check runs where you write the object. extra properties are legal in a structural type system; the literal check is a special case. the check catches misspelt optional properties, which would otherwise fail silently. annotate the variable, or use satisfies, to keep the check when you need a variable. typescript does not remove extra properties at runtime.">
+        <summary>
+          <span class="it-badge level-mid">Mid</span>
+          <span class="it-q-title"><span class="it-q-num">Q100250.</span> Why does TypeScript report an unknown property when you pass an object literal directly, but not when you store it in a variable first?</span>
+          <span class="it-q-meta"><a href="/knowledge/typescript/">TypeScript</a> <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=type-system#question-bank">Type system</a></span></span>
+        </summary>
+        <div class="it-answer">
+          <h4 class="it-answer-head">Model answer</h4>
+          <p>TypeScript is structurally typed: an object fits a type if it has at least the required properties, and extra ones are normally allowed. A fresh object literal gets an additional excess property check, because an unknown property written there is probably a typo. Once you store the object in a variable without an annotation, it is no longer &quot;fresh&quot;, so only the normal structural rule applies and the extra property is accepted. It is a lint-like check for typos, not a guarantee that no extra data exists.</p>
+          <ul class="it-steps">
+            <li>An object literal assigned straight to a typed target: checked for unknown properties.</li>
+            <li>The same object in an unannotated variable: extra properties allowed.</li>
+            <li>A type assertion with <code>as</code>: the check is switched off.</li>
+            <li>Annotating the variable or using <code>satisfies</code>: the check runs where you write the object.</li>
+          </ul>
+          <pre class="it-code" data-lang="ts"><code>type RequestOptions = { url: string; timeoutMs?: number };
+
+function send(options: RequestOptions): number {
+  return options.timeoutMs ?? 100_000;
+}
+
+// @ts-expect-error: &#x27;timeoutMS&#x27; does not exist in type &#x27;RequestOptions&#x27;
+send({ url: &quot;/orders&quot;, timeoutMS: 5000 });
+
+const options = { url: &quot;/orders&quot;, timeoutMS: 5000 };
+send(options); // compiles, and the typo is ignored: the timeout stays 100,000
+
+const checked = { url: &quot;/orders&quot;, timeoutMs: 5000 } satisfies RequestOptions;
+send(checked); // typos would be caught on the line above</code></pre>
+          <h4 class="it-answer-head">Key points</h4>
+          <ul class="it-keypoints">
+            <li>Extra properties are legal in a structural type system; the literal check is a special case.</li>
+            <li>The check catches misspelt optional properties, which would otherwise fail silently.</li>
+            <li>Annotate the variable, or use <code>satisfies</code>, to keep the check when you need a variable.</li>
+            <li>TypeScript does not remove extra properties at runtime.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="it-q" id="q100251" data-topic="C# / .NET" data-topic-slug="csharp-dotnet" data-level="Mid" data-tags="type-system language-features" data-search="c# / .net mid type system language features what are covariance and contravariance in c# generics, and what do in and out mean on a type parameter? variance decides whether a generic type follows the inheritance of its type argument. with covariance (out t), ienumerable&lt;dog&gt; can be used as ienumerable&lt;animal&gt;, because the interface only gives values out. with contravariance (in t), it works the other way: icomparer&lt;animal&gt; can be used as icomparer&lt;dog&gt;, because it only takes values in. list&lt;t&gt; does both, so it is invariant: list&lt;dog&gt; is not a list&lt;animal&gt;, or someone could add a cat to your list of dogs. out t: t appears only in output positions, such as return values. examples: ienumerable&lt;out t&gt;, func&lt;out tresult&gt;. in t: t appears only in input positions, such as method parameters. examples: icomparer&lt;in t&gt;, action&lt;in t&gt;. neither: t is used both ways, so the type argument must match exactly. examples: list&lt;t&gt;, ilist&lt;t&gt;. variance works only on interfaces and delegates, and only when the type arguments are reference types. out means the type only produces t; in means it only consumes t. covariance keeps the direction of inheritance; contravariance reverses it. the compiler checks that t is used only in the allowed positions. ienumerable&lt;int&gt; is not an ienumerable&lt;object&gt;, because value types would need boxing.">
+        <summary>
+          <span class="it-badge level-mid">Mid</span>
+          <span class="it-q-title"><span class="it-q-num">Q100251.</span> What are covariance and contravariance in C# generics, and what do <code>in</code> and <code>out</code> mean on a type parameter?</span>
+          <span class="it-q-meta"><a href="/knowledge/csharp-dotnet/">C# / .NET</a> <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=type-system#question-bank">Type system</a><a class="it-tag" href="/interview/?tag=language-features#question-bank">Language features</a></span></span>
+        </summary>
+        <div class="it-answer">
+          <h4 class="it-answer-head">Model answer</h4>
+          <p>Variance decides whether a generic type follows the inheritance of its type argument. With covariance (<code>out T</code>), <code>IEnumerable&lt;Dog&gt;</code> can be used as <code>IEnumerable&lt;Animal&gt;</code>, because the interface only gives values out. With contravariance (<code>in T</code>), it works the other way: <code>IComparer&lt;Animal&gt;</code> can be used as <code>IComparer&lt;Dog&gt;</code>, because it only takes values in. <code>List&lt;T&gt;</code> does both, so it is invariant: <code>List&lt;Dog&gt;</code> is not a <code>List&lt;Animal&gt;</code>, or someone could add a cat to your list of dogs.</p>
+          <ul class="it-steps">
+            <li><code>out T</code>: T appears only in output positions, such as return values. Examples: <code>IEnumerable&lt;out T&gt;</code>, <code>Func&lt;out TResult&gt;</code>.</li>
+            <li><code>in T</code>: T appears only in input positions, such as method parameters. Examples: <code>IComparer&lt;in T&gt;</code>, <code>Action&lt;in T&gt;</code>.</li>
+            <li>Neither: T is used both ways, so the type argument must match exactly. Examples: <code>List&lt;T&gt;</code>, <code>IList&lt;T&gt;</code>.</li>
+            <li>Variance works only on interfaces and delegates, and only when the type arguments are reference types.</li>
+          </ul>
+          <pre class="it-code" data-lang="csharp"><code>IEnumerable&lt;Dog&gt; dogs = new List&lt;Dog&gt; { new(&quot;Rex&quot;), new(&quot;Bo&quot;) };
+IEnumerable&lt;Animal&gt; animals = dogs;            // covariance: out T
+
+Action&lt;Animal&gt; print = a =&gt; Console.WriteLine(a.Name);
+Action&lt;Dog&gt; printDog = print;                  // contravariance: in T
+printDog(new Dog(&quot;Fido&quot;));                     // Fido
+
+// List&lt;Animal&gt; list = new List&lt;Dog&gt;();        // error CS0029: List&lt;T&gt; is invariant
+
+public record Animal(string Name);
+public record Dog(string Name) : Animal(Name);</code></pre>
+          <h4 class="it-answer-head">Key points</h4>
+          <ul class="it-keypoints">
+            <li><code>out</code> means the type only produces T; <code>in</code> means it only consumes T.</li>
+            <li>Covariance keeps the direction of inheritance; contravariance reverses it.</li>
+            <li>The compiler checks that T is used only in the allowed positions.</li>
+            <li><code>IEnumerable&lt;int&gt;</code> is not an <code>IEnumerable&lt;object&gt;</code>, because value types would need boxing.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="it-q" id="q100252" data-topic="Entity Framework Core" data-topic-slug="ef-core" data-level="Mid" data-tags="ef-core databases performance" data-search="entity framework core mid ef core sql &amp; databases performance how does ef core map class inheritance to tables? compare tph, tpt and tpc. ef core has three strategies. table per hierarchy (tph), the default, stores all types in one table with a discriminator column that says which type each row is. table per type (tpt) has one table for the base class and one for each derived class, joined by the key. table per concrete type (tpc) has a full table for each concrete class, with the base columns repeated. start with tph: it is simple and usually the fastest. consider tpc when you mostly query one concrete type, and use tpt mainly when an existing schema requires it. tph: no joins, but columns of derived types must be nullable, and the table can become wide. tpt: a normalised schema with not null columns, but queries need joins and inserts write to several tables. tpc: fast queries for one leaf type, but querying the base type needs a union all over every table. choose with usetphmappingstrategy(), usetptmappingstrategy() or usetpcmappingstrategy() on the root entity. tph is the default and the right starting point for most models. the strategy changes the schema, not your c# classes or linq queries. tpt often performs worst, because even simple queries need joins. only add inheritance to the model when you need to query the types together.">
+        <summary>
+          <span class="it-badge level-mid">Mid</span>
+          <span class="it-q-title"><span class="it-q-num">Q100252.</span> How does EF Core map class inheritance to tables? Compare TPH, TPT and TPC.</span>
+          <span class="it-q-meta"><a href="/knowledge/ef-core/">Entity Framework Core</a> <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=ef-core#question-bank">EF Core</a><a class="it-tag" href="/interview/?tag=databases#question-bank">SQL &amp; databases</a><a class="it-tag" href="/interview/?tag=performance#question-bank">Performance</a></span></span>
+        </summary>
+        <div class="it-answer">
+          <h4 class="it-answer-head">Model answer</h4>
+          <p>EF Core has three strategies. Table per hierarchy (TPH), the default, stores all types in one table with a discriminator column that says which type each row is. Table per type (TPT) has one table for the base class and one for each derived class, joined by the key. Table per concrete type (TPC) has a full table for each concrete class, with the base columns repeated. Start with TPH: it is simple and usually the fastest. Consider TPC when you mostly query one concrete type, and use TPT mainly when an existing schema requires it.</p>
+          <ul class="it-steps">
+            <li>TPH: no joins, but columns of derived types must be nullable, and the table can become wide.</li>
+            <li>TPT: a normalised schema with <code>NOT NULL</code> columns, but queries need joins and inserts write to several tables.</li>
+            <li>TPC: fast queries for one leaf type, but querying the base type needs a <code>UNION ALL</code> over every table.</li>
+            <li>Choose with <code>UseTphMappingStrategy()</code>, <code>UseTptMappingStrategy()</code> or <code>UseTpcMappingStrategy()</code> on the root entity.</li>
+          </ul>
+          <pre class="it-code" data-lang="csharp"><code>public abstract class Payment
+{
+    public int Id { get; set; }
+    public decimal Amount { get; set; }
+}
+public class CardPayment : Payment { public required string Last4 { get; set; } }
+public class BankPayment : Payment { public required string Iban { get; set; } }
+
+public class PaymentsContext(DbContextOptions&lt;PaymentsContext&gt; options) : DbContext(options)
+{
+    public DbSet&lt;Payment&gt; Payments =&gt; Set&lt;Payment&gt;();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity&lt;Payment&gt;(b =&gt;
+        {
+            b.Property(p =&gt; p.Amount).HasPrecision(18, 2);
+            b.HasDiscriminator&lt;string&gt;(&quot;PaymentType&quot;)   // TPH, the default
+                .HasValue&lt;CardPayment&gt;(&quot;card&quot;)
+                .HasValue&lt;BankPayment&gt;(&quot;bank&quot;);
+        });
+        modelBuilder.Entity&lt;CardPayment&gt;().Property(p =&gt; p.Last4).HasMaxLength(4);
+        modelBuilder.Entity&lt;BankPayment&gt;().Property(p =&gt; p.Iban).HasMaxLength(34);
+    }
+}</code></pre>
+          <h4 class="it-answer-head">Key points</h4>
+          <ul class="it-keypoints">
+            <li>TPH is the default and the right starting point for most models.</li>
+            <li>The strategy changes the schema, not your C# classes or LINQ queries.</li>
+            <li>TPT often performs worst, because even simple queries need joins.</li>
+            <li>Only add inheritance to the model when you need to query the types together.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="it-q" id="q100253" data-topic="ASP.NET Core" data-topic-slug="aspnet-core" data-level="Mid" data-tags="testing dependency-injection" data-search="asp.net core mid testing &amp; evaluation dependency injection how do you write integration tests for an asp.net core api with webapplicationfactory? webapplicationfactory&lt;tentrypoint&gt; from microsoft.aspnetcore.mvc.testing starts your real application in memory on a test server and gives you an httpclient for it. the request goes through the real routing, middleware, model binding, authentication, dependency injection and json serialisation, without a network port. you replace only what you cannot control, such as email or a payment provider, with configuretestservices. it finds bugs that unit tests miss, such as a missing service registration or a wrong route. add the microsoft.aspnetcore.mvc.testing package to the test project and reference the api project. make program visible to the tests. .net 10 and later do this for you; before that, add public partial class program; at the end of program.cs. share one factory across a test class with iclassfixture, because starting the app is the slow part. replace external services in configuretestservices, which runs after the app&#x27;s own registrations. send requests with the client and check the status code, headers and body. the whole pipeline is real; only the network and the services you replace are not. use configuretestservices, so your fakes override the real registrations. test against the same database engine as production, for example with testcontainers. keep most tests as unit tests, and use integration tests for the wiring and the important paths.">
+        <summary>
+          <span class="it-badge level-mid">Mid</span>
+          <span class="it-q-title"><span class="it-q-num">Q100253.</span> How do you write integration tests for an ASP.NET Core API with <code>WebApplicationFactory</code>?</span>
+          <span class="it-q-meta"><a href="/knowledge/aspnet-core/">ASP.NET Core</a> <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=testing#question-bank">Testing &amp; evaluation</a><a class="it-tag" href="/interview/?tag=dependency-injection#question-bank">Dependency injection</a></span></span>
+        </summary>
+        <div class="it-answer">
+          <h4 class="it-answer-head">Model answer</h4>
+          <p><code>WebApplicationFactory&lt;TEntryPoint&gt;</code> from <code>Microsoft.AspNetCore.Mvc.Testing</code> starts your real application in memory on a test server and gives you an <code>HttpClient</code> for it. The request goes through the real routing, middleware, model binding, authentication, dependency injection and JSON serialisation, without a network port. You replace only what you cannot control, such as email or a payment provider, with <code>ConfigureTestServices</code>. It finds bugs that unit tests miss, such as a missing service registration or a wrong route.</p>
+          <ol class="it-steps">
+            <li>Add the <code>Microsoft.AspNetCore.Mvc.Testing</code> package to the test project and reference the API project.</li>
+            <li>Make <code>Program</code> visible to the tests. .NET 10 and later do this for you; before that, add <code>public partial class Program;</code> at the end of <code>Program.cs</code>.</li>
+            <li>Share one factory across a test class with <code>IClassFixture</code>, because starting the app is the slow part.</li>
+            <li>Replace external services in <code>ConfigureTestServices</code>, which runs after the app&#x27;s own registrations.</li>
+            <li>Send requests with the client and check the status code, headers and body.</li>
+          </ol>
+          <pre class="it-code" data-lang="csharp"><code>public class OrdersApiTests(WebApplicationFactory&lt;Program&gt; factory)
+    : IClassFixture&lt;WebApplicationFactory&lt;Program&gt;&gt;
+{
+    [Fact]
+    public async Task Creating_an_order_returns_201_and_sends_an_email()
+    {
+        var email = new FakeEmailSender();
+        var client = factory.WithWebHostBuilder(builder =&gt;
+            builder.ConfigureTestServices(services =&gt;
+                services.AddSingleton&lt;IEmailSender&gt;(email)))
+            .CreateClient();
+
+        var response = await client.PostAsJsonAsync(&quot;/orders&quot;, new { product = &quot;Pen&quot;, quantity = 2 });
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        Assert.Single(email.Sent);
+    }
+}
+
+public class FakeEmailSender : IEmailSender
+{
+    public List&lt;string&gt; Sent { get; } = [];
+    public Task SendAsync(string message)
+    {
+        Sent.Add(message);
+        return Task.CompletedTask;
+    }
+}</code></pre>
+          <h4 class="it-answer-head">Key points</h4>
+          <ul class="it-keypoints">
+            <li>The whole pipeline is real; only the network and the services you replace are not.</li>
+            <li>Use <code>ConfigureTestServices</code>, so your fakes override the real registrations.</li>
+            <li>Test against the same database engine as production, for example with Testcontainers.</li>
+            <li>Keep most tests as unit tests, and use integration tests for the wiring and the important paths.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="it-q" id="q100254" data-topic="C# / .NET" data-topic-slug="csharp-dotnet" data-level="Senior" data-tags="concurrency debugging caching" data-search="c# / .net senior concurrency troubleshooting caching a singleton service keeps a dictionary cache and a request counter. under load the counter is too low and the dictionary sometimes throws or returns wrong data. what is happening, and how do you fix it? many requests use the same singleton at the same time, and neither _count++ nor dictionary is thread-safe. the increment is really read, add and write, so two threads can read the same value and lose an update. two writes to a dictionary can corrupt its internal structure. use interlocked.increment for the counter and concurrentdictionary for the cache. when several values must change together, protect them with one lock. for await inside the protected section, use semaphoreslim. confirm the lifetime: which singleton, static field or captured object is shared between requests? reproduce it with a small stress test, such as parallel.for over the service. remove the shared state if you can: scoped services, immutable data, or imemorycache. otherwise use the smallest tool that fits: interlocked, then a concurrent collection, then lock. run the stress test again, and measure lock contention under realistic load. a singleton in asp.net core is shared by every request, so its mutable state must be thread-safe. interlocked suits one number, concurrentdictionary suits independent keys, and lock suits rules across several fields. two thread-safe calls in a row are not one atomic operation. you cannot await inside a lock; use semaphoreslim.waitasync instead.">
+        <summary>
+          <span class="it-badge level-senior">Senior</span>
+          <span class="it-q-title"><span class="it-q-num">Q100254.</span> A singleton service keeps a <code>Dictionary</code> cache and a request counter. Under load the counter is too low and the dictionary sometimes throws or returns wrong data. What is happening, and how do you fix it?</span>
+          <span class="it-q-meta"><a href="/knowledge/csharp-dotnet/">C# / .NET</a> · Scenario <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=concurrency#question-bank">Concurrency</a><a class="it-tag" href="/interview/?tag=debugging#question-bank">Troubleshooting</a><a class="it-tag" href="/interview/?tag=caching#question-bank">Caching</a></span></span>
+        </summary>
+        <div class="it-answer">
+          <h4 class="it-answer-head">Model answer</h4>
+          <p>Many requests use the same singleton at the same time, and neither <code>_count++</code> nor <code>Dictionary</code> is thread-safe. The increment is really read, add and write, so two threads can read the same value and lose an update. Two writes to a <code>Dictionary</code> can corrupt its internal structure. Use <code>Interlocked.Increment</code> for the counter and <code>ConcurrentDictionary</code> for the cache. When several values must change together, protect them with one <code>lock</code>. For <code>await</code> inside the protected section, use <code>SemaphoreSlim</code>.</p>
+          <ol class="it-steps">
+            <li>Confirm the lifetime: which singleton, static field or captured object is shared between requests?</li>
+            <li>Reproduce it with a small stress test, such as <code>Parallel.For</code> over the service.</li>
+            <li>Remove the shared state if you can: scoped services, immutable data, or <code>IMemoryCache</code>.</li>
+            <li>Otherwise use the smallest tool that fits: <code>Interlocked</code>, then a concurrent collection, then <code>lock</code>.</li>
+            <li>Run the stress test again, and measure lock contention under realistic load.</li>
+          </ol>
+          <pre class="it-code" data-lang="csharp"><code>public sealed class PriceCache
+{
+    private readonly ConcurrentDictionary&lt;string, decimal&gt; _prices = new();
+    private long _requests;
+
+    public long Requests =&gt; Interlocked.Read(ref _requests);
+
+    public decimal Get(string sku, Func&lt;string, decimal&gt; load)
+    {
+        Interlocked.Increment(ref _requests);   // atomic, unlike _requests++
+        return _prices.GetOrAdd(sku, load);     // safe for concurrent readers and writers
+    }
+}</code></pre>
+          <h4 class="it-answer-head">Key points</h4>
+          <ul class="it-keypoints">
+            <li>A singleton in ASP.NET Core is shared by every request, so its mutable state must be thread-safe.</li>
+            <li><code>Interlocked</code> suits one number, <code>ConcurrentDictionary</code> suits independent keys, and <code>lock</code> suits rules across several fields.</li>
+            <li>Two thread-safe calls in a row are not one atomic operation.</li>
+            <li>You cannot <code>await</code> inside a <code>lock</code>; use <code>SemaphoreSlim.WaitAsync</code> instead.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="it-q" id="q100255" data-topic="SQL Server" data-topic-slug="sql-server" data-level="Senior" data-tags="databases architecture" data-search="sql server senior sql &amp; databases architecture auditors want to see exactly what a customer record looked like on any date in the past seven years. how do you design this in sql server? i would use a system-versioned temporal table. sql server then keeps the current rows in the main table and, on every update or delete, moves the old version to a history table with the period in which it was valid. you query the past with for system_time as of. it works for every writer, including manual scripts, and needs no triggers. it does not record who made a change, so i would add a modifiedby column, set a seven-year retention policy, and restrict who can switch versioning off. clarify the need: which tables, how long, who may read it, and whether &quot;who&quot; and &quot;why&quot; matter as well as &quot;what&quot;. add the two period columns and turn on system_versioning with a named history table. add modifiedby, set by the application, so each version shows who wrote it. set history_retention_period and estimate growth from the update rate, not the row count. agree what happens to history when a customer asks for their personal data to be deleted. sql server writes the history itself, so application code cannot forget to. period columns are in utc and hold the start time of the transaction. history starts when you switch it on; it cannot recreate earlier changes. it records what changed and when, but not who or why, unless you add columns for that.">
+        <summary>
+          <span class="it-badge level-senior">Senior</span>
+          <span class="it-q-title"><span class="it-q-num">Q100255.</span> Auditors want to see exactly what a customer record looked like on any date in the past seven years. How do you design this in SQL Server?</span>
+          <span class="it-q-meta"><a href="/knowledge/sql-server/">SQL Server</a> · Scenario <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=databases#question-bank">SQL &amp; databases</a><a class="it-tag" href="/interview/?tag=architecture#question-bank">Architecture</a></span></span>
+        </summary>
+        <div class="it-answer">
+          <h4 class="it-answer-head">Model answer</h4>
+          <p>I would use a system-versioned temporal table. SQL Server then keeps the current rows in the main table and, on every update or delete, moves the old version to a history table with the period in which it was valid. You query the past with <code>FOR SYSTEM_TIME AS OF</code>. It works for every writer, including manual scripts, and needs no triggers. It does not record who made a change, so I would add a <code>ModifiedBy</code> column, set a seven-year retention policy, and restrict who can switch versioning off.</p>
+          <ol class="it-steps">
+            <li>Clarify the need: which tables, how long, who may read it, and whether &quot;who&quot; and &quot;why&quot; matter as well as &quot;what&quot;.</li>
+            <li>Add the two period columns and turn on <code>SYSTEM_VERSIONING</code> with a named history table.</li>
+            <li>Add <code>ModifiedBy</code>, set by the application, so each version shows who wrote it.</li>
+            <li>Set <code>HISTORY_RETENTION_PERIOD</code> and estimate growth from the update rate, not the row count.</li>
+            <li>Agree what happens to history when a customer asks for their personal data to be deleted.</li>
+          </ol>
+          <pre class="it-code" data-lang="sql"><code>ALTER TABLE dbo.Customers ADD
+    ModifiedBy nvarchar(100) NOT NULL
+        CONSTRAINT DF_Customers_ModifiedBy DEFAULT &#x27;migration&#x27;,
+    ValidFrom datetime2 GENERATED ALWAYS AS ROW START HIDDEN NOT NULL
+        CONSTRAINT DF_Customers_ValidFrom DEFAULT SYSUTCDATETIME(),
+    ValidTo datetime2 GENERATED ALWAYS AS ROW END HIDDEN NOT NULL
+        CONSTRAINT DF_Customers_ValidTo DEFAULT CONVERT(datetime2, &#x27;9999-12-31 23:59:59.9999999&#x27;),
+    PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo);
+GO
+
+ALTER TABLE dbo.Customers SET (SYSTEM_VERSIONING = ON (
+    HISTORY_TABLE = dbo.CustomersHistory,
+    HISTORY_RETENTION_PERIOD = 7 YEARS));
+GO
+
+-- The record as it was at a point in time (UTC)
+SELECT Id, Name, Email, ModifiedBy
+FROM dbo.Customers FOR SYSTEM_TIME AS OF &#x27;2026-03-01T00:00:00&#x27;
+WHERE Id = 42;</code></pre>
+          <h4 class="it-answer-head">Key points</h4>
+          <ul class="it-keypoints">
+            <li>SQL Server writes the history itself, so application code cannot forget to.</li>
+            <li>Period columns are in UTC and hold the start time of the transaction.</li>
+            <li>History starts when you switch it on; it cannot recreate earlier changes.</li>
+            <li>It records what changed and when, but not who or why, unless you add columns for that.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="it-q" id="q100256" data-topic="System Design" data-topic-slug="system-design" data-level="Senior" data-tags="architecture requirements" data-search="system design senior architecture requirements you inherit a ten-year-old asp.net mvc 5 application on .net framework 4.8. the business wants it on modern .net but cannot stop releasing features. how do you plan the migration? i would avoid a big-bang rewrite and use the strangler fig pattern. a new asp.net core application goes in front of the old one and forwards every request it does not handle yet, using yarp as a reverse proxy. we then move one slice at a time, release each slice to production, and switch the old application off when nothing reaches it. the business gets features throughout, every step is small and can be reversed, and we can stop at any time and still have a working system. agree the reason and the measure of success: security, hosting cost, performance or hiring. take an inventory: routes, traffic, dependencies, scheduled jobs, and blockers such as web forms, wcf services or system.web. add a safety net: automated tests for the key journeys, plus logging and error rates for both applications. move shared code to libraries that target .net standard 2.0, or multi-target them. put the new application in front, forwarding everything, and solve shared sign-in. move slices, starting with something small but real, and delete the old code after each one. users see one site with one address while two applications run behind it. moving a route is a deployment, and moving it back is a small change. shared sign-in and session are usually the hardest part, so prove them first. a migration is finished only when the old application is switched off.">
+        <summary>
+          <span class="it-badge level-senior">Senior</span>
+          <span class="it-q-title"><span class="it-q-num">Q100256.</span> You inherit a ten-year-old ASP.NET MVC 5 application on .NET Framework 4.8. The business wants it on modern .NET but cannot stop releasing features. How do you plan the migration?</span>
+          <span class="it-q-meta"><a href="/knowledge/system-design/">System Design</a> · Scenario <span class="it-tag-row"><a class="it-tag" href="/interview/?tag=architecture#question-bank">Architecture</a><a class="it-tag" href="/interview/?tag=requirements#question-bank">Requirements</a></span></span>
+        </summary>
+        <div class="it-answer">
+          <h4 class="it-answer-head">Model answer</h4>
+          <p>I would avoid a big-bang rewrite and use the strangler fig pattern. A new ASP.NET Core application goes in front of the old one and forwards every request it does not handle yet, using YARP as a reverse proxy. We then move one slice at a time, release each slice to production, and switch the old application off when nothing reaches it. The business gets features throughout, every step is small and can be reversed, and we can stop at any time and still have a working system.</p>
+          <ol class="it-steps">
+            <li>Agree the reason and the measure of success: security, hosting cost, performance or hiring.</li>
+            <li>Take an inventory: routes, traffic, dependencies, scheduled jobs, and blockers such as Web Forms, WCF services or <code>System.Web</code>.</li>
+            <li>Add a safety net: automated tests for the key journeys, plus logging and error rates for both applications.</li>
+            <li>Move shared code to libraries that target .NET Standard 2.0, or multi-target them.</li>
+            <li>Put the new application in front, forwarding everything, and solve shared sign-in.</li>
+            <li>Move slices, starting with something small but real, and delete the old code after each one.</li>
+          </ol>
+          <pre class="it-code" data-lang="csharp"><code>// Program.cs of the new ASP.NET Core application (package Yarp.ReverseProxy)
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddControllersWithViews();
+builder.Services.AddHttpForwarder();
+
+var app = builder.Build();
+var legacyUrl = app.Configuration[&quot;LegacyApp:Url&quot;]
+    ?? throw new InvalidOperationException(&quot;LegacyApp:Url is not configured.&quot;);
+
+// Migrated routes are handled here
+app.MapGet(&quot;/products/{id:int}&quot;, (int id) =&gt; $&quot;Product {id} from the new app&quot;);
+app.MapDefaultControllerRoute();
+
+// Everything else still goes to the old application
+app.MapForwarder(&quot;/{**catch-all}&quot;, legacyUrl)
+    .Add(endpoint =&gt; ((RouteEndpointBuilder)endpoint).Order = int.MaxValue);
+
+app.Run();</code></pre>
+          <h4 class="it-answer-head">Key points</h4>
+          <ul class="it-keypoints">
+            <li>Users see one site with one address while two applications run behind it.</li>
+            <li>Moving a route is a deployment, and moving it back is a small change.</li>
+            <li>Shared sign-in and session are usually the hardest part, so prove them first.</li>
+            <li>A migration is finished only when the old application is switched off.</li>
           </ul>
         </div>
       </details>
