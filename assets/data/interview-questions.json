@@ -3818,5 +3818,451 @@
       "followUp": "What answers should make you careful about accepting the job?",
       "followUpAnswer": "Listen for vague or uneasy replies. Examples are nobody knowing how priorities are set, releases that always need late nights, no tests and no plan for any, or a role that has been filled several times in a year. One of these is not a reason to walk away, but ask a calm follow-up such as \"what are you doing about that?\" A team that is honest about its problems is often a good sign."
     }
+  },
+  {
+    "id": 100247,
+    "level": "Junior",
+    "tags": [
+      "language-features",
+      "linq"
+    ],
+    "isImportantTopic": false,
+    "topic": "C# / .NET",
+    "topicSlug": "csharp-dotnet",
+    "question": "What is an extension method in C#, and when should you write one?",
+    "answer": "An extension method is a static method that you can call as if it were an instance method of another type. You put it in a static class and mark the first parameter with `this`. It lets you add behaviour to types you do not own, such as `string` or an interface, without inheritance or changing their source. LINQ is the best-known example: `Where` and `Select` are extension methods on `IEnumerable<T>`. The compiler simply rewrites `text.Truncate(10)` to `StringExtensions.Truncate(text, 10)`.",
+    "answerSteps": [
+      "Create a `static` class, usually named after the type it extends, such as `StringExtensions`.",
+      "Add a `static` method whose first parameter is the type to extend, marked with `this`.",
+      "Import the class's namespace with `using` wherever you want to call it.",
+      "Call it like a normal method; the compiler passes the object as the first argument."
+    ],
+    "answerStepsOrdered": true,
+    "code": "// Both lines compile to the same call\nvar a = \"Hello extension methods\".Truncate(5);                   // Hello...\nvar b = StringExtensions.Truncate(\"Hello extension methods\", 5); // Hello...\n\npublic static class StringExtensions\n{\n    public static string Truncate(this string text, int maxLength)\n    {\n        ArgumentNullException.ThrowIfNull(text);\n        ArgumentOutOfRangeException.ThrowIfNegative(maxLength);\n        return text.Length <= maxLength ? text : text[..maxLength] + \"...\";\n    }\n}",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "It is syntax sugar for a static method call; the extended type is not changed.",
+      "It can use only the accessible members of the type, never its private fields.",
+      "An instance method that fits the call always wins over an extension method.",
+      "The method is only visible when its namespace is imported."
+    ],
+    "isScenario": false,
+    "deepDive": {
+      "why": "Every .NET developer uses extension methods daily through LINQ and `builder.Services.Add...` calls, so interviewers use this question to see whether you know what is behind the dot. A good answer covers the `this` parameter, the fact that it is resolved at compile time, and some judgement about when a normal method would be clearer.",
+      "example": "A paging extension on `IQueryable<T>` that keeps repeated query code in one place.",
+      "exampleCode": "// Usage: page 2 of the numbers 1 to 100, ten per page\nvar page = Enumerable.Range(1, 100).AsQueryable()\n    .OrderBy(n => n)\n    .Page(pageNumber: 2, pageSize: 10)\n    .ToList(); // 11, 12, ... 20\n\npublic static class QueryableExtensions\n{\n    public static IQueryable<T> Page<T>(\n        this IOrderedQueryable<T> query, int pageNumber, int pageSize)\n    {\n        ArgumentOutOfRangeException.ThrowIfLessThan(pageNumber, 1);\n        ArgumentOutOfRangeException.ThrowIfLessThan(pageSize, 1);\n        return query.Skip((pageNumber - 1) * pageSize).Take(pageSize);\n    }\n}",
+      "exampleLanguage": "csharp",
+      "exampleNote": "The method extends `IOrderedQueryable<T>` rather than `IQueryable<T>`, so the compiler refuses to page a query that has not been sorted. Because it only adds `Skip` and `Take` to the query, EF Core can still translate the whole thing to SQL.",
+      "mistakes": [
+        "Expecting an extension method to be virtual: the choice is made at compile time from the variable's declared type.",
+        "Adding very general extensions to `object` or `string`, which clutters IntelliSense across the whole project.",
+        "Hiding slow work such as a database call behind a method that looks like a cheap helper.",
+        "Extending a class you own when a normal instance method would be simpler."
+      ],
+      "followUp": "What happens if you call an extension method on a `null` reference?",
+      "followUpAnswer": "The call itself does not throw, because it is really a static call with `null` as the first argument. What happens next depends on the method body. `string.IsNullOrEmpty` could have been written this way, and some teams do write an `IsNullOrEmpty()` extension. Most extensions should check with `ArgumentNullException.ThrowIfNull`, as LINQ does. C# 14 also adds extension blocks, which allow extension properties and static members as well as methods."
+    }
+  },
+  {
+    "id": 100248,
+    "level": "Junior",
+    "tags": [
+      "databases",
+      "debugging"
+    ],
+    "isImportantTopic": true,
+    "topic": "SQL Server",
+    "topicSlug": "sql-server",
+    "question": "You need the customers who have never placed an order. Your query uses `NOT IN` and returns no rows, although you know such customers exist. What is wrong?",
+    "answer": "The subquery almost certainly returns a `NULL`. In SQL, `NULL` means \"unknown\", so comparing anything with it gives `UNKNOWN`, not true or false. `Id NOT IN (1, 2, NULL)` means `Id <> 1 AND Id <> 2 AND Id <> NULL`, and that last part can never be true, so no row passes the `WHERE`. Use `NOT EXISTS` instead: it only asks whether a matching row exists, so a `NULL` does no harm.",
+    "answerSteps": [
+      "Run the subquery on its own and look for rows where the column `IS NULL`.",
+      "Rewrite the query with `NOT EXISTS`, which handles `NULL` the way you expect.",
+      "If you must keep `NOT IN`, add `WHERE CustomerId IS NOT NULL` to the subquery.",
+      "Ask whether the column should allow `NULL` at all; if not, clean the data and make it `NOT NULL`."
+    ],
+    "answerStepsOrdered": true,
+    "code": "-- Returns nothing if any order has CustomerId = NULL\nSELECT c.Id, c.Name\nFROM Customers AS c\nWHERE c.Id NOT IN (SELECT o.CustomerId FROM Orders AS o);\n\n-- Correct: NULLs in Orders do not matter\nSELECT c.Id, c.Name\nFROM Customers AS c\nWHERE NOT EXISTS (\n    SELECT 1 FROM Orders AS o WHERE o.CustomerId = c.Id\n);",
+    "codeLanguage": "sql",
+    "keyPoints": [
+      "`NULL = NULL` is not true; it is `UNKNOWN`. Test with `IS NULL` or `IS NOT NULL`.",
+      "`WHERE` keeps only rows where the condition is true, so `UNKNOWN` rows disappear.",
+      "One `NULL` in a `NOT IN` list makes the whole query return no rows.",
+      "Prefer `NOT EXISTS` for \"has no matching row\" questions."
+    ],
+    "isScenario": true,
+    "deepDive": {
+      "why": "This bug gives no error, just a wrong answer, and it can appear years later when the first `NULL` is saved. Interviewers like it because it shows whether you understand three-valued logic (true, false, unknown) rather than just SQL syntax. The same rule explains missing rows in filters, unexpected counts and joins that do not match.",
+      "example": "Three other places where `NULL` surprises people, using a small table.",
+      "exampleCode": "CREATE TABLE Staff (Id int PRIMARY KEY, Name varchar(50) NOT NULL, Region varchar(20) NULL);\nINSERT INTO Staff (Id, Name, Region)\nVALUES (1, 'Ana', 'North'), (2, 'Ben', NULL), (3, 'Cho', 'South');\n\n-- Returns only Cho: Ben's region is unknown, so it is not \"different\"\nSELECT Name FROM Staff WHERE Region <> 'North';\n\n-- Returns Ben and Cho\nSELECT Name FROM Staff WHERE Region <> 'North' OR Region IS NULL;\n\n-- 3 rows, but only 2 regions: COUNT(column) skips NULLs\nSELECT COUNT(*) AS AllRows, COUNT(Region) AS WithRegion FROM Staff;",
+      "exampleLanguage": "sql",
+      "exampleNote": "The first query is the one that causes support tickets: \"everyone outside North\" silently leaves out people with no region. Whenever a column allows `NULL`, decide on purpose whether those rows belong in the result, then write that decision into the query.",
+      "mistakes": [
+        "Writing `WHERE Region = NULL`, which never matches any row.",
+        "Using `SELECT DISTINCT` or changing the join at random instead of checking the data for `NULL`.",
+        "Wrapping the column in `ISNULL(Region, '')` inside `WHERE`, which can stop SQL Server from seeking on an index.",
+        "Assuming `IN` has the same problem: `IN` still finds real matches; only `NOT IN` fails completely."
+      ],
+      "followUp": "How do you compare two columns that may both be `NULL`, treating two `NULL`s as equal?",
+      "followUpAnswer": "From SQL Server 2022 you can write `a.Region IS NOT DISTINCT FROM b.Region`, which treats two `NULL`s as the same and always gives true or false. On older versions, write `(a.Region = b.Region OR (a.Region IS NULL AND b.Region IS NULL))`, or use `EXISTS (SELECT a.Region INTERSECT SELECT b.Region)`, because set operators treat `NULL`s as equal. This is common when you compare a staging table with a live table to find changed rows."
+    }
+  },
+  {
+    "id": 100249,
+    "level": "Junior",
+    "tags": [
+      "state-management",
+      "debugging"
+    ],
+    "isImportantTopic": true,
+    "topic": "React",
+    "topicSlug": "react",
+    "question": "You call `items.push(newItem)` and then `setItems(items)`, but the list on screen does not update. Why, and how do you fix it?",
+    "answer": "React compares the old state and the new state with `Object.is`. `push` changes the existing array, so you hand React the same array reference it already has. React sees no change and skips the re-render. The fix is to treat state as read-only and pass a new array: `setItems(prev => [...prev, newItem])`. The same rule applies to objects: copy the object with the changed field instead of assigning to it.",
+    "answerSteps": [
+      "To add, spread into a new array: `[...prev, item]`.",
+      "To remove, use `filter`, which returns a new array.",
+      "To change one item, use `map` and return a copy of that item only.",
+      "To sort or reverse, use `toSorted()` and `toReversed()`, or copy the array first."
+    ],
+    "answerStepsOrdered": false,
+    "code": "import { useState } from \"react\";\n\nexport function TodoList() {\n  const [items, setItems] = useState<string[]>([\"Buy milk\"]);\n\n  function addWrong() {\n    items.push(\"Walk the dog\"); // changes the existing array\n    setItems(items);            // same reference, so React skips the render\n  }\n\n  function addRight() {\n    setItems(prev => [...prev, \"Walk the dog\"]); // new array, new reference\n  }\n\n  return (\n    <>\n      <button onClick={addWrong}>Add (wrong)</button>\n      <button onClick={addRight}>Add (right)</button>\n      <ul>{items.map((item, i) => <li key={i}>{item}</li>)}</ul>\n    </>\n  );\n}",
+    "codeLanguage": "tsx",
+    "keyPoints": [
+      "React decides whether state changed by reference, not by looking inside the object.",
+      "Treat every object and array in state as read-only.",
+      "`push`, `splice`, `sort` and `reverse` change the array; `map`, `filter` and spread create a new one.",
+      "Use the updater form `prev => ...` when the new state depends on the old state."
+    ],
+    "isScenario": true,
+    "deepDive": {
+      "why": "This is one of the first bugs every React developer meets, and it is confusing because the data really has changed; only the screen has not. Interviewers use it to check that you understand references and immutability, which are also behind `React.memo`, effect dependencies and Redux. Explaining the reason, not just the spread syntax, is what makes the answer strong.",
+      "example": "Updating one field of one item inside a nested array without mutating anything.",
+      "exampleCode": "type Item = { id: number; name: string; qty: number };\ntype Cart = { customer: string; items: Item[] };\n\nexport function setQuantity(cart: Cart, id: number, qty: number): Cart {\n  return {\n    ...cart,\n    items: cart.items.map(item =>\n      item.id === id ? { ...item, qty } : item\n    ),\n  };\n}\n\nconst before: Cart = {\n  customer: \"Mia\",\n  items: [\n    { id: 1, name: \"Pen\", qty: 1 },\n    { id: 2, name: \"Book\", qty: 1 },\n  ],\n};\nconst after = setQuantity(before, 2, 5);\n\nconsole.log(before.items[1].qty, after.items[1].qty); // 1 5\nconsole.log(before.items[0] === after.items[0]);      // true: unchanged item is reused",
+      "exampleLanguage": "tsx",
+      "exampleNote": "Every level on the path to the change is copied: the cart, the array and the one item. Everything else keeps its old reference, which is cheap and lets a memoised row for \"Pen\" skip rendering. In a component you would call `setCart(prev => setQuantity(prev, 2, 5))`.",
+      "mistakes": [
+        "Thinking spread makes a deep copy: `{ ...cart }` still shares the same `items` array.",
+        "Calling `items.sort()` while rendering, which changes state as a side effect.",
+        "Reading `items` straight after `setItems` and expecting the new value; it arrives with the next render.",
+        "Forcing a re-render with a dummy counter instead of fixing the mutation."
+      ],
+      "followUp": "The nested copies become hard to read. What are your options?",
+      "followUpAnswer": "First, make the state flatter: store items by id, or split one big object into several `useState` calls. If the data is naturally nested, use Immer, through `use-immer` or Redux Toolkit, which includes it. Immer lets you write `draft.items[1].qty = 5` against a draft and produces a correct new object for you. Moving the logic into a reducer also helps, because the update rules can then be tested without a component."
+    }
+  },
+  {
+    "id": 100250,
+    "level": "Mid",
+    "tags": [
+      "type-system"
+    ],
+    "isImportantTopic": false,
+    "topic": "TypeScript",
+    "topicSlug": "typescript",
+    "question": "Why does TypeScript report an unknown property when you pass an object literal directly, but not when you store it in a variable first?",
+    "answer": "TypeScript is structurally typed: an object fits a type if it has at least the required properties, and extra ones are normally allowed. A fresh object literal gets an additional excess property check, because an unknown property written there is probably a typo. Once you store the object in a variable without an annotation, it is no longer \"fresh\", so only the normal structural rule applies and the extra property is accepted. It is a lint-like check for typos, not a guarantee that no extra data exists.",
+    "answerSteps": [
+      "An object literal assigned straight to a typed target: checked for unknown properties.",
+      "The same object in an unannotated variable: extra properties allowed.",
+      "A type assertion with `as`: the check is switched off.",
+      "Annotating the variable or using `satisfies`: the check runs where you write the object."
+    ],
+    "answerStepsOrdered": false,
+    "code": "type RequestOptions = { url: string; timeoutMs?: number };\n\nfunction send(options: RequestOptions): number {\n  return options.timeoutMs ?? 100_000;\n}\n\n// @ts-expect-error: 'timeoutMS' does not exist in type 'RequestOptions'\nsend({ url: \"/orders\", timeoutMS: 5000 });\n\nconst options = { url: \"/orders\", timeoutMS: 5000 };\nsend(options); // compiles, and the typo is ignored: the timeout stays 100,000\n\nconst checked = { url: \"/orders\", timeoutMs: 5000 } satisfies RequestOptions;\nsend(checked); // typos would be caught on the line above",
+    "codeLanguage": "ts",
+    "keyPoints": [
+      "Extra properties are legal in a structural type system; the literal check is a special case.",
+      "The check catches misspelt optional properties, which would otherwise fail silently.",
+      "Annotate the variable, or use `satisfies`, to keep the check when you need a variable.",
+      "TypeScript does not remove extra properties at runtime."
+    ],
+    "isScenario": false,
+    "deepDive": {
+      "why": "This behaviour looks inconsistent until you know the rule, so interviewers use it to see whether you understand structural typing or only memorise syntax. It also has practical effects: misspelt options are ignored without any error, and objects can carry fields that the type does not mention, which matters when you send data to an API or log it.",
+      "example": "Extra properties leaking into a JSON response, and a safe way to prevent it.",
+      "exampleCode": "type PublicUser = { id: number; name: string };\n\nconst row = { id: 1, name: \"Mia\", passwordHash: \"abc123\" };\n\n// Compiles: row has everything PublicUser needs, plus more\nconst leaked: PublicUser = row;\nconsole.log(JSON.stringify(leaked));\n// {\"id\":1,\"name\":\"Mia\",\"passwordHash\":\"abc123\"}\n\n// Safe: build a new object with only the fields you want\nfunction toPublicUser(user: PublicUser): PublicUser {\n  return { id: user.id, name: user.name };\n}\nconsole.log(JSON.stringify(toPublicUser(row)));\n// {\"id\":1,\"name\":\"Mia\"}",
+      "exampleLanguage": "typescript",
+      "exampleNote": "The annotation `PublicUser` limits what your code can read, not what the object contains. At any boundary, such as an HTTP response or a log entry, copy the fields you want by name, or parse the value with a schema library that strips unknown keys.",
+      "mistakes": [
+        "Believing that a type annotation removes extra fields from the object.",
+        "Silencing the error with `as RequestOptions`, which also hides the typo it was reporting.",
+        "Adding an index signature such as `[key: string]: unknown` just to make the error go away.",
+        "Assuming that `Object.keys(value)` returns only the keys in the type; this is why it is typed as `string[]`."
+      ],
+      "followUp": "A type has only optional properties. Does TypeScript catch a completely wrong object in a variable?",
+      "followUpAnswer": "Usually yes. A type whose properties are all optional is called a weak type, and TypeScript reports an error if the value shares no property with it at all, even when it comes from a variable. For example, passing `{ colour: \"red\" }` where `{ width?: number; height?: number }` is expected fails. As soon as one property matches, though, the check passes and the other, unknown properties are accepted, so annotating the variable or using `satisfies` is still worthwhile for options objects."
+    }
+  },
+  {
+    "id": 100251,
+    "level": "Mid",
+    "tags": [
+      "type-system",
+      "language-features"
+    ],
+    "isImportantTopic": false,
+    "topic": "C# / .NET",
+    "topicSlug": "csharp-dotnet",
+    "question": "What are covariance and contravariance in C# generics, and what do `in` and `out` mean on a type parameter?",
+    "answer": "Variance decides whether a generic type follows the inheritance of its type argument. With covariance (`out T`), `IEnumerable<Dog>` can be used as `IEnumerable<Animal>`, because the interface only gives values out. With contravariance (`in T`), it works the other way: `IComparer<Animal>` can be used as `IComparer<Dog>`, because it only takes values in. `List<T>` does both, so it is invariant: `List<Dog>` is not a `List<Animal>`, or someone could add a cat to your list of dogs.",
+    "answerSteps": [
+      "`out T`: T appears only in output positions, such as return values. Examples: `IEnumerable<out T>`, `Func<out TResult>`.",
+      "`in T`: T appears only in input positions, such as method parameters. Examples: `IComparer<in T>`, `Action<in T>`.",
+      "Neither: T is used both ways, so the type argument must match exactly. Examples: `List<T>`, `IList<T>`.",
+      "Variance works only on interfaces and delegates, and only when the type arguments are reference types."
+    ],
+    "answerStepsOrdered": false,
+    "code": "IEnumerable<Dog> dogs = new List<Dog> { new(\"Rex\"), new(\"Bo\") };\nIEnumerable<Animal> animals = dogs;            // covariance: out T\n\nAction<Animal> print = a => Console.WriteLine(a.Name);\nAction<Dog> printDog = print;                  // contravariance: in T\nprintDog(new Dog(\"Fido\"));                     // Fido\n\n// List<Animal> list = new List<Dog>();        // error CS0029: List<T> is invariant\n\npublic record Animal(string Name);\npublic record Dog(string Name) : Animal(Name);",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "`out` means the type only produces T; `in` means it only consumes T.",
+      "Covariance keeps the direction of inheritance; contravariance reverses it.",
+      "The compiler checks that T is used only in the allowed positions.",
+      "`IEnumerable<int>` is not an `IEnumerable<object>`, because value types would need boxing."
+    ],
+    "isScenario": false,
+    "deepDive": {
+      "why": "You use variance whenever you pass a `List<Dog>` to a method that takes `IEnumerable<Animal>`, often without noticing. Interviewers ask about it to see whether you can explain why some conversions compile and others do not, and whether you can design your own generic interfaces. The producer and consumer explanation is much more convincing than reciting the two words.",
+      "example": "A contravariant handler interface, where one general handler serves several specific event types.",
+      "exampleCode": "IEventHandler<DomainEvent> audit = new AuditHandler();\n\n// One general handler can stand in for any specific one\nIEventHandler<OrderPlaced> onOrder = audit;\nIEventHandler<UserRegistered> onUser = audit;\n\nonOrder.Handle(new OrderPlaced(42));       // Audit: OrderPlaced\nonUser.Handle(new UserRegistered(\"mia\"));  // Audit: UserRegistered\n\npublic abstract record DomainEvent;\npublic record OrderPlaced(int OrderId) : DomainEvent;\npublic record UserRegistered(string UserName) : DomainEvent;\n\npublic interface IEventHandler<in TEvent> where TEvent : DomainEvent\n{\n    void Handle(TEvent domainEvent);\n}\n\npublic class AuditHandler : IEventHandler<DomainEvent>\n{\n    public void Handle(DomainEvent domainEvent) =>\n        Console.WriteLine($\"Audit: {domainEvent.GetType().Name}\");\n}",
+      "exampleLanguage": "csharp",
+      "exampleNote": "Without `in`, both assignments would fail to compile. It is safe because a handler that accepts any `DomainEvent` can certainly accept an `OrderPlaced`. If the interface also had a method that returned `TEvent`, the compiler would reject the `in` keyword.",
+      "mistakes": [
+        "Expecting `List<Dog>` to convert to `List<Animal>`; accept `IEnumerable<Animal>` or `IReadOnlyList<Animal>` instead.",
+        "Mixing up the keywords: `out` is for values coming out, `in` is for values going in.",
+        "Trying to put `in` or `out` on a class; only interfaces and delegates allow them.",
+        "Confusing these with the `in` and `out` parameter modifiers, which are about passing by reference."
+      ],
+      "followUp": "C# arrays are covariant too. Why is that considered a mistake?",
+      "followUpAnswer": "`Animal[] animals = new Dog[1];` compiles, but arrays can also be written to, so `animals[0] = new Cat(\"Tom\")` compiles as well and then throws `ArrayTypeMismatchException` at runtime. The rule came from the early days of .NET, before generics existed. It moves a type error from compile time to runtime, and writes to arrays of reference types may need a type check. Generic interfaces fixed this by allowing covariance only where T is never an input."
+    }
+  },
+  {
+    "id": 100252,
+    "level": "Mid",
+    "tags": [
+      "ef-core",
+      "databases",
+      "performance"
+    ],
+    "isImportantTopic": false,
+    "topic": "Entity Framework Core",
+    "topicSlug": "ef-core",
+    "question": "How does EF Core map class inheritance to tables? Compare TPH, TPT and TPC.",
+    "answer": "EF Core has three strategies. Table per hierarchy (TPH), the default, stores all types in one table with a discriminator column that says which type each row is. Table per type (TPT) has one table for the base class and one for each derived class, joined by the key. Table per concrete type (TPC) has a full table for each concrete class, with the base columns repeated. Start with TPH: it is simple and usually the fastest. Consider TPC when you mostly query one concrete type, and use TPT mainly when an existing schema requires it.",
+    "answerSteps": [
+      "TPH: no joins, but columns of derived types must be nullable, and the table can become wide.",
+      "TPT: a normalised schema with `NOT NULL` columns, but queries need joins and inserts write to several tables.",
+      "TPC: fast queries for one leaf type, but querying the base type needs a `UNION ALL` over every table.",
+      "Choose with `UseTphMappingStrategy()`, `UseTptMappingStrategy()` or `UseTpcMappingStrategy()` on the root entity."
+    ],
+    "answerStepsOrdered": false,
+    "code": "public abstract class Payment\n{\n    public int Id { get; set; }\n    public decimal Amount { get; set; }\n}\npublic class CardPayment : Payment { public required string Last4 { get; set; } }\npublic class BankPayment : Payment { public required string Iban { get; set; } }\n\npublic class PaymentsContext(DbContextOptions<PaymentsContext> options) : DbContext(options)\n{\n    public DbSet<Payment> Payments => Set<Payment>();\n\n    protected override void OnModelCreating(ModelBuilder modelBuilder)\n    {\n        modelBuilder.Entity<Payment>(b =>\n        {\n            b.Property(p => p.Amount).HasPrecision(18, 2);\n            b.HasDiscriminator<string>(\"PaymentType\")   // TPH, the default\n                .HasValue<CardPayment>(\"card\")\n                .HasValue<BankPayment>(\"bank\");\n        });\n        modelBuilder.Entity<CardPayment>().Property(p => p.Last4).HasMaxLength(4);\n        modelBuilder.Entity<BankPayment>().Property(p => p.Iban).HasMaxLength(34);\n    }\n}",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "TPH is the default and the right starting point for most models.",
+      "The strategy changes the schema, not your C# classes or LINQ queries.",
+      "TPT often performs worst, because even simple queries need joins.",
+      "Only add inheritance to the model when you need to query the types together."
+    ],
+    "isScenario": false,
+    "deepDive": {
+      "why": "Inheritance is natural in C# but has no direct match in a relational database, so every ORM has to compromise. Interviewers want to hear that you know the default, can describe the SQL each option produces, and can choose from the query patterns rather than from what looks tidiest. Changing strategy later means moving data, so it is worth getting right early.",
+      "example": "The same LINQ query for a base type and a derived type, with the kind of SQL that TPH produces.",
+      "exampleCode": "-- context.Payments.Where(p => p.Amount > 100)\nSELECT p.Id, p.Amount, p.PaymentType, p.Iban, p.Last4\nFROM Payments AS p\nWHERE p.Amount > 100;\n\n-- context.Payments.OfType<CardPayment>()\nSELECT p.Id, p.Amount, p.PaymentType, p.Last4\nFROM Payments AS p\nWHERE p.PaymentType = 'card';\n\n-- Enforce per type rules that TPH cannot express with NOT NULL\nALTER TABLE Payments ADD CONSTRAINT CK_Payments_Card\n    CHECK (PaymentType <> 'card' OR Last4 IS NOT NULL);",
+      "exampleLanguage": "sql",
+      "exampleNote": "Both queries read a single table, which is why TPH is quick. The cost is that `Last4` and `Iban` are nullable in the database even though they are `required` in C#. The check constraint restores that rule. For a large table, an index on the discriminator together with the columns you filter by can also help.",
+      "mistakes": [
+        "Choosing TPT because it looks the most normalised, then finding joins in every query.",
+        "Mapping a shared `BaseEntity` with `Id` and `CreatedAt` as an entity, which puts unrelated tables into one hierarchy.",
+        "Forgetting that derived columns are nullable under TPH, so other applications can write incomplete rows.",
+        "Using database identity columns with TPC, where two tables could then produce the same id."
+      ],
+      "followUp": "How are keys generated with TPC, and what does TPC do to foreign keys?",
+      "followUpAnswer": "Ids must be unique across all the tables in the hierarchy, because a `Payment` with id 5 can live in only one of them. On SQL Server, EF Core therefore uses one shared sequence for integer keys by default; client-generated GUIDs also work. Foreign keys are the bigger limit: there is no single table that holds every payment, so another table cannot have a database foreign key to the base type. EF Core still understands the relationship, but the database does not enforce it. If that matters, use TPH."
+    }
+  },
+  {
+    "id": 100253,
+    "level": "Mid",
+    "tags": [
+      "testing",
+      "dependency-injection"
+    ],
+    "isImportantTopic": true,
+    "topic": "ASP.NET Core",
+    "topicSlug": "aspnet-core",
+    "question": "How do you write integration tests for an ASP.NET Core API with `WebApplicationFactory`?",
+    "answer": "`WebApplicationFactory<TEntryPoint>` from `Microsoft.AspNetCore.Mvc.Testing` starts your real application in memory on a test server and gives you an `HttpClient` for it. The request goes through the real routing, middleware, model binding, authentication, dependency injection and JSON serialisation, without a network port. You replace only what you cannot control, such as email or a payment provider, with `ConfigureTestServices`. It finds bugs that unit tests miss, such as a missing service registration or a wrong route.",
+    "answerSteps": [
+      "Add the `Microsoft.AspNetCore.Mvc.Testing` package to the test project and reference the API project.",
+      "Make `Program` visible to the tests. .NET 10 and later do this for you; before that, add `public partial class Program;` at the end of `Program.cs`.",
+      "Share one factory across a test class with `IClassFixture`, because starting the app is the slow part.",
+      "Replace external services in `ConfigureTestServices`, which runs after the app's own registrations.",
+      "Send requests with the client and check the status code, headers and body."
+    ],
+    "answerStepsOrdered": true,
+    "code": "public class OrdersApiTests(WebApplicationFactory<Program> factory)\n    : IClassFixture<WebApplicationFactory<Program>>\n{\n    [Fact]\n    public async Task Creating_an_order_returns_201_and_sends_an_email()\n    {\n        var email = new FakeEmailSender();\n        var client = factory.WithWebHostBuilder(builder =>\n            builder.ConfigureTestServices(services =>\n                services.AddSingleton<IEmailSender>(email)))\n            .CreateClient();\n\n        var response = await client.PostAsJsonAsync(\"/orders\", new { product = \"Pen\", quantity = 2 });\n\n        Assert.Equal(HttpStatusCode.Created, response.StatusCode);\n        Assert.Single(email.Sent);\n    }\n}\n\npublic class FakeEmailSender : IEmailSender\n{\n    public List<string> Sent { get; } = [];\n    public Task SendAsync(string message)\n    {\n        Sent.Add(message);\n        return Task.CompletedTask;\n    }\n}",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "The whole pipeline is real; only the network and the services you replace are not.",
+      "Use `ConfigureTestServices`, so your fakes override the real registrations.",
+      "Test against the same database engine as production, for example with Testcontainers.",
+      "Keep most tests as unit tests, and use integration tests for the wiring and the important paths."
+    ],
+    "isScenario": false,
+    "deepDive": {
+      "why": "Teams want tests that give real confidence without the cost of full end-to-end tests, and this is the standard .NET tool for it. Interviewers want to see that you know what is real and what is faked, how you deal with the database and authentication, and how you keep tests independent of each other.",
+      "example": "Testing a protected endpoint with a test authentication handler, instead of creating real tokens.",
+      "exampleCode": "public class TestAuthHandler(\n    IOptionsMonitor<AuthenticationSchemeOptions> options, ILoggerFactory logger, UrlEncoder encoder)\n    : AuthenticationHandler<AuthenticationSchemeOptions>(options, logger, encoder)\n{\n    protected override Task<AuthenticateResult> HandleAuthenticateAsync()\n    {\n        Claim[] claims = [new(ClaimTypes.Name, \"test-user\"), new(ClaimTypes.Role, \"Admin\")];\n        var principal = new ClaimsPrincipal(new ClaimsIdentity(claims, Scheme.Name));\n        return Task.FromResult(AuthenticateResult.Success(\n            new AuthenticationTicket(principal, Scheme.Name)));\n    }\n}\n\npublic class AdminApiTests(WebApplicationFactory<Program> factory)\n    : IClassFixture<WebApplicationFactory<Program>>\n{\n    [Fact]\n    public async Task Anonymous_user_gets_401()\n    {\n        var response = await factory.CreateClient().GetAsync(\"/admin/report\");\n        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);\n    }\n\n    [Fact]\n    public async Task Admin_can_read_the_report()\n    {\n        var client = factory.WithWebHostBuilder(b => b.ConfigureTestServices(services =>\n            services.AddAuthentication(\"Test\")\n                .AddScheme<AuthenticationSchemeOptions, TestAuthHandler>(\"Test\", null)))\n            .CreateClient();\n\n        var response = await client.GetAsync(\"/admin/report\");\n        Assert.Equal(HttpStatusCode.OK, response.StatusCode);\n    }\n}",
+      "exampleLanguage": "csharp",
+      "exampleNote": "The test handler signs every request in as an admin, but the real authorisation rules still run, so a wrong role or policy makes the test fail. Keep the anonymous test as well: without it, nobody would notice if `RequireAuthorization` were removed from the endpoint.",
+      "mistakes": [
+        "Using the EF Core in-memory provider, which ignores constraints, transactions and SQL translation problems.",
+        "Creating a new factory for every test, which makes the suite slow.",
+        "Sharing data between tests, so they pass or fail depending on the order they run in.",
+        "Replacing so many services that the test no longer checks the real application."
+      ],
+      "followUp": "How would you handle the database in these tests?",
+      "followUpAnswer": "Run the real engine in a container with Testcontainers: start it once for the test run, pass its connection string to the factory with `builder.UseSetting(\"ConnectionStrings:Default\", ...)`, and apply the migrations. Between tests, reset the data, for example with the Respawn library, or give each test its own unique records. SQLite in memory is faster to start and better than the in-memory provider, but it still differs from SQL Server in types, functions and locking. Run the container tests in CI as well as locally."
+    }
+  },
+  {
+    "id": 100254,
+    "level": "Senior",
+    "tags": [
+      "concurrency",
+      "debugging",
+      "caching"
+    ],
+    "isImportantTopic": true,
+    "topic": "C# / .NET",
+    "topicSlug": "csharp-dotnet",
+    "question": "A singleton service keeps a `Dictionary` cache and a request counter. Under load the counter is too low and the dictionary sometimes throws or returns wrong data. What is happening, and how do you fix it?",
+    "answer": "Many requests use the same singleton at the same time, and neither `_count++` nor `Dictionary` is thread-safe. The increment is really read, add and write, so two threads can read the same value and lose an update. Two writes to a `Dictionary` can corrupt its internal structure. Use `Interlocked.Increment` for the counter and `ConcurrentDictionary` for the cache. When several values must change together, protect them with one `lock`. For `await` inside the protected section, use `SemaphoreSlim`.",
+    "answerSteps": [
+      "Confirm the lifetime: which singleton, static field or captured object is shared between requests?",
+      "Reproduce it with a small stress test, such as `Parallel.For` over the service.",
+      "Remove the shared state if you can: scoped services, immutable data, or `IMemoryCache`.",
+      "Otherwise use the smallest tool that fits: `Interlocked`, then a concurrent collection, then `lock`.",
+      "Run the stress test again, and measure lock contention under realistic load."
+    ],
+    "answerStepsOrdered": true,
+    "code": "public sealed class PriceCache\n{\n    private readonly ConcurrentDictionary<string, decimal> _prices = new();\n    private long _requests;\n\n    public long Requests => Interlocked.Read(ref _requests);\n\n    public decimal Get(string sku, Func<string, decimal> load)\n    {\n        Interlocked.Increment(ref _requests);   // atomic, unlike _requests++\n        return _prices.GetOrAdd(sku, load);     // safe for concurrent readers and writers\n    }\n}",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "A singleton in ASP.NET Core is shared by every request, so its mutable state must be thread-safe.",
+      "`Interlocked` suits one number, `ConcurrentDictionary` suits independent keys, and `lock` suits rules across several fields.",
+      "Two thread-safe calls in a row are not one atomic operation.",
+      "You cannot `await` inside a `lock`; use `SemaphoreSlim.WaitAsync` instead."
+    ],
+    "isScenario": true,
+    "deepDive": {
+      "why": "Race conditions pass every test on a laptop and then appear in production at peak load, so senior developers are expected to spot them by reading code. Interviewers look for a correct explanation of the lost update, the right tool for each case, and the instinct to remove shared state before adding locks. They often continue with the limits of `ConcurrentDictionary`.",
+      "example": "`GetOrAdd` can run its factory more than once for the same key. This version makes sure that an expensive async load runs only once.",
+      "exampleCode": "public sealed class AsyncCache<TKey, TValue>(Func<TKey, Task<TValue>> load) where TKey : notnull\n{\n    private readonly ConcurrentDictionary<TKey, Lazy<Task<TValue>>> _entries = new();\n\n    public async Task<TValue> GetAsync(TKey key)\n    {\n        // Several Lazy objects may be created, but only the stored one is ever started\n        var entry = _entries.GetOrAdd(key, k => new Lazy<Task<TValue>>(() => load(k)));\n        try\n        {\n            return await entry.Value;\n        }\n        catch\n        {\n            // Do not cache a failure; remove this exact entry, not a newer one\n            _entries.TryRemove(KeyValuePair.Create(key, entry));\n            throw;\n        }\n    }\n}",
+      "exampleLanguage": "csharp",
+      "exampleNote": "If 100 requests ask for a missing key together, they all await the same task, so the database sees one query. Removing the failed entry matters: without it, a single timeout would be returned to every later caller. This cache never expires or limits its entries, so in a real application prefer `HybridCache`, which has the same protection built in.",
+      "mistakes": [
+        "Calling `ContainsKey` and then adding, which leaves a gap between the two steps even with a concurrent collection.",
+        "Locking only the writes: reading a `Dictionary` while another thread writes to it is also unsafe.",
+        "Locking on `this`, a `string` or a public object, which other code may also lock.",
+        "Marking the counter `volatile` and expecting `++` to become atomic."
+      ],
+      "followUp": "When would you choose a plain `Dictionary` with a `lock` over `ConcurrentDictionary`?",
+      "followUpAnswer": "Choose the lock when an operation touches more than one thing: for example, updating the dictionary and a running total together, or checking a limit before adding. `ConcurrentDictionary` protects each call separately, not a sequence of calls. Keep the locked section short, and never do I/O inside it. From .NET 9 you can use the dedicated `System.Threading.Lock` type with the same `lock` syntax. If the data is built once and then only read, `FrozenDictionary` needs no locking at all."
+    }
+  },
+  {
+    "id": 100255,
+    "level": "Senior",
+    "tags": [
+      "databases",
+      "architecture"
+    ],
+    "isImportantTopic": false,
+    "topic": "SQL Server",
+    "topicSlug": "sql-server",
+    "question": "Auditors want to see exactly what a customer record looked like on any date in the past seven years. How do you design this in SQL Server?",
+    "answer": "I would use a system-versioned temporal table. SQL Server then keeps the current rows in the main table and, on every update or delete, moves the old version to a history table with the period in which it was valid. You query the past with `FOR SYSTEM_TIME AS OF`. It works for every writer, including manual scripts, and needs no triggers. It does not record who made a change, so I would add a `ModifiedBy` column, set a seven-year retention policy, and restrict who can switch versioning off.",
+    "answerSteps": [
+      "Clarify the need: which tables, how long, who may read it, and whether \"who\" and \"why\" matter as well as \"what\".",
+      "Add the two period columns and turn on `SYSTEM_VERSIONING` with a named history table.",
+      "Add `ModifiedBy`, set by the application, so each version shows who wrote it.",
+      "Set `HISTORY_RETENTION_PERIOD` and estimate growth from the update rate, not the row count.",
+      "Agree what happens to history when a customer asks for their personal data to be deleted."
+    ],
+    "answerStepsOrdered": true,
+    "code": "ALTER TABLE dbo.Customers ADD\n    ModifiedBy nvarchar(100) NOT NULL\n        CONSTRAINT DF_Customers_ModifiedBy DEFAULT 'migration',\n    ValidFrom datetime2 GENERATED ALWAYS AS ROW START HIDDEN NOT NULL\n        CONSTRAINT DF_Customers_ValidFrom DEFAULT SYSUTCDATETIME(),\n    ValidTo datetime2 GENERATED ALWAYS AS ROW END HIDDEN NOT NULL\n        CONSTRAINT DF_Customers_ValidTo DEFAULT CONVERT(datetime2, '9999-12-31 23:59:59.9999999'),\n    PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo);\nGO\n\nALTER TABLE dbo.Customers SET (SYSTEM_VERSIONING = ON (\n    HISTORY_TABLE = dbo.CustomersHistory,\n    HISTORY_RETENTION_PERIOD = 7 YEARS));\nGO\n\n-- The record as it was at a point in time (UTC)\nSELECT Id, Name, Email, ModifiedBy\nFROM dbo.Customers FOR SYSTEM_TIME AS OF '2026-03-01T00:00:00'\nWHERE Id = 42;",
+    "codeLanguage": "sql",
+    "keyPoints": [
+      "SQL Server writes the history itself, so application code cannot forget to.",
+      "Period columns are in UTC and hold the start time of the transaction.",
+      "History starts when you switch it on; it cannot recreate earlier changes.",
+      "It records what changed and when, but not who or why, unless you add columns for that."
+    ],
+    "isScenario": true,
+    "deepDive": {
+      "why": "History requirements appear in finance, health, insurance and construction, and home-made versions with triggers or copied rows are often incomplete. This question tests whether you know the built-in feature, but also whether you think about the parts around it: identity, retention, storage, privacy and schema changes. Senior candidates are expected to raise those without being asked.",
+      "example": "The same feature from EF Core, which can create temporal tables through migrations and query them with LINQ.",
+      "exampleCode": "public class Customer\n{\n    public int Id { get; set; }\n    public required string Name { get; set; }\n    public required string ModifiedBy { get; set; }\n}\n\npublic class CrmContext(DbContextOptions<CrmContext> options) : DbContext(options)\n{\n    public DbSet<Customer> Customers => Set<Customer>();\n\n    protected override void OnModelCreating(ModelBuilder modelBuilder) =>\n        modelBuilder.Entity<Customer>().ToTable(\"Customers\", t => t.IsTemporal(p =>\n        {\n            p.HasPeriodStart(\"ValidFrom\");\n            p.HasPeriodEnd(\"ValidTo\");\n            p.UseHistoryTable(\"CustomersHistory\");\n        }));\n}\n\npublic class CustomerHistory(CrmContext db)\n{\n    public Task<Customer?> AsOfAsync(int id, DateTime utc) =>\n        db.Customers.TemporalAsOf(utc).AsNoTracking().SingleOrDefaultAsync(c => c.Id == id);\n\n    public Task<List<CustomerVersion>> AllVersionsAsync(int id) =>\n        db.Customers.TemporalAll()\n            .Where(c => c.Id == id)\n            .OrderBy(c => EF.Property<DateTime>(c, \"ValidFrom\"))\n            .Select(c => new CustomerVersion(\n                c.Name, c.ModifiedBy, EF.Property<DateTime>(c, \"ValidFrom\")))\n            .ToListAsync();\n}\n\npublic record CustomerVersion(string Name, string ModifiedBy, DateTime ValidFrom);",
+      "exampleLanguage": "csharp",
+      "exampleNote": "`TemporalAsOf` answers \"what did it look like then?\", while `TemporalAll` lists every version for an audit screen. The period columns are shadow properties, so they are read with `EF.Property`. Deletes need care: the last version shows who edited the row before, not who deleted it, so set `ModifiedBy` in an update just before the delete, or use soft deletes.",
+      "mistakes": [
+        "Passing local time to `AS OF`, which returns the wrong version around the time of a change.",
+        "Turning it on for a table that is updated every few seconds, so the history grows enormously.",
+        "Expecting `AS OF` on one table to give a full picture: related tables, such as addresses, must be temporal too.",
+        "Treating history as tamper-proof, when a database administrator can switch versioning off and edit it."
+      ],
+      "followUp": "The auditors also need proof that nobody has altered the history. What would you add?",
+      "followUpAnswer": "Temporal tables do not give that proof. SQL Server 2022 and Azure SQL offer ledger tables, which link transactions together with cryptographic hashes. Store the database digests somewhere the administrators cannot change, such as immutable blob storage, and verification will then reveal any tampering. An updatable ledger table keeps history in a similar way to a temporal table. On older versions, send audit records to separate write-once storage. In every case, limit permissions and have a different person review administrator activity."
+    }
+  },
+  {
+    "id": 100256,
+    "level": "Senior",
+    "tags": [
+      "architecture",
+      "requirements"
+    ],
+    "isImportantTopic": true,
+    "topic": "System Design",
+    "topicSlug": "system-design",
+    "question": "You inherit a ten-year-old ASP.NET MVC 5 application on .NET Framework 4.8. The business wants it on modern .NET but cannot stop releasing features. How do you plan the migration?",
+    "answer": "I would avoid a big-bang rewrite and use the strangler fig pattern. A new ASP.NET Core application goes in front of the old one and forwards every request it does not handle yet, using YARP as a reverse proxy. We then move one slice at a time, release each slice to production, and switch the old application off when nothing reaches it. The business gets features throughout, every step is small and can be reversed, and we can stop at any time and still have a working system.",
+    "answerSteps": [
+      "Agree the reason and the measure of success: security, hosting cost, performance or hiring.",
+      "Take an inventory: routes, traffic, dependencies, scheduled jobs, and blockers such as Web Forms, WCF services or `System.Web`.",
+      "Add a safety net: automated tests for the key journeys, plus logging and error rates for both applications.",
+      "Move shared code to libraries that target .NET Standard 2.0, or multi-target them.",
+      "Put the new application in front, forwarding everything, and solve shared sign-in.",
+      "Move slices, starting with something small but real, and delete the old code after each one."
+    ],
+    "answerStepsOrdered": true,
+    "code": "// Program.cs of the new ASP.NET Core application (package Yarp.ReverseProxy)\nvar builder = WebApplication.CreateBuilder(args);\nbuilder.Services.AddControllersWithViews();\nbuilder.Services.AddHttpForwarder();\n\nvar app = builder.Build();\nvar legacyUrl = app.Configuration[\"LegacyApp:Url\"]\n    ?? throw new InvalidOperationException(\"LegacyApp:Url is not configured.\");\n\n// Migrated routes are handled here\napp.MapGet(\"/products/{id:int}\", (int id) => $\"Product {id} from the new app\");\napp.MapDefaultControllerRoute();\n\n// Everything else still goes to the old application\napp.MapForwarder(\"/{**catch-all}\", legacyUrl)\n    .Add(endpoint => ((RouteEndpointBuilder)endpoint).Order = int.MaxValue);\n\napp.Run();",
+    "codeLanguage": "csharp",
+    "keyPoints": [
+      "Users see one site with one address while two applications run behind it.",
+      "Moving a route is a deployment, and moving it back is a small change.",
+      "Shared sign-in and session are usually the hardest part, so prove them first.",
+      "A migration is finished only when the old application is switched off."
+    ],
+    "isScenario": true,
+    "deepDive": {
+      "why": "Many companies still run valuable .NET Framework systems, so this is a real job rather than a theoretical design exercise. Interviewers want to see that you manage risk: small steps, a way back, and continued delivery. They also listen for business sense, such as asking why to migrate at all, and choosing the order of work by value and risk rather than by what is most interesting to rewrite.",
+      "example": "Moving a risky slice gradually: a percentage of users gets the new checkout, and the rest are still forwarded.",
+      "exampleCode": "// In the new application, for a route that exists in both\napp.MapGet(\"/checkout\", async (HttpContext context, IHttpForwarder forwarder,\n    HttpMessageInvoker client, IConfiguration config) =>\n{\n    var userId = context.User.Identity?.Name ?? \"anonymous\";\n    if (Rollout.IsEnabled(\"new-checkout\", userId, config.GetValue<int>(\"Rollout:Checkout\")))\n    {\n        await context.Response.WriteAsync(\"New checkout\");\n        return;\n    }\n    await forwarder.SendAsync(context, config[\"LegacyApp:Url\"]!, client);\n});\n\npublic static class Rollout\n{\n    // The same user always gets the same answer, on every server\n    public static bool IsEnabled(string feature, string userId, int percentage)\n    {\n        var hash = SHA256.HashData(Encoding.UTF8.GetBytes($\"{feature}:{userId}\"));\n        var bucket = BinaryPrimitives.ReadUInt32LittleEndian(hash) % 100;\n        return bucket < percentage;\n    }\n}",
+      "exampleLanguage": "csharp",
+      "exampleNote": "Start at 5 per cent, compare error rates and completed orders between the two versions, then raise the number in configuration. Setting it to 0 is an instant way back. `string.GetHashCode()` would not work here, because it gives different results in each process. The `HttpMessageInvoker` is registered once as a singleton, with redirects and cookies turned off on its handler.",
+      "mistakes": [
+        "Promising a full rewrite with a fixed date, then having to copy every new feature into two code bases.",
+        "Starting with the hardest module, or with one so small that it proves nothing.",
+        "Letting both applications write to the same tables without agreeing which one owns the rules.",
+        "Stopping at 80 per cent, so the team pays to run and secure two systems for years."
+      ],
+      "followUp": "How do you keep users signed in across both applications?",
+      "followUpAnswer": "There are three common options. Microsoft's System.Web adapters support remote authentication, where the new application asks the old one who the user is, and they can share session state in a similar way. If the old application uses Katana cookie authentication, both can share one cookie by using the same Data Protection keys, application name and cookie settings. The cleanest long-term answer is to move sign-in to an OpenID Connect provider that both applications trust. I would choose remote authentication to start quickly, and plan the move to the provider."
+    }
   }
 ]

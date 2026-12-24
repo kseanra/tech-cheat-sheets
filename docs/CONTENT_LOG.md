@@ -5,6 +5,21 @@ Tool or Guide" task. Newest entries first. Never re-implement anything listed
 as `SHIPPED`; when starting a run, prefer the highest-priority `PLANNED` item
 over searching for a brand-new idea.
 
+## 2026-12-25 — Weekly interview questions: 10 new published questions (SHIPPED)
+
+Ids 100247–100256, appended to assets/data/interview-questions.json (weekly scheduled run,
+docs/QUESTION_GENERATION.md). Levels 3 Junior / 4 Mid / 3 Senior; 5 scenarios.
+- 100247 C# / .NET (Junior): extension methods
+- 100248 SQL Server (Junior, scenario): `NOT IN` returns no rows because of `NULL`
+- 100249 React (Junior, scenario): mutating state with `push` does not update the screen
+- 100250 TypeScript (Mid): excess property checks on object literals
+- 100251 C# / .NET (Mid): covariance and contravariance (`in` / `out`)
+- 100252 Entity Framework Core (Mid): inheritance mapping with TPH, TPT and TPC
+- 100253 ASP.NET Core (Mid): integration tests with `WebApplicationFactory`
+- 100254 C# / .NET (Senior, scenario): race conditions in a singleton cache and counter
+- 100255 SQL Server (Senior, scenario): temporal tables for seven years of audit history
+- 100256 System Design (Senior, scenario): moving a .NET Framework app to modern .NET step by step
+
 ## 2026-12-23 — Non-technical questions: new topic and "Top questions" page (SHIPPED)
 
 Ken asked for non-technical interview questions after a requirements question caught him out, and
