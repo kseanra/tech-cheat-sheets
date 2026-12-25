@@ -14,7 +14,8 @@ import {
   LEVELS, QUESTION_COLUMNS, QUESTION_FROM, TAGS, allTopics, isTag, normalLevel, tagLabel, toQuestion,
   type Question, type QuestionRow,
 } from './data';
-import { NotFound, SITE, SITE_NAME, clip, fitTitle, esc, htmlResponse, page, pagerNav, plain, rich } from './html';
+import { NotFound, SITE, SITE_NAME, clip, esc, htmlResponse, page, pagerNav, plain, rich } from './html';
+import { questionDescription, questionTitle, shortQuestion } from './seo';
 import { challengesForQuestion } from './challenges';
 import { loadTechnicalLists, technicalLinks, technicalListsFor } from './technical';
 
@@ -297,11 +298,11 @@ ${lists.length ? `    <h2 class="kp-section-head">More questions like this</h2>\
     publisher: { '@type': 'Organization', name: SITE_NAME, url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` } },
   };
   return htmlResponse(page({
-    title: fitTitle(questionText, [` — ${q.topic} Interview Question`, ` — ${q.topic} Interview`, ' — Interview Question', '']),
-    description: clip(`${q.level}-level ${q.topic} interview question with a model answer: ${plain(q.answer)}`),
+    title: questionTitle(q),
+    description: questionDescription(q),
     canonical: `/interview/q/${q.slug}/`,
     ogType: 'article',
-    breadcrumbs: [['Home', '/'], ['Interview', '/interview/'], [clip(questionText, 60), `/interview/q/${q.slug}/`]],
+    breadcrumbs: [['Home', '/'], ['Interview', '/interview/'], [shortQuestion(q), `/interview/q/${q.slug}/`]],
     jsonLd: [faq],
     shellClass: 'shell no-sidebar',
     body,

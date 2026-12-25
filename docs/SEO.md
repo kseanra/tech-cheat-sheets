@@ -27,6 +27,15 @@ Structured data by page type:
 
 The share image is `assets/img/og-default.jpg` (1200 × 630).
 
+## Question page titles and descriptions
+
+`worker/seo.ts` builds them, and neither is ever cut off mid-sentence:
+
+- **Title**: the question if it has 70 characters or fewer, otherwise the short title in `titles` in
+  `assets/data/question-seo.json` (question id → title). Without one, it falls back to the last sentence of the question that fits.
+- **Description**: whole sentences of the model answer, up to 160 characters. When the first sentence is too long to
+  shorten cleanly, write one in `descriptions` in the same file.
+
 ## Checklist for a new page
 
 1. Unique title and description, canonical link to itself.
