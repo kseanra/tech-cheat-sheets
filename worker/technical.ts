@@ -33,8 +33,23 @@ export const TECHNICAL_PATH = '/interview/technical-questions/';
 const MIN_QUESTIONS = 10;
 
 /** Questions that repeat another one (id -> the id kept). They keep their own page, but are not listed twice here. */
-const DUPLICATE_IDS = Object.keys(CONFIG.duplicates).map(Number);
+const DUPLICATES: Record<string, number> = CONFIG.duplicates;
+const DUPLICATE_IDS = Object.keys(DUPLICATES).map(Number);
 const LISTED = `q.status = 'published'${DUPLICATE_IDS.length ? ` AND q.id NOT IN (${DUPLICATE_IDS.join(',')})` : ''}`;
+
+/** The published question that this one repeats, or null. Search engines are pointed to it instead. */
+export async function originalOf(db: D1Database, id: number): Promise<{ slug: string; question: string } | null> {
+  const original = DUPLICATES[id];
+  if (!original) return null;
+  return db.prepare("SELECT slug, question FROM questions WHERE status = 'published' AND id = ?")
+    .bind(original).first<{ slug: string; question: string }>();
+}
+
+/** Ids of duplicates whose original is published, so their pages are left out of the sitemap. */
+export function redundantIds(publishedIds: number[]): Set<number> {
+  const published = new Set(publishedIds);
+  return new Set(DUPLICATE_IDS.filter((id) => published.has(DUPLICATES[id])));
+}
 
 export const listPath = (p: { slug: string }): string => `/interview/${p.slug}/`;
 const heading = (p: TechnicalList): string => `${p.count} ${p.name} Interview Questions and Answers`;

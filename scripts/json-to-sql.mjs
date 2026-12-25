@@ -42,7 +42,8 @@ function sql(value) {
   if (typeof value === 'boolean') return value ? '1' : '0';
   if (typeof value === 'number') return String(value);
   if (typeof value === 'object') value = JSON.stringify(value);
-  return `'${String(value).replaceAll("'", "''")}'`;
+  // wrangler refuses or silently edits a file that contains this text, even inside a string (a SQL code sample).
+  return `'${String(value).replaceAll("'", "''").replaceAll('BEGIN TRANSACTION', "BEGIN' || ' TRANSACTION")}'`;
 }
 
 function slugify(text, maxWords = 8) {

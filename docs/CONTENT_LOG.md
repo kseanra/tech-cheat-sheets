@@ -5,6 +5,13 @@ Tool or Guide" task. Newest entries first. Never re-implement anything listed
 as `SHIPPED`; when starting a run, prefer the highest-priority `PLANNED` item
 over searching for a brand-new idea.
 
+## 2026-12-26 — Deep dives for the other 133 short question pages (SHIPPED)
+
+Same format as the first 81 below, in assets/data/question-deep-dives.json: TypeScript 14, EF Core 14, and 15 each for
+Redis, SignalR, AWS, Webpack, Kendo UI, data structures and algorithms, and system design. Every imported question
+(100000–100233) now has a deep dive, except the 20 that repeat another question. Those 20 now have a canonical link to
+the original, link to it for readers, and are no longer in the sitemap.
+
 ## 2026-12-26 — Deep dives for 81 short question pages, and full titles (SHIPPED)
 
 The 234 imported questions (100000–100233) had only the short answer. Added why / worked example / mistakes /

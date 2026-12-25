@@ -38,7 +38,7 @@ The share image is `assets/img/og-default.jpg` (1200 × 630).
 
 ## Checklist for a new page
 
-1. Unique title and description, canonical link to itself.
+1. Unique title and description, canonical link to itself (a repeated question points to its original, see BACKEND.md).
 2. Add it to `sitemap.xml` (question, technical-list, bank-page, topic-page and practical-test URLs are added by `worker/sitemap.ts`).
 3. Run `python3 scripts/seo_meta.py`.
 4. If the page shell in `worker/html.ts` changed, bump `CACHE_VERSION` in `worker/index.ts`.
