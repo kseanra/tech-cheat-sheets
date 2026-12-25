@@ -9,7 +9,8 @@ over searching for a brand-new idea.
 
 Same format as the first 81 below, in assets/data/question-deep-dives.json: TypeScript 14, EF Core 14, and 15 each for
 Redis, SignalR, AWS, Webpack, Kendo UI, data structures and algorithms, and system design. Every imported question
-(100000–100233) now has a deep dive, except the 20 that repeat another question.
+(100000–100233) now has a deep dive, except the 20 that repeat another question. Those 20 now have a canonical link to
+the original, link to it for readers, and are no longer in the sitemap.
 
 ## 2026-12-26 — Deep dives for 81 short question pages, and full titles (SHIPPED)
 

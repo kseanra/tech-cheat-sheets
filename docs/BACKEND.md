@@ -44,7 +44,8 @@ sitemap and every generated link. To add a page, add an entry with its own intro
 `-interview-questions`), then add it to `assets/js/site-search.js` and the chips on the home page.
 
 `duplicates` in the same file maps a question id to the id it repeats. Those questions keep their own page and stay in the
-bank, but these lists leave them out.
+bank, but these lists leave them out. Their canonical link points to the original, they link to it, they carry no FAQ
+structured data, and the sitemap lists only the original.
 
 ## Question statuses
 

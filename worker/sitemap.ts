@@ -4,15 +4,17 @@ import { SITE, esc } from './html';
 import { TOPIC_PAGE_SIZE, topicPath } from './knowledge';
 import { practicalSitemapUrls } from './practical';
 import { challengeSitemapUrls } from './challenges';
-import { technicalSitemapUrls } from './technical';
+import { redundantIds, technicalSitemapUrls } from './technical';
 
 export async function sitemap(db: D1Database, assets: Fetcher, url: URL): Promise<Response> {
   const base = await assets.fetch(new Request(`${url.origin}/sitemap.xml`));
   if (!base.ok) throw new Error(`sitemap HTTP ${base.status}`);
   const xml = await base.text();
   const { results } = await db
-    .prepare("SELECT slug, substr(updated_at, 1, 10) AS day FROM questions WHERE status = 'published' ORDER BY id")
-    .all<{ slug: string; day: string }>();
+    .prepare("SELECT id, slug, substr(updated_at, 1, 10) AS day FROM questions WHERE status = 'published' ORDER BY id")
+    .all<{ id: number; slug: string; day: string }>();
+  // A repeated question is canonical to its original, so only the original is listed.
+  const redundant = redundantIds(results.map((r) => r.id));
   const pages = Math.ceil(results.length / BANK_PAGE_SIZE);
   const topicCounts = await db
     .prepare("SELECT topic_slug AS slug, COUNT(*) AS n FROM questions WHERE status = 'published' GROUP BY topic_slug ORDER BY topic_slug")
@@ -28,7 +30,7 @@ export async function sitemap(db: D1Database, assets: Fetcher, url: URL): Promis
     ...(await technicalSitemapUrls(db)),
     ...Array.from({ length: Math.max(0, pages - 1) }, (_, i) => `  <url><loc>${SITE}/interview/page/${i + 2}/</loc></url>`),
     ...topicPages,
-    ...results.map((r) => `  <url><loc>${SITE}/interview/q/${esc(r.slug)}/</loc><lastmod>${r.day}</lastmod></url>`),
+    ...results.filter((r) => !redundant.has(r.id)).map((r) => `  <url><loc>${SITE}/interview/q/${esc(r.slug)}/</loc><lastmod>${r.day}</lastmod></url>`),
     ...practical,
     ...challenges,
   ].join('\n');

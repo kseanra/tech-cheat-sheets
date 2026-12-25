@@ -17,7 +17,7 @@ import {
 import { NotFound, SITE, SITE_NAME, clip, esc, htmlResponse, page, pagerNav, plain, rich } from './html';
 import { questionDescription, questionTitle, shortQuestion } from './seo';
 import { challengesForQuestion } from './challenges';
-import { loadTechnicalLists, technicalLinks, technicalListsFor } from './technical';
+import { loadTechnicalLists, originalOf, technicalLinks, technicalListsFor } from './technical';
 
 export const BANK_PAGE_SIZE = 10;
 
@@ -250,6 +250,7 @@ export async function questionPage(db: D1Database, url: URL, key: string): Promi
   const deep = deepDiveBlock(await loadDeepDive(db, q.id));
   // Optional: before migration 0006 runs, question pages still render without these links.
   const challenges = await challengesForQuestion(db, q.id).catch(() => []);
+  const original = await originalOf(db, q.id);
   const lists = technicalListsFor(await loadTechnicalLists(db), q.topicSlug, q.level);
   const [prev, next] = await db.batch([
     db.prepare("SELECT slug, question FROM questions WHERE status = 'published' AND id < ? ORDER BY id DESC LIMIT 1").bind(q.id),
@@ -268,7 +269,7 @@ export async function questionPage(db: D1Database, url: URL, key: string): Promi
     </div>
     <article class="it-q-page" id="q${q.id}">
 ${answerBlock(q, 'h2')}
-${deep}
+${original ? `        <p class="it-compare-link">Fuller answer with an example: <a href="/interview/q/${esc(original.slug)}/">${rich(original.question)} →</a></p>\n` : ''}${deep}
 ${challengeLinks(challenges)}${COMPARE[q.id] ? `        <p class="it-compare-link">Read the full comparison: <a href="/compare/${COMPARE[q.id][0]}/">${esc(COMPARE[q.id][1])} →</a></p>` : ''}
     </article>
     <div class="kp-actions">
@@ -300,10 +301,10 @@ ${lists.length ? `    <h2 class="kp-section-head">More questions like this</h2>\
   return htmlResponse(page({
     title: questionTitle(q),
     description: questionDescription(q),
-    canonical: `/interview/q/${q.slug}/`,
+    canonical: `/interview/q/${original?.slug ?? q.slug}/`,
     ogType: 'article',
     breadcrumbs: [['Home', '/'], ['Interview', '/interview/'], [shortQuestion(q), `/interview/q/${q.slug}/`]],
-    jsonLd: [faq],
+    jsonLd: original ? [] : [faq],
     shellClass: 'shell no-sidebar',
     body,
     scripts: [],
