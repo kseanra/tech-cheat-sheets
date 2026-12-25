@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Turns assets/data/*.json (topics, questions, code challenges) into SQL that upserts the D1 content tables, and writes it
- * to .wrangler/seed.sql (or the path given as the first argument).
+ * Turns assets/data/*.json (topics, questions, deep dives, code challenges) into SQL that upserts the D1 content tables, and
+ * writes it to .wrangler/seed.sql (or the path given as the first argument).
  *
  * The JSON files stay the place you edit content. Normally run through npm, which works
  * the same on Windows, macOS and Linux:
@@ -22,6 +22,8 @@ const read = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 const TOPICS = read('assets/data/knowledge-topics.json');
 const QUESTIONS = read('assets/data/interview-questions.json');
 const CHALLENGES = read('assets/data/code-challenges.json');
+// Deep dives for published questions that live only in D1 (the 100000-100233 import).
+const DEEP_DIVES = read('assets/data/question-deep-dives.json');
 const OUT = process.argv[2] ?? join(ROOT, '.wrangler', 'seed.sql');
 const TAGS = new Set(read('assets/data/question-tags.json').map((t) => t.slug));
 const LEVELS = new Set(['Junior', 'Mid', 'Senior']);
@@ -95,6 +97,17 @@ for (const c of CHALLENGES) {
     if (!c[f]) errors.push(`${at}: missing ${f}`);
   }
 }
+const seenDeepDives = new Set();
+for (const { id, deepDive } of DEEP_DIVES) {
+  const at = `deep dive ${id}`;
+  if (!Number.isInteger(id) || id < PRACTICE_BLOCK[0] || id > PRACTICE_BLOCK[1]) {
+    errors.push(`${at}: only for imported questions ${PRACTICE_BLOCK[0]}-${PRACTICE_BLOCK[1]}; others keep deepDive in interview-questions.json`);
+  }
+  if (seenDeepDives.has(id)) errors.push(`duplicate deep dive ${id}`);
+  seenDeepDives.add(id);
+  for (const f of ['why', 'example', 'exampleNote', 'followUp', 'followUpAnswer']) if (!deepDive?.[f]) errors.push(`${at}: missing ${f}`);
+  if (!deepDive?.mistakes?.length) errors.push(`${at}: missing mistakes`);
+}
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
@@ -118,6 +131,11 @@ for (const q of QUESTIONS) {
     key_points: q.keyPoints ?? [], deep_dive: q.deepDive ?? {}, tags: q.tags ?? [], status: q.status ?? 'published',
   }, 'id', "questions.status <> 'practice'")); // never overwrite an imported practice question
 }
+// Only fills deep_dive, and only when it changed, so updated_at (the sitemap's lastmod) stays truthful.
+for (const { id, deepDive } of DEEP_DIVES) {
+  out.push(`UPDATE questions SET deep_dive = ${sql(deepDive)}, updated_at = datetime('now') ` +
+    `WHERE id = ${id} AND status = 'published' AND deep_dive <> ${sql(deepDive)};`);
+}
 CHALLENGES.forEach((c, i) => {
   out.push(upsert('code_challenges', {
     slug: c.slug, kind: c.kind, topic_slug: c.topic, level: c.level, tags: c.tags ?? [],
@@ -137,4 +155,4 @@ CHALLENGES.forEach((c, i) => {
 
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, out.join('\n') + '\n', 'utf8');
-console.log(`Wrote ${TOPICS.length} topics, ${QUESTIONS.length} questions and ${CHALLENGES.length} code challenges to ${OUT}`);
+console.log(`Wrote ${TOPICS.length} topics, ${QUESTIONS.length} questions, ${DEEP_DIVES.length} deep dives and ${CHALLENGES.length} code challenges to ${OUT}`);

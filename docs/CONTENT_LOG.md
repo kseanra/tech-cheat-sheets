@@ -5,6 +5,14 @@ Tool or Guide" task. Newest entries first. Never re-implement anything listed
 as `SHIPPED`; when starting a run, prefer the highest-priority `PLANNED` item
 over searching for a brand-new idea.
 
+## 2026-12-26 — Deep dives for 81 short question pages, and full titles (SHIPPED)
+
+The 234 imported questions (100000–100233) had only the short answer. Added why / worked example / mistakes /
+follow-up for 81 of them in assets/data/question-deep-dives.json: React 28, C# / .NET 13, ASP.NET Core 27,
+SQL Server 13. The 20 questions listed under `duplicates` in technical-question-pages.json were skipped.
+Still short: TypeScript, EF Core, Redis, SignalR, Kendo UI, Webpack, AWS, data structures, system design.
+Question page titles and descriptions no longer cut off mid-sentence (assets/data/question-seo.json, worker/seo.ts).
+
 ## 2026-12-25 — Weekly interview questions: 10 new published questions (SHIPPED)
 
 Ids 100247–100256, appended to assets/data/interview-questions.json (weekly scheduled run,

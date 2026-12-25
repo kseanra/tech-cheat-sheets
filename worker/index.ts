@@ -75,7 +75,7 @@ function notFound(): Response {
   }), 404);
 }
 
-const CACHE_VERSION = '2026-12-24-technical-lists';
+const CACHE_VERSION = '2026-12-26-question-seo';
 
 export default {
   async fetch(request: Request, env: WorkerEnv, ctx: ExecutionContext): Promise<Response> {

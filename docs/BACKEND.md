@@ -140,6 +140,8 @@ Edit the JSON, run the two existing build scripts as before (they keep the stati
 
 Each question can carry a `deepDive` object (why interviewers ask it, a worked example, common mistakes, a follow-up question). It is stored in `questions.deep_dive` (migration `0004`) and shown only on the question's own page, `/interview/q/<slug>/`, so the bank and topic pages stay short. Run `npm run db:migrate:remote` once before the first seed that includes it; pages keep working without the migration, just without the deep dive.
 
+The published questions with ids 100000-100233 live only in D1, so their deep dives are kept in `assets/data/question-deep-dives.json` (`id`, `question` for reference, `deepDive`). The seed fills `deep_dive` for those rows and changes nothing else; it skips rows that are missing, not published or already up to date.
+
 ## Code challenges
 
 `/challenges/` and `/challenges/<slug>/` are rendered from the `code_challenges` table (migration `0006`), which `npm run db:seed:remote` fills from `assets/data/code-challenges.json`, in the same run as the questions. `challenge_questions` maps each challenge to the `/interview/q/<id>/` links in its `related` list, and question pages show those as "Code challenge:" links.

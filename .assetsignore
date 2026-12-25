@@ -18,3 +18,5 @@ wrangler.jsonc
 .gitignore
 .dev.vars
 practice
+assets/data/question-deep-dives.json
+assets/data/question-seo.json
